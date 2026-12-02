@@ -1,0 +1,159 @@
+/**
+ * @file status_view_gen.c
+ * @brief Template source file for LVGL objects
+ */
+
+/*********************
+ *      INCLUDES
+ *********************/
+
+#include "status_view_gen.h"
+#include "../../../../lumia.h"
+
+/*********************
+ *      DEFINES
+ *********************/
+
+/**********************
+ *      TYPEDEFS
+ **********************/
+
+/***********************
+ *  STATIC VARIABLES
+ **********************/
+
+/***********************
+ *  STATIC PROTOTYPES
+ **********************/
+
+/**********************
+ *   GLOBAL FUNCTIONS
+ **********************/
+
+lv_obj_t * status_view_create(lv_obj_t * parent)
+{
+    LV_TRACE_OBJ_CREATE("begin");
+
+    static lv_style_t style_panel;
+    static lv_style_t style_actions;
+    static lv_style_t style_cont2;
+    static lv_style_t style_cont2_land;
+    static lv_style_t style_drag;
+    static lv_style_t style_pill;
+
+    static bool style_inited = false;
+
+    if (!style_inited) {
+        /*Init all styles*/
+        lv_style_init(&style_panel);
+        lv_style_init(&style_actions);
+        lv_style_init(&style_cont2);
+        lv_style_init(&style_cont2_land);
+        lv_style_init(&style_drag);
+        lv_style_init(&style_pill);
+
+        lv_style_set_width(&style_panel, lv_pct(100));
+        lv_style_set_height(&style_panel, lv_pct(100));
+        lv_style_set_bg_opa(&style_panel, 255);
+        lv_style_set_width(&style_actions, lv_pct(100));
+        lv_style_set_layout(&style_actions, LV_LAYOUT_FLEX);
+        lv_style_set_flex_flow(&style_actions, LV_FLEX_FLOW_ROW_WRAP);
+        lv_style_set_pad_column(&style_actions, 16);
+        lv_style_set_pad_row(&style_actions, 16);
+        lv_style_set_pad_all(&style_actions, 16);
+        lv_style_set_y(&style_actions, 120);
+        lv_style_set_width(&style_cont2, lv_pct(100));
+        lv_style_set_layout(&style_cont2, LV_LAYOUT_FLEX);
+        lv_style_set_text_font(&style_cont2, font_inter_24);
+        lv_style_set_pad_hor(&style_cont2, 16);
+        lv_style_set_pad_column(&style_cont2, 20);
+        lv_style_set_y(&style_cont2, 80);
+        lv_style_set_pad_right(&style_cont2_land, 100);
+        lv_style_set_width(&style_drag, lv_pct(100));
+        lv_style_set_height(&style_drag, 40);
+        lv_style_set_bg_opa(&style_drag, 255);
+        lv_style_set_align(&style_drag, LV_ALIGN_BOTTOM_MID);
+        lv_style_set_width(&style_pill, 100);
+        lv_style_set_height(&style_pill, 10);
+        lv_style_set_radius(&style_pill, 5);
+        lv_style_set_bg_color(&style_pill, lv_color_hex(0xffffff));
+        lv_style_set_bg_opa(&style_pill, 255);
+        lv_style_set_align(&style_pill, LV_ALIGN_CENTER);
+
+        style_inited = true;
+    }
+
+
+    lv_obj_t * the_root = NULL;
+
+    #if LUMIA_CHECK_COMPILE_TARGET(LUMIA_TARGET_ALL)
+    if (lumia_check_target(LUMIA_TARGET_ALL)) {
+        lv_obj_t * container_0 = container_create(parent);
+        lv_obj_set_name_static(container_0, "status_view_#");
+
+        lv_obj_add_style(container_0, &style_panel, 0);
+        lv_obj_bind_style(container_0, &style_base_light, 0, &sb_system_theme, 0);
+        lv_obj_bind_style(container_0, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_t * container_1 = container_create(container_0);
+        lv_obj_add_style(container_1, &style_cont2, 0);
+        lv_obj_bind_style(container_1, &style_cont2_land, 0, &sb_system_pad_right, 1);
+        lv_obj_bind_flag_if_eq(container_1, &sb_status_view_visible, LV_OBJ_FLAG_HIDDEN, 0);
+        lv_obj_t * lv_label_0 = lv_label_create(container_1);
+        lv_label_set_text(lv_label_0, "GitHub-2.4G ");
+        lv_obj_set_flex_grow(lv_label_0, 1);
+        lv_label_set_long_mode(lv_label_0, LV_LABEL_LONG_MODE_SCROLL_CIRCULAR);
+
+        lv_obj_t * lv_label_1 = lv_label_create(container_1);
+        lv_label_bind_text(lv_label_1, &sb_system_date, NULL);
+
+        lv_obj_t * container_2 = container_create(container_0);
+        lv_obj_add_style(container_2, &style_actions, 0);
+        action_item_create(container_2, icon_wifi, "WiFi");
+
+        action_item_create(container_2, icon_bluetooth, "Bluetooth");
+
+        lv_obj_t * action_item_2 = action_item_create(container_2, icon_dark_mode, "Dark Mode");
+        lv_obj_bind_checked(action_item_2, &sb_system_theme);
+
+        lv_obj_t * action_item_3 = action_item_create(container_2, icon_rotation, "Landscape");
+        lv_obj_bind_checked(action_item_3, &sb_system_orientation);
+
+        action_item_create(container_2, icon_airplane, "Airplane");
+
+        action_item_create(container_2, icon_settings, "Settings");
+
+        lv_obj_t * action_item_6 = action_item_create(container_2, icon_brightness, "Brightness");
+        lv_obj_set_flag(action_item_6, LV_OBJ_FLAG_CHECKABLE, false);
+        lv_obj_set_state(action_item_6, LV_STATE_CHECKED, true);
+        lv_subject_increment_dsc_t * subject_increment_event_0 = lv_obj_add_subject_increment_event(action_item_6, &sb_system_brightness, LV_EVENT_CLICKED, 30);
+        lv_obj_set_subject_increment_event_rollover(action_item_6, subject_increment_event_0, true);
+        lv_obj_set_subject_increment_event_min_value(action_item_6, subject_increment_event_0, 10);
+        lv_obj_set_subject_increment_event_max_value(action_item_6, subject_increment_event_0, 100);
+        lv_obj_t * lv_label_2 = lv_label_create(action_item_6);
+        lv_obj_set_align(lv_label_2, LV_ALIGN_TOP_RIGHT);
+        lv_label_bind_text(lv_label_2, &sb_system_brightness, "%d%%");
+
+        lv_obj_t * action_item_7 = action_item_create(container_2, icon_settings, "Settings");
+        lv_obj_set_flag(action_item_7, LV_OBJ_FLAG_CHECKABLE, false);
+        lv_obj_add_event_cb(action_item_7, action_settings_event_cb, LV_EVENT_CLICKED, "screen_settings");
+
+        lv_obj_t * container_3 = container_create(container_0);
+        lv_obj_add_style(container_3, &style_drag, 0);
+        lv_obj_bind_style_prop(container_3, LV_STYLE_BG_COLOR, 0, &sb_system_theme_color);
+        lv_obj_t * container_4 = container_create(container_3);
+        lv_obj_set_flag(container_4, LV_OBJ_FLAG_CLICKABLE, false);
+        lv_obj_add_style(container_4, &style_pill, 0);
+
+        the_root = container_0;
+    }
+    #endif
+
+    LV_TRACE_OBJ_CREATE("finished");
+
+    return the_root;
+}
+
+/**********************
+ *   STATIC FUNCTIONS
+ **********************/
+

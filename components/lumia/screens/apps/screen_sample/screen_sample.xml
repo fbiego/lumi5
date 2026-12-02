@@ -1,0 +1,18 @@
+<screen>
+	<view extends="lv_obj">
+		<!-- Add your code here -->
+
+		<bind_style
+			name="style_base_light"
+			subject="sb_system_theme"
+			ref_value="0"
+		/>
+		<bind_style
+			name="style_base_dark"
+			subject="sb_system_theme"
+			ref_value="1"
+		/>
+
+		<app_title />
+	</view>
+</screen>

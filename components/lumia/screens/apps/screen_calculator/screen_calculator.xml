@@ -1,0 +1,26 @@
+<screen>
+	<view scrollable="false" style_pad_all="0">
+		<app_page_plain>
+			<app_page_plain-body>
+				<app_panel>
+					<wp_text text="Standard" />
+					<wp_title
+						text="0"
+						style_text_align="right"
+						style_text_font="font_inter_120"
+					/>
+					<app_keypad
+						height="290"
+						map="&apos;%&apos; &apos;CE&apos; &apos;C&apos; &apos;/&apos; &apos;\n&apos; &apos;7&apos; &apos;8&apos; &apos;9&apos; &apos;*&apos; &apos;\n&apos; &apos;4&apos; &apos;5&apos; &apos;6&apos; &apos;-&apos; &apos;\n&apos; &apos;1&apos; &apos;2&apos; &apos;3&apos; &apos;+&apos; &apos;\n&apos; &apos;+/-&apos; &apos;0&apos; &apos;.&apos; &apos;=&apos;"
+					/>
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="History" />
+					<wp_text text="No calculations yet.&#10;" />
+					<wp_button text="Clear history" width="100%" />
+				</app_panel>
+			</app_page_plain-body>
+		</app_page_plain>
+	</view>
+</screen>

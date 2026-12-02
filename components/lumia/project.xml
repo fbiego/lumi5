@@ -1,0 +1,10 @@
+<project theme="default" name="lumia" lvgl_version="9.5.0">
+	<targets>
+		<target name="Portrait">
+			<display width="720" height="1280" />
+		</target>
+		<target name="Landscape">
+			<display width="1280" height="720" />
+		</target>
+	</targets>
+</project>

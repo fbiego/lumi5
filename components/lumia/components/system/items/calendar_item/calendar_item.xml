@@ -1,0 +1,37 @@
+<component>
+	<previews>
+		<preview width="720" height="240" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="100%"
+			height="200"
+			bg_opa="255"
+			pad_all="24"
+			text_color="0xffffff"
+			text_font="font_inter_36"
+		/>
+	</styles>
+
+	<view extends="container">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+		<bind_style_prop subject="sb_system_theme_color" prop="bg_color" />
+
+		<lv_label text="Lumia UI Meeting" />
+
+		<lv_label
+			text="12:00-12:30"
+			align="bottom_left"
+			style_text_font="font_inter_24"
+		/>
+	</view>
+</component>

@@ -1,0 +1,59 @@
+<component>
+	<previews>
+		<preview width="720" height="1280" style_bg_color="0x000">
+			<set_subject name="sb_system_orientation" value="0" />
+		</preview>
+		<preview width="1280" height="720" style_bg_color="0x000">
+			<set_subject name="sb_system_orientation" value="1" />
+		</preview>
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style
+			name="style_flex"
+			width="100%"
+			height="100%"
+			pad_all="14"
+			pad_top="80"
+			pad_bottom="100"
+			pad_column="15"
+			pad_row="15"
+			layout="flex"
+			flex_flow="row_wrap"
+		/>
+	</styles>
+
+	<view extends="container">
+		<style name="style_flex" />
+
+		<home_tile_wide icon="icon_app_phone" text="Phone" app="screen_phone" />
+		<home_tile icon="icon_app_message" text="Messages" app="screen_messages" />
+		<home_tile_wide icon="icon_app_contacts" text="Contacts" app="screen_contacts" />
+		<home_tile icon="icon_app_recorder" text="Recorder" app="screen_recorder" />
+		<home_tile icon="icon_app_calculator" text="Calculator" app="screen_calculator" />
+		<home_tile_wide icon="icon_app_store" text="Store" app="screen_store" />
+		<home_tile icon="icon_app_files" text="Files" app="screen_files" />
+		<home_tile_wide icon="icon_app_calendar" text="Calendar" app="screen_calendar" />
+		<home_tile_wide icon="icon_app_photos" text="Photos" app="screen_photos" />
+		<home_tile icon="icon_app_stopwatch" text="Stopwatch" app="screen_stopwatch" />
+		<home_tile
+			icon="icon_app_settings"
+			text="Settings"
+			app="screen_settings"
+		/>
+		<home_tile_wide icon="icon_camera" text="Camera" app="screen_camera" />
+		<home_tile_wide icon="icon_app_radio" text="Radio" app="screen_radio" />
+		<home_tile icon="icon_app_timer" text="Timers" app="screen_timers" />
+		<home_tile_wide icon="icon_app_music" text="Music" app="screen_music" />
+		<home_tile icon="icon_app_level" text="Level" app="screen_level" />
+		<home_tile icon="icon_app_alarms" text="Alarms" app="screen_alarms" />
+		<home_tile_wide icon="icon_app_weather" text="Weather" app="screen_weather" />
+		<home_tile icon="icon_app_sound" text="Sound Meter" app="screen_sound_meter" />
+	</view>
+</component>

@@ -1,0 +1,10 @@
+#ifndef LUMIA_KEYBOARD_H
+#define LUMIA_KEYBOARD_H
+
+#include "../../lumia.h"
+
+void lumia_keyboard_init(lv_obj_t * layer);
+bool lumia_keyboard_close(void);
+void lumia_keyboard_set_key_sound_handler(void (*handler)(void));
+
+#endif

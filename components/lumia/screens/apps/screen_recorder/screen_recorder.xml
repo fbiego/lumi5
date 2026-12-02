@@ -1,0 +1,26 @@
+<screen>
+	<view scrollable="false" style_pad_all="0">
+		<app_page icon="icon_app_recorder" text="Recorder">
+			<app_page-body>
+				<app_panel>
+					<wp_title text="Record audio" />
+					<wp_title text="00:00" style_text_font="font_inter_120" />
+					<wp_text text="Microphone input" />
+					<wp_bar value="0" />
+					<row width="100%">
+					    <wp_button text="Record" style_flex_grow="2" />
+					    <wp_button text="Pause" style_flex_grow="1" />
+					    <wp_button text="Stop" style_flex_grow="1" />
+					</row>
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="Recordings" />
+					<wp_text text="No recordings yet." />
+					<wp_dropdown options="Save to microSD&#10;Save to internal storage" />
+					<wp_dropdown options="WAV&#10;Compressed audio" />
+				</app_panel>
+			</app_page-body>
+		</app_page>
+	</view>
+</screen>

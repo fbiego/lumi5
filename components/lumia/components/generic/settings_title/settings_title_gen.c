@@ -1,0 +1,104 @@
+/**
+ * @file settings_title_gen.c
+ * @brief Template source file for LVGL objects
+ */
+
+/*********************
+ *      INCLUDES
+ *********************/
+
+#include "settings_title_gen.h"
+#include "../../../lumia.h"
+
+/*********************
+ *      DEFINES
+ *********************/
+
+/**********************
+ *      TYPEDEFS
+ **********************/
+
+/***********************
+ *  STATIC VARIABLES
+ **********************/
+
+/***********************
+ *  STATIC PROTOTYPES
+ **********************/
+
+/**********************
+ *   GLOBAL FUNCTIONS
+ **********************/
+
+lv_obj_t * settings_title_create(lv_obj_t * parent, const void * icon, const char * text)
+{
+    LV_TRACE_OBJ_CREATE("begin");
+
+    static lv_style_t style_base;
+    static lv_style_t style_dark;
+    static lv_style_t style_icon_pressed;
+
+    static bool style_inited = false;
+
+    if (!style_inited) {
+        /*Init all styles*/
+        lv_style_init(&style_base);
+        lv_style_init(&style_dark);
+        lv_style_init(&style_icon_pressed);
+
+        lv_style_set_width(&style_base, lv_pct(100));
+        lv_style_set_height(&style_base, 180);
+        lv_style_set_bg_color(&style_base, lv_color_hex(0x8c8c8c));
+        lv_style_set_bg_opa(&style_base, 255);
+        lv_style_set_layout(&style_base, LV_LAYOUT_FLEX);
+        lv_style_set_text_color(&style_base, lv_color_hex3(0xfff));
+        lv_style_set_text_font(&style_base, font_inter_42);
+        lv_style_set_pad_all(&style_base, 30);
+        lv_style_set_pad_column(&style_base, 30);
+        lv_style_set_flex_cross_place(&style_base, LV_FLEX_ALIGN_CENTER);
+        lv_style_set_flex_track_place(&style_base, LV_FLEX_ALIGN_END);
+        lv_style_set_bg_color(&style_dark, lv_color_hex(0x595959));
+        lv_style_set_bg_color(&style_icon_pressed, lv_color_hex(0xffffff));
+        lv_style_set_bg_opa(&style_icon_pressed, 0);
+        lv_style_set_image_recolor(&style_icon_pressed, lv_color_hex(0xa0a0a0));
+        lv_style_set_image_recolor_opa(&style_icon_pressed, 200);
+
+        style_inited = true;
+    }
+
+
+    lv_obj_t * the_root = NULL;
+
+    #if LUMIA_CHECK_COMPILE_TARGET(LUMIA_TARGET_ALL)
+    if (lumia_check_target(LUMIA_TARGET_ALL)) {
+        lv_obj_t * container_0 = container_create(parent);
+        lv_obj_set_name_static(container_0, "settings_title_#");
+
+        lv_obj_add_style(container_0, &style_base, 0);
+        lv_obj_bind_flag_if_eq(container_0, &sb_system_orientation, LV_OBJ_FLAG_HIDDEN, 1);
+        lv_obj_bind_style(container_0, &style_dark, 0, &sb_system_theme, 1);
+        lv_obj_t * settings_back_button = a1_image_create(container_0);
+        lv_obj_set_name(settings_back_button, "settings_back_button");
+        lv_image_set_src(settings_back_button, icon_back);
+        lv_obj_set_flag(settings_back_button, LV_OBJ_FLAG_CLICKABLE, true);
+        lv_obj_add_style(settings_back_button, &style_icon_pressed, LV_STATE_PRESSED);
+
+        lv_obj_t * a1_image_0 = a1_image_create(container_0);
+        lv_image_set_src(a1_image_0, icon);
+
+        lv_obj_t * lv_label_0 = lv_label_create(container_0);
+        lv_label_set_text(lv_label_0, text);
+
+        the_root = container_0;
+    }
+    #endif
+
+    LV_TRACE_OBJ_CREATE("finished");
+
+    return the_root;
+}
+
+/**********************
+ *   STATIC FUNCTIONS
+ **********************/
+

@@ -1,0 +1,61 @@
+<component>
+	<previews>
+		<preview width="720" height="1080" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+		<prop name="title" type="string" default="Title" />
+		<prop name="text" type="string" default="Description text" />
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="500"
+			bg_opa="255"
+			pad_all="24"
+			border_width="2"
+		/>
+	</styles>
+
+	<view extends="column" align="center">
+		<!-- Add widgets/components here -->
+		<bind_style
+			name="style_base_grey"
+			subject="sb_system_theme"
+			ref_value="0"
+		/>
+		<bind_style
+			name="style_base_dark"
+			subject="sb_system_theme"
+			ref_value="1"
+		/>
+		<style name="style_base" />
+		<bind_style_prop subject="sb_system_theme_color" prop="border_color" />
+
+		<wp_title width="100%" style_text_align="center" text="$title" />
+		<wp_text text="$text" />
+		<row width="100%" style_flex_main_place="center">
+			<wp_roller
+				name="hour_roller"
+				options="00&#10;01&#10;02&#10;03&#10;04&#10;05&#10;06&#10;07&#10;08&#10;09&#10;10&#10;11&#10;12&#10;13&#10;14&#10;15&#10;16&#10;17&#10;18&#10;19&#10;20&#10;21&#10;22&#10;23"
+			/>
+			<wp_roller
+				name="minute_roller"
+				options="00&#10;01&#10;02&#10;03&#10;04&#10;05&#10;06&#10;07&#10;08&#10;09&#10;10&#10;11&#10;12&#10;13&#10;14&#10;15&#10;16&#10;17&#10;18&#10;19&#10;20&#10;21&#10;22&#10;23&#10;24&#10;25&#10;26&#10;27&#10;28&#10;29&#10;30&#10;31&#10;32&#10;33&#10;34&#10;35&#10;36&#10;37&#10;38&#10;39&#10;40&#10;41&#10;42&#10;43&#10;44&#10;45&#10;46&#10;47&#10;48&#10;49&#10;50&#10;51&#10;52&#10;53&#10;54&#10;55&#10;56&#10;57&#10;58&#10;59"
+			/>
+		</row>
+		<row width="100%">
+			<wp_button name="cancel_button" text="Cancel" flex_grow="1" />
+			<wp_button
+				name="save_button"
+				text="Save"
+				flex_grow="1"
+				checked="true"
+			/>
+		</row>
+	</view>
+</component>

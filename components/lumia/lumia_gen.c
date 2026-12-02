@@ -1,0 +1,896 @@
+/**
+ * @file lumia_gen.c
+ */
+
+/*********************
+ *      INCLUDES
+ *********************/
+
+#include "lumia.h"
+
+#if defined(LV_USE_XML) && LV_USE_XML
+#endif /* LV_USE_XML */
+
+/*********************
+ *      DEFINES
+ *********************/
+
+/**********************
+ *      TYPEDEFS
+ **********************/
+
+/**********************
+ *  STATIC PROTOTYPES
+ **********************/
+
+static void check_font(lv_font_t ** font, const char * name);
+
+/**********************
+ *  STATIC VARIABLES
+ **********************/
+
+static uint32_t lumia_target = LUMIA_COMPILE_TARGET;
+
+/*----------------
+ * Translations
+ *----------------*/
+
+#ifndef LV_EDITOR_PREVIEW
+    static const char * translation_languages[] = {"en", "de", NULL};
+    static const char * translation_tags[] = {"dog", "cat", "house", NULL};
+    static const char * translation_texts[] = {
+        "This is a dog", "Das ist ein Hund", /* dog */
+        "A curious little cat", "Eine neugierige kleine Katze", /* cat */
+        "The house is cozy and warm", "Das Haus ist gemütlich und warm", /* house */
+    };
+#endif
+
+/**********************
+ *  GLOBAL VARIABLES
+ **********************/
+
+/*--------------------
+ *  Permanent screens
+ *-------------------*/
+
+/*----------------
+ * Fonts
+ *----------------*/
+
+lv_font_t * font_inter_42;
+extern lv_font_t font_inter_42_data;
+lv_font_t * font_inter_24;
+extern lv_font_t font_inter_24_data;
+lv_font_t * font_inter_36;
+extern lv_font_t font_inter_36_data;
+lv_font_t * font_inter_120;
+extern lv_font_t font_inter_120_data;
+
+/*----------------
+ * Images
+ *----------------*/
+
+/* Targets: any */
+const void * icon_camera = NULL;
+extern const void * icon_camera_data;
+const void * icon_alarm = NULL;
+extern const void * icon_alarm_data;
+const void * icon_battery = NULL;
+extern const void * icon_battery_data;
+const void * icon_dark_mode = NULL;
+extern const void * icon_dark_mode_data;
+const void * icon_window = NULL;
+extern const void * icon_window_data;
+const void * icon_back = NULL;
+extern const void * icon_back_data;
+const void * icon_screen_off = NULL;
+extern const void * icon_screen_off_data;
+const void * icon_airplane = NULL;
+extern const void * icon_airplane_data;
+const void * icon_rotation = NULL;
+extern const void * icon_rotation_data;
+const void * icon_wifi = NULL;
+extern const void * icon_wifi_data;
+const void * icon_settings = NULL;
+extern const void * icon_settings_data;
+const void * icon_brightness = NULL;
+extern const void * icon_brightness_data;
+const void * icon_app_settings = NULL;
+extern const void * icon_app_settings_data;
+const void * icon_app_alarms = NULL;
+extern const void * icon_app_alarms_data;
+const void * icon_app_calculator = NULL;
+extern const void * icon_app_calculator_data;
+const void * icon_app_calendar = NULL;
+extern const void * icon_app_calendar_data;
+const void * icon_app_clock = NULL;
+extern const void * icon_app_clock_data;
+const void * icon_app_contacts = NULL;
+extern const void * icon_app_contacts_data;
+const void * icon_app_files = NULL;
+extern const void * icon_app_files_data;
+const void * icon_app_message = NULL;
+extern const void * icon_app_message_data;
+const void * icon_app_music = NULL;
+extern const void * icon_app_music_data;
+const void * icon_app_phone = NULL;
+extern const void * icon_app_phone_data;
+const void * icon_app_photos = NULL;
+extern const void * icon_app_photos_data;
+const void * icon_app_radio = NULL;
+extern const void * icon_app_radio_data;
+const void * icon_app_recorder = NULL;
+extern const void * icon_app_recorder_data;
+const void * icon_app_stopwatch = NULL;
+extern const void * icon_app_stopwatch_data;
+const void * icon_app_store = NULL;
+extern const void * icon_app_store_data;
+const void * icon_app_timer = NULL;
+extern const void * icon_app_timer_data;
+const void * icon_app_weather = NULL;
+extern const void * icon_app_weather_data;
+const void * icon_app_sound = NULL;
+extern const void * icon_app_sound_data;
+const void * icon_app_level = NULL;
+extern const void * icon_app_level_data;
+const void * icon_settings_time = NULL;
+extern const void * icon_settings_time_data;
+const void * icon_settings_apps = NULL;
+extern const void * icon_settings_apps_data;
+const void * icon_settings_accounts = NULL;
+extern const void * icon_settings_accounts_data;
+const void * icon_settings_updates = NULL;
+extern const void * icon_settings_updates_data;
+const void * icon_settings_about = NULL;
+extern const void * icon_settings_about_data;
+const void * icon_settings_connectivity = NULL;
+extern const void * icon_settings_connectivity_data;
+const void * icon_settings_devices = NULL;
+extern const void * icon_settings_devices_data;
+const void * icon_settings_system = NULL;
+extern const void * icon_settings_system_data;
+const void * icon_settings_personalization = NULL;
+extern const void * icon_settings_personalization_data;
+const void * img_backpack_landscape = NULL;
+extern const void * img_backpack_landscape_data;
+const void * img_backpack_portrait = NULL;
+extern const void * img_backpack_portrait_data;
+const void * img_backpack_preview = NULL;
+extern const void * img_backpack_preview_data;
+const void * img_islands_landscape = NULL;
+extern const void * img_islands_landscape_data;
+const void * img_islands_portrait = NULL;
+extern const void * img_islands_portrait_data;
+const void * img_islands_preview = NULL;
+extern const void * img_islands_preview_data;
+const void * img_night_camp_landscape = NULL;
+extern const void * img_night_camp_landscape_data;
+const void * img_night_camp_portrait = NULL;
+extern const void * img_night_camp_portrait_data;
+const void * img_night_camp_preview = NULL;
+extern const void * img_night_camp_preview_data;
+const void * img_windows_10_dark_landscape = NULL;
+extern const void * img_windows_10_dark_landscape_data;
+const void * img_windows_10_dark_portrait = NULL;
+extern const void * img_windows_10_dark_portrait_data;
+const void * img_windows_10_dark_preview = NULL;
+extern const void * img_windows_10_dark_preview_data;
+const void * icon_lvgl = NULL;
+extern const void * icon_lvgl_data;
+const void * icon_bluetooth = NULL;
+extern const void * icon_bluetooth_data;
+const void * img_lvgl_preview = NULL;
+extern const void * img_lvgl_preview_data;
+const void * img_lvgl_landscape = NULL;
+extern const void * img_lvgl_landscape_data;
+const void * img_lvgl_portrait = NULL;
+extern const void * img_lvgl_portrait_data;
+const void * img_lvgl_logo_white = NULL;
+extern const void * img_lvgl_logo_white_data;
+
+/*----------------
+ * Global styles
+ *----------------*/
+
+lv_style_t style_base_light;
+lv_style_t style_base_grey;
+lv_style_t style_base_dark;
+lv_style_t style_text_light;
+lv_style_t style_text_grey;
+lv_style_t style_text_dark;
+lv_style_t style_image_light;
+lv_style_t style_image_grey;
+lv_style_t style_image_dark;
+lv_style_t style_landscape_right_pad;
+lv_style_t style_portrait_bottom_pad;
+
+/*----------------
+ * Subjects
+ *----------------*/
+
+lv_subject_t sb_placeholder_int;
+lv_subject_t sb_system_theme;
+lv_subject_t sb_system_orientation;
+lv_subject_t sb_system_brightness;
+lv_subject_t sb_system_time;
+lv_subject_t sb_system_date;
+lv_subject_t sb_system_theme_color;
+lv_subject_t sb_home_tile_opa;
+lv_subject_t sb_home_tile_expand;
+lv_subject_t sb_system_pad_right;
+lv_subject_t sb_system_pad_bottom;
+lv_subject_t sb_navbar_opa;
+lv_subject_t sb_navbar_theme_color;
+lv_subject_t sb_navbar_follow_theme;
+lv_subject_t sb_navbar_visible;
+lv_subject_t sb_navbar_hideable;
+lv_subject_t sb_status_view_visible;
+lv_subject_t sb_lockscreen_visible;
+lv_subject_t sb_homescreen_wallpaper;
+lv_subject_t sb_lockscreen_wallpaper;
+lv_subject_t sb_battery_percent;
+lv_subject_t sb_battery_voltage_mv;
+lv_subject_t sb_battery_current_ma;
+lv_subject_t sb_battery_power_mw;
+lv_subject_t sb_battery_charge_state;
+lv_subject_t sb_battery_presence;
+lv_subject_t sb_battery_charge_enabled;
+lv_subject_t sb_preview_usb_host_power;
+lv_subject_t sb_preview_wifi_enabled;
+lv_subject_t sb_preview_external_antenna;
+lv_subject_t sb_preview_show_system_apps;
+lv_subject_t sb_preview_automatic_time;
+lv_subject_t sb_preview_use_24_hour_time;
+lv_subject_t sb_preview_automatic_sync;
+lv_subject_t sb_preview_automatic_update_checks;
+lv_subject_t sb_sounds_lock;
+lv_subject_t sb_sounds_keyboard;
+lv_subject_t sb_wake_double_tap;
+lv_subject_t sb_screen_timeout;
+lv_subject_t sb_screen_charger_on;
+
+/**********************
+ *      MACROS
+ **********************/
+
+/**********************
+ *   GLOBAL FUNCTIONS
+ **********************/
+
+void lumia_init_gen(const char * asset_path)
+{
+
+    /*----------------
+     * Fonts
+     *----------------*/
+
+    /* Targets: any */
+
+    #if LUMIA_CHECK_COMPILE_TARGET(LUMIA_TARGET_ALL)
+    if (lumia_check_target(LUMIA_TARGET_ALL)) {
+        if (!font_inter_42) {
+            /* font_inter_42 */
+            /* get font 'font_inter_42' from a C array */
+            font_inter_42 = &font_inter_42_data;
+
+        }
+        if (!font_inter_24) {
+            /* font_inter_24 */
+            /* get font 'font_inter_24' from a C array */
+            font_inter_24 = &font_inter_24_data;
+
+        }
+        if (!font_inter_36) {
+            /* font_inter_36 */
+            /* get font 'font_inter_36' from a C array */
+            font_inter_36 = &font_inter_36_data;
+
+        }
+        if (!font_inter_120) {
+            /* font_inter_120 */
+            /* get font 'font_inter_120' from a C array */
+            font_inter_120 = &font_inter_120_data;
+
+        }
+    }
+    #endif
+
+    /*----------------
+     * Images
+     *----------------*/
+
+    /* Targets: any */
+    #if LUMIA_CHECK_COMPILE_TARGET(LUMIA_TARGET_ALL)
+    if (lumia_check_target(LUMIA_TARGET_ALL)) {
+        /* icon_camera */
+        if (!icon_camera) {
+            icon_camera = &icon_camera_data;
+        }
+        /* icon_alarm */
+        if (!icon_alarm) {
+            icon_alarm = &icon_alarm_data;
+        }
+        /* icon_battery */
+        if (!icon_battery) {
+            icon_battery = &icon_battery_data;
+        }
+        /* icon_dark_mode */
+        if (!icon_dark_mode) {
+            icon_dark_mode = &icon_dark_mode_data;
+        }
+        /* icon_window */
+        if (!icon_window) {
+            icon_window = &icon_window_data;
+        }
+        /* icon_back */
+        if (!icon_back) {
+            icon_back = &icon_back_data;
+        }
+        /* icon_screen_off */
+        if (!icon_screen_off) {
+            icon_screen_off = &icon_screen_off_data;
+        }
+        /* icon_airplane */
+        if (!icon_airplane) {
+            icon_airplane = &icon_airplane_data;
+        }
+        /* icon_rotation */
+        if (!icon_rotation) {
+            icon_rotation = &icon_rotation_data;
+        }
+        /* icon_wifi */
+        if (!icon_wifi) {
+            icon_wifi = &icon_wifi_data;
+        }
+        /* icon_settings */
+        if (!icon_settings) {
+            icon_settings = &icon_settings_data;
+        }
+        /* icon_brightness */
+        if (!icon_brightness) {
+            icon_brightness = &icon_brightness_data;
+        }
+        /* icon_app_settings */
+        if (!icon_app_settings) {
+            icon_app_settings = &icon_app_settings_data;
+        }
+        /* icon_app_alarms */
+        if (!icon_app_alarms) {
+            icon_app_alarms = &icon_app_alarms_data;
+        }
+        /* icon_app_calculator */
+        if (!icon_app_calculator) {
+            icon_app_calculator = &icon_app_calculator_data;
+        }
+        /* icon_app_calendar */
+        if (!icon_app_calendar) {
+            icon_app_calendar = &icon_app_calendar_data;
+        }
+        /* icon_app_clock */
+        if (!icon_app_clock) {
+            icon_app_clock = &icon_app_clock_data;
+        }
+        /* icon_app_contacts */
+        if (!icon_app_contacts) {
+            icon_app_contacts = &icon_app_contacts_data;
+        }
+        /* icon_app_files */
+        if (!icon_app_files) {
+            icon_app_files = &icon_app_files_data;
+        }
+        /* icon_app_message */
+        if (!icon_app_message) {
+            icon_app_message = &icon_app_message_data;
+        }
+        /* icon_app_music */
+        if (!icon_app_music) {
+            icon_app_music = &icon_app_music_data;
+        }
+        /* icon_app_phone */
+        if (!icon_app_phone) {
+            icon_app_phone = &icon_app_phone_data;
+        }
+        /* icon_app_photos */
+        if (!icon_app_photos) {
+            icon_app_photos = &icon_app_photos_data;
+        }
+        /* icon_app_radio */
+        if (!icon_app_radio) {
+            icon_app_radio = &icon_app_radio_data;
+        }
+        /* icon_app_recorder */
+        if (!icon_app_recorder) {
+            icon_app_recorder = &icon_app_recorder_data;
+        }
+        /* icon_app_stopwatch */
+        if (!icon_app_stopwatch) {
+            icon_app_stopwatch = &icon_app_stopwatch_data;
+        }
+        /* icon_app_store */
+        if (!icon_app_store) {
+            icon_app_store = &icon_app_store_data;
+        }
+        /* icon_app_timer */
+        if (!icon_app_timer) {
+            icon_app_timer = &icon_app_timer_data;
+        }
+        /* icon_app_weather */
+        if (!icon_app_weather) {
+            icon_app_weather = &icon_app_weather_data;
+        }
+        /* icon_app_sound */
+        if (!icon_app_sound) {
+            icon_app_sound = &icon_app_sound_data;
+        }
+        /* icon_app_level */
+        if (!icon_app_level) {
+            icon_app_level = &icon_app_level_data;
+        }
+        /* icon_settings_time */
+        if (!icon_settings_time) {
+            icon_settings_time = &icon_settings_time_data;
+        }
+        /* icon_settings_apps */
+        if (!icon_settings_apps) {
+            icon_settings_apps = &icon_settings_apps_data;
+        }
+        /* icon_settings_accounts */
+        if (!icon_settings_accounts) {
+            icon_settings_accounts = &icon_settings_accounts_data;
+        }
+        /* icon_settings_updates */
+        if (!icon_settings_updates) {
+            icon_settings_updates = &icon_settings_updates_data;
+        }
+        /* icon_settings_about */
+        if (!icon_settings_about) {
+            icon_settings_about = &icon_settings_about_data;
+        }
+        /* icon_settings_connectivity */
+        if (!icon_settings_connectivity) {
+            icon_settings_connectivity = &icon_settings_connectivity_data;
+        }
+        /* icon_settings_devices */
+        if (!icon_settings_devices) {
+            icon_settings_devices = &icon_settings_devices_data;
+        }
+        /* icon_settings_system */
+        if (!icon_settings_system) {
+            icon_settings_system = &icon_settings_system_data;
+        }
+        /* icon_settings_personalization */
+        if (!icon_settings_personalization) {
+            icon_settings_personalization = &icon_settings_personalization_data;
+        }
+        /* img_backpack_landscape */
+        if (!img_backpack_landscape) {
+            img_backpack_landscape = &img_backpack_landscape_data;
+        }
+        /* img_backpack_portrait */
+        if (!img_backpack_portrait) {
+            img_backpack_portrait = &img_backpack_portrait_data;
+        }
+        /* img_backpack_preview */
+        if (!img_backpack_preview) {
+            img_backpack_preview = &img_backpack_preview_data;
+        }
+        /* img_islands_landscape */
+        if (!img_islands_landscape) {
+            img_islands_landscape = &img_islands_landscape_data;
+        }
+        /* img_islands_portrait */
+        if (!img_islands_portrait) {
+            img_islands_portrait = &img_islands_portrait_data;
+        }
+        /* img_islands_preview */
+        if (!img_islands_preview) {
+            img_islands_preview = &img_islands_preview_data;
+        }
+        /* img_night_camp_landscape */
+        if (!img_night_camp_landscape) {
+            img_night_camp_landscape = &img_night_camp_landscape_data;
+        }
+        /* img_night_camp_portrait */
+        if (!img_night_camp_portrait) {
+            img_night_camp_portrait = &img_night_camp_portrait_data;
+        }
+        /* img_night_camp_preview */
+        if (!img_night_camp_preview) {
+            img_night_camp_preview = &img_night_camp_preview_data;
+        }
+        /* img_windows_10_dark_landscape */
+        if (!img_windows_10_dark_landscape) {
+            img_windows_10_dark_landscape = &img_windows_10_dark_landscape_data;
+        }
+        /* img_windows_10_dark_portrait */
+        if (!img_windows_10_dark_portrait) {
+            img_windows_10_dark_portrait = &img_windows_10_dark_portrait_data;
+        }
+        /* img_windows_10_dark_preview */
+        if (!img_windows_10_dark_preview) {
+            img_windows_10_dark_preview = &img_windows_10_dark_preview_data;
+        }
+        /* icon_lvgl */
+        if (!icon_lvgl) {
+            icon_lvgl = &icon_lvgl_data;
+        }
+        /* icon_bluetooth */
+        if (!icon_bluetooth) {
+            icon_bluetooth = &icon_bluetooth_data;
+        }
+        /* img_lvgl_preview */
+        if (!img_lvgl_preview) {
+            img_lvgl_preview = &img_lvgl_preview_data;
+        }
+        /* img_lvgl_landscape */
+        if (!img_lvgl_landscape) {
+            img_lvgl_landscape = &img_lvgl_landscape_data;
+        }
+        /* img_lvgl_portrait */
+        if (!img_lvgl_portrait) {
+            img_lvgl_portrait = &img_lvgl_portrait_data;
+        }
+        /* img_lvgl_logo_white */
+        if (!img_lvgl_logo_white) {
+            img_lvgl_logo_white = &img_lvgl_logo_white_data;
+        }
+    }
+    #endif
+
+    /*----------------
+     * Global styles
+     *----------------*/
+
+    static bool style_inited = false;
+
+    if (!style_inited) {
+        /*Init all styles*/
+        lv_style_init(&style_base_light);
+        lv_style_init(&style_base_grey);
+        lv_style_init(&style_base_dark);
+        lv_style_init(&style_text_light);
+        lv_style_init(&style_text_grey);
+        lv_style_init(&style_text_dark);
+        lv_style_init(&style_image_light);
+        lv_style_init(&style_image_grey);
+        lv_style_init(&style_image_dark);
+        lv_style_init(&style_landscape_right_pad);
+        lv_style_init(&style_portrait_bottom_pad);
+
+        lv_style_set_bg_color(&style_base_light, lv_color_hex(0xffffff));
+        lv_style_set_text_color(&style_base_light, lv_color_hex(0x000000));
+        lv_style_set_border_color(&style_base_light, lv_color_hex(0x808080));
+        lv_style_set_bg_color(&style_base_grey, lv_color_hex(0xa9a9a9));
+        lv_style_set_text_color(&style_base_grey, lv_color_hex(0x000000));
+        lv_style_set_border_color(&style_base_grey, lv_color_hex(0x808080));
+        lv_style_set_bg_color(&style_base_dark, lv_color_hex(0x000000));
+        lv_style_set_text_color(&style_base_dark, lv_color_hex(0xffffff));
+        lv_style_set_border_color(&style_base_dark, lv_color_hex(0xffffff));
+        lv_style_set_text_color(&style_text_light, lv_color_hex(0x000000));
+        lv_style_set_text_color(&style_text_grey, lv_color_hex(0x727272));
+        lv_style_set_text_color(&style_text_dark, lv_color_hex(0xffffff));
+        lv_style_set_image_recolor(&style_image_light, lv_color_hex(0x000000));
+        lv_style_set_image_recolor_opa(&style_image_light, 255);
+        lv_style_set_image_recolor(&style_image_grey, lv_color_hex(0x727272));
+        lv_style_set_image_recolor_opa(&style_image_grey, 255);
+        lv_style_set_image_recolor(&style_image_dark, lv_color_hex(0xffffff));
+        lv_style_set_image_recolor_opa(&style_image_dark, 255);
+        lv_style_set_pad_right(&style_landscape_right_pad, 100);
+        lv_style_set_pad_bottom(&style_portrait_bottom_pad, 100);
+
+        style_inited = true;
+    }
+
+    /*----------------
+     * Subjects
+     *----------------*/
+    lv_subject_init_int(&sb_placeholder_int, 0);
+    lv_subject_init_int(&sb_system_theme, 1);
+    lv_subject_set_min_value_int(&sb_system_theme, 0);
+    lv_subject_set_max_value_int(&sb_system_theme, 1);
+    lv_subject_init_int(&sb_system_orientation, 0);
+    lv_subject_set_min_value_int(&sb_system_orientation, 0);
+    lv_subject_set_max_value_int(&sb_system_orientation, 3);
+    lv_subject_init_int(&sb_system_brightness, 70);
+    lv_subject_set_min_value_int(&sb_system_brightness, 1);
+    lv_subject_set_max_value_int(&sb_system_brightness, 100);
+    static char sb_system_time_buf[UI_SUBJECT_STRING_LENGTH];
+    static char sb_system_time_prev_buf[UI_SUBJECT_STRING_LENGTH];
+    lv_subject_init_string(&sb_system_time, sb_system_time_buf, sb_system_time_prev_buf,
+                           UI_SUBJECT_STRING_LENGTH, "14:36");
+    static char sb_system_date_buf[UI_SUBJECT_STRING_LENGTH];
+    static char sb_system_date_prev_buf[UI_SUBJECT_STRING_LENGTH];
+    lv_subject_init_string(&sb_system_date, sb_system_date_buf, sb_system_date_prev_buf,
+                           UI_SUBJECT_STRING_LENGTH, "Sunday, November 29");
+    lv_subject_init_color(&sb_system_theme_color, lv_color_hex(0x0050ef));
+    lv_subject_init_int(&sb_home_tile_opa, 255);
+    lv_subject_set_min_value_int(&sb_home_tile_opa, 0);
+    lv_subject_set_max_value_int(&sb_home_tile_opa, 255);
+    lv_subject_init_int(&sb_home_tile_expand, 0);
+    lv_subject_set_min_value_int(&sb_home_tile_expand, 0);
+    lv_subject_set_max_value_int(&sb_home_tile_expand, 1);
+    lv_subject_init_int(&sb_system_pad_right, 0);
+    lv_subject_set_min_value_int(&sb_system_pad_right, 0);
+    lv_subject_set_max_value_int(&sb_system_pad_right, 1);
+    lv_subject_init_int(&sb_system_pad_bottom, 1);
+    lv_subject_set_min_value_int(&sb_system_pad_bottom, 0);
+    lv_subject_set_max_value_int(&sb_system_pad_bottom, 1);
+    lv_subject_init_int(&sb_navbar_opa, 255);
+    lv_subject_set_min_value_int(&sb_navbar_opa, 20);
+    lv_subject_set_max_value_int(&sb_navbar_opa, 255);
+    lv_subject_init_color(&sb_navbar_theme_color, lv_color_hex(0x000000));
+    lv_subject_init_int(&sb_navbar_follow_theme, 0);
+    lv_subject_init_int(&sb_navbar_visible, 0);
+    lv_subject_set_min_value_int(&sb_navbar_visible, 0);
+    lv_subject_set_max_value_int(&sb_navbar_visible, 1);
+    lv_subject_init_int(&sb_navbar_hideable, 1);
+    lv_subject_set_min_value_int(&sb_navbar_hideable, 0);
+    lv_subject_set_max_value_int(&sb_navbar_hideable, 1);
+    lv_subject_init_int(&sb_status_view_visible, 0);
+    lv_subject_set_min_value_int(&sb_status_view_visible, 0);
+    lv_subject_set_max_value_int(&sb_status_view_visible, 1);
+    lv_subject_init_int(&sb_lockscreen_visible, 1);
+    lv_subject_set_min_value_int(&sb_lockscreen_visible, 0);
+    lv_subject_set_max_value_int(&sb_lockscreen_visible, 1);
+    lv_subject_init_pointer(&sb_homescreen_wallpaper, (void *)img_lvgl_portrait);
+    lv_subject_init_pointer(&sb_lockscreen_wallpaper, (void *)img_lvgl_portrait);
+    lv_subject_init_int(&sb_battery_percent, 0);
+    lv_subject_set_min_value_int(&sb_battery_percent, 0);
+    lv_subject_set_max_value_int(&sb_battery_percent, 100);
+    lv_subject_init_int(&sb_battery_voltage_mv, 0);
+    lv_subject_init_int(&sb_battery_current_ma, 0);
+    lv_subject_init_int(&sb_battery_power_mw, 0);
+    lv_subject_init_int(&sb_battery_charge_state, 0);
+    lv_subject_init_int(&sb_battery_presence, 0);
+    lv_subject_init_int(&sb_battery_charge_enabled, 0);
+    lv_subject_init_int(&sb_preview_usb_host_power, 1);
+    lv_subject_set_min_value_int(&sb_preview_usb_host_power, 0);
+    lv_subject_set_max_value_int(&sb_preview_usb_host_power, 1);
+    lv_subject_init_int(&sb_preview_wifi_enabled, 0);
+    lv_subject_set_min_value_int(&sb_preview_wifi_enabled, 0);
+    lv_subject_set_max_value_int(&sb_preview_wifi_enabled, 1);
+    lv_subject_init_int(&sb_preview_external_antenna, 0);
+    lv_subject_set_min_value_int(&sb_preview_external_antenna, 0);
+    lv_subject_set_max_value_int(&sb_preview_external_antenna, 1);
+    lv_subject_init_int(&sb_preview_show_system_apps, 1);
+    lv_subject_set_min_value_int(&sb_preview_show_system_apps, 0);
+    lv_subject_set_max_value_int(&sb_preview_show_system_apps, 1);
+    lv_subject_init_int(&sb_preview_automatic_time, 0);
+    lv_subject_set_min_value_int(&sb_preview_automatic_time, 0);
+    lv_subject_set_max_value_int(&sb_preview_automatic_time, 1);
+    lv_subject_init_int(&sb_preview_use_24_hour_time, 1);
+    lv_subject_set_min_value_int(&sb_preview_use_24_hour_time, 0);
+    lv_subject_set_max_value_int(&sb_preview_use_24_hour_time, 1);
+    lv_subject_init_int(&sb_preview_automatic_sync, 0);
+    lv_subject_set_min_value_int(&sb_preview_automatic_sync, 0);
+    lv_subject_set_max_value_int(&sb_preview_automatic_sync, 1);
+    lv_subject_init_int(&sb_preview_automatic_update_checks, 0);
+    lv_subject_set_min_value_int(&sb_preview_automatic_update_checks, 0);
+    lv_subject_set_max_value_int(&sb_preview_automatic_update_checks, 1);
+    lv_subject_init_int(&sb_sounds_lock, 0);
+    lv_subject_set_min_value_int(&sb_sounds_lock, 0);
+    lv_subject_set_max_value_int(&sb_sounds_lock, 1);
+    lv_subject_init_int(&sb_sounds_keyboard, 0);
+    lv_subject_set_min_value_int(&sb_sounds_keyboard, 0);
+    lv_subject_set_max_value_int(&sb_sounds_keyboard, 1);
+    lv_subject_init_int(&sb_wake_double_tap, 0);
+    lv_subject_set_min_value_int(&sb_wake_double_tap, 0);
+    lv_subject_set_max_value_int(&sb_wake_double_tap, 1);
+    lv_subject_init_int(&sb_screen_timeout, 0);
+    lv_subject_set_min_value_int(&sb_screen_timeout, 0);
+    lv_subject_set_max_value_int(&sb_screen_timeout, 3);
+    lv_subject_init_int(&sb_screen_charger_on, 0);
+    lv_subject_set_min_value_int(&sb_screen_charger_on, 0);
+    lv_subject_set_max_value_int(&sb_screen_charger_on, 1);
+
+    /*----------------
+     * Translations
+     *----------------*/
+
+    #ifndef LV_EDITOR_PREVIEW
+        lv_translation_add_static(translation_languages, translation_tags, translation_texts);
+        lv_translation_set_language(translation_languages[0]);
+    #endif
+
+#if defined(LV_USE_XML) && LV_USE_XML
+    /* Register widgets */
+
+    /* Check all fonts / default if needed. This prevents fonts that are used in one target but
+       defined in another from causing assertion failures during rendering of the Preview. */
+    check_font(&font_inter_42, "font_inter_42");
+    check_font(&font_inter_24, "font_inter_24");
+    check_font(&font_inter_36, "font_inter_36");
+    check_font(&font_inter_120, "font_inter_120");
+
+    /* Register fonts */
+    lv_xml_register_font(NULL, "font_inter_42", font_inter_42);
+    lv_xml_register_font(NULL, "font_inter_24", font_inter_24);
+    lv_xml_register_font(NULL, "font_inter_36", font_inter_36);
+    lv_xml_register_font(NULL, "font_inter_120", font_inter_120);
+
+    /* Register subjects */
+    lv_xml_register_subject(NULL, "sb_placeholder_int", &sb_placeholder_int);
+    lv_xml_register_subject(NULL, "sb_system_theme", &sb_system_theme);
+    lv_xml_register_subject(NULL, "sb_system_orientation", &sb_system_orientation);
+    lv_xml_register_subject(NULL, "sb_system_brightness", &sb_system_brightness);
+    lv_xml_register_subject(NULL, "sb_system_time", &sb_system_time);
+    lv_xml_register_subject(NULL, "sb_system_date", &sb_system_date);
+    lv_xml_register_subject(NULL, "sb_system_theme_color", &sb_system_theme_color);
+    lv_xml_register_subject(NULL, "sb_home_tile_opa", &sb_home_tile_opa);
+    lv_xml_register_subject(NULL, "sb_home_tile_expand", &sb_home_tile_expand);
+    lv_xml_register_subject(NULL, "sb_system_pad_right", &sb_system_pad_right);
+    lv_xml_register_subject(NULL, "sb_system_pad_bottom", &sb_system_pad_bottom);
+    lv_xml_register_subject(NULL, "sb_navbar_opa", &sb_navbar_opa);
+    lv_xml_register_subject(NULL, "sb_navbar_theme_color", &sb_navbar_theme_color);
+    lv_xml_register_subject(NULL, "sb_navbar_follow_theme", &sb_navbar_follow_theme);
+    lv_xml_register_subject(NULL, "sb_navbar_visible", &sb_navbar_visible);
+    lv_xml_register_subject(NULL, "sb_navbar_hideable", &sb_navbar_hideable);
+    lv_xml_register_subject(NULL, "sb_status_view_visible", &sb_status_view_visible);
+    lv_xml_register_subject(NULL, "sb_lockscreen_visible", &sb_lockscreen_visible);
+    lv_xml_register_subject(NULL, "sb_homescreen_wallpaper", &sb_homescreen_wallpaper);
+    lv_xml_register_subject(NULL, "sb_lockscreen_wallpaper", &sb_lockscreen_wallpaper);
+    lv_xml_register_subject(NULL, "sb_battery_percent", &sb_battery_percent);
+    lv_xml_register_subject(NULL, "sb_battery_voltage_mv", &sb_battery_voltage_mv);
+    lv_xml_register_subject(NULL, "sb_battery_current_ma", &sb_battery_current_ma);
+    lv_xml_register_subject(NULL, "sb_battery_power_mw", &sb_battery_power_mw);
+    lv_xml_register_subject(NULL, "sb_battery_charge_state", &sb_battery_charge_state);
+    lv_xml_register_subject(NULL, "sb_battery_presence", &sb_battery_presence);
+    lv_xml_register_subject(NULL, "sb_battery_charge_enabled", &sb_battery_charge_enabled);
+    lv_xml_register_subject(NULL, "sb_preview_usb_host_power", &sb_preview_usb_host_power);
+    lv_xml_register_subject(NULL, "sb_preview_wifi_enabled", &sb_preview_wifi_enabled);
+    lv_xml_register_subject(NULL, "sb_preview_external_antenna", &sb_preview_external_antenna);
+    lv_xml_register_subject(NULL, "sb_preview_show_system_apps", &sb_preview_show_system_apps);
+    lv_xml_register_subject(NULL, "sb_preview_automatic_time", &sb_preview_automatic_time);
+    lv_xml_register_subject(NULL, "sb_preview_use_24_hour_time", &sb_preview_use_24_hour_time);
+    lv_xml_register_subject(NULL, "sb_preview_automatic_sync", &sb_preview_automatic_sync);
+    lv_xml_register_subject(NULL, "sb_preview_automatic_update_checks", &sb_preview_automatic_update_checks);
+    lv_xml_register_subject(NULL, "sb_sounds_lock", &sb_sounds_lock);
+    lv_xml_register_subject(NULL, "sb_sounds_keyboard", &sb_sounds_keyboard);
+    lv_xml_register_subject(NULL, "sb_wake_double_tap", &sb_wake_double_tap);
+    lv_xml_register_subject(NULL, "sb_screen_timeout", &sb_screen_timeout);
+    lv_xml_register_subject(NULL, "sb_screen_charger_on", &sb_screen_charger_on);
+
+    /* Register callbacks */
+    lv_xml_register_event_cb(NULL, "theme_color_event_cb", theme_color_event_cb);
+    lv_xml_register_event_cb(NULL, "wp_textarea_event_cb", wp_textarea_event_cb);
+    lv_xml_register_event_cb(NULL, "app_launch_event_cb", app_launch_event_cb);
+    lv_xml_register_event_cb(NULL, "settings_view_event_cb", settings_view_event_cb);
+    lv_xml_register_event_cb(NULL, "action_settings_event_cb", action_settings_event_cb);
+    lv_xml_register_event_cb(NULL, "on_home_screen_cb", on_home_screen_cb);
+
+    /* Register easing callbacks */
+#endif
+
+    /* Register all the global assets so that they won't be created again when globals.xml is parsed.
+     * While running in the editor skip this step to update the preview when the XML changes */
+#if defined(LV_USE_XML) && LV_USE_XML && !defined(LV_EDITOR_PREVIEW)
+    /* Register images */
+    lv_xml_register_image(NULL, "icon_camera", icon_camera);
+    lv_xml_register_image(NULL, "icon_alarm", icon_alarm);
+    lv_xml_register_image(NULL, "icon_battery", icon_battery);
+    lv_xml_register_image(NULL, "icon_dark_mode", icon_dark_mode);
+    lv_xml_register_image(NULL, "icon_window", icon_window);
+    lv_xml_register_image(NULL, "icon_back", icon_back);
+    lv_xml_register_image(NULL, "icon_screen_off", icon_screen_off);
+    lv_xml_register_image(NULL, "icon_airplane", icon_airplane);
+    lv_xml_register_image(NULL, "icon_rotation", icon_rotation);
+    lv_xml_register_image(NULL, "icon_wifi", icon_wifi);
+    lv_xml_register_image(NULL, "icon_settings", icon_settings);
+    lv_xml_register_image(NULL, "icon_brightness", icon_brightness);
+    lv_xml_register_image(NULL, "icon_app_settings", icon_app_settings);
+    lv_xml_register_image(NULL, "icon_app_alarms", icon_app_alarms);
+    lv_xml_register_image(NULL, "icon_app_calculator", icon_app_calculator);
+    lv_xml_register_image(NULL, "icon_app_calendar", icon_app_calendar);
+    lv_xml_register_image(NULL, "icon_app_clock", icon_app_clock);
+    lv_xml_register_image(NULL, "icon_app_contacts", icon_app_contacts);
+    lv_xml_register_image(NULL, "icon_app_files", icon_app_files);
+    lv_xml_register_image(NULL, "icon_app_message", icon_app_message);
+    lv_xml_register_image(NULL, "icon_app_music", icon_app_music);
+    lv_xml_register_image(NULL, "icon_app_phone", icon_app_phone);
+    lv_xml_register_image(NULL, "icon_app_photos", icon_app_photos);
+    lv_xml_register_image(NULL, "icon_app_radio", icon_app_radio);
+    lv_xml_register_image(NULL, "icon_app_recorder", icon_app_recorder);
+    lv_xml_register_image(NULL, "icon_app_stopwatch", icon_app_stopwatch);
+    lv_xml_register_image(NULL, "icon_app_store", icon_app_store);
+    lv_xml_register_image(NULL, "icon_app_timer", icon_app_timer);
+    lv_xml_register_image(NULL, "icon_app_weather", icon_app_weather);
+    lv_xml_register_image(NULL, "icon_app_sound", icon_app_sound);
+    lv_xml_register_image(NULL, "icon_app_level", icon_app_level);
+    lv_xml_register_image(NULL, "icon_settings_time", icon_settings_time);
+    lv_xml_register_image(NULL, "icon_settings_apps", icon_settings_apps);
+    lv_xml_register_image(NULL, "icon_settings_accounts", icon_settings_accounts);
+    lv_xml_register_image(NULL, "icon_settings_updates", icon_settings_updates);
+    lv_xml_register_image(NULL, "icon_settings_about", icon_settings_about);
+    lv_xml_register_image(NULL, "icon_settings_connectivity", icon_settings_connectivity);
+    lv_xml_register_image(NULL, "icon_settings_devices", icon_settings_devices);
+    lv_xml_register_image(NULL, "icon_settings_system", icon_settings_system);
+    lv_xml_register_image(NULL, "icon_settings_personalization", icon_settings_personalization);
+    lv_xml_register_image(NULL, "img_backpack_landscape", img_backpack_landscape);
+    lv_xml_register_image(NULL, "img_backpack_portrait", img_backpack_portrait);
+    lv_xml_register_image(NULL, "img_backpack_preview", img_backpack_preview);
+    lv_xml_register_image(NULL, "img_islands_landscape", img_islands_landscape);
+    lv_xml_register_image(NULL, "img_islands_portrait", img_islands_portrait);
+    lv_xml_register_image(NULL, "img_islands_preview", img_islands_preview);
+    lv_xml_register_image(NULL, "img_night_camp_landscape", img_night_camp_landscape);
+    lv_xml_register_image(NULL, "img_night_camp_portrait", img_night_camp_portrait);
+    lv_xml_register_image(NULL, "img_night_camp_preview", img_night_camp_preview);
+    lv_xml_register_image(NULL, "img_windows_10_dark_landscape", img_windows_10_dark_landscape);
+    lv_xml_register_image(NULL, "img_windows_10_dark_portrait", img_windows_10_dark_portrait);
+    lv_xml_register_image(NULL, "img_windows_10_dark_preview", img_windows_10_dark_preview);
+    lv_xml_register_image(NULL, "icon_lvgl", icon_lvgl);
+    lv_xml_register_image(NULL, "icon_bluetooth", icon_bluetooth);
+    lv_xml_register_image(NULL, "img_lvgl_preview", img_lvgl_preview);
+    lv_xml_register_image(NULL, "img_lvgl_landscape", img_lvgl_landscape);
+    lv_xml_register_image(NULL, "img_lvgl_portrait", img_lvgl_portrait);
+    lv_xml_register_image(NULL, "img_lvgl_logo_white", img_lvgl_logo_white);
+#endif
+
+#if !defined(LV_USE_XML) || LV_USE_XML == 0
+    /*--------------------
+     *  Permanent screens
+     *-------------------*/
+    /* If XML is enabled it's assumed that the permanent screens are created
+     * manually from XML using lv_xml_create() */
+#endif
+}
+
+void lumia_set_target(uint32_t target)
+{
+    lumia_target = target;
+}
+
+uint32_t lumia_get_target(void)
+{
+    return lumia_target;
+}
+
+bool lumia_check_target(uint32_t target)
+{
+    return (lumia_target & target) ? true : false;
+}
+
+/* Callbacks */
+#if defined(LV_EDITOR_PREVIEW)
+void __attribute__((weak)) theme_color_event_cb(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    LV_LOG("theme_color_event_cb was called\n");
+}
+void __attribute__((weak)) wp_textarea_event_cb(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    LV_LOG("wp_textarea_event_cb was called\n");
+}
+void __attribute__((weak)) app_launch_event_cb(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    LV_LOG("app_launch_event_cb was called\n");
+}
+void __attribute__((weak)) settings_view_event_cb(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    LV_LOG("settings_view_event_cb was called\n");
+}
+void __attribute__((weak)) action_settings_event_cb(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    LV_LOG("action_settings_event_cb was called\n");
+}
+void __attribute__((weak)) on_home_screen_cb(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    LV_LOG("on_home_screen_cb was called\n");
+}
+#endif
+
+/**********************
+ *   STATIC FUNCTIONS
+ **********************/
+
+static void check_font(lv_font_t ** font, const char * name)
+{
+    if (!(*font)) {
+        *font = (lv_font_t *)LV_FONT_DEFAULT;
+        LV_LOG_WARN("font `%s` was not set. Using `LV_FONT_DEFAULT` instead", name);
+    }
+}

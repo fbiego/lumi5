@@ -1,0 +1,25 @@
+<component>
+	<previews>
+		<preview width="720" height="1280" style_bg_color="0x000000" />
+	</previews>
+
+	<view extends="settings_detail">
+		<wp_title text="Wi-Fi" />
+		<wp_switch text="Enable" bind_value="sb_preview_wifi_enabled" />
+		<wp_text text="2.4 GHz Wi-Fi 6 through the ESP32-C6 wireless module." />
+		<wp_button width="240" text="Scan for networks" />
+
+		<wp_space />
+		<wp_title text="Add a network" />
+		<wp_textarea placeholder_text="Network name (SSID)" one_line="true" />
+		<wp_textarea placeholder_text="Password" one_line="true" password_mode="true" />
+		<wp_button width="160" text="Connect" />
+
+		<wp_space />
+		<wp_title text="Antenna" />
+		<wp_switch text="External Antenna" bind_value="sb_preview_external_antenna" />
+		<wp_text
+			text="The Tab5 supports its internal antenna or an external MMCX antenna."
+		/>
+	</view>
+</component>

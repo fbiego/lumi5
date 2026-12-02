@@ -1,0 +1,46 @@
+<component>
+	<previews>
+		<preview width="320" height="240" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+		<prop name="color" type="color" default="0x0050ef" />
+		<prop name="text" type="string" default="Cobalt" />
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="120"
+			height="120"
+			bg_opa="255"
+			text_color="0xffffff"
+			text_font="font_inter_24"
+			pad_all="8"
+		/>
+		<style
+			name="style_pressed"
+			bg_opa="150"
+			transform_scale_x="260"
+			transform_scale_y="260"
+		/>
+	</styles>
+
+	<view extends="container" style_bg_color="$color">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+		<style name="style_pressed" selector="pressed" />
+
+		<lv_label
+			width="100%"
+			text="$text"
+			long_mode="clip"
+			align="bottom_left"
+		/>
+
+		<event_cb callback="theme_color_event_cb" trigger="clicked" />
+	</view>
+</component>

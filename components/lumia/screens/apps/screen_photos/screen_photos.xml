@@ -1,0 +1,29 @@
+<screen>
+	<view scrollable="false" style_pad_all="0">
+		<app_page icon="icon_app_photos" text="Photos">
+			<app_page-body>
+				<app_panel>
+					<wp_title text="Albums" />
+					<row width="100%" style_pad_column="12" scrollable="false">
+					    <container height="196" style_flex_grow="1" style_bg_color="0x246a7c" style_bg_opa="255"
+					        style_pad_all="16" style_text_font="font_inter_24" style_text_color="0xffffff" scrollable="false">
+					        <a1_image src="icon_camera" align="center" />
+					        <lv_label text="Camera roll" align="bottom_left" />
+					    </container>
+					    <container height="196" style_flex_grow="1" style_bg_color="0x59428c" style_bg_opa="255"
+					        style_pad_all="16" style_text_font="font_inter_24" style_text_color="0xffffff" scrollable="false">
+					        <a1_image src="icon_app_photos" align="center" />
+					        <lv_label text="Imported" align="bottom_left" />
+					    </container>
+					</row>
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="Library" />
+					<wp_text text="No photos in the library." />
+					<wp_button text="Import from microSD" width="100%" />
+				</app_panel>
+			</app_page-body>
+		</app_page>
+	</view>
+</screen>

@@ -1,0 +1,52 @@
+<component>
+	<previews>
+		<preview width="720" height="1280" style_bg_color="0x595959" />
+		<preview width="1280" height="720" style_bg_color="0x595959" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style
+			name="style_list"
+			width="100%"
+			height="100%"
+			layout="flex"
+			flex_flow="column"
+			pad_all="50"
+			pad_ver="100"
+			pad_row="30"
+		/>
+	</styles>
+
+	<view extends="container">
+		<style name="style_list" />
+		<app_list_item icon="icon_app_alarms" text="Alarms" app="screen_alarms" />
+		<app_list_item icon="icon_app_calculator" text="Calculator" app="screen_calculator" />
+		<app_list_item icon="icon_app_calendar" text="Calendar" app="screen_calendar" />
+		<app_list_item icon="icon_camera" text="Camera" app="screen_camera" />
+		<app_list_item icon="icon_app_contacts" text="Contacts" app="screen_contacts" />
+		<app_list_item icon="icon_app_files" text="Files" app="screen_files" />
+		<app_list_item icon="icon_app_level" text="Level" app="screen_level" />
+		<app_list_item icon="icon_app_message" text="Messages" app="screen_messages" />
+		<app_list_item icon="icon_app_music" text="Music" app="screen_music" />
+		<app_list_item icon="icon_app_phone" text="Phone" app="screen_phone" />
+		<app_list_item icon="icon_app_photos" text="Photos" app="screen_photos" />
+		<app_list_item icon="icon_app_radio" text="Radio" app="screen_radio" />
+		<app_list_item icon="icon_app_recorder" text="Recorder" app="screen_recorder" />
+		<app_list_item
+			icon="icon_app_settings"
+			text="Settings"
+			app="screen_settings"
+		/>
+		<app_list_item icon="icon_app_stopwatch" text="Stopwatch" app="screen_stopwatch" />
+		<app_list_item icon="icon_app_store" text="Store" app="screen_store" />
+		<app_list_item icon="icon_app_sound" text="Sound Meter" app="screen_sound_meter" />
+		<app_list_item icon="icon_app_timer" text="Timers" app="screen_timers" />
+		<app_list_item icon="icon_app_weather" text="Weather" app="screen_weather" />
+	</view>
+</component>

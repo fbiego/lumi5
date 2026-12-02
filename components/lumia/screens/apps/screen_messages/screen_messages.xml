@@ -1,0 +1,21 @@
+<screen>
+	<view scrollable="false" style_pad_all="0">
+		<app_page icon="icon_app_message" text="Messages">
+			<app_page-body>
+				<app_panel>
+					<wp_title text="Inbox" />
+					<app_preview_row title="Alex Morgan" detail="See you at the workshop.  /  Example" />
+					<app_preview_row title="Workshop group" detail="The agenda is ready.  /  Example" />
+					<wp_button text="New message" width="100%" />
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="Compose" />
+					<wp_textarea one_line="true" placeholder_text="Recipient" />
+					<wp_textarea placeholder_text="Write a message" style_height="120" />
+					<wp_button width="100%" text="Send" />
+				</app_panel>
+			</app_page-body>
+		</app_page>
+	</view>
+</screen>

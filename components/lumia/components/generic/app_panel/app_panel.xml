@@ -1,0 +1,26 @@
+<component>
+	<previews>
+		<preview width="720" height="480" />
+	</previews>
+
+	<styles>
+		<style
+			name="style_panel"
+			width="100%"
+			height="content"
+			layout="flex"
+			flex_flow="column"
+			pad_row="16"
+		/>
+		<style name="style_panel_landscape" max_width="540" />
+	</styles>
+
+	<view extends="container" scrollable="false" clickable="false">
+		<style name="style_panel" />
+		<bind_style
+			name="style_panel_landscape"
+			subject="sb_system_orientation"
+			ref_value="1"
+		/>
+	</view>
+</component>

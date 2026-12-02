@@ -1,0 +1,22 @@
+<component>
+	<previews>
+		<preview width="720" height="1280" style_bg_color="0x000000" />
+	</previews>
+
+	<view extends="settings_detail">
+		<wp_title text="Built-in apps" />
+		<wp_textarea placeholder_text="Search apps" one_line="true" />
+		<wp_switch text="Show system apps" bind_value="sb_preview_show_system_apps" />
+		<wp_text text="Settings">
+			<bind_flag_if_eq subject="sb_preview_show_system_apps" flag="hidden" ref_value="0" />
+		</wp_text>
+
+		<wp_space />
+		<wp_title text="App management" />
+		<wp_dropdown width="320" options="Settings&#10;Camera&#10;Files&#10;Recorder" />
+		<row>
+			<wp_button width="180" text="App details" />
+			<wp_button width="200" text="Permissions" />
+		</row>
+	</view>
+</component>

@@ -1,0 +1,82 @@
+<component>
+	<previews>
+		<preview width="720" height="240" style_bg_color="0x000000" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+		<prop name="icon" type="image" default="icon_app_settings" />
+		<prop name="title" type="string" default="System" />
+		<prop
+			name="label"
+			type="string"
+			default="Display, notifications, battery"
+		/>
+		<prop name="settings" type="string" default="none" />
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="100%"
+			height="110"
+			pad_all="16"
+			pad_hor="36"
+			pad_column="16"
+			layout="flex"
+			flex_track_place="center"
+			flex_cross_place="center"
+		/>
+		<style name="style_pressed" bg_color="0xe1e1e1" bg_opa="150" />
+		<style name="style_checked" bg_color="0xe1e1e1" bg_opa="100" />
+		<style
+			name="style_text"
+			layout="flex"
+			flex_flow="column"
+			text_font="font_inter_36"
+		/>
+	</styles>
+
+	<view extends="container" checkable="true" radio_button="true">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+
+		<style name="style_pressed" selector="pressed" />
+
+		<bind_style
+			name="style_checked"
+			subject="sb_system_orientation"
+			selector="checked"
+			ref_value="1"
+		/>
+
+		<lv_image src="$icon" style_image_recolor_opa="255">
+			<bind_style_prop
+				subject="sb_system_theme_color"
+				prop="image_recolor"
+			/>
+		</lv_image>
+		<container clickable="false">
+			<style name="style_text" />
+			<bind_style
+				name="style_text_light"
+				subject="sb_system_theme"
+				ref_value="0"
+			/>
+			<bind_style
+				name="style_text_dark"
+				subject="sb_system_theme"
+				ref_value="1"
+			/>
+			<lv_label text="$title" />
+			<lv_label text="$label" style_text_font="font_inter_24" />
+		</container>
+		<event_cb
+			callback="settings_view_event_cb"
+			trigger="clicked"
+			user_data="$settings"
+		/>
+	</view>
+</component>

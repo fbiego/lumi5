@@ -1,0 +1,24 @@
+<screen>
+	<view scrollable="false" style_pad_all="0">
+		<app_page icon="icon_app_timer" text="Timers">
+			<app_page-body>
+				<app_panel>
+					<wp_title text="Countdown" />
+					<wp_title text="05:00" style_text_font="font_inter_120" />
+					<wp_dropdown options="5 minutes&#10;10 minutes&#10;15 minutes&#10;25 minutes" />
+					<row width="100%">
+					    <wp_button text="Start" style_flex_grow="2" />
+					    <wp_button text="Reset" style_flex_grow="1" />
+					</row>
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="Quick timers" />
+					<app_preview_row title="Tea" detail="3 minutes" />
+					<app_preview_row title="Focus" detail="25 minutes" />
+					<wp_button text="New timer" width="100%" />
+				</app_panel>
+			</app_page-body>
+		</app_page>
+	</view>
+</screen>

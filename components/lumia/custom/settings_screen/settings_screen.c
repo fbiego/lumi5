@@ -1,0 +1,136 @@
+#include "settings_screen.h"
+
+#include "../keyboard/keyboard.h"
+#include "../wallpaper/wallpaper.h"
+
+typedef struct {
+    const char * id;
+    const char * title;
+    const void * const * icon;
+    lv_obj_t * (*create)(lv_obj_t * parent);
+} settings_section_t;
+
+static lv_event_cb_t manual_time_callback;
+
+void lumia_settings_set_manual_time_callback(lv_event_cb_t callback)
+{
+    manual_time_callback = callback;
+}
+
+static const settings_section_t sections[] = {
+    {"system", "System", &icon_settings_system, settings_system_create},
+    {"personalization", "Personalization", &icon_settings_personalization, settings_personalization_create},
+    /* The detail factories are available after the LVGL Pro XML export. */
+#if __has_include("../../components/system/views/settings/settings_devices/settings_devices_gen.h")
+    {"devices", "Devices", &icon_settings_devices, settings_devices_create},
+    {"connectivity", "Connectivity", &icon_settings_connectivity, settings_connectivity_create},
+    {"apps", "Apps", &icon_settings_apps, settings_apps_create},
+    {"time", "Time & Language", &icon_settings_time, settings_time_create},
+    {"accounts", "Accounts", &icon_settings_accounts, settings_accounts_create},
+    {"updates", "Updates", &icon_settings_updates, settings_updates_create},
+    {"about", "About", &icon_settings_about, settings_about_create},
+#endif
+};
+
+static const settings_section_t * settings_section_for_row(lv_obj_t * row, const char * id)
+{
+    const void * icon = NULL;
+    if (!id || lv_streq(id, "none")) {
+        /* The existing export still supplies "none" for these category rows. */
+        lv_obj_t * image = lv_obj_get_child_by_type(row, 0, &lv_image_class);
+        if (image) icon = lv_image_get_src(image);
+    }
+
+    for (unsigned i = 0; i < sizeof(sections) / sizeof(sections[0]); i++) {
+        const settings_section_t * section = &sections[i];
+        if ((id && lv_streq(id, section->id)) || (icon && icon == *section->icon)) {
+            return section;
+        }
+    }
+    return NULL;
+}
+
+static void settings_panel_back_cb(lv_event_t * e)
+{
+    lv_obj_t * panel = lv_event_get_user_data(e);
+    lumia_keyboard_close();
+    lv_obj_add_flag(panel, LV_OBJ_FLAG_HIDDEN);
+}
+
+bool lumia_settings_close_panel(lv_obj_t * screen)
+{
+    lv_obj_t * panel = lv_obj_get_child_by_name(screen, "panel_view");
+    if (!panel || lv_obj_has_flag(panel, LV_OBJ_FLAG_HIDDEN)) return false;
+
+    lv_obj_add_flag(panel, LV_OBJ_FLAG_HIDDEN);
+    return true;
+}
+
+static void settings_panel_show(lv_obj_t * panel, const settings_section_t * section)
+{
+    if (lv_obj_get_user_data(panel) != section) {
+        lv_obj_clean(panel);
+        lv_obj_t * title = settings_title_create(panel, *section->icon, section->title);
+        lv_obj_t * back = lv_obj_get_child_by_name(title, "settings_back_button");
+        if (back) lv_obj_add_event_cb(back, settings_panel_back_cb, LV_EVENT_CLICKED, panel);
+        lv_obj_t * content = section->create(panel);
+        if (content && section->create == settings_personalization_create) {
+            lumia_wallpaper_bind_selectors(content);
+        }
+        if (content && manual_time_callback) {
+            lv_obj_t * button = lv_obj_find_by_name(content, "set_time_manual");
+            if (button) lv_obj_add_event_cb(button, manual_time_callback, LV_EVENT_CLICKED, NULL);
+        }
+        lv_obj_set_user_data(panel, (void *)section);
+        lv_obj_scroll_to_y(panel, 0, LV_ANIM_OFF);
+    }
+    lv_obj_remove_flag(panel, LV_OBJ_FLAG_HIDDEN);
+}
+
+static void settings_orientation_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    lv_obj_t * panel = lv_observer_get_target(observer);
+    if (lv_subject_get_int(subject) == 1) {
+        const settings_section_t * selected = lv_obj_get_user_data(panel);
+        settings_panel_show(panel, selected ? selected : &sections[0]);
+    } else {
+        if (lv_obj_get_screen(panel) == lv_screen_active()) lumia_keyboard_close();
+        lv_obj_add_flag(panel, LV_OBJ_FLAG_HIDDEN);
+    }
+}
+
+void settings_view_event_cb(lv_event_t * e)
+{
+    lv_obj_t * row = lv_event_get_current_target(e);
+    const settings_section_t * section = settings_section_for_row(row, lv_event_get_user_data(e));
+    if (!section) return;
+
+    lv_obj_t * panel = lv_obj_get_child_by_name(lv_obj_get_screen(row), "panel_view");
+    if (!panel) return;
+
+    settings_panel_show(panel, section);
+
+    lv_obj_t * list = lv_obj_get_parent(row);
+    for (uint32_t i = 0; i < lv_obj_get_child_count(list); i++) {
+        lv_obj_t * item = lv_obj_get_child(list, i);
+        lv_obj_set_state(item, LV_STATE_CHECKED, item == row);
+    }
+}
+
+lv_obj_t * lumia_settings_screen_create(void)
+{
+    lv_obj_t * screen = screen_settings_create();
+    if (!screen) return NULL;
+
+    lv_obj_t * main = lv_obj_get_child_by_name(screen, "main_view");
+    lv_obj_t * panel = lv_obj_get_child_by_name(screen, "panel_view");
+    lv_obj_t * list = lv_obj_get_child(main, -1);
+    for (uint32_t i = 0; i < lv_obj_get_child_count(list); i++) {
+        lv_obj_remove_flag(lv_obj_get_child(list, i), LV_OBJ_FLAG_CHECKABLE);
+    }
+
+    lv_obj_add_flag(panel, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_clean(panel);
+    lv_subject_add_observer_obj(&sb_system_orientation, settings_orientation_cb, panel, NULL);
+    return screen;
+}

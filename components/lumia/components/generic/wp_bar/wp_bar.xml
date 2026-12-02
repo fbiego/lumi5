@@ -1,0 +1,33 @@
+<component>
+	<previews>
+		<preview width="320" height="240" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="100%"
+			height="24"
+			bg_color="0x818181"
+			radius="2"
+		/>
+		<style name="style_indicator" radius="2" />
+	</styles>
+
+	<view extends="lv_bar" value="50">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+		<style name="style_indicator" selector="indicator" />
+		<bind_style_prop
+			subject="sb_system_theme_color"
+			prop="bg_color"
+			selector="indicator"
+		/>
+	</view>
+</component>

@@ -1,0 +1,30 @@
+<screen>
+	<view scrollable="false" style_pad_all="0">
+		<app_page icon="icon_app_music" text="Music">
+			<app_page-body>
+				<app_panel>
+					<container width="100%" height="180" scrollable="false" style_pad_all="16"
+					    style_bg_color="0x274765" style_bg_grad_color="0x523066" style_bg_grad_dir="hor"
+					    style_bg_opa="255">
+					    <a1_image src="icon_app_music" align="center" />
+					</container>
+					<wp_title text="No track selected" />
+					<wp_bar value="0" />
+					<wp_text text="0:00  /  0:00" />
+					<row width="100%">
+					    <wp_button text="Previous" style_flex_grow="1" />
+					    <wp_button text="Play" style_flex_grow="1" />
+					    <wp_button text="Next" style_flex_grow="1" />
+					</row>
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="Library" />
+					<wp_textarea one_line="true" placeholder_text="Search tracks" />
+					<wp_dropdown options="Songs&#10;Albums&#10;Artists" />
+					<wp_button text="Scan microSD" width="100%" />
+				</app_panel>
+			</app_page-body>
+		</app_page>
+	</view>
+</screen>

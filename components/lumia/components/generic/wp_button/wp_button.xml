@@ -1,0 +1,52 @@
+<component>
+	<previews>
+		<preview width="320" height="240" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+		<prop name="text" type="string" default="Button" />
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			height="60"
+			radius="2"
+			pad_hor="16"
+			bg_opa="255"
+			bg_color="0x6e6e6e"
+			text_color="0xffffff"
+			text_font="font_inter_24"
+		/>
+
+		<style name="style_checked" bg_opa="200" />
+		<style
+			name="style_pressed"
+			bg_opa="255"
+			transform_scale_x="260"
+			transform_scale_y="260"
+		/>
+	</styles>
+
+	<view extends="container">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+		<style name="style_checked" selector="checked" />
+		<bind_style_prop
+			subject="sb_system_theme_color"
+			prop="bg_color"
+			selector="pressed"
+		/>
+		<bind_style_prop
+			subject="sb_system_theme_color"
+			prop="bg_color"
+			selector="checked"
+		/>
+		<style name="style_pressed" selector="pressed" />
+
+		<lv_label text="$text" align="center" />
+	</view>
+</component>

@@ -1,0 +1,24 @@
+<screen>
+	<view scrollable="false" style_pad_all="0">
+		<app_page icon="icon_app_phone" text="Phone">
+			<app_page-body>
+				<app_panel>
+					<wp_title text="Dial pad" />
+					<wp_textarea one_line="true" placeholder_text="Enter a number" />
+					<app_keypad
+					    map="'1' '2' '3' '\n' '4' '5' '6' '\n' '7' '8' '9' '\n' '*' '0' '#'" />
+					<row width="100%">
+					    <wp_button text="Call" style_flex_grow="2" />
+					    <wp_button text="Delete" style_flex_grow="1" />
+					</row>
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="Recent calls" />
+					<wp_text text="No calls yet." />
+					<wp_text text="Calls require a paired phone or VoIP service." />
+				</app_panel>
+			</app_page-body>
+		</app_page>
+	</view>
+</screen>

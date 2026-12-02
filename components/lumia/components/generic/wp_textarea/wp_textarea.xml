@@ -1,0 +1,54 @@
+<component>
+	<previews>
+		<preview width="640" height="240" style_bg_color="0xd7d7d7" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="100%"
+			height="70"
+			bg_color="0xdedede"
+			border_color="0x7b7b7b"
+			text_font="font_inter_36"
+			text_color="0x242424"
+			radius="0"
+			border_width="2"
+		/>
+		<style name="style_focused" border_width="3" bg_color="0xffffff" />
+		<style name="style_cursor" text_color="0xffffff" />
+		<style name="style_placeholder" text_opa="100" text_color="0x242424" />
+	</styles>
+
+	<view extends="lv_textarea" placeholder_text="Text Area" scrollable="false">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+		<style name="style_placeholder" selector="textarea_placeholder" />
+		<style name="style_focused" selector="focused" />
+
+		<bind_style_prop
+			subject="sb_system_theme_color"
+			prop="border_color"
+			selector="focused"
+		/>
+		<bind_style_prop
+			subject="sb_system_theme_color"
+			prop="text_color"
+			selector="focused"
+		/>
+
+		<bind_style_prop
+			subject="sb_system_theme_color"
+			prop="text_color"
+			selector="textarea_placeholder|focused"
+		/>
+
+		<event_cb callback="wp_textarea_event_cb" trigger="all" />
+	</view>
+</component>

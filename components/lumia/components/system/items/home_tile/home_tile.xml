@@ -1,0 +1,61 @@
+<component>
+	<previews>
+		<preview width="320" height="240" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+		<prop name="icon" type="image" default="icon_app_settings" />
+		<prop name="text" type="string" default="Settings" />
+		<prop name="app" type="string" default="none" />
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="220"
+			height="220"
+			pad_all="10"
+			text_color="0xffffff"
+			text_font="font_inter_24"
+		/>
+		<style name="style_expanded" width="238" height="238" />
+		<style
+			name="style_pressed"
+			bg_color="0xb9b9b9"
+			bg_opa="150"
+			translate_x="1"
+			translate_y="1"
+		/>
+	</styles>
+
+	<view extends="container">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+		<style name="style_pressed" selector="pressed" />
+		<bind_style
+			name="style_expanded"
+			subject="sb_home_tile_expand"
+			ref_value="1"
+		/>
+
+		<bind_style_prop subject="sb_system_theme_color" prop="bg_color" />
+		<bind_style_prop subject="sb_home_tile_opa" prop="bg_opa" />
+
+		<a1_image src="$icon" align="center" />
+
+		<lv_label
+			width="100%"
+			text="$text"
+			align="bottom_left"
+			long_mode="scroll_circular"
+		/>
+		<event_cb
+			callback="app_launch_event_cb"
+			trigger="clicked"
+			user_data="$app"
+		/>
+	</view>
+</component>

@@ -1,0 +1,188 @@
+#include "settings_store.h"
+
+#include <string.h>
+
+#include "custom/wallpaper/wallpaper.h"
+#include "esp_log.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#include "freertos/task.h"
+#include "nvs.h"
+#include "nvs_flash.h"
+
+enum {
+    SETTINGS_VERSION = 3,
+    SETTINGS_V1_COUNT = 18,
+    SETTINGS_V2_COUNT = 21,
+    SAVE_DELAY_MS = 500,
+    SAVE_RETRY_MS = 5000,
+};
+
+typedef enum {
+    SETTING_INT,
+    SETTING_COLOR,
+    SETTING_WALLPAPER,
+} setting_type_t;
+
+/* Keep the on-flash field order. Restore orientation before wallpapers. */
+static const struct {
+    lv_subject_t *subject;
+    setting_type_t type;
+    int32_t min;
+    int32_t max;
+} settings[] = {
+    {&sb_system_theme, SETTING_INT, 0, 1},
+    {&sb_system_orientation, SETTING_INT, 0, 1},
+    {&sb_system_brightness, SETTING_INT, 1, 100},
+    {&sb_system_theme_color, SETTING_COLOR, 0, 0xffffff},
+    {&sb_home_tile_opa, SETTING_INT, 0, 255},
+    {&sb_navbar_opa, SETTING_INT, 20, 255},
+    {&sb_navbar_follow_theme, SETTING_INT, 0, 1},
+    {&sb_navbar_hideable, SETTING_INT, 0, 1},
+    {&sb_homescreen_wallpaper, SETTING_WALLPAPER, 0, INT32_MAX},
+    {&sb_lockscreen_wallpaper, SETTING_WALLPAPER, 0, INT32_MAX},
+    {&sb_preview_usb_host_power, SETTING_INT, 0, 1},
+    {&sb_preview_wifi_enabled, SETTING_INT, 0, 1},
+    {&sb_preview_external_antenna, SETTING_INT, 0, 1},
+    {&sb_preview_show_system_apps, SETTING_INT, 0, 1},
+    {&sb_preview_automatic_time, SETTING_INT, 0, 1},
+    {&sb_preview_use_24_hour_time, SETTING_INT, 0, 1},
+    {&sb_preview_automatic_sync, SETTING_INT, 0, 1},
+    {&sb_preview_automatic_update_checks, SETTING_INT, 0, 1},
+    {&sb_screen_timeout, SETTING_INT, 0, 3},
+    {&sb_wake_double_tap, SETTING_INT, 0, 1},
+    {&sb_screen_charger_on, SETTING_INT, 0, 1},
+    {&sb_sounds_lock, SETTING_INT, 0, 1},
+    {&sb_sounds_keyboard, SETTING_INT, 0, 1},
+};
+
+#define SETTINGS_COUNT (sizeof(settings) / sizeof(settings[0]))
+
+typedef struct {
+    uint32_t version;
+    int32_t values[SETTINGS_COUNT];
+} settings_snapshot_t;
+
+static const char *TAG = "settings_store";
+static const char *SETTINGS_KEY = "prefs";
+static nvs_handle_t nvs;
+static QueueHandle_t save_queue;
+static settings_snapshot_t saved;
+static bool observing;
+
+static settings_snapshot_t capture_settings(void)
+{
+    settings_snapshot_t snapshot = { .version = SETTINGS_VERSION };
+    for (size_t i = 0; i < SETTINGS_COUNT; i++) {
+        lv_subject_t *subject = settings[i].subject;
+        switch (settings[i].type) {
+        case SETTING_INT:
+            snapshot.values[i] = lv_subject_get_int(subject);
+            break;
+        case SETTING_COLOR:
+            snapshot.values[i] = lv_color_to_int(lv_subject_get_color(subject)) & 0xffffff;
+            break;
+        case SETTING_WALLPAPER:
+            snapshot.values[i] = lumia_wallpaper_get_id(subject);
+            break;
+        }
+    }
+    return snapshot;
+}
+
+static void restore_settings(void)
+{
+    settings_snapshot_t snapshot = {0};
+    size_t size = sizeof(snapshot);
+    esp_err_t result = nvs_get_blob(nvs, SETTINGS_KEY, &snapshot, &size);
+    if (result == ESP_ERR_NVS_NOT_FOUND) return;
+    size_t count = 0;
+    switch (snapshot.version) {
+    case 1: count = SETTINGS_V1_COUNT; break;
+    case 2: count = SETTINGS_V2_COUNT; break;
+    case SETTINGS_VERSION: count = SETTINGS_COUNT; break;
+    }
+    size_t expected_size = sizeof(snapshot.version) + count * sizeof(snapshot.values[0]);
+    if (result != ESP_OK || count == 0 || size != expected_size) {
+        ESP_LOGW(TAG, "Could not restore settings (%s)",
+                 result == ESP_OK ? "unsupported format" : esp_err_to_name(result));
+        return;
+    }
+
+    for (size_t i = 0; i < count; i++) {
+        int32_t value = snapshot.values[i];
+        if (value < settings[i].min || value > settings[i].max) continue;
+
+        lv_subject_t *subject = settings[i].subject;
+        switch (settings[i].type) {
+        case SETTING_INT:
+            lv_subject_set_int(subject, value);
+            break;
+        case SETTING_COLOR:
+            lv_subject_set_color(subject, lv_color_hex(value));
+            break;
+        case SETTING_WALLPAPER:
+            lumia_wallpaper_set_id(subject, value);
+            break;
+        }
+    }
+    ESP_LOGI(TAG, "Restored settings from NVS");
+}
+
+static void settings_changed(lv_observer_t *observer, lv_subject_t *subject)
+{
+    (void)observer;
+    (void)subject;
+    if (observing) {
+        settings_snapshot_t snapshot = capture_settings();
+        xQueueOverwrite(save_queue, &snapshot);
+    }
+}
+
+static void save_settings_task(void *arg)
+{
+    (void)arg;
+    settings_snapshot_t pending = saved;
+    esp_err_t previous_result = ESP_OK;
+
+    for (;;) {
+        TickType_t wait = previous_result == ESP_OK ? portMAX_DELAY : pdMS_TO_TICKS(SAVE_RETRY_MS);
+        if (xQueueReceive(save_queue, &pending, wait) == pdTRUE) {
+            // Save the final value after a slider, switch, or wallpaper selection settles.
+            while (xQueueReceive(save_queue, &pending, pdMS_TO_TICKS(SAVE_DELAY_MS)) == pdTRUE) {}
+        }
+        if (previous_result == ESP_OK && memcmp(&pending, &saved, sizeof(pending)) == 0) continue;
+
+        esp_err_t result = nvs_set_blob(nvs, SETTINGS_KEY, &pending, sizeof(pending));
+        if (result == ESP_OK) result = nvs_commit(nvs);
+        if (result == ESP_OK) {
+            saved = pending;
+        } else if (result != previous_result) {
+            ESP_LOGW(TAG, "Could not save settings (%s)", esp_err_to_name(result));
+        }
+        previous_result = result;
+    }
+}
+
+esp_err_t settings_store_start(void)
+{
+    esp_err_t result = nvs_flash_init();
+    if (result != ESP_OK) return result;
+    result = nvs_open("lumia", NVS_READWRITE, &nvs);
+    if (result != ESP_OK) return result;
+
+    restore_settings();
+    saved = capture_settings();
+    save_queue = xQueueCreate(1, sizeof(settings_snapshot_t));
+    if (!save_queue || xTaskCreate(save_settings_task, "settings_save", 3072, NULL, 2, NULL) != pdPASS) {
+        if (save_queue) vQueueDelete(save_queue);
+        nvs_close(nvs);
+        return ESP_ERR_NO_MEM;
+    }
+
+    for (size_t i = 0; i < SETTINGS_COUNT; i++) {
+        lv_subject_add_observer(settings[i].subject, settings_changed, NULL);
+    }
+    observing = true;
+    return ESP_OK;
+}

@@ -1,0 +1,17 @@
+<screen>
+	<view extends="lv_obj">
+		<!-- Add your code here -->
+
+		<style name="style_base_dark" />
+
+		<lv_image src="img_lvgl_logo_white" align="center" />
+
+		<!-- <screen_create_event
+			screen="screen_home"
+			anim_type="fade_in"
+			duration="1000"
+			delay="3000"
+			trigger="screen_loaded"
+		/> -->
+	</view>
+</screen>

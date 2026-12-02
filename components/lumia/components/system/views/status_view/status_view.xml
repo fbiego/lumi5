@@ -1,0 +1,140 @@
+<component>
+	<previews>
+		<preview width="720" height="1280" />
+		<preview width="1280" height="720" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style name="style_panel" width="100%" height="100%" bg_opa="255" />
+		<style
+			name="style_actions"
+			width="100%"
+			layout="flex"
+			flex_flow="row_wrap"
+			pad_column="16"
+			pad_row="16"
+			pad_all="16"
+			y="120"
+		/>
+
+		<style
+			name="style_cont2"
+			width="100%"
+			layout="flex"
+			text_font="font_inter_24"
+			pad_hor="16"
+			pad_column="20"
+			y="80"
+		/>
+		<style name="style_cont2_land" pad_right="100" />
+		<style
+			name="style_drag"
+			width="100%"
+			height="40"
+			bg_opa="255"
+			align="bottom_mid"
+		/>
+		<style
+			name="style_pill"
+			width="100"
+			height="10"
+			radius="5"
+			bg_color="0xffffff"
+			bg_opa="255"
+			align="center"
+		/>
+	</styles>
+
+	<view extends="container">
+		<style name="style_panel" />
+		<bind_style
+			name="style_base_light"
+			subject="sb_system_theme"
+			ref_value="0"
+		/>
+		<bind_style
+			name="style_base_dark"
+			subject="sb_system_theme"
+			ref_value="1"
+		/>
+
+		<container>
+			<style name="style_cont2" />
+			<bind_style
+				name="style_cont2_land"
+				subject="sb_system_pad_right"
+				ref_value="1"
+			/>
+			<bind_flag_if_eq
+				subject="sb_status_view_visible"
+				flag="hidden"
+				ref_value="0"
+			/>
+			<lv_label
+				text="GitHub-2.4G "
+				flex_grow="1"
+				long_mode="scroll_circular"
+			/>
+			<lv_label bind_text="sb_system_date" />
+		</container>
+
+		<container>
+			<style name="style_actions" />
+			<action_item />
+			<action_item icon="icon_bluetooth" text="Bluetooth" />
+			<action_item
+				icon="icon_dark_mode"
+				text="Dark Mode"
+				bind_checked="sb_system_theme"
+			/>
+			<action_item
+				icon="icon_rotation"
+				text="Landscape"
+				bind_checked="sb_system_orientation"
+			/>
+			<action_item icon="icon_airplane" text="Airplane" />
+			<action_item icon="icon_settings" text="Settings" />
+			<action_item
+				icon="icon_brightness"
+				text="Brightness"
+				checkable="false"
+				checked="true"
+			>
+				<subject_increment_event
+					subject="sb_system_brightness"
+					trigger="clicked"
+					step="30"
+					rollover="true"
+					min_value="10"
+					max_value="100"
+				/>
+				<lv_label
+					align="top_right"
+					bind_text="sb_system_brightness"
+					bind_text-fmt="%d%%"
+				/>
+			</action_item>
+			<action_item icon="icon_settings" text="Settings" checkable="false">
+				<event_cb
+					callback="action_settings_event_cb"
+					trigger="clicked"
+					user_data="screen_settings"
+				/>
+			</action_item>
+		</container>
+
+		<container>
+			<style name="style_drag" />
+			<bind_style_prop subject="sb_system_theme_color" prop="bg_color" />
+			<container clickable="false">
+				<style name="style_pill" />
+			</container>
+		</container>
+	</view>
+</component>

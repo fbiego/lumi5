@@ -1,0 +1,33 @@
+<component>
+	<previews>
+		<preview width="720" height="1280" style_bg_color="0x000000" />
+	</previews>
+
+	<view extends="settings_detail">
+		<wp_title text="Device" />
+		<wp_text text="M5Stack Tab5" />
+
+		<wp_space />
+		<wp_title text="Processor" />
+		<wp_text text="ESP32-P4 main processor and ESP32-C6 wireless module" />
+
+		<wp_space />
+		<wp_title text="Memory" />
+		<wp_text text="16 MB flash and 32 MB PSRAM" />
+
+		<wp_space />
+		<wp_title text="Display" />
+		<wp_text text="5-inch IPS touchscreen, 1280 x 720" />
+
+		<wp_space />
+		<wp_title text="Software" />
+		<wp_text text="Lumia UI on LVGL and ESP-IDF" />
+
+		<wp_space />
+
+		<row>
+			<wp_button width="200" text="Restart" />
+			<wp_button width="200" text="Shutdown" />
+		</row>
+	</view>
+</component>

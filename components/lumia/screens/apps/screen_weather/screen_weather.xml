@@ -1,0 +1,26 @@
+<screen>
+	<view scrollable="false" style_pad_all="0">
+		<app_page icon="icon_app_weather" text="Weather">
+			<app_page-body>
+				<app_panel>
+					<wp_title text="Example forecast" />
+					<row width="100%" style_flex_cross_place="end" style_pad_column="12">
+						<wp_title width="content" text="24" style_text_font="font_inter_120" />
+						<wp_title width="content" text="C" />
+					</row>
+					<wp_text text="Partly cloudy" />
+					<wp_text text="High 26 C  /  Low 17 C" />
+					<wp_textarea one_line="true" placeholder_text="Search for a city" />
+					<wp_button text="Refresh weather" width="100%" />
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="Next three days" />
+					<app_preview_row title="Monday" detail="Cloudy  /  23 C / 17 C" />
+					<app_preview_row title="Tuesday" detail="Showers  /  21 C / 16 C" />
+					<app_preview_row title="Wednesday" detail="Sunny  /  25 C / 18 C" />
+				</app_panel>
+			</app_page-body>
+		</app_page>
+	</view>
+</screen>

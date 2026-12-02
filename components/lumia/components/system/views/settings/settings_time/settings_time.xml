@@ -1,0 +1,39 @@
+<component>
+	<previews>
+		<preview width="720" height="1280" style_bg_color="0x000000" />
+	</previews>
+
+	<view extends="settings_detail">
+		<wp_title text="Current date and time" />
+		<wp_text bind_text="sb_system_time" />
+		<wp_text bind_text="sb_system_date" />
+
+		<wp_space />
+		<wp_title text="Device clock" />
+		<wp_switch
+			text="Set time automatically"
+			bind_value="sb_preview_automatic_time"
+		/>
+
+		<row>
+			<wp_button text="Sync Now" />
+			<wp_button name="set_time_manual" text="Set Manually" />
+		</row>
+		<wp_text text="Not yet synced" />
+		<wp_switch
+			text="Use 24-hour time"
+			bind_value="sb_preview_use_24_hour_time"
+		/>
+		<wp_text text="Time zone" />
+		<wp_dropdown
+			width="320"
+			options="UTC&#10;East Africa Time (UTC+3)&#10;Central European Time&#10;US Eastern Time"
+		/>
+
+		<wp_space />
+		<wp_title text="Language" />
+		<wp_dropdown
+			options="English&#10;German&#10;Portuguese&#10;Hungarian&#10;French&#10;Spanish"
+		/>
+	</view>
+</component>

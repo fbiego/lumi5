@@ -1,0 +1,33 @@
+<component>
+	<previews>
+		<preview width="320" height="240" style_bg_color="0x4a7e46" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			height="200"
+			bg_opa="0"
+			radius="2"
+			text_color="0xdedede"
+			text_font="font_inter_36"
+		/>
+	</styles>
+
+	<view extends="lv_roller">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+
+		<bind_style_prop
+			subject="sb_system_theme_color"
+			prop="bg_color"
+			selector="selected"
+		/>
+	</view>
+</component>

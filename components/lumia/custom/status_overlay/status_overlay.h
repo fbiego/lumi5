@@ -1,0 +1,9 @@
+#ifndef LUMIA_STATUS_OVERLAY_H
+#define LUMIA_STATUS_OVERLAY_H
+
+#include <stdbool.h>
+
+void lumia_status_overlay_init(void);
+bool lumia_status_overlay_lock(void (*ready)(void));
+
+#endif

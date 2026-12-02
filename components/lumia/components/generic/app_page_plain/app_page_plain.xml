@@ -1,0 +1,65 @@
+<component>
+	<api>
+		<slot name="body" />
+	</api>
+
+	<previews>
+		<preview width="720" height="1280">
+			<set_subject name="sb_system_orientation" value="0" />
+		</preview>
+		<preview width="1280" height="720">
+			<set_subject name="sb_system_orientation" value="1" />
+		</preview>
+	</previews>
+
+	<styles>
+		<style
+			name="style_page"
+			width="100%"
+			height="100%"
+			bg_opa="255"
+			pad_top="120"
+			layout="flex"
+			flex_flow="column"
+		/>
+		<style
+			name="style_body"
+			width="100%"
+			height="100%"
+			layout="flex"
+			flex_flow="row_wrap"
+			flex_main_place="center"
+			pad_all="28"
+			pad_row="24"
+			pad_column="24"
+		/>
+		<style name="style_portrait_nav" pad_bottom="112" />
+	</styles>
+
+	<view extends="container" scrollable="false">
+		<style name="style_page" />
+		<bind_style
+			name="style_base_light"
+			subject="sb_system_theme"
+			ref_value="0"
+		/>
+		<bind_style
+			name="style_base_dark"
+			subject="sb_system_theme"
+			ref_value="1"
+		/>
+		<bind_style
+			name="style_landscape_right_pad"
+			subject="sb_system_pad_right"
+			ref_value="1"
+		/>
+		<container name="body" scrollbar_mode="auto">
+			<style name="style_body" />
+			<bind_style
+				name="style_portrait_nav"
+				subject="sb_system_orientation"
+				ref_value="0"
+			/>
+		</container>
+	</view>
+</component>

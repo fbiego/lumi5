@@ -1,0 +1,46 @@
+<component>
+	<previews>
+		<preview width="320" height="240" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style
+			name="style_image_border"
+			border_color="0x555"
+			border_width="2"
+			border_opa="255"
+			bg_opa="255"
+		/>
+		<style
+			name="style_image_clicked"
+			bg_color="0xffffff"
+			bg_opa="150"
+			image_recolor="0xffffff"
+			image_recolor_opa="100"
+		/>
+		<style
+			name="style_checked"
+			bg_color="0xffffff"
+			bg_opa="200"
+			image_recolor="0xffffff"
+			image_recolor_opa="50"
+		/>
+	</styles>
+
+	<view extends="lv_image" clickable="true">
+		<!-- Add widgets/components here -->
+		<style name="style_image_border" />
+		<style name="style_image_clicked" selector="pressed" />
+		<bind_style_prop
+			subject="sb_system_theme_color"
+			prop="border_color"
+			selector="checked"
+		/>
+	</view>
+</component>

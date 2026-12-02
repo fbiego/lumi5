@@ -1,0 +1,26 @@
+<screen>
+	<view scrollable="false" style_pad_all="0">
+		<app_page icon="icon_app_sound" text="Sound Meter">
+			<app_page-body>
+				<app_panel>
+					<wp_title text="Sound level" />
+					<wp_title text="-- dB" style_text_font="font_inter_42" />
+					<wp_bar value="0" />
+					<wp_text text="Waiting for microphone input." />
+					<row width="100%">
+					    <wp_button text="Start" style_flex_grow="2" />
+					    <wp_button text="Reset peak" style_flex_grow="1" />
+					</row>
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="Measurement" />
+					<app_preview_row title="Average" detail="-- dB" />
+					<app_preview_row title="Peak" detail="-- dB" />
+					<wp_dropdown options="Fast response&#10;Slow response" />
+					<wp_button text="Calibrate" width="100%" />
+				</app_panel>
+			</app_page-body>
+		</app_page>
+	</view>
+</screen>

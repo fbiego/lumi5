@@ -1,0 +1,22 @@
+<screen>
+	<view scrollable="false" style_pad_all="0">
+		<app_page icon="icon_app_contacts" text="Contacts">
+			<app_page-body>
+				<app_panel>
+					<wp_textarea one_line="true" placeholder_text="Search contacts" />
+					<wp_title text="A" />
+					<app_preview_row title="Alex Morgan" detail="Mobile  /  Example contact" />
+					<wp_title text="J" />
+					<app_preview_row title="Jamie Lee" detail="Work  /  Example contact" />
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="New contact" />
+					<wp_textarea one_line="true" placeholder_text="Full name" />
+					<wp_textarea one_line="true" placeholder_text="Phone number" />
+					<wp_button width="100%" text="Save contact" />
+				</app_panel>
+			</app_page-body>
+		</app_page>
+	</view>
+</screen>

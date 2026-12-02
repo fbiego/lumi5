@@ -1,0 +1,6 @@
+dependencies:
+  idf: ">=5.4,<6.0"
+  espressif/m5stack_tab5: "1.0.0"
+  # Port 2.9.0 uses a MIPI-DSI callback unavailable in ESP-IDF 5.5.3.
+  espressif/esp_lvgl_port: "2.8.0"
+  lvgl/lvgl: "9.6.0~1"

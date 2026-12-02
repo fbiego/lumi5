@@ -1,0 +1,60 @@
+<component>
+	<previews>
+		<preview width="320" height="240" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+		<prop name="icon" type="image" default="icon_app_settings" />
+		<prop name="text" type="string" default="Settings" />
+		<prop name="app" type="string" default="none" />
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			bg_opa="0"
+			width="100%"
+			height="content"
+			layout="flex"
+			pad_column="20"
+			flex_cross_place="center"
+			text_font="font_inter_42"
+		/>
+		<style name="style_icon" width="100" height="100" bg_opa="255" />
+		<style name="style_pressed" bg_color="0xe1e1e1" bg_opa="150" />
+	</styles>
+
+	<view extends="container">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+		<style name="style_pressed" selector="pressed" />
+		<bind_style
+			name="style_text_light"
+			subject="sb_system_theme"
+			ref_value="0"
+		/>
+		<bind_style
+			name="style_text_dark"
+			subject="sb_system_theme"
+			ref_value="1"
+		/>
+
+		<container clickable="false">
+			<style name="style_icon" />
+			<bind_style_prop subject="sb_system_theme_color" prop="bg_color" />
+
+			<a1_image src="$icon" align="center" />
+		</container>
+
+		<lv_label text="$text" />
+
+		<event_cb
+			callback="app_launch_event_cb"
+			trigger="clicked"
+			user_data="$app"
+		/>
+	</view>
+</component>

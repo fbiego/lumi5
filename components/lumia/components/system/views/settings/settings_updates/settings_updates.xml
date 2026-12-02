@@ -1,0 +1,21 @@
+<component>
+	<previews>
+		<preview width="720" height="1280" style_bg_color="0x000000" />
+	</previews>
+
+	<view extends="settings_detail">
+		<wp_title text="Firmware update" />
+		<wp_text
+			text="Connect the USB-C port to a computer to flash an ESP-IDF firmware build."
+		/>
+
+		<wp_space />
+		<wp_title text="Over-the-air updates" />
+		<wp_switch text="Check automatically" bind_value="sb_preview_automatic_update_checks" />
+		<wp_button width="240" text="Check for updates" />
+
+		<wp_space />
+		<wp_title text="Offline update" />
+		<wp_button width="240" text="Browse microSD" />
+	</view>
+</component>

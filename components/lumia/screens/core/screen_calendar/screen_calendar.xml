@@ -1,0 +1,64 @@
+<screen>
+	<styles>
+		<style
+			name="style_calendar"
+			border_width="0"
+			radius="0"
+			text_font="font_inter_24"
+			pad_all="4"
+			pad_row="8"
+		/>
+		<style name="style_calendar_items" border_width="0" radius="2" />
+		<style name="style_header" text_font="font_inter_36" />
+	</styles>
+
+	<view scrollable="false" style_pad_all="0">
+		<app_page icon="icon_app_calendar" text="Calendar">
+			<app_page-body>
+				<app_panel>
+					<lv_calendar
+						width="100%"
+						height="390"
+						today_day="28"
+						today_month="11"
+						today_year="2026"
+						shown_month="11"
+						shown_year="2026"
+					>
+						<style name="style_calendar" />
+						<style name="style_calendar_items" selector="items" />
+						<bind_style
+							name="style_base_light"
+							subject="sb_system_theme"
+							ref_value="0"
+						/>
+						<bind_style
+							name="style_base_dark"
+							subject="sb_system_theme"
+							ref_value="1"
+						/>
+						<bind_style
+							name="style_text_light"
+							subject="sb_system_theme"
+							ref_value="0"
+						/>
+						<bind_style
+							name="style_text_dark"
+							subject="sb_system_theme"
+							ref_value="1"
+						/>
+						<lv_calendar-header_arrow>
+							<!-- <style name="style_header" /> -->
+						</lv_calendar-header_arrow>
+					</lv_calendar>
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="Example agenda" />
+					<calendar_item />
+					<wp_button text="New event" width="100%" />
+				</app_panel>
+			</app_page-body>
+		</app_page>
+	</view>
+</screen>

@@ -1,0 +1,45 @@
+<component>
+	<previews>
+		<preview width="720" height="1080" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="500"
+			bg_opa="255"
+			pad_all="24"
+			border_width="2"
+		/>
+	</styles>
+
+	<view extends="column" align="center">
+		<!-- Add widgets/components here -->
+		<bind_style
+			name="style_base_grey"
+			subject="sb_system_theme"
+			ref_value="0"
+		/>
+		<bind_style
+			name="style_base_dark"
+			subject="sb_system_theme"
+			ref_value="1"
+		/>
+		<style name="style_base" />
+		<bind_style_prop subject="sb_system_theme_color" prop="border_color" />
+
+		<wp_title width="100%" style_text_align="center" />
+		<wp_text />
+		<wp_textarea />
+		<row width="100%">
+			<wp_button text="Cancel" flex_grow="1" />
+			<wp_button text="Save" flex_grow="1" checked="true" />
+		</row>
+	</view>
+</component>

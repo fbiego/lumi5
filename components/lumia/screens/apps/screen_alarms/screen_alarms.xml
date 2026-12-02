@@ -1,0 +1,22 @@
+<screen>
+	<view scrollable="false" style_pad_all="0">
+		<app_page icon="icon_app_alarms" text="Alarms">
+			<app_page-body>
+				<app_panel>
+					<wp_title text="Saved alarms" />
+					<app_preview_row title="07:00" detail="Morning  /  Weekdays" />
+					<app_preview_row title="08:30" detail="Weekend  /  Saturday and Sunday" />
+					<wp_text text="Example alarms" />
+				</app_panel>
+
+				<app_panel>
+					<wp_title text="New alarm" />
+					<wp_textarea one_line="true" placeholder_text="HH:MM" />
+					<wp_textarea one_line="true" placeholder_text="Alarm name" />
+					<wp_dropdown options="Once&#10;Weekdays&#10;Weekends&#10;Daily" />
+					<wp_button text="Save alarm" width="100%" />
+				</app_panel>
+			</app_page-body>
+		</app_page>
+	</view>
+</screen>
