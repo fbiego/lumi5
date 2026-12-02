@@ -77,16 +77,22 @@
 				ref_value="0"
 			/>
 			<lv_label
-				text="GitHub-2.4G "
+				bind_text="sb_wifi_connected_name"
 				flex_grow="1"
 				long_mode="scroll_circular"
-			/>
+			>
+				<bind_flag_if_eq
+					subject="sb_wifi_connected"
+					flag="hidden"
+					ref_value="0"
+				/>
+			</lv_label>
 			<lv_label bind_text="sb_system_date" />
 		</container>
 
 		<container>
 			<style name="style_actions" />
-			<action_item />
+			<action_item bind_checked="sb_system_wifi_enabled" />
 			<action_item icon="icon_bluetooth" text="Bluetooth" />
 			<action_item
 				icon="icon_dark_mode"

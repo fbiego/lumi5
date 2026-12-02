@@ -68,7 +68,7 @@ lv_obj_t * screen_calculator_create(void)
         lv_obj_t * wp_text_1 = wp_text_create(app_panel_1);
         lv_label_set_text(wp_text_1, "No calculations yet.\n");
 
-        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "Clear history");
+        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "Clear history", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
         } else {
         LV_LOG_WARN("`body` slot of `app_page_plain_0` doesn't exist");

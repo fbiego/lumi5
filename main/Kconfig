@@ -1,0 +1,16 @@
+# ESP-IDF 5.5's component manager evaluates USB dependency conditions from
+# newer ESP-Hosted manifests while resolving the pinned SDIO-only release.
+config ESP_HOSTED_HOST_USB_CDC_ACM_MANIFEST
+    int "ESP-Hosted USB CDC manifest option"
+    range 0 0
+    default 0
+
+config ESP_HOSTED_HOST_USB_CHERRYUSB_MANIFEST
+    int "ESP-Hosted CherryUSB manifest option"
+    range 0 0
+    default 0
+
+config ESP_HOSTED_HOST_USB_RNDIS_MANIFEST
+    int "ESP-Hosted USB RNDIS manifest option"
+    range 0 0
+    default 0

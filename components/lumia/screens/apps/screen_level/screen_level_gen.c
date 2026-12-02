@@ -96,10 +96,10 @@ lv_obj_t * screen_level_create(void)
 
         lv_obj_t * row_0 = row_create(app_panel_1);
         lv_obj_set_width(row_0, lv_pct(100));
-        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Set zero");
+        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Set zero", "none");
         lv_obj_set_style_flex_grow(wp_button_0, 1, 0);
 
-        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Reset");
+        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Reset", "none");
         lv_obj_set_style_flex_grow(wp_button_1, 1, 0);
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");

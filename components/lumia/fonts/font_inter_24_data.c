@@ -1,7 +1,7 @@
 /*******************************************************************************
  * Size: 24 px
  * Bpp: 4
- * Opts: --font /fonts/Inter_24pt-Regular.ttf -o /fonts/font_inter_24_data.c --size 24 --bpp 4 --format lvgl --no-compress --range 0x20-0x7f --lv-fallback lv_font_montserrat_24
+ * Opts: --font /fonts/Inter_24pt-Regular.ttf -o /fonts/font_inter_24_data.c --size 24 --bpp 4 --format lvgl --no-compress --symbols … --range 0x20-0x7f --lv-fallback lv_font_montserrat_24
  ******************************************************************************/
 
 #ifdef __has_include
@@ -1364,7 +1364,13 @@ static LV_ATTRIBUTE_LARGE_CONST const uint8_t glyph_bitmap[] = {
     0x01, 0xae, 0xfc, 0x40, 0x00, 0x18, 0x50, 0xcf,
     0xfe, 0xff, 0x91, 0x08, 0xf9, 0x2f, 0xe1, 0x05,
     0xef, 0xfe, 0xff, 0x31, 0x85, 0x00, 0x01, 0x9e,
-    0xfc, 0x40
+    0xfc, 0x40,
+
+    /* U+2026 "…" */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x2e, 0xe2, 0x00, 0x2e, 0xe2, 0x00, 0x2e, 0xe2,
+    0x7f, 0xf8, 0x00, 0x7f, 0xf8, 0x00, 0x7f, 0xf8,
+    0x2e, 0xe2, 0x00, 0x2e, 0xe2, 0x00, 0x2e, 0xe2
 };
 
 /*---------------------
@@ -1467,7 +1473,8 @@ static const lv_font_fmt_txt_glyph_dsc_t glyph_dsc[] = {
     {.bitmap_index = 8641, .adv_w = 155, .box_w = 8, .box_h = 22, .ofs_x = 1, .ofs_y = -3},
     {.bitmap_index = 8729, .adv_w = 120, .box_w = 3, .box_h = 29, .ofs_x = 2, .ofs_y = -6},
     {.bitmap_index = 8773, .adv_w = 155, .box_w = 8, .box_h = 22, .ofs_x = 1, .ofs_y = -3},
-    {.bitmap_index = 8861, .adv_w = 247, .box_w = 13, .box_h = 4, .ofs_x = 1, .ofs_y = 5}
+    {.bitmap_index = 8861, .adv_w = 247, .box_w = 13, .box_h = 4, .ofs_x = 1, .ofs_y = 5},
+    {.bitmap_index = 8887, .adv_w = 288, .box_w = 16, .box_h = 4, .ofs_x = 1, .ofs_y = 0}
 };
 
 /*---------------------
@@ -1481,6 +1488,10 @@ static const lv_font_fmt_txt_cmap_t cmaps[] =
 {
     {
         .range_start = 32, .range_length = 95, .glyph_id_start = 1,
+        .unicode_list = NULL, .glyph_id_ofs_list = NULL, .list_length = 0, .type = LV_FONT_FMT_TXT_CMAP_FORMAT0_TINY
+    },
+    {
+        .range_start = 8230, .range_length = 1, .glyph_id_start = 96,
         .unicode_list = NULL, .glyph_id_ofs_list = NULL, .list_length = 0, .type = LV_FONT_FMT_TXT_CMAP_FORMAT0_TINY
     }
 };
@@ -1496,6 +1507,7 @@ static const uint8_t kern_pair_glyph_ids[] =
     3, 13,
     3, 15,
     3, 21,
+    3, 96,
     7, 3,
     7, 8,
     7, 61,
@@ -1503,12 +1515,14 @@ static const uint8_t kern_pair_glyph_ids[] =
     8, 13,
     8, 15,
     8, 21,
+    8, 96,
     11, 7,
     11, 13,
     11, 15,
     11, 21,
     11, 33,
     11, 64,
+    11, 96,
     12, 19,
     12, 20,
     12, 24,
@@ -1545,30 +1559,36 @@ static const uint8_t kern_pair_glyph_ids[] =
     15, 33,
     16, 13,
     16, 15,
+    16, 96,
     17, 13,
     17, 15,
     17, 24,
     17, 61,
     17, 64,
+    17, 96,
     19, 21,
     20, 11,
     20, 13,
     20, 15,
     20, 63,
+    20, 96,
     21, 11,
     21, 13,
     21, 15,
     21, 18,
     21, 24,
     21, 63,
+    21, 96,
     22, 11,
     22, 13,
     22, 15,
     22, 18,
     22, 63,
+    22, 96,
     23, 13,
     23, 15,
     23, 64,
+    23, 96,
     24, 4,
     24, 6,
     24, 7,
@@ -1588,15 +1608,18 @@ static const uint8_t kern_pair_glyph_ids[] =
     24, 29,
     24, 63,
     24, 64,
+    24, 96,
     25, 11,
     25, 13,
     25, 15,
     25, 63,
+    25, 96,
     26, 13,
     26, 15,
     26, 24,
     26, 61,
     26, 64,
+    26, 96,
     27, 61,
     28, 61,
     30, 61,
@@ -1607,6 +1630,7 @@ static const uint8_t kern_pair_glyph_ids[] =
     33, 16,
     33, 61,
     33, 64,
+    33, 96,
     61, 3,
     61, 8,
     61, 11,
@@ -1628,6 +1652,7 @@ static const uint8_t kern_pair_glyph_ids[] =
     63, 21,
     63, 33,
     63, 64,
+    63, 96,
     64, 11,
     64, 17,
     64, 18,
@@ -1644,33 +1669,49 @@ static const uint8_t kern_pair_glyph_ids[] =
     95, 19,
     95, 20,
     95, 24,
-    95, 61
+    95, 61,
+    96, 3,
+    96, 8,
+    96, 17,
+    96, 18,
+    96, 19,
+    96, 20,
+    96, 22,
+    96, 23,
+    96, 24,
+    96, 25,
+    96, 26,
+    96, 32,
+    96, 33
 };
 
 /* Kerning between the respective left and right glyphs
  * 4.4 format which needs to scaled with `kern_scale`*/
 static const int8_t kern_pair_values[] =
 {
-    -13, -31, -31, -24, -13, -13, -24, -13,
-    -31, -31, -24, -13, -52, -52, -17, -2,
-    -26, -13, -4, -9, -19, -31, -31, -10,
-    -36, 1, -7, -5, -10, -5, -6, -3,
-    -45, -17, -13, -4, -9, -19, -31, -31,
-    -10, -36, 1, -7, -5, -10, -5, -6,
-    -3, -45, -17, -15, -15, -10, -10, -7,
-    -7, -17, -6, -9, -9, -9, -9, -13,
-    -13, -13, -12, -8, -13, -4, -10, -10,
-    -4, -4, -11, -11, -17, -22, 2, -17,
-    4, -48, -48, -6, -6, -22, -4, -6,
-    8, -5, -4, -13, -13, -35, 4, -61,
-    -9, -9, -9, -9, -10, -10, -7, -7,
-    -17, -24, -24, -26, -28, -28, -17, -17,
-    -15, -13, -15, -30, -30, -30, -13, -13,
-    8, -5, -22, -5, -19, -24, -12, -18,
-    -30, -13, -13, -52, -52, -17, -2, -26,
-    -26, -17, -41, -17, -22, -17, -17, -17,
-    -17, -15, -30, -26, 6, -13, -4, -9,
-    -19
+    -13, -31, -31, -24, -31, -13, -13, -24,
+    -13, -31, -31, -24, -31, -13, -52, -52,
+    -17, -2, -26, -52, -13, -4, -9, -19,
+    -31, -31, -10, -36, 1, -7, -5, -10,
+    -5, -6, -3, -45, -17, -13, -4, -9,
+    -19, -31, -31, -10, -36, 1, -7, -5,
+    -10, -5, -6, -3, -45, -17, -15, -15,
+    -15, -10, -10, -7, -7, -17, -10, -6,
+    -9, -9, -9, -9, -9, -13, -13, -13,
+    -12, -8, -13, -13, -4, -10, -10, -4,
+    -4, -10, -11, -11, -17, -11, -22, 2,
+    -17, 4, -48, -48, -6, -6, -22, -4,
+    -6, 8, -5, -4, -13, -13, -35, 4,
+    -61, -48, -9, -9, -9, -9, -9, -10,
+    -10, -7, -7, -17, -10, -24, -24, -26,
+    -28, -28, -17, -17, -15, -13, -15, -17,
+    -30, -30, -30, -13, -13, 8, -5, -22,
+    -5, -19, -24, -12, -18, -30, -13, -13,
+    -52, -52, -17, -2, -26, -52, -26, -17,
+    -41, -17, -22, -17, -17, -17, -17, -15,
+    -30, -26, 6, -13, -4, -9, -19, -31,
+    -31, -10, -36, 1, -7, -5, -10, -5,
+    -6, -3, -45, -17
 };
 
 /*Collect the kern pair's data in one place*/
@@ -1678,7 +1719,7 @@ static const lv_font_fmt_txt_kern_pair_t kern_pairs =
 {
     .glyph_ids = kern_pair_glyph_ids,
     .values = kern_pair_values,
-    .pair_cnt = 153,
+    .pair_cnt = 180,
     .glyph_ids_size = 0
 };
 
@@ -1701,7 +1742,7 @@ static lv_font_fmt_txt_dsc_t font_dsc = {
     .cmaps = cmaps,
     .kern_dsc = &kern_pairs,
     .kern_scale = 16,
-    .cmap_num = 1,
+    .cmap_num = 2,
     .bpp = 4,
     .kern_classes = 0,
     .bitmap_format = 0,

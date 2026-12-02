@@ -49,7 +49,7 @@ lv_obj_t * app_panel_create(lv_obj_t * parent)
         lv_style_set_layout(&style_panel, LV_LAYOUT_FLEX);
         lv_style_set_flex_flow(&style_panel, LV_FLEX_FLOW_COLUMN);
         lv_style_set_pad_row(&style_panel, 16);
-        lv_style_set_max_width(&style_panel_landscape, 600);
+        lv_style_set_max_width(&style_panel_landscape, 540);
 
         style_inited = true;
     }

@@ -125,7 +125,7 @@ static void request_sleep(bool automatic)
     if (state != SCREEN_ON) return;
     state = SCREEN_LOCKING;
     sleeping_on_timeout = automatic;
-    if (!lumia_status_overlay_lock(lockscreen_ready)) {
+    if (!lumia_status_overlay_lock(!automatic, lockscreen_ready)) {
         state = SCREEN_ON;
         lv_display_trigger_activity(display);
     }

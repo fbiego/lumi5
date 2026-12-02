@@ -89,7 +89,7 @@ static void navigation_sleep_cb(lv_event_t * e)
 {
     (void)e;
     if (sleep_handler) sleep_handler();
-    else lumia_status_overlay_lock(NULL);
+    else lumia_status_overlay_lock(true, NULL);
 }
 
 void lumia_navigation_gesture_init(lv_obj_t * layer)

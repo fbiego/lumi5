@@ -1,16 +1,34 @@
 #include "bsp/esp-bsp.h"
-#include "camera_preview.h"
 #include "esp_err.h"
 #include "esp_log.h"
 #include "lumia.h"
-#include "settings_store.h"
-#include "tab5_battery.h"
-#include "tab5_charging.h"
-#include "tab5_clock.h"
-#include "tab5_screen_power.h"
-#include "tab5_sounds.h"
+#include "media/camera_preview.h"
+#include "media/tab5_sounds.h"
+#include "power/tab5_battery.h"
+#include "power/tab5_charging.h"
+#include "power/tab5_screen_power.h"
+#include "system/settings_store.h"
+#include "system/tab5_clock.h"
+#include "system/tab5_system_actions.h"
+#include "wifi/tab5_wifi.h"
+#include "wifi/tab5_wifi_ui.h"
 
 static const char *TAG = "lumi5";
+
+void wp_button_events_cb(lv_event_t *event)
+{
+    const char *action = lv_event_get_user_data(event);
+    if (!action) return;
+    if (lv_streq(action, "system_restart")) {
+        tab5_system_action_request(false);
+    } else if (lv_streq(action, "system_shutdown")) {
+        tab5_system_action_request(true);
+    } else if (lv_streq(action, "time_sync")) {
+        tab5_clock_request_sync();
+    } else if (lv_streq(action, "wifi_scan") && !tab5_wifi_scan()) {
+        tab5_wifi_ui_status("Wi-Fi is unavailable. Try again.");
+    }
+}
 
 static void show_home(lv_obj_t *boot)
 {
@@ -96,9 +114,14 @@ void app_main(void)
 
     lumia_set_target(LUMIA_TARGET_PORTRAIT);
     lumia_init(NULL);
+    lv_subject_set_int(&sb_system_time_offset, TAB5_CLOCK_UTC_OFFSET_INDEX);
     esp_err_t settings_result = settings_store_start();
     if (settings_result != ESP_OK) {
         ESP_LOGW(TAG, "Could not start settings storage (%s)", esp_err_to_name(settings_result));
+    }
+    esp_err_t wifi_result = tab5_wifi_start();
+    if (wifi_result != ESP_OK) {
+        ESP_LOGW(TAG, "Could not initialize Wi-Fi settings (%s)", esp_err_to_name(wifi_result));
     }
     esp_err_t clock_result = tab5_clock_start();
     if (clock_result != ESP_OK) {

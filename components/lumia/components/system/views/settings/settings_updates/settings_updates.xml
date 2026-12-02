@@ -11,8 +11,15 @@
 
 		<wp_space />
 		<wp_title text="Over-the-air updates" />
-		<wp_switch text="Check automatically" bind_value="sb_preview_automatic_update_checks" />
-		<wp_button width="240" text="Check for updates" />
+		<wp_switch
+			text="Check automatically"
+			bind_value="sb_preview_automatic_update_checks"
+		/>
+		<wp_button
+			width="240"
+			text="Check for updates"
+			user_data="check_system_update"
+		/>
 
 		<wp_space />
 		<wp_title text="Offline update" />

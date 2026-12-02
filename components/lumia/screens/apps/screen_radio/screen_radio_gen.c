@@ -76,10 +76,10 @@ lv_obj_t * screen_radio_create(void)
 
         lv_obj_t * row_1 = row_create(app_panel_0);
         lv_obj_set_width(row_1, lv_pct(100));
-        lv_obj_t * wp_button_0 = wp_button_create(row_1, "Seek down");
+        lv_obj_t * wp_button_0 = wp_button_create(row_1, "Seek down", "none");
         lv_obj_set_style_flex_grow(wp_button_0, 1, 0);
 
-        lv_obj_t * wp_button_1 = wp_button_create(row_1, "Seek up");
+        lv_obj_t * wp_button_1 = wp_button_create(row_1, "Seek up", "none");
         lv_obj_set_style_flex_grow(wp_button_1, 1, 0);
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);
@@ -90,7 +90,7 @@ lv_obj_t * screen_radio_create(void)
 
         app_preview_row_create(app_panel_1, "101.1 MHz", "Preset 2");
 
-        lv_obj_t * wp_button_2 = wp_button_create(app_panel_1, "Save preset");
+        lv_obj_t * wp_button_2 = wp_button_create(app_panel_1, "Save preset", "none");
         lv_obj_set_width(wp_button_2, lv_pct(100));
 
         lv_obj_t * wp_text_1 = wp_text_create(app_panel_1);

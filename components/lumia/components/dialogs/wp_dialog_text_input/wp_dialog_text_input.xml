@@ -7,6 +7,9 @@
 		<!-- Add your API here here. For example 
 		<prop name="prop1" type="int" default="0" help="What is this property?"/>
 		-->
+		<prop name="title" type="string" default="Title" />
+		<prop name="text" type="string" default="Description text" />
+		<prop name="password_mode" type="bool" default="false" />
 	</api>
 
 	<styles>
@@ -34,12 +37,18 @@
 		<style name="style_base" />
 		<bind_style_prop subject="sb_system_theme_color" prop="border_color" />
 
-		<wp_title width="100%" style_text_align="center" />
-		<wp_text />
-		<wp_textarea />
+		<wp_title width="100%" style_text_align="center" text="$title" />
+		<wp_text text="$text" />
+		<wp_textarea password_mode="$password_mode" />
+		<wp_checkbox text="Show password" hidden="{!password_mode}" />
 		<row width="100%">
-			<wp_button text="Cancel" flex_grow="1" />
-			<wp_button text="Save" flex_grow="1" checked="true" />
+			<wp_button name="cancel_button" text="Cancel" flex_grow="1" />
+			<wp_button
+				name="save_button"
+				text="Save"
+				flex_grow="1"
+				checked="true"
+			/>
 		</row>
 	</view>
 </component>

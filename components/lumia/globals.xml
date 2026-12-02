@@ -38,7 +38,9 @@
     <int name="sb_battery_charge_enabled" value="0" help="Battery charge enabled [set|get|change]"/>
     <!-- Preview controls for settings awaiting firmware integration. -->
     <int name="sb_preview_usb_host_power" value="1" min_value="0" max_value="1"/>
-    <int name="sb_preview_wifi_enabled" value="0" min_value="0" max_value="1"/>
+    <int name="sb_system_wifi_enabled" value="0" min_value="0" max_value="1" help="System wifi enabled [set|get|change]"/>
+    <int name="sb_wifi_connected" value="0" min_value="0" max_value="1" help="Wifi Connected [set]"/>
+    <string name="sb_wifi_connected_name" value="GitHub-2.4G" help="Connected wifi name [set]"/>
     <int name="sb_preview_external_antenna" value="0" min_value="0" max_value="1"/>
     <int name="sb_preview_show_system_apps" value="1" min_value="0" max_value="1"/>
     <int name="sb_preview_automatic_time" value="0" min_value="0" max_value="1"/>
@@ -50,6 +52,8 @@
     <int name="sb_wake_double_tap" value="0" help="Wakeup screen with double tap [set|get|change]" min_value="0" max_value="1"/>
     <int name="sb_screen_timeout" value="0" help="Screen timeout [set|get|change]" min_value="0" max_value="3"/>
     <int name="sb_screen_charger_on" value="0" help="Keep screen on if charger is connected [set|get|change]" min_value="0" max_value="1"/>
+    <int name="sb_system_volume" value="0" help="System volume [set|get|change]" min_value="0" max_value="1"/>
+    <int name="sb_system_time_offset" value="0" help="Time offset [set|get|change]"/>
   </subjects>
   <images>
     <!-- Add <file> or <data> tags here -->
@@ -113,12 +117,14 @@
     <data name="img_lvgl_landscape" src_path="images/wallpaper/lvgl_landscape.png" color_format="rgb565"/>
     <data name="img_lvgl_portrait" src_path="images/wallpaper/lvgl_portrait.png" color_format="rgb565"/>
     <data name="img_lvgl_logo_white" src_path="images/actions/lvgl_logo_white_128.png" color_format="rgb565a8"/>
+    <data name="icon_lock" src_path="images/actions/icon_lock.png" color_format="a1"/>
+    <data name="img_m5stack_128" src_path="images/actions/img_m5_logo_128.png" color_format="rgb565a8"/>
   </images>
   <fonts>
     <!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->
-    <bin name="font_inter_42" src_path="fonts/Inter_24pt-Regular.ttf" size="42" as_file="false" bpp="4" range="0x20-0x7f" symbols=""/>
-    <bin name="font_inter_24" src_path="fonts/Inter_24pt-Regular.ttf" size="24" as_file="false" bpp="4" range="0x20-0x7f" symbols="" lv_fallback="lv_font_montserrat_24"/>
-    <bin name="font_inter_36" src_path="fonts/Inter_24pt-Regular.ttf" size="36" as_file="false" bpp="4" range="0x20-0x7f" symbols="" lv_fallback="lv_font_montserrat_36"/>
+    <bin name="font_inter_42" src_path="fonts/Inter_24pt-Regular.ttf" size="42" as_file="false" bpp="4" range="0x20-0x7f" symbols="…"/>
+    <bin name="font_inter_24" src_path="fonts/Inter_24pt-Regular.ttf" size="24" as_file="false" bpp="4" range="0x20-0x7f" symbols="…" lv_fallback="lv_font_montserrat_24"/>
+    <bin name="font_inter_36" src_path="fonts/Inter_24pt-Regular.ttf" size="36" as_file="false" bpp="4" range="0x20-0x7f" symbols="…" lv_fallback="lv_font_montserrat_36"/>
     <bin name="font_inter_120" src_path="fonts/Inter_24pt-Regular.ttf" size="120" as_file="false" bpp="4" range="" symbols=":01234567890"/>
   </fonts>
   <styles>

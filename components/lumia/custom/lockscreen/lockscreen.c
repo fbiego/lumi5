@@ -47,13 +47,18 @@ static void lockscreen_unlock_complete(lv_anim_t * anim)
     if (sound_handler && lumia_subject_get_sounds_lock()) sound_handler(false);
 }
 
+static void lockscreen_finish_entry(void (*ready)(void))
+{
+    if (sound_handler && lumia_subject_get_sounds_lock()) sound_handler(true);
+    if (ready) ready();
+}
+
 static void lockscreen_entry_complete(lv_anim_t * anim)
 {
     (void)anim;
     void (*ready)(void) = entry_ready;
     entry_ready = NULL;
-    if (sound_handler && lumia_subject_get_sounds_lock()) sound_handler(true);
-    if (ready) ready();
+    lockscreen_finish_entry(ready);
 }
 
 static void lockscreen_slide_in(lv_obj_t * view, void (*ready)(void))
@@ -199,6 +204,6 @@ bool lumia_lockscreen_show(lv_obj_t * status_bar, bool animated, void (*ready)(v
 
     lumia_subject_set_lockscreen_visible(1);
     if (animated) lockscreen_slide_in(view, ready);
-    else if (ready) ready();
+    else if (ready) lockscreen_finish_entry(ready);
     return true;
 }

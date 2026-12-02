@@ -30,7 +30,7 @@
  *   GLOBAL FUNCTIONS
  **********************/
 
-lv_obj_t * wp_button_create(lv_obj_t * parent, const char * text)
+lv_obj_t * wp_button_create(lv_obj_t * parent, const char * text, const char * user_data)
 {
     LV_TRACE_OBJ_CREATE("begin");
 
@@ -77,6 +77,8 @@ lv_obj_t * wp_button_create(lv_obj_t * parent, const char * text)
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, text);
         lv_obj_set_align(lv_label_0, LV_ALIGN_CENTER);
+
+        lv_obj_add_event_cb(container_0, wp_button_events_cb, LV_EVENT_CLICKED, (void *)user_data);
 
         the_root = container_0;
     }

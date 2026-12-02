@@ -3,6 +3,8 @@
 #include "bsp/esp-bsp.h"
 #include "esp_check.h"
 #include "esp_io_expander_pi4ioe5v6408.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 static const char *TAG = "tab5_charging";
 static esp_io_expander_handle_t charger_expander;
@@ -50,4 +52,26 @@ bool tab5_charging_is_active(void)
     return charger_expander &&
            esp_io_expander_get_level(charger_expander, charge_status, &levels) == ESP_OK &&
            (levels & charge_status) != 0;
+}
+
+esp_err_t tab5_request_poweroff(void)
+{
+    const uint32_t poweroff = IO_EXPANDER_PIN_NUM_4;
+    if (!charger_expander) return ESP_ERR_INVALID_STATE;
+    ESP_RETURN_ON_ERROR(esp_io_expander_set_dir(charger_expander, poweroff, IO_EXPANDER_OUTPUT),
+                        TAG, "Could not configure power-off pin");
+    ESP_RETURN_ON_ERROR(esp_io_expander_set_level(charger_expander, poweroff, 0),
+                        TAG, "Could not initialize power-off pin");
+    ESP_RETURN_ON_ERROR(esp_io_expander_set_output_mode(charger_expander, poweroff,
+                                                       IO_EXPANDER_OUTPUT_MODE_PUSH_PULL),
+                        TAG, "Could not drive power-off pin");
+    for (unsigned i = 0; i < 3; i++) {
+        ESP_RETURN_ON_ERROR(esp_io_expander_set_level(charger_expander, poweroff, 1), TAG,
+                            "Could not start power-off pulse");
+        vTaskDelay(pdMS_TO_TICKS(100));
+        ESP_RETURN_ON_ERROR(esp_io_expander_set_level(charger_expander, poweroff, 0), TAG,
+                            "Could not finish power-off pulse");
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    return ESP_OK;
 }

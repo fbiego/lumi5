@@ -1,4 +1,19 @@
-idf_component_register(SRCS "main.c" "camera_preview.c" "tab5_charging.c" "tab5_battery.c"
-                            "settings_store.c" "tab5_clock.c" "tab5_screen_power.c" "tab5_sounds.c")
+idf_component_register(
+    SRCS
+        "main.c"
+        "media/camera_preview.c"
+        "media/tab5_sounds.c"
+        "power/tab5_battery.c"
+        "power/tab5_charging.c"
+        "power/tab5_screen_power.c"
+        "system/settings_store.c"
+        "system/tab5_clock.c"
+        "system/tab5_system_actions.c"
+        "wifi/tab5_wifi.c"
+        "wifi/tab5_wifi_ui.c"
+    PRIV_INCLUDE_DIRS "."
+)
 
-target_link_options(${COMPONENT_LIB} INTERFACE "LINKER:--wrap=esp_io_expander_new_i2c_pi4ioe5v6408")
+target_link_options(${COMPONENT_LIB} INTERFACE
+    "LINKER:--wrap=esp_io_expander_new_i2c_pi4ioe5v6408"
+    "LINKER:--wrap=esp_hosted_init")

@@ -60,10 +60,10 @@ lv_obj_t * screen_timers_create(void)
 
         lv_obj_t * row_0 = row_create(app_panel_0);
         lv_obj_set_width(row_0, lv_pct(100));
-        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Start");
+        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Start", "none");
         lv_obj_set_style_flex_grow(wp_button_0, 2, 0);
 
-        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Reset");
+        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Reset", "none");
         lv_obj_set_style_flex_grow(wp_button_1, 1, 0);
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);
@@ -74,7 +74,7 @@ lv_obj_t * screen_timers_create(void)
 
         app_preview_row_create(app_panel_1, "Focus", "25 minutes");
 
-        lv_obj_t * wp_button_2 = wp_button_create(app_panel_1, "New timer");
+        lv_obj_t * wp_button_2 = wp_button_create(app_panel_1, "New timer", "none");
         lv_obj_set_width(wp_button_2, lv_pct(100));
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");

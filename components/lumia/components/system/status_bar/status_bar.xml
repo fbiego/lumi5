@@ -47,7 +47,13 @@
 
 		<container>
 			<style name="style_cont" />
-			<themed_image src="icon_wifi" />
+			<themed_image src="icon_wifi">
+				<bind_flag_if_eq
+					subject="sb_wifi_connected"
+					flag="hidden"
+					ref_value="0"
+				/>
+			</themed_image>
 			<themed_image src="icon_bluetooth" />
 			<themed_image src="icon_airplane" />
 		</container>

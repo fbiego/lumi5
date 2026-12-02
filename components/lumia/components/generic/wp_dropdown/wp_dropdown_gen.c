@@ -67,6 +67,7 @@ lv_obj_t * wp_dropdown_create(lv_obj_t * parent)
         lv_obj_add_style(lv_dropdown_list_0, &style_base, 0);
         lv_obj_bind_style(lv_dropdown_list_0, &style_base_light, 0, &sb_system_theme, 0);
         lv_obj_bind_style(lv_dropdown_list_0, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(lv_dropdown_list_0, &style_text_dark, LV_PART_SELECTED | LV_STATE_PRESSED, &sb_system_theme, 1);
         lv_obj_bind_style_prop(lv_dropdown_list_0, LV_STYLE_BG_COLOR, LV_PART_SELECTED, &sb_system_theme_color);
         lv_obj_bind_style_prop(lv_dropdown_list_0, LV_STYLE_BG_COLOR, LV_PART_SELECTED | LV_STATE_CHECKED, &sb_system_theme_color);
 

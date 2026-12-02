@@ -73,7 +73,7 @@ lv_obj_t * screen_alarms_create(void)
         lv_obj_t * wp_dropdown_0 = wp_dropdown_create(app_panel_1);
         lv_dropdown_set_options(wp_dropdown_0, "Once\nWeekdays\nWeekends\nDaily");
 
-        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "Save alarm");
+        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "Save alarm", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");

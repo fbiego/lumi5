@@ -48,11 +48,14 @@ void lumia_subjects_init(void)
     lv_subject_add_observer(&sb_battery_charge_state, int_subject_observer_cb, (void *)lumia_subject_battery_charge_state_change);
     lv_subject_add_observer(&sb_battery_presence, int_subject_observer_cb, (void *)lumia_subject_battery_presence_change);
     lv_subject_add_observer(&sb_battery_charge_enabled, int_subject_observer_cb, (void *)lumia_subject_battery_charge_enabled_change);
+    lv_subject_add_observer(&sb_system_wifi_enabled, int_subject_observer_cb, (void *)lumia_subject_system_wifi_enabled_change);
     lv_subject_add_observer(&sb_sounds_lock, int_subject_observer_cb, (void *)lumia_subject_sounds_lock_change);
     lv_subject_add_observer(&sb_sounds_keyboard, int_subject_observer_cb, (void *)lumia_subject_sounds_keyboard_change);
     lv_subject_add_observer(&sb_wake_double_tap, int_subject_observer_cb, (void *)lumia_subject_wake_double_tap_change);
     lv_subject_add_observer(&sb_screen_timeout, int_subject_observer_cb, (void *)lumia_subject_screen_timeout_change);
     lv_subject_add_observer(&sb_screen_charger_on, int_subject_observer_cb, (void *)lumia_subject_screen_charger_on_change);
+    lv_subject_add_observer(&sb_system_volume, int_subject_observer_cb, (void *)lumia_subject_system_volume_change);
+    lv_subject_add_observer(&sb_system_time_offset, int_subject_observer_cb, (void *)lumia_subject_system_time_offset_change);
 
 }
 
@@ -242,6 +245,27 @@ void lumia_subject_set_battery_charge_enabled(int32_t value)
     lv_unlock();
 }
 
+void lumia_subject_set_system_wifi_enabled(int32_t value)
+{
+    lv_lock();
+    lv_subject_set_int(&sb_system_wifi_enabled, value);
+    lv_unlock();
+}
+
+void lumia_subject_set_wifi_connected(int32_t value)
+{
+    lv_lock();
+    lv_subject_set_int(&sb_wifi_connected, value);
+    lv_unlock();
+}
+
+void lumia_subject_set_wifi_connected_name(const char * value)
+{
+    lv_lock();
+    lv_subject_copy_string(&sb_wifi_connected_name, value);
+    lv_unlock();
+}
+
 void lumia_subject_set_sounds_lock(int32_t value)
 {
     lv_lock();
@@ -274,6 +298,20 @@ void lumia_subject_set_screen_charger_on(int32_t value)
 {
     lv_lock();
     lv_subject_set_int(&sb_screen_charger_on, value);
+    lv_unlock();
+}
+
+void lumia_subject_set_system_volume(int32_t value)
+{
+    lv_lock();
+    lv_subject_set_int(&sb_system_volume, value);
+    lv_unlock();
+}
+
+void lumia_subject_set_system_time_offset(int32_t value)
+{
+    lv_lock();
+    lv_subject_set_int(&sb_system_time_offset, value);
     lv_unlock();
 }
 
@@ -391,6 +429,11 @@ int32_t lumia_subject_get_battery_charge_enabled(void)
     return lv_subject_get_int(&sb_battery_charge_enabled);
 }
 
+int32_t lumia_subject_get_system_wifi_enabled(void)
+{
+    return lv_subject_get_int(&sb_system_wifi_enabled);
+}
+
 int32_t lumia_subject_get_sounds_lock(void)
 {
     return lv_subject_get_int(&sb_sounds_lock);
@@ -414,6 +457,16 @@ int32_t lumia_subject_get_screen_timeout(void)
 int32_t lumia_subject_get_screen_charger_on(void)
 {
     return lv_subject_get_int(&sb_screen_charger_on);
+}
+
+int32_t lumia_subject_get_system_volume(void)
+{
+    return lv_subject_get_int(&sb_system_volume);
+}
+
+int32_t lumia_subject_get_system_time_offset(void)
+{
+    return lv_subject_get_int(&sb_system_time_offset);
 }
 
 /**********************
@@ -532,6 +585,11 @@ void __attribute__((weak)) lumia_subject_battery_charge_enabled_change(int32_t v
     LV_LOG_USER("Subject battery_charge_enabled changed %d", value);
 }
 
+void __attribute__((weak)) lumia_subject_system_wifi_enabled_change(int32_t value)
+{
+    LV_LOG_USER("Subject system_wifi_enabled changed %d", value);
+}
+
 void __attribute__((weak)) lumia_subject_sounds_lock_change(int32_t value)
 {
     LV_LOG_USER("Subject sounds_lock changed %d", value);
@@ -555,6 +613,16 @@ void __attribute__((weak)) lumia_subject_screen_timeout_change(int32_t value)
 void __attribute__((weak)) lumia_subject_screen_charger_on_change(int32_t value)
 {
     LV_LOG_USER("Subject screen_charger_on changed %d", value);
+}
+
+void __attribute__((weak)) lumia_subject_system_volume_change(int32_t value)
+{
+    LV_LOG_USER("Subject system_volume changed %d", value);
+}
+
+void __attribute__((weak)) lumia_subject_system_time_offset_change(int32_t value)
+{
+    LV_LOG_USER("Subject system_time_offset changed %d", value);
 }
 
 /**********************

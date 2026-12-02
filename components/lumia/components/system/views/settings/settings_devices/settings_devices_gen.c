@@ -56,10 +56,10 @@ lv_obj_t * settings_devices_create(lv_obj_t * parent)
         lv_label_set_text(wp_title_1, "microSD");
 
         lv_obj_t * row_0 = row_create(settings_detail_0);
-        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Mount card");
+        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Mount card", "none");
         lv_obj_set_width(wp_button_0, 180);
 
-        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Eject card");
+        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Eject card", "none");
         lv_obj_set_width(wp_button_1, 180);
 
         wp_space_create(settings_detail_0);

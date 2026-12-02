@@ -77,6 +77,7 @@ lv_obj_t * status_bar_create(lv_obj_t * parent)
         lv_obj_add_style(container_1, &style_cont, 0);
         lv_obj_t * themed_image_0 = themed_image_create(container_1);
         lv_image_set_src(themed_image_0, icon_wifi);
+        lv_obj_bind_flag_if_eq(themed_image_0, &sb_wifi_connected, LV_OBJ_FLAG_HIDDEN, 0);
 
         lv_obj_t * themed_image_1 = themed_image_create(container_1);
         lv_image_set_src(themed_image_1, icon_bluetooth);

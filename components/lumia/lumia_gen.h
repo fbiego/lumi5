@@ -172,6 +172,8 @@ extern const void * img_lvgl_preview;
 extern const void * img_lvgl_landscape;
 extern const void * img_lvgl_portrait;
 extern const void * img_lvgl_logo_white;
+extern const void * icon_lock;
+extern const void * img_m5stack_128;
 
 /*----------------
  * Subjects
@@ -205,7 +207,9 @@ extern lv_subject_t sb_battery_charge_state;
 extern lv_subject_t sb_battery_presence;
 extern lv_subject_t sb_battery_charge_enabled;
 extern lv_subject_t sb_preview_usb_host_power;
-extern lv_subject_t sb_preview_wifi_enabled;
+extern lv_subject_t sb_system_wifi_enabled;
+extern lv_subject_t sb_wifi_connected;
+extern lv_subject_t sb_wifi_connected_name;
 extern lv_subject_t sb_preview_external_antenna;
 extern lv_subject_t sb_preview_show_system_apps;
 extern lv_subject_t sb_preview_automatic_time;
@@ -217,6 +221,8 @@ extern lv_subject_t sb_sounds_keyboard;
 extern lv_subject_t sb_wake_double_tap;
 extern lv_subject_t sb_screen_timeout;
 extern lv_subject_t sb_screen_charger_on;
+extern lv_subject_t sb_system_volume;
+extern lv_subject_t sb_system_time_offset;
 
 /**********************
  * GLOBAL PROTOTYPES
@@ -227,6 +233,7 @@ extern lv_subject_t sb_screen_charger_on;
  *----------------*/
 
 void theme_color_event_cb(lv_event_t * e);
+void wp_button_events_cb(lv_event_t * e);
 void wp_textarea_event_cb(lv_event_t * e);
 void app_launch_event_cb(lv_event_t * e);
 void settings_view_event_cb(lv_event_t * e);
@@ -269,11 +276,13 @@ void lumia_init_gen(const char * asset_path);
 #include "components/generic/wp_accent/wp_accent_gen.h"
 #include "components/generic/wp_bar/wp_bar_gen.h"
 #include "components/generic/wp_button/wp_button_gen.h"
+#include "components/generic/wp_checkbox/wp_checkbox_gen.h"
 #include "components/generic/wp_dropdown/wp_dropdown_gen.h"
 #include "components/generic/wp_keyboard/wp_keyboard_gen.h"
 #include "components/generic/wp_roller/wp_roller_gen.h"
 #include "components/generic/wp_slider/wp_slider_gen.h"
 #include "components/generic/wp_space/wp_space_gen.h"
+#include "components/generic/wp_spinbox/wp_spinbox_gen.h"
 #include "components/generic/wp_switch/wp_switch_gen.h"
 #include "components/generic/wp_text/wp_text_gen.h"
 #include "components/generic/wp_textarea/wp_textarea_gen.h"
@@ -288,6 +297,7 @@ void lumia_init_gen(const char * asset_path);
 #include "components/system/items/navigation_bar/navigation_bar_gen.h"
 #include "components/system/items/preview_item/preview_item_gen.h"
 #include "components/system/items/settings_list_item/settings_list_item_gen.h"
+#include "components/system/items/wifi_tem/wifi_tem_gen.h"
 #include "components/system/status_bar/status_bar_gen.h"
 #include "components/system/views/apps_view/apps_view_gen.h"
 #include "components/system/views/home_view/home_view_gen.h"

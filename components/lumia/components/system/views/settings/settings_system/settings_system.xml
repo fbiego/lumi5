@@ -108,6 +108,12 @@
 
 		<wp_space height="24" />
 		<wp_title text="Sounds" />
+
+		<column width="100%" style_pad_row="0">
+			<wp_text text="System Volume" />
+			<wp_slider max_value="100" bind_value="sb_system_volume" />
+		</column>
+
 		<wp_switch bind_value="sb_sounds_lock" text="Screen lock sounds" />
 		<wp_switch bind_value="sb_sounds_keyboard" text="Keyboard sounds" />
 

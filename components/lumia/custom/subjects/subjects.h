@@ -196,6 +196,24 @@ void lumia_subject_set_battery_presence(int32_t value);
 void lumia_subject_set_battery_charge_enabled(int32_t value);
 
 /**
+ * System wifi enabled set function.
+ * @param value    New value
+ */
+void lumia_subject_set_system_wifi_enabled(int32_t value);
+
+/**
+ * Wifi Connected set function.
+ * @param value    New value
+ */
+void lumia_subject_set_wifi_connected(int32_t value);
+
+/**
+ * Connected wifi name set function.
+ * @param value    New value
+ */
+void lumia_subject_set_wifi_connected_name(const char * value);
+
+/**
  * Screen lock sounds set function.
  * @param value    New value
  */
@@ -224,6 +242,18 @@ void lumia_subject_set_screen_timeout(int32_t value);
  * @param value    New value
  */
 void lumia_subject_set_screen_charger_on(int32_t value);
+
+/**
+ * System volume set function.
+ * @param value    New value
+ */
+void lumia_subject_set_system_volume(int32_t value);
+
+/**
+ * Time offset set function.
+ * @param value    New value
+ */
+void lumia_subject_set_system_time_offset(int32_t value);
 
 
 /**********************
@@ -363,6 +393,12 @@ int32_t lumia_subject_get_battery_presence(void);
 int32_t lumia_subject_get_battery_charge_enabled(void);
 
 /**
+ * System wifi enabled get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_system_wifi_enabled(void);
+
+/**
  * Screen lock sounds get function.
  * @return         Current value
  */
@@ -391,6 +427,18 @@ int32_t lumia_subject_get_screen_timeout(void);
  * @return         Current value
  */
 int32_t lumia_subject_get_screen_charger_on(void);
+
+/**
+ * System volume get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_system_volume(void);
+
+/**
+ * Time offset get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_system_time_offset(void);
 
 
 /**********************
@@ -530,6 +578,12 @@ void lumia_subject_battery_presence_change(int32_t value);
 void lumia_subject_battery_charge_enabled_change(int32_t value);
 
 /**
+ * System wifi enabled change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_system_wifi_enabled_change(int32_t value);
+
+/**
  * Screen lock sounds change callback.
  * @param value    Updated value
  */
@@ -558,6 +612,18 @@ void lumia_subject_screen_timeout_change(int32_t value);
  * @param value    Updated value
  */
 void lumia_subject_screen_charger_on_change(int32_t value);
+
+/**
+ * System volume change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_system_volume_change(int32_t value);
+
+/**
+ * Time offset change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_system_time_offset_change(int32_t value);
 
 
 #ifdef __cplusplus

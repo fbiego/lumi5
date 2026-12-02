@@ -99,16 +99,18 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
         lv_obj_bind_style(container_1, &style_cont2_land, 0, &sb_system_pad_right, 1);
         lv_obj_bind_flag_if_eq(container_1, &sb_status_view_visible, LV_OBJ_FLAG_HIDDEN, 0);
         lv_obj_t * lv_label_0 = lv_label_create(container_1);
-        lv_label_set_text(lv_label_0, "GitHub-2.4G ");
+        lv_label_bind_text(lv_label_0, &sb_wifi_connected_name, NULL);
         lv_obj_set_flex_grow(lv_label_0, 1);
         lv_label_set_long_mode(lv_label_0, LV_LABEL_LONG_MODE_SCROLL_CIRCULAR);
+        lv_obj_bind_flag_if_eq(lv_label_0, &sb_wifi_connected, LV_OBJ_FLAG_HIDDEN, 0);
 
         lv_obj_t * lv_label_1 = lv_label_create(container_1);
         lv_label_bind_text(lv_label_1, &sb_system_date, NULL);
 
         lv_obj_t * container_2 = container_create(container_0);
         lv_obj_add_style(container_2, &style_actions, 0);
-        action_item_create(container_2, icon_wifi, "WiFi");
+        lv_obj_t * action_item_0 = action_item_create(container_2, icon_wifi, "WiFi");
+        lv_obj_bind_checked(action_item_0, &sb_system_wifi_enabled);
 
         action_item_create(container_2, icon_bluetooth, "Bluetooth");
 

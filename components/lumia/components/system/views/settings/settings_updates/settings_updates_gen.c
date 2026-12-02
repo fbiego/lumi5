@@ -55,7 +55,7 @@ lv_obj_t * settings_updates_create(lv_obj_t * parent)
 
         wp_switch_create(settings_detail_0, "Check automatically", &sb_preview_automatic_update_checks);
 
-        lv_obj_t * wp_button_0 = wp_button_create(settings_detail_0, "Check for updates");
+        lv_obj_t * wp_button_0 = wp_button_create(settings_detail_0, "Check for updates", "check_system_update");
         lv_obj_set_width(wp_button_0, 240);
 
         wp_space_create(settings_detail_0);
@@ -63,7 +63,7 @@ lv_obj_t * settings_updates_create(lv_obj_t * parent)
         lv_obj_t * wp_title_2 = wp_title_create(settings_detail_0);
         lv_label_set_text(wp_title_2, "Offline update");
 
-        lv_obj_t * wp_button_1 = wp_button_create(settings_detail_0, "Browse microSD");
+        lv_obj_t * wp_button_1 = wp_button_create(settings_detail_0, "Browse microSD", "none");
         lv_obj_set_width(wp_button_1, 240);
 
         the_root = settings_detail_0;

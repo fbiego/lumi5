@@ -1,0 +1,469 @@
+#include "tab5_wifi.h"
+
+#include <stdatomic.h>
+#include <string.h>
+
+#include "bsp/esp-bsp.h"
+#include "custom/settings_screen/settings_screen.h"
+#include "esp_event.h"
+#include "esp_log.h"
+#include "esp_netif.h"
+#include "esp_wifi.h"
+#include "esp_wifi_default.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#include "freertos/task.h"
+#include "lumia.h"
+#include "nvs.h"
+#include "tab5_wifi_ui.h"
+
+enum {
+    PROFILE_LIMIT = 16,
+    PROFILE_VERSION = 1,
+    CONNECT_TIMEOUT_MS = 20000,
+    UNLINK_TIMEOUT_MS = 2000,
+    SCAN_TIMEOUT_MS = 12000,
+};
+
+typedef struct {
+    tab5_wifi_network_t network;
+    char password[WIFI_PASSWORD_SIZE];
+} wifi_profile_t;
+
+typedef enum {
+    MSG_UPDATE, MSG_SCAN, MSG_SELECT, MSG_PASSWORD, MSG_SCAN_DONE, MSG_DISCONNECTED, MSG_GOT_IP,
+} wifi_message_type_t;
+
+typedef struct {
+    wifi_message_type_t type;
+    wifi_profile_t profile;
+} wifi_message_t;
+
+typedef enum { WIFI_IDLE, WIFI_UNLINKING, WIFI_CONNECTING, WIFI_CONNECTED } wifi_phase_t;
+
+static const char *TAG = "tab5_wifi";
+
+int __real_esp_hosted_init(void);
+
+int __wrap_esp_hosted_init(void)
+{
+    // ESP-Hosted 2.12.4 calls this from a global constructor, before
+    // FreeRTOS adds the startup RAM to the DMA-capable heap.
+    // Initialize explicitly from the Wi-Fi worker once the radio is powered.
+    return ESP_OK;
+}
+
+static QueueHandle_t messages;
+static atomic_bool enabled_requested;
+static bool enabled;
+static bool last_enabled_request;
+static bool initialized;
+static bool scanning;
+static bool scan_requested;
+static TickType_t scan_started;
+static wifi_phase_t phase;
+static TickType_t phase_started;
+static wifi_profile_t target;
+static char connected_name[WIFI_NAME_SIZE];
+static nvs_handle_t nvs;
+static bool storage_ready;
+static bool profiles_dirty;
+static struct {
+    uint32_t version;
+    uint32_t count;
+    wifi_profile_t items[PROFILE_LIMIT];
+} profiles = { .version = PROFILE_VERSION };
+
+static bool same_network(const tab5_wifi_network_t *a, const tab5_wifi_network_t *b)
+{
+    return a->open == b->open && strcmp(a->name, b->name) == 0;
+}
+
+static int profile_index(const tab5_wifi_network_t *network)
+{
+    for (unsigned i = 0; i < profiles.count; i++) {
+        if (same_network(network, &profiles.items[i].network)) return i;
+    }
+    return -1;
+}
+
+static void load_profiles(void)
+{
+    storage_ready = nvs_open("wifi_profiles", NVS_READWRITE, &nvs) == ESP_OK;
+    if (!storage_ready) return;
+    size_t size = sizeof(profiles);
+    esp_err_t result = nvs_get_blob(nvs, "networks", &profiles, &size);
+    bool valid = result == ESP_OK && size == sizeof(profiles) &&
+                 profiles.version == PROFILE_VERSION && profiles.count <= PROFILE_LIMIT;
+    for (unsigned i = 0; valid && i < profiles.count; i++) {
+        wifi_profile_t *profile = &profiles.items[i];
+        valid = profile->network.name[0] &&
+                memchr(profile->network.name, '\0', sizeof(profile->network.name)) &&
+                memchr(profile->password, '\0', sizeof(profile->password));
+    }
+    if (!valid) {
+        memset(&profiles, 0, sizeof(profiles));
+        profiles.version = PROFILE_VERSION;
+    }
+}
+
+static bool save_profiles(void)
+{
+    if (!profiles_dirty) return true;
+    if (!storage_ready) return false;
+    esp_err_t result = nvs_set_blob(nvs, "networks", &profiles, sizeof(profiles));
+    if (result == ESP_OK) result = nvs_commit(nvs);
+    if (result != ESP_OK) ESP_LOGW(TAG, "Could not save Wi-Fi profiles (%s)", esp_err_to_name(result));
+    profiles_dirty = result != ESP_OK;
+    return !profiles_dirty;
+}
+
+static bool remember_network(void)
+{
+    int index = profile_index(&target.network);
+    if (index == 0 && strcmp(profiles.items[0].password, target.password) == 0) return save_profiles();
+    if (index < 0) {
+        if (profiles.count < PROFILE_LIMIT) profiles.count++;
+        index = profiles.count - 1;
+    }
+    memmove(&profiles.items[1], &profiles.items[0], index * sizeof(profiles.items[0]));
+    profiles.items[0] = target;
+    profiles_dirty = true;
+    return save_profiles();
+}
+
+static bool forget_network(void)
+{
+    int index = profile_index(&target.network);
+    if (index < 0) return save_profiles();
+    profiles.count--;
+    memmove(&profiles.items[index], &profiles.items[index + 1],
+            (profiles.count - index) * sizeof(profiles.items[0]));
+    memset(&profiles.items[profiles.count], 0, sizeof(profiles.items[0]));
+    profiles_dirty = true;
+    return save_profiles();
+}
+
+static void publish_status(const char *status)
+{
+    if (!bsp_display_lock(0)) return;
+    lv_subject_copy_string(&sb_wifi_connected_name, connected_name);
+    lv_subject_set_int(&sb_wifi_connected, connected_name[0] != '\0');
+    tab5_wifi_ui_status(status);
+    bsp_display_unlock();
+}
+
+static void publish_results(const tab5_wifi_network_t *results, unsigned count, const char *status)
+{
+    if (!bsp_display_lock(0)) return;
+    tab5_wifi_ui_status(status);
+    tab5_wifi_ui_results(results, count);
+    bsp_display_unlock();
+}
+
+static void failed_connection(void)
+{
+    phase = WIFI_IDLE;
+    connected_name[0] = '\0';
+    esp_wifi_disconnect();
+    bool removed = forget_network();
+    memset(&target, 0, sizeof(target));
+    publish_status(removed ? "Could not connect. Select the network to try again."
+                           : "Could not connect or update saved networks.");
+}
+
+static void connect_target(void)
+{
+    wifi_config_t config = {0};
+    memcpy(config.sta.ssid, target.network.name, strlen(target.network.name));
+    memcpy(config.sta.password, target.password, strlen(target.password));
+    config.sta.threshold.authmode = target.network.open ? WIFI_AUTH_OPEN : WIFI_AUTH_WPA_PSK;
+    config.sta.pmf_cfg.capable = true;
+    config.sta.failure_retry_cnt = 2;
+    esp_err_t result = esp_wifi_set_config(WIFI_IF_STA, &config);
+    if (result == ESP_OK) result = esp_wifi_connect();
+    if (result != ESP_OK) {
+        ESP_LOGW(TAG, "Wi-Fi connect request failed (%s)", esp_err_to_name(result));
+        failed_connection();
+        return;
+    }
+    phase = WIFI_CONNECTING;
+    phase_started = xTaskGetTickCount();
+}
+
+static void request_connection(const wifi_profile_t *profile)
+{
+    if (!enabled || scanning || phase == WIFI_CONNECTING || phase == WIFI_UNLINKING) return;
+    if (phase == WIFI_CONNECTED && same_network(&profile->network, &target.network)) return;
+    target = *profile;
+    publish_status("Connecting…");
+    if (phase == WIFI_CONNECTED && esp_wifi_disconnect() == ESP_OK) {
+        phase = WIFI_UNLINKING;
+        phase_started = xTaskGetTickCount();
+    } else {
+        connected_name[0] = '\0';
+        connect_target();
+    }
+}
+
+static void select_network(const tab5_wifi_network_t *network)
+{
+    if (!enabled || scanning || phase == WIFI_CONNECTING || phase == WIFI_UNLINKING) return;
+    int index = profile_index(network);
+    if (index >= 0) {
+        request_connection(&profiles.items[index]);
+    } else if (network->open) {
+        wifi_profile_t profile = { .network = *network };
+        request_connection(&profile);
+    } else if (bsp_display_lock(0)) {
+        if (atomic_load(&enabled_requested)) tab5_wifi_ui_password(network);
+        bsp_display_unlock();
+    }
+}
+
+static void collect_scan(void)
+{
+    // Keep remote API allocations and results bounded, and show each SSID once per security type.
+    static wifi_ap_record_t records[WIFI_SCAN_LIMIT];
+    tab5_wifi_network_t results[WIFI_SCAN_LIMIT];
+    uint16_t count = WIFI_SCAN_LIMIT;
+    esp_err_t result = esp_wifi_scan_get_ap_records(&count, records);
+    scanning = false;
+    if (result != ESP_OK) {
+        esp_wifi_clear_ap_list();
+        publish_results(NULL, 0, "Could not read scan results.");
+        return;
+    }
+
+    unsigned used = 0;
+    for (unsigned i = 0; i < count && i < WIFI_SCAN_LIMIT; i++) {
+        if (!records[i].ssid[0]) continue;
+        tab5_wifi_network_t network = { .open = records[i].authmode == WIFI_AUTH_OPEN };
+        memcpy(network.name, records[i].ssid, sizeof(network.name) - 1);
+        unsigned j = 0;
+        while (j < used && !same_network(&network, &results[j])) j++;
+        if (j == used) results[used++] = network;
+    }
+    publish_results(results, used, used ? "Select a network to connect." : "No networks found.");
+}
+
+static void scan_networks(void)
+{
+    if (!enabled || scanning || phase == WIFI_CONNECTING || phase == WIFI_UNLINKING) return;
+    publish_results(NULL, 0, "Scanning for networks…");
+    esp_err_t result = esp_wifi_scan_start(NULL, false);
+    if (result != ESP_OK) {
+        publish_status("Could not start Wi-Fi scan.");
+        return;
+    }
+    scanning = true;
+    scan_started = xTaskGetTickCount();
+}
+
+static void wifi_event(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg;
+    wifi_message_t message = {0};
+    if (base == WIFI_EVENT && id == WIFI_EVENT_SCAN_DONE) {
+        message.type = MSG_SCAN_DONE;
+    } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
+        message.type = MSG_DISCONNECTED;
+        const wifi_event_sta_disconnected_t *details = data;
+        if (details) memcpy(message.profile.network.name, details->ssid,
+                            LV_MIN(details->ssid_len, WIFI_NAME_SIZE - 1));
+    } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
+        message.type = MSG_GOT_IP;
+    } else {
+        return;
+    }
+    xQueueSend(messages, &message, 0);
+}
+
+static esp_err_t initialize_radio(void)
+{
+    if (initialized) return ESP_OK;
+    esp_err_t result = bsp_feature_enable(BSP_FEATURE_WIFI, true);
+    if (result != ESP_OK) return result;
+    vTaskDelay(pdMS_TO_TICKS(100));
+    result = __real_esp_hosted_init();
+    if (result != ESP_OK) return result;
+    wifi_init_config_t config = WIFI_INIT_CONFIG_DEFAULT();
+    config.nvs_enable = 0;
+    result = esp_wifi_init(&config);
+    if (result != ESP_OK) return result;
+    result = esp_wifi_set_storage(WIFI_STORAGE_RAM);
+    if (result == ESP_OK) result = esp_wifi_set_mode(WIFI_MODE_STA);
+    if (result != ESP_OK) {
+        esp_wifi_deinit();
+        return result;
+    }
+    initialized = true;
+    return ESP_OK;
+}
+
+static void set_wifi_enabled(bool requested)
+{
+    if (requested == enabled) return;
+    if (!requested) {
+        enabled = false;
+        phase = WIFI_IDLE;
+        scanning = false;
+        scan_requested = false;
+        connected_name[0] = '\0';
+        memset(&target, 0, sizeof(target));
+        esp_wifi_stop();
+        publish_results(NULL, 0, "Scan for nearby networks.");
+        publish_status("Wi-Fi is off.");
+        return;
+    }
+
+    publish_status("Starting Wi-Fi…");
+    esp_err_t result = initialize_radio();
+    if (result == ESP_OK) result = esp_wifi_start();
+    if (result != ESP_OK) {
+        ESP_LOGW(TAG, "Could not start Wi-Fi (%s)", esp_err_to_name(result));
+        publish_status("Wi-Fi could not start. Scan to retry.");
+        return;
+    }
+    enabled = true;
+    publish_status("Scan for nearby networks.");
+    if (profiles.count) request_connection(&profiles.items[0]);
+}
+
+static void handle_disconnect(const char *ssid)
+{
+    if (phase == WIFI_UNLINKING) {
+        connected_name[0] = '\0';
+        publish_status("Connecting…");
+        connect_target();
+    } else if ((!ssid[0] || strcmp(ssid, target.network.name) == 0) && phase == WIFI_CONNECTING) {
+        failed_connection();
+    } else if ((!ssid[0] || strcmp(ssid, connected_name) == 0) && phase == WIFI_CONNECTED) {
+        phase = WIFI_IDLE;
+        connected_name[0] = '\0';
+        publish_status("Disconnected. Select a network to reconnect.");
+    }
+}
+
+static void handle_got_ip(void)
+{
+    if (phase != WIFI_CONNECTING) return;
+    wifi_ap_record_t record;
+    if (esp_wifi_sta_get_ap_info(&record) != ESP_OK ||
+        strncmp((const char *)record.ssid, target.network.name, WIFI_NAME_SIZE) != 0) return;
+    phase = WIFI_CONNECTED;
+    memcpy(connected_name, target.network.name, sizeof(connected_name));
+    publish_status(remember_network() ? "Connected." : "Connected, but the network could not be saved.");
+}
+
+static void wifi_worker(void *arg)
+{
+    (void)arg;
+    load_profiles();
+    for (;;) {
+        wifi_message_t message;
+        bool received = xQueueReceive(messages, &message, pdMS_TO_TICKS(200)) == pdTRUE;
+        bool requested = atomic_load(&enabled_requested);
+        if (requested != last_enabled_request) {
+            last_enabled_request = requested;
+            set_wifi_enabled(requested);
+        }
+        if (received && requested && message.type == MSG_SCAN) {
+            set_wifi_enabled(true);
+            scan_requested = enabled && !scanning;
+        } else if (received && enabled) {
+            switch (message.type) {
+            case MSG_SELECT: select_network(&message.profile.network); break;
+            case MSG_PASSWORD: request_connection(&message.profile); break;
+            case MSG_SCAN_DONE: if (scanning) collect_scan(); break;
+            case MSG_DISCONNECTED: handle_disconnect(message.profile.network.name); break;
+            case MSG_GOT_IP: handle_got_ip(); break;
+            default: break;
+            }
+        }
+        if (received) memset(&message, 0, sizeof(message));
+
+        TickType_t now = xTaskGetTickCount();
+        if (phase == WIFI_UNLINKING && now - phase_started >= pdMS_TO_TICKS(UNLINK_TIMEOUT_MS)) {
+            connected_name[0] = '\0';
+            publish_status("Connecting…");
+            connect_target();
+        } else if (phase == WIFI_CONNECTING && now - phase_started >= pdMS_TO_TICKS(CONNECT_TIMEOUT_MS)) {
+            failed_connection();
+        }
+        if (scanning && now - scan_started >= pdMS_TO_TICKS(SCAN_TIMEOUT_MS)) {
+            scanning = false;
+            esp_wifi_scan_stop();
+            esp_wifi_clear_ap_list();
+            publish_status("Wi-Fi scan timed out. Try again.");
+        }
+        if (scan_requested && phase != WIFI_CONNECTING && phase != WIFI_UNLINKING) {
+            scan_requested = false;
+            scan_networks();
+        }
+    }
+}
+
+static void wifi_preference_changed(lv_observer_t *observer, lv_subject_t *subject)
+{
+    (void)observer;
+    atomic_store(&enabled_requested, lv_subject_get_int(subject) != 0);
+    const wifi_message_t message = { .type = MSG_UPDATE };
+    xQueueSend(messages, &message, 0);
+}
+
+bool tab5_wifi_scan(void)
+{
+    const wifi_message_t message = { .type = MSG_SCAN };
+    return messages && xQueueSend(messages, &message, 0) == pdTRUE;
+}
+
+bool tab5_wifi_select(const tab5_wifi_network_t *network)
+{
+    wifi_message_t message = { .type = MSG_SELECT, .profile.network = *network };
+    return messages && xQueueSend(messages, &message, 0) == pdTRUE;
+}
+
+bool tab5_wifi_connect_password(const tab5_wifi_network_t *network, const char *password)
+{
+    if (!messages || strlen(password) >= WIFI_PASSWORD_SIZE) return false;
+    wifi_message_t message = { .type = MSG_PASSWORD, .profile.network = *network };
+    strcpy(message.profile.password, password);
+    return xQueueSend(messages, &message, 0) == pdTRUE;
+}
+
+esp_err_t tab5_wifi_start(void)
+{
+    lumia_settings_set_wifi_view_handler(tab5_wifi_ui_attach);
+    esp_err_t result = esp_netif_init();
+    if (result != ESP_OK) return result;
+    result = esp_event_loop_create_default();
+    if (result != ESP_OK && result != ESP_ERR_INVALID_STATE) return result;
+    esp_netif_t *station = esp_netif_create_default_wifi_sta();
+    if (!station) return ESP_ERR_NO_MEM;
+    messages = xQueueCreate(16, sizeof(wifi_message_t));
+    if (!messages) {
+        esp_netif_destroy_default_wifi(station);
+        return ESP_ERR_NO_MEM;
+    }
+
+    esp_event_handler_instance_t wifi_handler = NULL;
+    esp_event_handler_instance_t ip_handler = NULL;
+    result = esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, wifi_event, NULL,
+                                                 &wifi_handler);
+    if (result == ESP_OK) {
+        result = esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, wifi_event,
+                                                     NULL, &ip_handler);
+    }
+    if (result == ESP_OK && xTaskCreate(wifi_worker, "tab5_wifi", 6144, NULL, 3, NULL) == pdPASS) {
+        lv_subject_add_observer(&sb_system_wifi_enabled, wifi_preference_changed, NULL);
+        return ESP_OK;
+    }
+
+    if (ip_handler) esp_event_handler_instance_unregister(IP_EVENT, IP_EVENT_STA_GOT_IP, ip_handler);
+    if (wifi_handler) esp_event_handler_instance_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, wifi_handler);
+    vQueueDelete(messages);
+    messages = NULL;
+    esp_netif_destroy_default_wifi(station);
+    return result == ESP_OK ? ESP_ERR_NO_MEM : result;
+}

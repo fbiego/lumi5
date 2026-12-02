@@ -10,11 +10,17 @@ typedef struct {
     lv_obj_t * (*create)(lv_obj_t * parent);
 } settings_section_t;
 
-static lv_event_cb_t manual_time_callback;
+static void (*time_view_handler)(lv_obj_t *content);
+static void (*wifi_view_handler)(lv_obj_t *list);
 
-void lumia_settings_set_manual_time_callback(lv_event_cb_t callback)
+void lumia_settings_set_wifi_view_handler(void (*handler)(lv_obj_t *list))
 {
-    manual_time_callback = callback;
+    wifi_view_handler = handler;
+}
+
+void lumia_settings_set_time_view_handler(void (*handler)(lv_obj_t *content))
+{
+    time_view_handler = handler;
 }
 
 static const settings_section_t sections[] = {
@@ -77,9 +83,12 @@ static void settings_panel_show(lv_obj_t * panel, const settings_section_t * sec
         if (content && section->create == settings_personalization_create) {
             lumia_wallpaper_bind_selectors(content);
         }
-        if (content && manual_time_callback) {
-            lv_obj_t * button = lv_obj_find_by_name(content, "set_time_manual");
-            if (button) lv_obj_add_event_cb(button, manual_time_callback, LV_EVENT_CLICKED, NULL);
+        if (content && time_view_handler && lv_streq(section->id, "time")) {
+            time_view_handler(content);
+        }
+        if (content && wifi_view_handler) {
+            lv_obj_t *list = lv_obj_find_by_name(content, "wifi_scan_list");
+            if (list) wifi_view_handler(list);
         }
         lv_obj_set_user_data(panel, (void *)section);
         lv_obj_scroll_to_y(panel, 0, LV_ANIM_OFF);

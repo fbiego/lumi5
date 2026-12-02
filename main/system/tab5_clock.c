@@ -1,14 +1,20 @@
 #include "tab5_clock.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/time.h>
 #include <time.h>
 
 #include "bsp/esp-bsp.h"
+#include "cJSON.h"
 #include "custom/settings_screen/settings_screen.h"
 #include "driver/i2c_master.h"
+#include "esp_http_client.h"
 #include "esp_log.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 enum {
     RTC_ADDRESS = 0x32,
@@ -22,12 +28,51 @@ enum {
     RTC_BACKUP_SWITCHOVER = 0x10,
     RTC_BACKUP_CHARGE = 0x20,
     RTC_TIMEOUT_MS = 20,
+    SYNC_TIMEOUT_MS = 8000,
+    SYNC_BODY_CAPACITY = 128,
 };
 
 static const char *TAG = "tab5_clock";
+static const char *TIME_URL = "http://iot.fbiego.com/api/v1/time";
+static const int64_t SYNC_INTERVAL_US = 24 * 60 * 60 * INT64_C(1000000);
+static const int64_t SYNC_RETRY_US = 5 * 60 * INT64_C(1000000);
+// Minutes east of UTC, in the order of the Time & Language dropdown.
+static const int16_t utc_offset_minutes[] = {
+    -720, -660, -600, -570, -540, -480, -420, -360, -300, -240,
+    -210, -180, -120, -60, 0, 60, 120, 180, 210, 240,
+    270, 300, 330, 345, 360, 390, 420, 480, 525, 540,
+    570, 600, 630, 660, 720, 765, 780, 840,
+};
+_Static_assert(sizeof(utc_offset_minutes) / sizeof(utc_offset_minutes[0]) == TAB5_CLOCK_OFFSET_COUNT,
+               "The offset table must match the settings dropdown");
 static i2c_master_dev_handle_t rtc;
 static bool clock_valid;
 static lv_obj_t *time_overlay;
+static lv_obj_t *sync_status_label;
+static const char *sync_status = "Not yet synced";
+static int64_t next_auto_sync;
+static bool sync_pending;
+static bool sync_requested;
+static bool sync_discard;
+
+static void request_sync(bool manual);
+
+static uint32_t offset_index(void)
+{
+    int32_t index = lv_subject_get_int(&sb_system_time_offset);
+    return index >= 0 && index < TAB5_CLOCK_OFFSET_COUNT ? index : TAB5_CLOCK_UTC_OFFSET_INDEX;
+}
+
+static int32_t offset_seconds(void)
+{
+    return utc_offset_minutes[offset_index()] * 60;
+}
+
+static struct tm *local_clock(time_t utc, struct tm *date)
+{
+    time_t local = utc + offset_seconds();
+    return gmtime_r(&local, date);
+}
 
 static esp_err_t rtc_read(uint8_t reg, uint8_t *data, size_t size)
 {
@@ -148,12 +193,11 @@ static esp_err_t rtc_save(const struct tm *date)
 
 static void clock_refresh(lv_timer_t *timer)
 {
-    (void)timer;
     char clock_text[16] = "--:--";
     char date_text[32] = "Clock unavailable";
     time_t now = time(NULL);
     struct tm date;
-    if (clock_valid && localtime_r(&now, &date)) {
+    if (clock_valid && local_clock(now, &date)) {
         const char *format = lv_subject_get_int(&sb_preview_use_24_hour_time) ? "%H:%M" : "%I:%M %p";
         strftime(clock_text, sizeof(clock_text), format, &date);
         size_t used = strftime(date_text, sizeof(date_text), "%A, %B", &date);
@@ -164,6 +208,11 @@ static void clock_refresh(lv_timer_t *timer)
     }
     if (strcmp(date_text, lv_subject_get_string(&sb_system_date)) != 0) {
         lv_subject_copy_string(&sb_system_date, date_text);
+    }
+
+    if (timer && lv_subject_get_int(&sb_preview_automatic_time) &&
+        lv_subject_get_int(&sb_wifi_connected) && esp_timer_get_time() >= next_auto_sync) {
+        request_sync(false);
     }
 }
 
@@ -176,11 +225,134 @@ static esp_err_t apply_time(time_t epoch)
     return ESP_OK;
 }
 
+static esp_err_t save_utc_time(time_t epoch)
+{
+    struct tm date;
+    if (!gmtime_r(&epoch, &date)) return ESP_ERR_INVALID_ARG;
+    esp_err_t result = rtc_open();
+    if (result == ESP_OK) result = rtc_save(&date);
+    return result == ESP_OK ? apply_time(epoch) : result;
+}
+
+static void set_sync_status(const char *status)
+{
+    sync_status = status;
+    if (sync_status_label) lv_label_set_text(sync_status_label, status);
+}
+
+static esp_err_t read_network_time(time_t *epoch)
+{
+    const esp_http_client_config_t config = {
+        .url = TIME_URL,
+        .timeout_ms = SYNC_TIMEOUT_MS,
+        .disable_auto_redirect = true,
+    };
+    esp_http_client_handle_t client = esp_http_client_init(&config);
+    if (!client) return ESP_ERR_NO_MEM;
+
+    esp_err_t result = esp_http_client_set_header(client, "Cache-Control", "no-cache");
+    if (result == ESP_OK) result = esp_http_client_open(client, 0);
+    char body[SYNC_BODY_CAPACITY];
+    int bytes = 0;
+    if (result == ESP_OK) {
+        int64_t length = esp_http_client_fetch_headers(client);
+        if (length < 0 || esp_http_client_get_status_code(client) != 200) {
+            result = ESP_FAIL;
+        } else if (length >= SYNC_BODY_CAPACITY) {
+            result = ESP_ERR_INVALID_SIZE;
+        } else {
+            bytes = esp_http_client_read_response(client, body, sizeof(body));
+            if (bytes <= 0 || bytes == SYNC_BODY_CAPACITY || (length > 0 && bytes != length) ||
+                !esp_http_client_is_complete_data_received(client) || memchr(body, '\0', bytes)) {
+                result = ESP_ERR_INVALID_RESPONSE;
+            }
+        }
+    }
+    esp_http_client_cleanup(client);
+    if (result != ESP_OK) return result;
+
+    body[bytes] = '\0';
+    cJSON *json = cJSON_ParseWithLengthOpts(body, bytes + 1, NULL, true);
+    const cJSON *timestamp = cJSON_IsObject(json) ? cJSON_GetObjectItemCaseSensitive(json, "timestamp") : NULL;
+    // The RTC supports 2000–2099. Check the range before converting to an integer.
+    if (cJSON_IsNumber(timestamp) && timestamp->valuedouble >= 946684800.0 &&
+        timestamp->valuedouble < 4102444800.0 &&
+        timestamp->valuedouble == (time_t)timestamp->valuedouble) {
+        *epoch = (time_t)timestamp->valuedouble;
+    } else {
+        result = ESP_ERR_INVALID_RESPONSE;
+    }
+    cJSON_Delete(json);
+    return result;
+}
+
+static void sync_clock_task(void *arg)
+{
+    (void)arg;
+    time_t epoch;
+    esp_err_t result = read_network_time(&epoch);
+    if (bsp_display_lock(0)) {
+        sync_pending = false;
+        if (!sync_discard && (sync_requested || lv_subject_get_int(&sb_preview_automatic_time))) {
+            bool fetched = result == ESP_OK;
+            if (fetched) result = save_utc_time(epoch);
+            if (result == ESP_OK) {
+                next_auto_sync = esp_timer_get_time() + SYNC_INTERVAL_US;
+                set_sync_status("Synced from the time server.");
+            } else {
+                next_auto_sync = esp_timer_get_time() + SYNC_RETRY_US;
+                set_sync_status(fetched ? "Could not save the time. Try again."
+                                        : "Could not reach the time server. Try again.");
+                ESP_LOGW(TAG, "Time sync failed (%s)", esp_err_to_name(result));
+            }
+        } else if (!sync_discard) {
+            set_sync_status("Automatic sync is off.");
+        }
+        bsp_display_unlock();
+    }
+    vTaskDelete(NULL);
+}
+
+static void request_sync(bool manual)
+{
+    if (sync_pending) {
+        if (manual) {
+            sync_requested = true;
+            sync_discard = false;
+            set_sync_status("Syncing…");
+        }
+        return;
+    }
+    if (!lv_subject_get_int(&sb_wifi_connected)) {
+        if (manual) set_sync_status("Connect to Wi-Fi to sync.");
+        return;
+    }
+
+    sync_pending = true;
+    sync_requested = manual;
+    sync_discard = false;
+    next_auto_sync = esp_timer_get_time() + SYNC_RETRY_US;
+    set_sync_status("Syncing…");
+    if (xTaskCreate(sync_clock_task, "clock_sync", 8192, NULL, 3, NULL) != pdPASS) {
+        sync_pending = false;
+        set_sync_status("Could not start time sync. Try again.");
+    }
+}
+
+void tab5_clock_request_sync(void)
+{
+    request_sync(true);
+}
+
 static struct tm current_time(void)
 {
     time_t now = time(NULL);
     struct tm date;
-    return clock_valid && localtime_r(&now, &date) ? date : default_time();
+    if (clock_valid && local_clock(now, &date)) return date;
+    date = default_time();
+    now = mktime(&date);
+    if (now != (time_t)-1) local_clock(now, &date);
+    return date;
 }
 
 static void save_manual_time(lv_event_t *event)
@@ -191,11 +363,14 @@ static void save_manual_time(lv_event_t *event)
     date.tm_min = lv_roller_get_selected(lv_obj_find_by_name(dialog, "minute_roller"));
     date.tm_sec = 0;
 
-    time_t epoch = mktime(&date);
-    esp_err_t result = epoch == (time_t)-1 ? ESP_ERR_INVALID_ARG : rtc_open();
-    if (result == ESP_OK) result = rtc_save(&date);
-    if (result == ESP_OK) result = apply_time(epoch);
+    // Interpret the selected local date and time with the chosen fixed offset.
+    time_t local = mktime(&date);
+    esp_err_t result = local == (time_t)-1 ? ESP_ERR_INVALID_ARG
+                                          : save_utc_time(local - offset_seconds());
     if (result == ESP_OK) {
+        sync_discard = true;
+        next_auto_sync = esp_timer_get_time() + SYNC_INTERVAL_US;
+        set_sync_status("Time set manually.");
         lv_obj_delete(time_overlay);
         return;
     }
@@ -244,12 +419,54 @@ static void open_manual_time(lv_event_t *event)
     lv_obj_add_event_cb(cancel, cancel_manual_time, LV_EVENT_CLICKED, NULL);
 }
 
+static void attach_time_view(lv_obj_t *content)
+{
+    lv_obj_t *offset = lv_obj_get_child_by_type(content, 0, &lv_dropdown_class);
+    if (offset && lv_dropdown_get_option_count(offset) == TAB5_CLOCK_OFFSET_COUNT) {
+        // The UI export sets the options after binding, which resets the selection.
+        lv_dropdown_set_selected(offset, offset_index());
+    }
+
+    lv_obj_t *button = lv_obj_find_by_name(content, "set_time_manual");
+    if (!button) return;
+    lv_obj_add_event_cb(button, open_manual_time, LV_EVENT_CLICKED, NULL);
+
+    // The existing Time & Language view places the sync label immediately after the buttons.
+    lv_obj_t *row = lv_obj_get_parent(button);
+    lv_obj_t *label = lv_obj_get_child(content, lv_obj_get_index(row) + 1);
+    if (label && lv_obj_check_type(label, &lv_label_class) &&
+        lv_streq(lv_label_get_text(label), "Not yet synced")) {
+        sync_status_label = label;
+        lv_obj_null_on_delete(&sync_status_label);
+        lv_obj_set_width(label, lv_pct(100));
+        lv_label_set_text(label, sync_status);
+    }
+}
+
+static void automatic_time_changed(lv_observer_t *observer, lv_subject_t *subject)
+{
+    (void)observer;
+    if (lv_subject_get_int(subject)) next_auto_sync = 0;
+}
+
+static void time_offset_changed(lv_observer_t *observer, lv_subject_t *subject)
+{
+    (void)observer;
+    (void)subject;
+    clock_refresh(NULL);
+}
+
 esp_err_t tab5_clock_start(void)
 {
-    lumia_settings_set_manual_time_callback(open_manual_time);
+    // Newlib's mktime uses TZ. Treat calendar fields as UTC for RTC conversions.
+    if (setenv("TZ", "UTC0", 1) != 0) return ESP_ERR_NO_MEM;
+    tzset();
+
+    lumia_settings_set_time_view_handler(attach_time_view);
     lv_timer_t *timer = lv_timer_create(clock_refresh, 1000, NULL);
     if (!timer) return ESP_ERR_NO_MEM;
-    clock_refresh(NULL);
+    lv_subject_add_observer(&sb_preview_automatic_time, automatic_time_changed, NULL);
+    lv_subject_add_observer(&sb_system_time_offset, time_offset_changed, NULL);
 
     esp_err_t result = rtc_open();
     if (result != ESP_OK) return result;

@@ -63,13 +63,13 @@ lv_obj_t * screen_recorder_create(void)
 
         lv_obj_t * row_0 = row_create(app_panel_0);
         lv_obj_set_width(row_0, lv_pct(100));
-        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Record");
+        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Record", "none");
         lv_obj_set_style_flex_grow(wp_button_0, 2, 0);
 
-        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Pause");
+        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Pause", "none");
         lv_obj_set_style_flex_grow(wp_button_1, 1, 0);
 
-        lv_obj_t * wp_button_2 = wp_button_create(row_0, "Stop");
+        lv_obj_t * wp_button_2 = wp_button_create(row_0, "Stop", "none");
         lv_obj_set_style_flex_grow(wp_button_2, 1, 0);
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);

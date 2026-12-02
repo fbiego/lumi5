@@ -16,7 +16,7 @@
 			name="style_base"
 			width="100%"
 			height="180"
-			bg_color="0x8c8c8c"
+			bg_color="0x575757"
 			bg_opa="255"
 			layout="flex"
 			text_color="0xfff"
@@ -27,7 +27,7 @@
 			flex_track_place="end"
 		/>
 
-		<style name="style_dark" bg_color="0x595959" />
+		<style name="style_dark" bg_color="0x404040" />
 	</styles>
 
 	<view extends="container">

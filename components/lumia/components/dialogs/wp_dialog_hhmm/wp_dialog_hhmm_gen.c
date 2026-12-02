@@ -74,9 +74,14 @@ lv_obj_t * wp_dialog_hhmm_create(lv_obj_t * parent, const char * title, const ch
         lv_obj_t * row_0 = row_create(column_0);
         lv_obj_set_width(row_0, lv_pct(100));
         lv_obj_set_style_flex_main_place(row_0, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_set_style_flex_cross_place(row_0, LV_FLEX_ALIGN_CENTER, 0);
         lv_obj_t * hour_roller = wp_roller_create(row_0);
         lv_obj_set_name(hour_roller, "hour_roller");
         lv_roller_set_options(hour_roller, "00\n01\n02\n03\n04\n05\n06\n07\n08\n09\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23", LV_ROLLER_MODE_NORMAL);
+
+        lv_obj_t * wp_title_1 = wp_title_create(row_0);
+        lv_label_set_text(wp_title_1, ":");
+        lv_obj_set_width(wp_title_1, LV_SIZE_CONTENT);
 
         lv_obj_t * minute_roller = wp_roller_create(row_0);
         lv_obj_set_name(minute_roller, "minute_roller");
@@ -84,11 +89,11 @@ lv_obj_t * wp_dialog_hhmm_create(lv_obj_t * parent, const char * title, const ch
 
         lv_obj_t * row_1 = row_create(column_0);
         lv_obj_set_width(row_1, lv_pct(100));
-        lv_obj_t * cancel_button = wp_button_create(row_1, "Cancel");
+        lv_obj_t * cancel_button = wp_button_create(row_1, "Cancel", "none");
         lv_obj_set_name(cancel_button, "cancel_button");
         lv_obj_set_flex_grow(cancel_button, 1);
 
-        lv_obj_t * save_button = wp_button_create(row_1, "Save");
+        lv_obj_t * save_button = wp_button_create(row_1, "Save", "none");
         lv_obj_set_name(save_button, "save_button");
         lv_obj_set_flex_grow(save_button, 1);
         lv_obj_set_state(save_button, LV_STATE_CHECKED, true);

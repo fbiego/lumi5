@@ -30,7 +30,7 @@
  *   GLOBAL FUNCTIONS
  **********************/
 
-lv_obj_t * wp_dialog_text_input_create(lv_obj_t * parent)
+lv_obj_t * wp_dialog_text_input_create(lv_obj_t * parent, const char * title, const char * text, bool password_mode)
 {
     LV_TRACE_OBJ_CREATE("begin");
 
@@ -66,19 +66,28 @@ lv_obj_t * wp_dialog_text_input_create(lv_obj_t * parent)
         lv_obj_t * wp_title_0 = wp_title_create(column_0);
         lv_obj_set_width(wp_title_0, lv_pct(100));
         lv_obj_set_style_text_align(wp_title_0, LV_TEXT_ALIGN_CENTER, 0);
+        lv_label_set_text(wp_title_0, title);
 
-        wp_text_create(column_0);
+        lv_obj_t * wp_text_0 = wp_text_create(column_0);
+        lv_label_set_text(wp_text_0, text);
 
-        wp_textarea_create(column_0);
+        lv_obj_t * wp_textarea_0 = wp_textarea_create(column_0);
+        lv_textarea_set_password_mode(wp_textarea_0, password_mode);
+
+        lv_obj_t * wp_checkbox_0 = wp_checkbox_create(column_0);
+        lv_checkbox_set_text(wp_checkbox_0, "Show password");
+        lv_obj_set_flag(wp_checkbox_0, LV_OBJ_FLAG_HIDDEN, !password_mode);
 
         lv_obj_t * row_0 = row_create(column_0);
         lv_obj_set_width(row_0, lv_pct(100));
-        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Cancel");
-        lv_obj_set_flex_grow(wp_button_0, 1);
+        lv_obj_t * cancel_button = wp_button_create(row_0, "Cancel", "none");
+        lv_obj_set_name(cancel_button, "cancel_button");
+        lv_obj_set_flex_grow(cancel_button, 1);
 
-        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Save");
-        lv_obj_set_flex_grow(wp_button_1, 1);
-        lv_obj_set_state(wp_button_1, LV_STATE_CHECKED, true);
+        lv_obj_t * save_button = wp_button_create(row_0, "Save", "none");
+        lv_obj_set_name(save_button, "save_button");
+        lv_obj_set_flex_grow(save_button, 1);
+        lv_obj_set_state(save_button, LV_STATE_CHECKED, true);
 
         the_root = column_0;
     }

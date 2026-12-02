@@ -83,7 +83,7 @@ lv_obj_t * screen_store_create(void)
 
         app_preview_row_create(app_panel_1, "Serial monitor", "Inspect RS-485 traffic");
 
-        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "Browse packages on microSD");
+        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "Browse packages on microSD", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");

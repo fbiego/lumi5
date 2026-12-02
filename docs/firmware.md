@@ -23,6 +23,12 @@ If the activated ESP-IDF environment leaves `idf.py` off `PATH`, use `python "$I
 
 After boot, swipe up to unlock and swipe left from Home to open the apps view. To test rotation, open **Settings → System → Orientation**, or use the rotation toggle in the status shade.
 
+## Wi-Fi
+
+Open **Settings → Connectivity → Wi-Fi**, enable Wi-Fi, and select **Scan for networks**. Tap a network to connect. The firmware remembers up to 16 networks and tries the most recently connected one when Wi-Fi starts. A saved network is removed if its connection attempt fails. The next selection of that network prompts for a password again if it is secured.
+
+The Tab5 uses a separate ESP32-C6 radio over SDIO. Both Lumi5 binaries flash the ESP32-P4. If Wi-Fi cannot start with the installed C6 firmware, use the matching ESP-Hosted 2.12.4 coprocessor project in `managed_components/espressif__esp_hosted/slave` with target `esp32c6` and SDIO transport. Flash the C6 via its dedicated download connector. [ESP-Hosted 2.12.4](https://components.espressif.com/components/espressif/esp_hosted/versions/2.12.4/readme) · [M5Stack C6 download connector and factory recovery](https://docs.m5stack.com/en/guide/tab5/c6_wifi_restore)
+
 ## Binary outputs
 
 `idf.py build` produces both files in `build/`.
@@ -48,7 +54,11 @@ idf.py -p /dev/cu.usbmodemXXXX app-flash monitor
 
 | Path | Purpose |
 | --- | --- |
-| [`main/`](../main) | Initializes the BSP and connects the Lumia UI to the display, touch, camera, speaker, clock, battery, and settings storage. |
+| [`main/`](../main) | Firmware entry point and ESP-IDF component configuration. |
+| [`main/media/`](../main/media) | Camera preview and system sounds. |
+| [`main/power/`](../main/power) | Battery monitoring, charging, and screen timeout and wake. |
+| [`main/system/`](../main/system) | Settings storage, real-time clock, restart, and shutdown. |
+| [`main/wifi/`](../main/wifi) | Wi-Fi connection management and its settings view. |
 | [`components/lumia/`](../components/lumia) | LVGL Pro project, exported C code, assets, and desktop simulator. |
 | [`components/lumia_firmware/`](../components/lumia_firmware) | Builds the Lumia export as an ESP-IDF component using the generated source list. |
 | [`sdkconfig.defaults`](../sdkconfig.defaults) | Sets the target, flash size, PSRAM, and USB serial console defaults. |

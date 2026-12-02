@@ -35,7 +35,7 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * wp_dialog_text_input_create(lv_obj_t * parent);
+lv_obj_t * wp_dialog_text_input_create(lv_obj_t * parent, const char * title, const char * text, bool password_mode);
 
 /**********************
  *      MACROS

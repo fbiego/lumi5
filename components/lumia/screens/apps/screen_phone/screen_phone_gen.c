@@ -61,10 +61,10 @@ lv_obj_t * screen_phone_create(void)
 
         lv_obj_t * row_0 = row_create(app_panel_0);
         lv_obj_set_width(row_0, lv_pct(100));
-        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Call");
+        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Call", "none");
         lv_obj_set_style_flex_grow(wp_button_0, 2, 0);
 
-        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Delete");
+        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Delete", "none");
         lv_obj_set_style_flex_grow(wp_button_1, 1, 0);
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);

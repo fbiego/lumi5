@@ -48,7 +48,7 @@ lv_obj_t * settings_title_create(lv_obj_t * parent, const void * icon, const cha
 
         lv_style_set_width(&style_base, lv_pct(100));
         lv_style_set_height(&style_base, 180);
-        lv_style_set_bg_color(&style_base, lv_color_hex(0x8c8c8c));
+        lv_style_set_bg_color(&style_base, lv_color_hex(0x575757));
         lv_style_set_bg_opa(&style_base, 255);
         lv_style_set_layout(&style_base, LV_LAYOUT_FLEX);
         lv_style_set_text_color(&style_base, lv_color_hex3(0xfff));
@@ -57,7 +57,7 @@ lv_obj_t * settings_title_create(lv_obj_t * parent, const void * icon, const cha
         lv_style_set_pad_column(&style_base, 30);
         lv_style_set_flex_cross_place(&style_base, LV_FLEX_ALIGN_CENTER);
         lv_style_set_flex_track_place(&style_base, LV_FLEX_ALIGN_END);
-        lv_style_set_bg_color(&style_dark, lv_color_hex(0x595959));
+        lv_style_set_bg_color(&style_dark, lv_color_hex(0x323232));
         lv_style_set_bg_color(&style_icon_pressed, lv_color_hex(0xffffff));
         lv_style_set_bg_opa(&style_icon_pressed, 0);
         lv_style_set_image_recolor(&style_icon_pressed, lv_color_hex(0xa0a0a0));

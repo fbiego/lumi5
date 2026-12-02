@@ -18,11 +18,13 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_accent/wp_accent_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_bar/wp_bar_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_button/wp_button_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_checkbox/wp_checkbox_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_dropdown/wp_dropdown_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_keyboard/wp_keyboard_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_roller/wp_roller_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_slider/wp_slider_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_space/wp_space_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_spinbox/wp_spinbox_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_switch/wp_switch_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_text/wp_text_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_textarea/wp_textarea_gen.c
@@ -37,6 +39,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/navigation_bar/navigation_bar_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/preview_item/preview_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/settings_list_item/settings_list_item_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/wifi_tem/wifi_tem_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/status_bar/status_bar_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/views/apps_view/apps_view_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/views/home_view/home_view_gen.c
@@ -84,6 +87,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_brightness_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_camera_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_dark_mode_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_lock_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_lvgl_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_rotation_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_screen_off_data.c
@@ -109,6 +113,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/img_lvgl_logo_white_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_lvgl_portrait_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_lvgl_preview_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_m5stack_128_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_night_camp_landscape_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_night_camp_portrait_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_night_camp_preview_data.c

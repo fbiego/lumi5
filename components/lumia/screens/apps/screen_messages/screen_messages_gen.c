@@ -55,7 +55,7 @@ lv_obj_t * screen_messages_create(void)
 
         app_preview_row_create(app_panel_0, "Workshop group", "The agenda is ready.  /  Example");
 
-        lv_obj_t * wp_button_0 = wp_button_create(app_panel_0, "New message");
+        lv_obj_t * wp_button_0 = wp_button_create(app_panel_0, "New message", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);
@@ -70,7 +70,7 @@ lv_obj_t * screen_messages_create(void)
         lv_textarea_set_placeholder_text(wp_textarea_1, "Write a message");
         lv_obj_set_style_height(wp_textarea_1, 120, 0);
 
-        lv_obj_t * wp_button_1 = wp_button_create(app_panel_1, "Send");
+        lv_obj_t * wp_button_1 = wp_button_create(app_panel_1, "Send", "none");
         lv_obj_set_width(wp_button_1, lv_pct(100));
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");

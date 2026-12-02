@@ -6,14 +6,17 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
+#include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "nvs.h"
 #include "nvs_flash.h"
+#include "tab5_clock.h"
 
 enum {
-    SETTINGS_VERSION = 3,
+    SETTINGS_VERSION = 4,
     SETTINGS_V1_COUNT = 18,
     SETTINGS_V2_COUNT = 21,
+    SETTINGS_V3_COUNT = 23,
     SAVE_DELAY_MS = 500,
     SAVE_RETRY_MS = 5000,
 };
@@ -42,7 +45,7 @@ static const struct {
     {&sb_homescreen_wallpaper, SETTING_WALLPAPER, 0, INT32_MAX},
     {&sb_lockscreen_wallpaper, SETTING_WALLPAPER, 0, INT32_MAX},
     {&sb_preview_usb_host_power, SETTING_INT, 0, 1},
-    {&sb_preview_wifi_enabled, SETTING_INT, 0, 1},
+    {&sb_system_wifi_enabled, SETTING_INT, 0, 1},
     {&sb_preview_external_antenna, SETTING_INT, 0, 1},
     {&sb_preview_show_system_apps, SETTING_INT, 0, 1},
     {&sb_preview_automatic_time, SETTING_INT, 0, 1},
@@ -54,6 +57,7 @@ static const struct {
     {&sb_screen_charger_on, SETTING_INT, 0, 1},
     {&sb_sounds_lock, SETTING_INT, 0, 1},
     {&sb_sounds_keyboard, SETTING_INT, 0, 1},
+    {&sb_system_time_offset, SETTING_INT, 0, TAB5_CLOCK_OFFSET_COUNT - 1},
 };
 
 #define SETTINGS_COUNT (sizeof(settings) / sizeof(settings[0]))
@@ -63,10 +67,17 @@ typedef struct {
     int32_t values[SETTINGS_COUNT];
 } settings_snapshot_t;
 
+typedef struct {
+    settings_snapshot_t snapshot;
+    bool flush;
+} save_request_t;
+
 static const char *TAG = "settings_store";
 static const char *SETTINGS_KEY = "prefs";
 static nvs_handle_t nvs;
 static QueueHandle_t save_queue;
+static SemaphoreHandle_t flush_done;
+static esp_err_t flush_result;
 static settings_snapshot_t saved;
 static bool observing;
 
@@ -100,6 +111,7 @@ static void restore_settings(void)
     switch (snapshot.version) {
     case 1: count = SETTINGS_V1_COUNT; break;
     case 2: count = SETTINGS_V2_COUNT; break;
+    case 3: count = SETTINGS_V3_COUNT; break;
     case SETTINGS_VERSION: count = SETTINGS_COUNT; break;
     }
     size_t expected_size = sizeof(snapshot.version) + count * sizeof(snapshot.values[0]);
@@ -134,31 +146,38 @@ static void settings_changed(lv_observer_t *observer, lv_subject_t *subject)
     (void)observer;
     (void)subject;
     if (observing) {
-        settings_snapshot_t snapshot = capture_settings();
-        xQueueOverwrite(save_queue, &snapshot);
+        save_request_t request = { .snapshot = capture_settings() };
+        xQueueOverwrite(save_queue, &request);
     }
 }
 
 static void save_settings_task(void *arg)
 {
     (void)arg;
-    settings_snapshot_t pending = saved;
+    save_request_t pending = { .snapshot = saved };
     esp_err_t previous_result = ESP_OK;
 
     for (;;) {
         TickType_t wait = previous_result == ESP_OK ? portMAX_DELAY : pdMS_TO_TICKS(SAVE_RETRY_MS);
         if (xQueueReceive(save_queue, &pending, wait) == pdTRUE) {
             // Save the final value after a slider, switch, or wallpaper selection settles.
-            while (xQueueReceive(save_queue, &pending, pdMS_TO_TICKS(SAVE_DELAY_MS)) == pdTRUE) {}
+            while (!pending.flush &&
+                   xQueueReceive(save_queue, &pending, pdMS_TO_TICKS(SAVE_DELAY_MS)) == pdTRUE) {}
         }
-        if (previous_result == ESP_OK && memcmp(&pending, &saved, sizeof(pending)) == 0) continue;
-
-        esp_err_t result = nvs_set_blob(nvs, SETTINGS_KEY, &pending, sizeof(pending));
-        if (result == ESP_OK) result = nvs_commit(nvs);
+        esp_err_t result = ESP_OK;
+        if (previous_result != ESP_OK || memcmp(&pending.snapshot, &saved, sizeof(saved)) != 0) {
+            result = nvs_set_blob(nvs, SETTINGS_KEY, &pending.snapshot, sizeof(saved));
+            if (result == ESP_OK) result = nvs_commit(nvs);
+        }
         if (result == ESP_OK) {
-            saved = pending;
+            saved = pending.snapshot;
         } else if (result != previous_result) {
             ESP_LOGW(TAG, "Could not save settings (%s)", esp_err_to_name(result));
+        }
+        if (pending.flush) {
+            flush_result = result;
+            pending.flush = false;
+            xSemaphoreGive(flush_done);
         }
         previous_result = result;
     }
@@ -173,9 +192,12 @@ esp_err_t settings_store_start(void)
 
     restore_settings();
     saved = capture_settings();
-    save_queue = xQueueCreate(1, sizeof(settings_snapshot_t));
-    if (!save_queue || xTaskCreate(save_settings_task, "settings_save", 3072, NULL, 2, NULL) != pdPASS) {
+    save_queue = xQueueCreate(1, sizeof(save_request_t));
+    flush_done = xSemaphoreCreateBinary();
+    if (!save_queue || !flush_done ||
+        xTaskCreate(save_settings_task, "settings_save", 3072, NULL, 2, NULL) != pdPASS) {
         if (save_queue) vQueueDelete(save_queue);
+        if (flush_done) vSemaphoreDelete(flush_done);
         nvs_close(nvs);
         return ESP_ERR_NO_MEM;
     }
@@ -185,4 +207,13 @@ esp_err_t settings_store_start(void)
     }
     observing = true;
     return ESP_OK;
+}
+
+esp_err_t settings_store_flush(void)
+{
+    if (!observing) return ESP_ERR_INVALID_STATE;
+    save_request_t request = { .snapshot = capture_settings(), .flush = true };
+    xQueueOverwrite(save_queue, &request);
+    xSemaphoreTake(flush_done, portMAX_DELAY);
+    return flush_result;
 }

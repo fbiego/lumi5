@@ -74,7 +74,7 @@ lv_obj_t * screen_weather_create(void)
         lv_textarea_set_one_line(wp_textarea_0, true);
         lv_textarea_set_placeholder_text(wp_textarea_0, "Search for a city");
 
-        lv_obj_t * wp_button_0 = wp_button_create(app_panel_0, "Refresh weather");
+        lv_obj_t * wp_button_0 = wp_button_create(app_panel_0, "Refresh weather", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);

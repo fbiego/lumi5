@@ -16,7 +16,7 @@
 		/>
 
 		<row>
-			<wp_button text="Sync Now" />
+			<wp_button text="Sync Now" user_data="time_sync" />
 			<wp_button name="set_time_manual" text="Set Manually" />
 		</row>
 		<wp_text text="Not yet synced" />
@@ -27,7 +27,8 @@
 		<wp_text text="Time zone" />
 		<wp_dropdown
 			width="320"
-			options="UTC&#10;East Africa Time (UTC+3)&#10;Central European Time&#10;US Eastern Time"
+			bind_value="sb_system_time_offset"
+			options="UTC-12:00&#10;UTC-11:00&#10;UTC-10:00&#10;UTC-09:30&#10;UTC-09:00&#10;UTC-08:00&#10;UTC-07:00&#10;UTC-06:00&#10;UTC-05:00&#10;UTC-04:00&#10;UTC-03:30&#10;UTC-03:00&#10;UTC-02:00&#10;UTC-01:00&#10;UTC+00:00&#10;UTC+01:00&#10;UTC+02:00&#10;UTC+03:00&#10;UTC+03:30&#10;UTC+04:00&#10;UTC+04:30&#10;UTC+05:00&#10;UTC+05:30&#10;UTC+05:45&#10;UTC+06:00&#10;UTC+06:30&#10;UTC+07:00&#10;UTC+08:00&#10;UTC+08:45&#10;UTC+09:00&#10;UTC+09:30&#10;UTC+10:00&#10;UTC+10:30&#10;UTC+11:00&#10;UTC+12:00&#10;UTC+12:45&#10;UTC+13:00&#10;UTC+14:00"
 		/>
 
 		<wp_space />

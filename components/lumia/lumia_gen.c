@@ -187,6 +187,10 @@ const void * img_lvgl_portrait = NULL;
 extern const void * img_lvgl_portrait_data;
 const void * img_lvgl_logo_white = NULL;
 extern const void * img_lvgl_logo_white_data;
+const void * icon_lock = NULL;
+extern const void * icon_lock_data;
+const void * img_m5stack_128 = NULL;
+extern const void * img_m5stack_128_data;
 
 /*----------------
  * Global styles
@@ -236,7 +240,9 @@ lv_subject_t sb_battery_charge_state;
 lv_subject_t sb_battery_presence;
 lv_subject_t sb_battery_charge_enabled;
 lv_subject_t sb_preview_usb_host_power;
-lv_subject_t sb_preview_wifi_enabled;
+lv_subject_t sb_system_wifi_enabled;
+lv_subject_t sb_wifi_connected;
+lv_subject_t sb_wifi_connected_name;
 lv_subject_t sb_preview_external_antenna;
 lv_subject_t sb_preview_show_system_apps;
 lv_subject_t sb_preview_automatic_time;
@@ -248,6 +254,8 @@ lv_subject_t sb_sounds_keyboard;
 lv_subject_t sb_wake_double_tap;
 lv_subject_t sb_screen_timeout;
 lv_subject_t sb_screen_charger_on;
+lv_subject_t sb_system_volume;
+lv_subject_t sb_system_time_offset;
 
 /**********************
  *      MACROS
@@ -534,6 +542,14 @@ void lumia_init_gen(const char * asset_path)
         if (!img_lvgl_logo_white) {
             img_lvgl_logo_white = &img_lvgl_logo_white_data;
         }
+        /* icon_lock */
+        if (!icon_lock) {
+            icon_lock = &icon_lock_data;
+        }
+        /* img_m5stack_128 */
+        if (!img_m5stack_128) {
+            img_m5stack_128 = &img_m5stack_128_data;
+        }
     }
     #endif
 
@@ -646,9 +662,16 @@ void lumia_init_gen(const char * asset_path)
     lv_subject_init_int(&sb_preview_usb_host_power, 1);
     lv_subject_set_min_value_int(&sb_preview_usb_host_power, 0);
     lv_subject_set_max_value_int(&sb_preview_usb_host_power, 1);
-    lv_subject_init_int(&sb_preview_wifi_enabled, 0);
-    lv_subject_set_min_value_int(&sb_preview_wifi_enabled, 0);
-    lv_subject_set_max_value_int(&sb_preview_wifi_enabled, 1);
+    lv_subject_init_int(&sb_system_wifi_enabled, 0);
+    lv_subject_set_min_value_int(&sb_system_wifi_enabled, 0);
+    lv_subject_set_max_value_int(&sb_system_wifi_enabled, 1);
+    lv_subject_init_int(&sb_wifi_connected, 0);
+    lv_subject_set_min_value_int(&sb_wifi_connected, 0);
+    lv_subject_set_max_value_int(&sb_wifi_connected, 1);
+    static char sb_wifi_connected_name_buf[UI_SUBJECT_STRING_LENGTH];
+    static char sb_wifi_connected_name_prev_buf[UI_SUBJECT_STRING_LENGTH];
+    lv_subject_init_string(&sb_wifi_connected_name, sb_wifi_connected_name_buf, sb_wifi_connected_name_prev_buf,
+                           UI_SUBJECT_STRING_LENGTH, "GitHub-2.4G");
     lv_subject_init_int(&sb_preview_external_antenna, 0);
     lv_subject_set_min_value_int(&sb_preview_external_antenna, 0);
     lv_subject_set_max_value_int(&sb_preview_external_antenna, 1);
@@ -682,6 +705,10 @@ void lumia_init_gen(const char * asset_path)
     lv_subject_init_int(&sb_screen_charger_on, 0);
     lv_subject_set_min_value_int(&sb_screen_charger_on, 0);
     lv_subject_set_max_value_int(&sb_screen_charger_on, 1);
+    lv_subject_init_int(&sb_system_volume, 0);
+    lv_subject_set_min_value_int(&sb_system_volume, 0);
+    lv_subject_set_max_value_int(&sb_system_volume, 1);
+    lv_subject_init_int(&sb_system_time_offset, 0);
 
     /*----------------
      * Translations
@@ -737,7 +764,9 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "sb_battery_presence", &sb_battery_presence);
     lv_xml_register_subject(NULL, "sb_battery_charge_enabled", &sb_battery_charge_enabled);
     lv_xml_register_subject(NULL, "sb_preview_usb_host_power", &sb_preview_usb_host_power);
-    lv_xml_register_subject(NULL, "sb_preview_wifi_enabled", &sb_preview_wifi_enabled);
+    lv_xml_register_subject(NULL, "sb_system_wifi_enabled", &sb_system_wifi_enabled);
+    lv_xml_register_subject(NULL, "sb_wifi_connected", &sb_wifi_connected);
+    lv_xml_register_subject(NULL, "sb_wifi_connected_name", &sb_wifi_connected_name);
     lv_xml_register_subject(NULL, "sb_preview_external_antenna", &sb_preview_external_antenna);
     lv_xml_register_subject(NULL, "sb_preview_show_system_apps", &sb_preview_show_system_apps);
     lv_xml_register_subject(NULL, "sb_preview_automatic_time", &sb_preview_automatic_time);
@@ -749,9 +778,12 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "sb_wake_double_tap", &sb_wake_double_tap);
     lv_xml_register_subject(NULL, "sb_screen_timeout", &sb_screen_timeout);
     lv_xml_register_subject(NULL, "sb_screen_charger_on", &sb_screen_charger_on);
+    lv_xml_register_subject(NULL, "sb_system_volume", &sb_system_volume);
+    lv_xml_register_subject(NULL, "sb_system_time_offset", &sb_system_time_offset);
 
     /* Register callbacks */
     lv_xml_register_event_cb(NULL, "theme_color_event_cb", theme_color_event_cb);
+    lv_xml_register_event_cb(NULL, "wp_button_events_cb", wp_button_events_cb);
     lv_xml_register_event_cb(NULL, "wp_textarea_event_cb", wp_textarea_event_cb);
     lv_xml_register_event_cb(NULL, "app_launch_event_cb", app_launch_event_cb);
     lv_xml_register_event_cb(NULL, "settings_view_event_cb", settings_view_event_cb);
@@ -823,6 +855,8 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_image(NULL, "img_lvgl_landscape", img_lvgl_landscape);
     lv_xml_register_image(NULL, "img_lvgl_portrait", img_lvgl_portrait);
     lv_xml_register_image(NULL, "img_lvgl_logo_white", img_lvgl_logo_white);
+    lv_xml_register_image(NULL, "icon_lock", icon_lock);
+    lv_xml_register_image(NULL, "img_m5stack_128", img_m5stack_128);
 #endif
 
 #if !defined(LV_USE_XML) || LV_USE_XML == 0
@@ -855,6 +889,11 @@ void __attribute__((weak)) theme_color_event_cb(lv_event_t * e)
 {
     LV_UNUSED(e);
     LV_LOG("theme_color_event_cb was called\n");
+}
+void __attribute__((weak)) wp_button_events_cb(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    LV_LOG("wp_button_events_cb was called\n");
 }
 void __attribute__((weak)) wp_textarea_event_cb(lv_event_t * e)
 {

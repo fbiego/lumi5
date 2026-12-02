@@ -8,6 +8,7 @@
 		<prop name="prop1" type="int" default="0" help="What is this property?"/>
 		-->
 		<prop name="text" type="string" default="Button" />
+		<prop name="user_data" type="string" default="none" />
 	</api>
 
 	<styles>
@@ -48,5 +49,11 @@
 		<style name="style_pressed" selector="pressed" />
 
 		<lv_label text="$text" align="center" />
+
+		<event_cb
+			callback="wp_button_events_cb"
+			trigger="clicked"
+			user_data="$user_data"
+		/>
 	</view>
 </component>

@@ -96,7 +96,7 @@ lv_obj_t * screen_photos_create(void)
         lv_obj_t * wp_text_0 = wp_text_create(app_panel_1);
         lv_label_set_text(wp_text_0, "No photos in the library.");
 
-        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "Import from microSD");
+        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "Import from microSD", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");

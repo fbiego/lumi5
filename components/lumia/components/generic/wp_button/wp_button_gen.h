@@ -35,7 +35,7 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * wp_button_create(lv_obj_t * parent, const char * text);
+lv_obj_t * wp_button_create(lv_obj_t * parent, const char * text, const char * user_data);
 
 /**********************
  *      MACROS

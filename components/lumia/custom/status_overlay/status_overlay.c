@@ -153,11 +153,11 @@ static void status_drag_enable(lv_obj_t * target, lv_obj_t * panel)
     lv_obj_add_event_cb(target, status_drag_cb, LV_EVENT_ALL, panel);
 }
 
-bool lumia_status_overlay_lock(void (*ready)(void))
+bool lumia_status_overlay_lock(bool animated, void (*ready)(void))
 {
     if (!shared_status_bar) return false;
     lumia_keyboard_close();
-    return lumia_lockscreen_show(shared_status_bar, true, ready);
+    return lumia_lockscreen_show(shared_status_bar, animated, ready);
 }
 
 void lumia_status_overlay_init(void)
