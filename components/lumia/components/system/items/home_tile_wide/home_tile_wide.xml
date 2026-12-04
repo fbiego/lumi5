@@ -32,7 +32,7 @@
 		/>
 	</styles>
 
-	<view extends="container">
+	<view extends="container" style_bg_color="{sb_system_theme_color}" style_bg_opa="{sb_home_tile_opa}">
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 
@@ -42,8 +42,6 @@
 		/>
 		<style name="style_pressed" selector="pressed" />
 
-		<bind_style_prop subject="sb_system_theme_color" prop="bg_color" />
-		<bind_style_prop subject="sb_home_tile_opa" prop="bg_opa" />
 
 		<a1_image src="$icon" align="center" />
 

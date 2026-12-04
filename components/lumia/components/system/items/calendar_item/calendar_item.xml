@@ -23,10 +23,9 @@
 		/>
 	</styles>
 
-	<view extends="container">
+	<view extends="container" style_bg_color="{sb_system_theme_color}">
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
-		<bind_style_prop subject="sb_system_theme_color" prop="bg_color" />
 
 		<lv_label text="$title" />
 

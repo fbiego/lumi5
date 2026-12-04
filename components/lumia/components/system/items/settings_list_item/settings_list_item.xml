@@ -51,11 +51,7 @@
 			enabled="{sb_system_orientation == 1}"
 		/>
 
-		<lv_image src="$icon" style_image_recolor_opa="255">
-			<bind_style_prop
-				subject="sb_system_theme_color"
-				prop="image_recolor"
-			/>
+		<lv_image src="$icon" style_image_recolor_opa="255" style_image_recolor="{sb_system_theme_color}">
 		</lv_image>
 		<container clickable="false">
 			<style name="style_text" />

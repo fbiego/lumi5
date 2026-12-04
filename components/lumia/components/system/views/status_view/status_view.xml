@@ -131,9 +131,8 @@
 			</action_item>
 		</container>
 
-		<container>
+		<container style_bg_color="{sb_system_theme_color}">
 			<style name="style_drag" />
-			<bind_style_prop subject="sb_system_theme_color" prop="bg_color" />
 			<container clickable="false">
 				<style name="style_pill" />
 			</container>

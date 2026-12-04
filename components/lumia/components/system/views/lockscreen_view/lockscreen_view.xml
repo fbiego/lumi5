@@ -33,12 +33,8 @@
 		<style name="style_cont_land" x="50" y="-100" />
 	</styles>
 
-	<view extends="container">
+	<view extends="container" style_bg_image_src="{sb_lockscreen_wallpaper}">
 		<style name="style_base" />
-		<bind_style_prop
-			subject="sb_lockscreen_wallpaper"
-			prop="bg_image_src"
-		/>
 
 		<column
 			name="lock_view"

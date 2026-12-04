@@ -1,11 +1,7 @@
 <screen>
-	<view extends="lv_obj">
+	<view extends="lv_obj" style_bg_image_src="{sb_homescreen_wallpaper}">
 		<!-- Add your code here -->
 
-		<bind_style_prop
-			subject="sb_homescreen_wallpaper"
-			prop="bg_image_src"
-		/>
 
 		<style
 			name="style_base_light"

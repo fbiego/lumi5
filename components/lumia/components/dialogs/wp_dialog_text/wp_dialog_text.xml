@@ -23,7 +23,7 @@
 		/>
 	</styles>
 
-	<view extends="column" align="center">
+	<view extends="column" align="center" style_border_color="{sb_system_theme_color}">
 		<!-- Add widgets/components here -->
 		<style name="style_base_grey" enabled="{sb_system_theme == 0}" />
 		<style
@@ -31,7 +31,6 @@
 			enabled="{sb_system_theme == 1}"
 		/>
 		<style name="style_base" />
-		<bind_style_prop subject="sb_system_theme_color" prop="border_color" />
 
 		<wp_title width="100%" style_text_align="center" text="$title" />
 		<wp_text text="$text" />
