@@ -72,17 +72,17 @@ lv_obj_t * app_page_plain_create(lv_obj_t * parent)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * container_0 = container_create(parent);
         lv_obj_set_name_static(container_0, "app_page_plain_#");
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(container_0, false);
 
         lv_obj_add_style(container_0, &style_page, 0);
-        lv_obj_bind_style(container_0, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(container_0, &style_base_dark, 0, &sb_system_theme, 1);
-        lv_obj_bind_style(container_0, &style_landscape_right_pad, 0, &sb_system_pad_right, 1);
+        lv_obj_bind_style(container_0, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(container_0, &style_base_dark, 0, sb_system_theme, 1);
+        lv_obj_bind_style(container_0, &style_landscape_right_pad, 0, sb_system_pad_right, 1);
         lv_obj_t * body = container_create(container_0);
         lv_obj_set_name(body, "body");
         lv_obj_set_scrollbar_mode(body, LV_SCROLLBAR_MODE_AUTO);
         lv_obj_add_style(body, &style_body, 0);
-        lv_obj_bind_style(body, &style_portrait_nav, 0, &sb_system_orientation, 0);
+        lv_obj_bind_style(body, &style_portrait_nav, 0, sb_system_orientation, 0);
 
         the_root = container_0;
     }

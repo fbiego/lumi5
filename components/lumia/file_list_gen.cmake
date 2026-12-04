@@ -1,8 +1,10 @@
 list(
   APPEND
   LV_EDITOR_PROJECT_SOURCES
+  ${CMAKE_CURRENT_LIST_DIR}/components/dialogs/wp_dialog_clock_city/wp_dialog_clock_city_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/dialogs/wp_dialog_hhmm/wp_dialog_hhmm_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/dialogs/wp_dialog_text_input/wp_dialog_text_input_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/dialogs/wp_dialog_text/wp_dialog_text_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/a1_image/a1_image_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_keypad/app_keypad_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_page_plain/app_page_plain_gen.c
@@ -12,8 +14,12 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_title/app_title_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/column/column_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/container/container_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/key_button/key_button_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/lock_keypad/lock_keypad_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/row/row_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/settings_title/settings_title_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/textarea_plain/textarea_plain_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/themed_dark_image/themed_dark_image_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/themed_image/themed_image_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_accent/wp_accent_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_bar/wp_bar_gen.c
@@ -29,10 +35,13 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_text/wp_text_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_textarea/wp_textarea_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_title/wp_title_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/action_bar/action_bar_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/action_button/action_button_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/action_item/action_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/app_list_item/app_list_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/battery_bar/battery_bar_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/calendar_item/calendar_item_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/clock_item/clock_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/home_tile_wide/home_tile_wide_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/home_tile/home_tile_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/nav_button/nav_button_gen.c
@@ -59,6 +68,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_24_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_36_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_42_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_96_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_120_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_airplane_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_alarm_data.c
@@ -81,14 +91,20 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_app_store_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_app_timer_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_app_weather_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_arrow_left_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_arrow_right_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_back_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_backspace_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_battery_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_bluetooth_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_brightness_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_camera_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_charge_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_dark_mode_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_lock_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_lvgl_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_minus_sign_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_plus_sign_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_rotation_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_screen_off_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_settings_about_data.c
@@ -125,6 +141,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_alarms/screen_alarms_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_calculator/screen_calculator_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_camera/screen_camera_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_clock/screen_clock_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_contacts/screen_contacts_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_files/screen_files_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_level/screen_level_gen.c
@@ -143,4 +160,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/screens/core/screen_boot/screen_boot_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/core/screen_calendar/screen_calendar_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/core/screen_home/screen_home_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/screens/core/screen_settings/screen_settings_gen.c)
+  ${CMAKE_CURRENT_LIST_DIR}/screens/core/screen_settings/screen_settings_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/widgets/wd_keyboard/wd_keyboard_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/widgets/wd_keyboard/wd_keyboard_xml_parser.c
+  ${CMAKE_CURRENT_LIST_DIR}/widgets/wd_keyboard/wd_keyboard.c)

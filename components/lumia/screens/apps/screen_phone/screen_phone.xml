@@ -1,24 +1,86 @@
 <screen>
-	<view scrollable="false" style_pad_all="0">
-		<app_page icon="icon_app_phone" text="Phone">
-			<app_page-body>
-				<app_panel>
-					<wp_title text="Dial pad" />
-					<wp_textarea one_line="true" placeholder_text="Enter a number" />
-					<app_keypad
-					    map="'1' '2' '3' '\n' '4' '5' '6' '\n' '7' '8' '9' '\n' '*' '0' '#'" />
-					<row width="100%">
-					    <wp_button text="Call" style_flex_grow="2" />
-					    <wp_button text="Delete" style_flex_grow="1" />
-					</row>
-				</app_panel>
+	<styles>
+		<style
+			name="style_cont"
+			width="100%"
+			flex_cross_place="center"
+			pad_all="24"
+			pad_top="120"
+		/>
+		<style name="style_cont_land" width="460" />
+		<style name="style_panel" pad_all="24" align="bottom_right" />
+		<style
+			name="style_keypad"
+			pad_row="10"
+			pad_column="24"
+			layout="flex"
+			flex_flow="row_wrap"
+		/>
+	</styles>
+	<view scrollable="false">
+		<bind_style
+			name="style_base_light"
+			subject="sb_system_theme"
+			ref_value="0"
+		/>
+		<bind_style
+			name="style_base_dark"
+			subject="sb_system_theme"
+			ref_value="1"
+		/>
 
-				<app_panel>
-					<wp_title text="Recent calls" />
-					<wp_text text="No calls yet." />
-					<wp_text text="Calls require a paired phone or VoIP service." />
-				</app_panel>
-			</app_page-body>
-		</app_page>
+		<bind_style
+			name="style_portrait_bottom_pad"
+			subject="sb_system_pad_bottom"
+			ref_value="1"
+		/>
+		<bind_style
+			name="style_landscape_right_pad"
+			subject="sb_system_pad_right"
+			ref_value="1"
+		/>
+
+		<row>
+			<style name="style_cont" />
+			<bind_style
+				name="style_cont_land"
+				subject="sb_system_orientation"
+				ref_value="1"
+			/>
+			<textarea_plain
+				height="content"
+				style_text_letter_space="0"
+				flex_grow="1"
+				text="123435435"
+			/>
+			<themed_image src="icon_backspace" clickable="true" />
+		</row>
+
+		<column width="720" height="650">
+			<style name="style_panel" />
+
+			<container width="100%">
+				<style name="style_keypad" />
+				<key_button text="1" />
+				<key_button text="2" />
+				<key_button text="3" />
+				<key_button text="4" />
+				<key_button text="5" />
+				<key_button text="6" />
+				<key_button text="7" />
+				<key_button text="8" />
+				<key_button text="9" />
+				<key_button text="*" />
+				<key_button text="0" />
+				<key_button text="{'#'}" />
+			</container>
+
+			<wp_button
+				width="100%"
+				height="110"
+				text="Call"
+				style_text_font="font_inter_42"
+			/>
+		</column>
 	</view>
 </screen>

@@ -45,16 +45,16 @@ void lumia_init(const char * asset_path)
 #ifndef LV_EDITOR_PREVIEW
     lumia_status_overlay_init();
 #endif
-    lv_subject_add_observer(&sb_system_theme_color, theme_color_subject_observer_cb, NULL);
-    lv_subject_add_observer(&sb_system_theme, navfollow_subject_observer_cb, NULL);
-    lv_subject_add_observer(&sb_navbar_follow_theme, navfollow_subject_observer_cb, NULL);
+    lv_subject_add_observer(sb_system_theme_color, theme_color_subject_observer_cb, NULL);
+    lv_subject_add_observer(sb_system_theme, navfollow_subject_observer_cb, NULL);
+    lv_subject_add_observer(sb_navbar_follow_theme, navfollow_subject_observer_cb, NULL);
 
     lumia_wallpaper_init();
 
-    lv_subject_add_observer(&sb_system_orientation, expand_checker_observer_cb, NULL);
-    lv_subject_add_observer(&sb_navbar_visible, expand_checker_observer_cb, NULL);
-    lv_subject_add_observer(&sb_status_view_visible, expand_checker_observer_cb, NULL);
-    lv_subject_add_observer(&sb_lockscreen_visible, lockscreen_observer_cb, NULL);
+    lv_subject_add_observer(sb_system_orientation, expand_checker_observer_cb, NULL);
+    lv_subject_add_observer(sb_navbar_visible, expand_checker_observer_cb, NULL);
+    lv_subject_add_observer(sb_status_view_visible, expand_checker_observer_cb, NULL);
+    lv_subject_add_observer(sb_lockscreen_visible, lockscreen_observer_cb, NULL);
 
 #if defined(LV_EDITOR_PREVIEW)
     lv_display_t *disp = lv_display_get_default();

@@ -53,7 +53,7 @@ lv_obj_t * settings_updates_create(lv_obj_t * parent)
         lv_obj_t * wp_title_1 = wp_title_create(settings_detail_0);
         lv_label_set_text(wp_title_1, "Over-the-air updates");
 
-        wp_switch_create(settings_detail_0, "Check automatically", &sb_preview_automatic_update_checks);
+        wp_switch_create(settings_detail_0, "Check automatically", sb_preview_automatic_update_checks);
 
         lv_obj_t * wp_button_0 = wp_button_create(settings_detail_0, "Check for updates", "check_system_update");
         lv_obj_set_width(wp_button_0, 240);

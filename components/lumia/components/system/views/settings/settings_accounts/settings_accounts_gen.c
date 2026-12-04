@@ -56,12 +56,9 @@ lv_obj_t * settings_accounts_create(lv_obj_t * parent)
         wp_space_create(settings_detail_0);
 
         lv_obj_t * wp_title_1 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_1, "Sign-in and sync");
+        lv_label_set_text(wp_title_1, "Sign-in");
 
-        lv_obj_t * wp_button_1 = wp_button_create(settings_detail_0, "Add account", "none");
-        lv_obj_set_width(wp_button_1, 180);
-
-        wp_switch_create(settings_detail_0, "Sync automatically", &sb_preview_automatic_sync);
+        wp_switch_create(settings_detail_0, "Enable screen lock", sb_placeholder_int);
 
         the_root = settings_detail_0;
     }

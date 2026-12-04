@@ -51,8 +51,6 @@ lv_obj_t * wp_accent_create(lv_obj_t * parent, lv_color_t color, const char * te
         lv_style_set_text_font(&style_base, font_inter_24);
         lv_style_set_pad_all(&style_base, 8);
         lv_style_set_bg_opa(&style_pressed, 150);
-        lv_style_set_transform_scale_x(&style_pressed, 260);
-        lv_style_set_transform_scale_y(&style_pressed, 260);
 
         style_inited = true;
     }

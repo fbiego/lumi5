@@ -72,19 +72,19 @@ lv_obj_t * wp_switch_create(lv_obj_t * parent, const char * text, lv_subject_t *
         lv_obj_set_name_static(container_0, "wp_switch_#");
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_bind_style(container_0, &style_text_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(container_0, &style_text_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(container_0, &style_text_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(container_0, &style_text_dark, 0, sb_system_theme, 1);
         lv_obj_t * lv_switch_0 = lv_switch_create(container_0);
         lv_obj_bind_checked(lv_switch_0, bind_value);
         lv_obj_add_style(lv_switch_0, &style_switch, 0);
         lv_obj_add_style(lv_switch_0, &style_checked, LV_STATE_CHECKED);
-        lv_obj_bind_style_prop(lv_switch_0, LV_STYLE_BG_COLOR, LV_PART_INDICATOR | LV_STATE_CHECKED, &sb_system_theme_color);
-        lv_obj_bind_style(lv_switch_0, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(lv_switch_0, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style_prop(lv_switch_0, LV_STYLE_BG_COLOR, LV_PART_INDICATOR | LV_STATE_CHECKED, sb_system_theme_color);
+        lv_obj_bind_style(lv_switch_0, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(lv_switch_0, &style_base_dark, 0, sb_system_theme, 1);
         lv_obj_add_style(lv_switch_0, &style_knob, LV_PART_KNOB);
-        lv_obj_bind_style(lv_switch_0, &style_base_dark, LV_PART_KNOB, &sb_system_theme, 0);
-        lv_obj_bind_style(lv_switch_0, &style_base_light, LV_PART_KNOB | LV_STATE_CHECKED, &sb_system_theme, 0);
-        lv_obj_bind_style(lv_switch_0, &style_base_light, LV_PART_KNOB, &sb_system_theme, 1);
+        lv_obj_bind_style(lv_switch_0, &style_base_dark, LV_PART_KNOB, sb_system_theme, 0);
+        lv_obj_bind_style(lv_switch_0, &style_base_light, LV_PART_KNOB | LV_STATE_CHECKED, sb_system_theme, 0);
+        lv_obj_bind_style(lv_switch_0, &style_base_light, LV_PART_KNOB, sb_system_theme, 1);
 
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, text);

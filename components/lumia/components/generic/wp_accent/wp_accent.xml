@@ -21,12 +21,7 @@
 			text_font="font_inter_24"
 			pad_all="8"
 		/>
-		<style
-			name="style_pressed"
-			bg_opa="150"
-			transform_scale_x="260"
-			transform_scale_y="260"
-		/>
+		<style name="style_pressed" bg_opa="150" />
 	</styles>
 
 	<view extends="container" style_bg_color="$color">

@@ -21,6 +21,11 @@
 list(APPEND LV_EDITOR_PROJECT_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/custom/app_keypad/app_keypad.c"
     "${CMAKE_CURRENT_LIST_DIR}/custom/app_screens/app_screens.c"
+    "${CMAKE_CURRENT_LIST_DIR}/custom/falling_keys/falling_keys.c"
+    "${CMAKE_CURRENT_LIST_DIR}/custom/game_theme/game_theme.c"
+    "${CMAKE_CURRENT_LIST_DIR}/custom/puzzle_games/puzzle_games.c"
+    "${CMAKE_CURRENT_LIST_DIR}/custom/puzzle_games/memory_cards.c"
+    "${CMAKE_CURRENT_LIST_DIR}/custom/puzzle_games/circuit_paths.c"
     "${CMAKE_CURRENT_LIST_DIR}/custom/home_screen/home_screen.c"
     "${CMAKE_CURRENT_LIST_DIR}/custom/keyboard/keyboard.c"
     "${CMAKE_CURRENT_LIST_DIR}/custom/lockscreen/lockscreen.c"

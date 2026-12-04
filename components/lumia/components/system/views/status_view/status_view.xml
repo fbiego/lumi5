@@ -27,6 +27,7 @@
 			name="style_cont2"
 			width="100%"
 			layout="flex"
+			flex_main_place="end"
 			text_font="font_inter_24"
 			pad_hor="16"
 			pad_column="20"
@@ -64,36 +65,30 @@
 			ref_value="1"
 		/>
 
-		<container>
+		<container hidden="{sb_status_view_visible == 0}">
 			<style name="style_cont2" />
 			<bind_style
 				name="style_cont2_land"
 				subject="sb_system_pad_right"
 				ref_value="1"
 			/>
-			<bind_flag_if_eq
-				subject="sb_status_view_visible"
-				flag="hidden"
-				ref_value="0"
-			/>
 			<lv_label
 				bind_text="sb_wifi_connected_name"
 				flex_grow="1"
 				long_mode="scroll_circular"
-			>
-				<bind_flag_if_eq
-					subject="sb_wifi_connected"
-					flag="hidden"
-					ref_value="0"
-				/>
-			</lv_label>
+				hidden="{sb_wifi_connected == 0}"
+			/>
 			<lv_label bind_text="sb_system_date" />
 		</container>
 
 		<container>
 			<style name="style_actions" />
 			<action_item bind_checked="sb_system_wifi_enabled" />
-			<action_item icon="icon_bluetooth" text="Bluetooth" />
+			<action_item
+				icon="icon_bluetooth"
+				text="Bluetooth"
+				bind_checked="sb_system_bluetooth"
+			/>
 			<action_item
 				icon="icon_dark_mode"
 				text="Dark Mode"
@@ -101,10 +96,14 @@
 			/>
 			<action_item
 				icon="icon_rotation"
-				text="Landscape"
-				bind_checked="sb_system_orientation"
+				text="Auto Rotate"
+				bind_checked="sb_system_auto_rotate"
 			/>
-			<action_item icon="icon_airplane" text="Airplane" />
+			<action_item
+				icon="icon_airplane"
+				text="Airplane"
+				bind_checked="sb_system_airplane"
+			/>
 			<action_item icon="icon_settings" text="Settings" />
 			<action_item
 				icon="icon_brightness"

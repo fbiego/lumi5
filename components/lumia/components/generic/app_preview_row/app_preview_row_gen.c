@@ -66,12 +66,12 @@ lv_obj_t * app_preview_row_create(lv_obj_t * parent, const char * title, const c
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * container_0 = container_create(parent);
         lv_obj_set_name_static(container_0, "app_preview_row_#");
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_SCROLLABLE, false);
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_CLICKABLE, false);
+        lv_obj_set_scrollable(container_0, false);
+        lv_obj_set_clickable(container_0, false);
 
         lv_obj_add_style(container_0, &style_row, 0);
-        lv_obj_bind_style(container_0, &style_row_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(container_0, &style_row_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(container_0, &style_row_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(container_0, &style_row_dark, 0, sb_system_theme, 1);
         lv_obj_t * wp_title_0 = wp_title_create(container_0);
         lv_label_set_text(wp_title_0, title);
 

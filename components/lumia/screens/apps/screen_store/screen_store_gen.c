@@ -41,7 +41,7 @@ lv_obj_t * screen_store_create(void)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * lv_obj_0 = lv_obj_create(NULL);
         lv_obj_set_name_static(lv_obj_0, "screen_store_#");
-        lv_obj_set_flag(lv_obj_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(lv_obj_0, false);
         lv_obj_set_style_pad_all(lv_obj_0, 0, 0);
 
         lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_store, "Store");
@@ -54,12 +54,12 @@ lv_obj_t * screen_store_create(void)
         lv_obj_t * container_0 = container_create(app_panel_0);
         lv_obj_set_width(container_0, lv_pct(100));
         lv_obj_set_height(container_0, 160);
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(container_0, false);
         lv_obj_set_style_bg_opa(container_0, 255, 0);
         lv_obj_set_style_pad_all(container_0, 20, 0);
         lv_obj_set_style_text_color(container_0, lv_color_hex(0xffffff), 0);
         lv_obj_set_style_text_font(container_0, font_inter_42, 0);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, 0, &sb_system_theme_color);
+        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, 0, sb_system_theme_color);
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, "Workbench tools");
         lv_obj_set_align(lv_label_0, LV_ALIGN_BOTTOM_LEFT);

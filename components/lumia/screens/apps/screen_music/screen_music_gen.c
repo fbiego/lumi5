@@ -41,7 +41,7 @@ lv_obj_t * screen_music_create(void)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * lv_obj_0 = lv_obj_create(NULL);
         lv_obj_set_name_static(lv_obj_0, "screen_music_#");
-        lv_obj_set_flag(lv_obj_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(lv_obj_0, false);
         lv_obj_set_style_pad_all(lv_obj_0, 0, 0);
 
         lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_music, "Music");
@@ -51,7 +51,7 @@ lv_obj_t * screen_music_create(void)
         lv_obj_t * container_0 = container_create(app_panel_0);
         lv_obj_set_width(container_0, lv_pct(100));
         lv_obj_set_height(container_0, 180);
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(container_0, false);
         lv_obj_set_style_pad_all(container_0, 16, 0);
         lv_obj_set_style_bg_color(container_0, lv_color_hex(0x274765), 0);
         lv_obj_set_style_bg_grad_color(container_0, lv_color_hex(0x523066), 0);

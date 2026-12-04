@@ -1,5 +1,7 @@
 #pragma once
 
+#include <stddef.h>
+
 #include "esp_err.h"
 
 enum {
@@ -10,3 +12,4 @@ enum {
 /* Call after restoring preferences, with the LVGL port locked. */
 esp_err_t tab5_clock_start(void);
 void tab5_clock_request_sync(void);
+void tab5_clock_format_offset(unsigned offset, char *text, size_t size);

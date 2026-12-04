@@ -40,6 +40,17 @@
 			prop="bg_image_src"
 		/>
 
+		<column
+			name="lock_view"
+			width="720"
+			align="bottom_right"
+			style_pad_bottom="40"
+			hidden="true"
+		>
+			<textarea_plain password_mode="true" text="1234" />
+			<lock_keypad />
+		</column>
+
 		<container name="container_view">
 			<style name="style_base" />
 			<container clickable="false">

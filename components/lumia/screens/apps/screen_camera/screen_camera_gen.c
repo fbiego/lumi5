@@ -64,15 +64,15 @@ lv_obj_t * screen_camera_create(void)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * lv_obj_0 = lv_obj_create(NULL);
         lv_obj_set_name_static(lv_obj_0, "screen_camera_#");
-        lv_obj_set_flag(lv_obj_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(lv_obj_0, false);
 
-        lv_obj_bind_style(lv_obj_0, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(lv_obj_0, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(lv_obj_0, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(lv_obj_0, &style_base_dark, 0, sb_system_theme, 1);
         lv_obj_t * camera_view = container_create(lv_obj_0);
         lv_obj_set_name(camera_view, "camera_view");
-        lv_obj_set_flag(camera_view, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(camera_view, false);
         lv_obj_add_style(camera_view, &style_camera_cont, 0);
-        lv_obj_bind_style(camera_view, &style_camera_cont_land, 0, &sb_system_orientation, 1);
+        lv_obj_bind_style(camera_view, &style_camera_cont_land, 0, sb_system_orientation, 1);
         lv_obj_t * a1_image_0 = a1_image_create(camera_view);
         lv_image_set_src(a1_image_0, icon_camera);
         lv_obj_set_align(a1_image_0, LV_ALIGN_CENTER);

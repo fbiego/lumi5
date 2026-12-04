@@ -45,5 +45,12 @@
 				selector="indicator"
 			/>
 		</lv_bar>
+
+		<a1_image
+			src="icon_charge"
+			align="center"
+			style_image_recolor="0x00b106"
+			hidden="{sb_battery_charge_state != 2}"
+		/>
 	</view>
 </component>

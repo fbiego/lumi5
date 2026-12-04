@@ -26,6 +26,9 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void status_view_container_1_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void status_view_lv_label_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -64,6 +67,7 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
         lv_style_set_y(&style_actions, 120);
         lv_style_set_width(&style_cont2, lv_pct(100));
         lv_style_set_layout(&style_cont2, LV_LAYOUT_FLEX);
+        lv_style_set_flex_main_place(&style_cont2, LV_FLEX_ALIGN_END);
         lv_style_set_text_font(&style_cont2, font_inter_24);
         lv_style_set_pad_hor(&style_cont2, 16);
         lv_style_set_pad_column(&style_cont2, 20);
@@ -92,58 +96,58 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
         lv_obj_set_name_static(container_0, "status_view_#");
 
         lv_obj_add_style(container_0, &style_panel, 0);
-        lv_obj_bind_style(container_0, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(container_0, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(container_0, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(container_0, &style_base_dark, 0, sb_system_theme, 1);
         lv_obj_t * container_1 = container_create(container_0);
+        lv_subject_add_observer_obj(sb_status_view_visible, status_view_container_1_hidden_binding_cb, container_1, NULL);
         lv_obj_add_style(container_1, &style_cont2, 0);
-        lv_obj_bind_style(container_1, &style_cont2_land, 0, &sb_system_pad_right, 1);
-        lv_obj_bind_flag_if_eq(container_1, &sb_status_view_visible, LV_OBJ_FLAG_HIDDEN, 0);
+        lv_obj_bind_style(container_1, &style_cont2_land, 0, sb_system_pad_right, 1);
         lv_obj_t * lv_label_0 = lv_label_create(container_1);
-        lv_label_bind_text(lv_label_0, &sb_wifi_connected_name, NULL);
+        lv_label_bind_text(lv_label_0, sb_wifi_connected_name, NULL);
         lv_obj_set_flex_grow(lv_label_0, 1);
         lv_label_set_long_mode(lv_label_0, LV_LABEL_LONG_MODE_SCROLL_CIRCULAR);
-        lv_obj_bind_flag_if_eq(lv_label_0, &sb_wifi_connected, LV_OBJ_FLAG_HIDDEN, 0);
+        lv_subject_add_observer_obj(sb_wifi_connected, status_view_lv_label_0_hidden_binding_cb, lv_label_0, NULL);
 
         lv_obj_t * lv_label_1 = lv_label_create(container_1);
-        lv_label_bind_text(lv_label_1, &sb_system_date, NULL);
+        lv_label_bind_text(lv_label_1, sb_system_date, NULL);
 
         lv_obj_t * container_2 = container_create(container_0);
         lv_obj_add_style(container_2, &style_actions, 0);
         lv_obj_t * action_item_0 = action_item_create(container_2, icon_wifi, "WiFi");
-        lv_obj_bind_checked(action_item_0, &sb_system_wifi_enabled);
+        lv_obj_bind_checked(action_item_0, sb_system_wifi_enabled);
 
         action_item_create(container_2, icon_bluetooth, "Bluetooth");
 
         lv_obj_t * action_item_2 = action_item_create(container_2, icon_dark_mode, "Dark Mode");
-        lv_obj_bind_checked(action_item_2, &sb_system_theme);
+        lv_obj_bind_checked(action_item_2, sb_system_theme);
 
-        lv_obj_t * action_item_3 = action_item_create(container_2, icon_rotation, "Landscape");
-        lv_obj_bind_checked(action_item_3, &sb_system_orientation);
+        lv_obj_t * action_item_3 = action_item_create(container_2, icon_rotation, "Auto Rotate");
+        lv_obj_bind_checked(action_item_3, sb_system_auto_rotate);
 
         action_item_create(container_2, icon_airplane, "Airplane");
 
         action_item_create(container_2, icon_settings, "Settings");
 
         lv_obj_t * action_item_6 = action_item_create(container_2, icon_brightness, "Brightness");
-        lv_obj_set_flag(action_item_6, LV_OBJ_FLAG_CHECKABLE, false);
-        lv_obj_set_state(action_item_6, LV_STATE_CHECKED, true);
-        lv_subject_increment_dsc_t * subject_increment_event_0 = lv_obj_add_subject_increment_event(action_item_6, &sb_system_brightness, LV_EVENT_CLICKED, 30);
+        lv_obj_set_checkable(action_item_6, false);
+        lv_obj_set_checked(action_item_6, true);
+        lv_subject_increment_dsc_t * subject_increment_event_0 = lv_obj_add_subject_increment_event(action_item_6, sb_system_brightness, LV_EVENT_CLICKED, 30);
         lv_obj_set_subject_increment_event_rollover(action_item_6, subject_increment_event_0, true);
         lv_obj_set_subject_increment_event_min_value(action_item_6, subject_increment_event_0, 10);
         lv_obj_set_subject_increment_event_max_value(action_item_6, subject_increment_event_0, 100);
         lv_obj_t * lv_label_2 = lv_label_create(action_item_6);
         lv_obj_set_align(lv_label_2, LV_ALIGN_TOP_RIGHT);
-        lv_label_bind_text(lv_label_2, &sb_system_brightness, "%d%%");
+        lv_label_bind_text(lv_label_2, sb_system_brightness, "%d%%");
 
         lv_obj_t * action_item_7 = action_item_create(container_2, icon_settings, "Settings");
-        lv_obj_set_flag(action_item_7, LV_OBJ_FLAG_CHECKABLE, false);
+        lv_obj_set_checkable(action_item_7, false);
         lv_obj_add_event_cb(action_item_7, action_settings_event_cb, LV_EVENT_CLICKED, "screen_settings");
 
         lv_obj_t * container_3 = container_create(container_0);
         lv_obj_add_style(container_3, &style_drag, 0);
-        lv_obj_bind_style_prop(container_3, LV_STYLE_BG_COLOR, 0, &sb_system_theme_color);
+        lv_obj_bind_style_prop(container_3, LV_STYLE_BG_COLOR, 0, sb_system_theme_color);
         lv_obj_t * container_4 = container_create(container_3);
-        lv_obj_set_flag(container_4, LV_OBJ_FLAG_CLICKABLE, false);
+        lv_obj_set_clickable(container_4, false);
         lv_obj_add_style(container_4, &style_pill, 0);
 
         the_root = container_0;
@@ -158,4 +162,18 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void status_view_container_1_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_hidden(obj, lv_subject_get_int(sb_status_view_visible) == 0);
+}
+
+static void status_view_lv_label_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_hidden(obj, lv_subject_get_int(sb_wifi_connected) == 0);
+}
 

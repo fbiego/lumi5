@@ -177,10 +177,8 @@ extern "C" {
 
 #ifdef LV_LVGL_H_INCLUDE_SIMPLE
     #include "lvgl.h"
-    #include "lvgl_private.h"
 #else
     #include "lvgl/lvgl.h"
-    #include "lvgl/lvgl_private.h"
 #endif
 
                  
@@ -319,7 +317,7 @@ def generate_source(subjects):
     for s in subjects:
         if "change" in s["access"]:
             lines.append(
-                f"    lv_subject_add_observer(&{s['name']}, {s['type']}_subject_observer_cb, (void *){PROJECT_NAME_STRIPPED}_subject_{s['short']}_change);"
+                f"    lv_subject_add_observer({s['name']}, {s['type']}_subject_observer_cb, (void *){PROJECT_NAME_STRIPPED}_subject_{s['short']}_change);"
             )
     lines.append("")
     lines.append("}\n")
@@ -335,7 +333,7 @@ def generate_source(subjects):
             lines.append(f"void {PROJECT_NAME_STRIPPED}_subject_set_{s['short']}({c_type(s['type'])} value)")
             lines.append("{")
             lines.append(f"    lv_lock();")
-            lines.append(f"    {lv_set(s['type'])}(&{s['name']}, value);")
+            lines.append(f"    {lv_set(s['type'])}({s['name']}, value);")
             lines.append(f"    lv_unlock();")
             lines.append("}\n")
 
@@ -349,7 +347,7 @@ def generate_source(subjects):
         if "get" in s["access"]:
             lines.append(f"{c_type(s['type'])} {PROJECT_NAME_STRIPPED}_subject_get_{s['short']}(void)")
             lines.append("{")
-            lines.append(f"    return {lv_get(s['type'])}(&{s['name']});")
+            lines.append(f"    return {lv_get(s['type'])}({s['name']});")
             lines.append("}\n")
 
     # -------------------------
@@ -368,15 +366,15 @@ def generate_source(subjects):
             )
             lines.append("{")
 
-            if s["type"] == "color":
-                lines.append("    uint32_t c = lv_color_to_u32(value);")
-                lines.append(
-                    f"    LV_LOG_USER(\"Subject {s['short']} changed {fmt}\", c);"
-                )
-            else:
-                lines.append(
-                    f"    LV_LOG_USER(\"Subject {s['short']} changed {fmt}\", value);"
-                )
+            # if s["type"] == "color":
+            #     lines.append("    uint32_t c = lv_color_to_u32(value);")
+            #     lines.append(
+            #         f"    LV_LOG_USER(\"Subject {s['short']} changed {fmt}\", c);"
+            #     )
+            # else:
+            #     lines.append(
+            #         f"    LV_LOG_USER(\"Subject {s['short']} changed {fmt}\", value);"
+            #     )
 
             lines.append("}\n")
 

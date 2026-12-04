@@ -26,6 +26,8 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void settings_apps_wp_text_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -49,11 +51,11 @@ lv_obj_t * settings_apps_create(lv_obj_t * parent)
         lv_textarea_set_placeholder_text(wp_textarea_0, "Search apps");
         lv_textarea_set_one_line(wp_textarea_0, true);
 
-        wp_switch_create(settings_detail_0, "Show system apps", &sb_preview_show_system_apps);
+        wp_switch_create(settings_detail_0, "Show system apps", sb_preview_show_system_apps);
 
         lv_obj_t * wp_text_0 = wp_text_create(settings_detail_0);
         lv_label_set_text(wp_text_0, "Settings");
-        lv_obj_bind_flag_if_eq(wp_text_0, &sb_preview_show_system_apps, LV_OBJ_FLAG_HIDDEN, 0);
+        lv_subject_add_observer_obj(sb_preview_show_system_apps, settings_apps_wp_text_0_hidden_binding_cb, wp_text_0, NULL);
 
         wp_space_create(settings_detail_0);
 
@@ -83,4 +85,11 @@ lv_obj_t * settings_apps_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void settings_apps_wp_text_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_hidden(obj, lv_subject_get_int(sb_preview_show_system_apps) == 0);
+}
 

@@ -69,15 +69,15 @@ lv_obj_t * wifi_tem_create(lv_obj_t * parent, const char * text, bool open)
 
         lv_obj_add_style(container_0, &style_base, 0);
         lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
-        lv_obj_bind_style(container_0, &style_text_grey, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(container_0, &style_text_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(container_0, &style_text_grey, 0, sb_system_theme, 0);
+        lv_obj_bind_style(container_0, &style_text_dark, 0, sb_system_theme, 1);
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, text);
         lv_obj_set_flex_grow(lv_label_0, 1);
 
         lv_obj_t * themed_image_0 = themed_image_create(container_0);
         lv_image_set_src(themed_image_0, icon_lock);
-        lv_obj_set_flag(themed_image_0, LV_OBJ_FLAG_HIDDEN, open);
+        lv_obj_set_hidden(themed_image_0, open);
 
         the_root = container_0;
     }

@@ -59,10 +59,10 @@ lv_obj_t * wp_dialog_hhmm_create(lv_obj_t * parent, const char * title, const ch
         lv_obj_set_name_static(column_0, "wp_dialog_hhmm_#");
         lv_obj_set_align(column_0, LV_ALIGN_CENTER);
 
-        lv_obj_bind_style(column_0, &style_base_grey, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(column_0, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(column_0, &style_base_grey, 0, sb_system_theme, 0);
+        lv_obj_bind_style(column_0, &style_base_dark, 0, sb_system_theme, 1);
         lv_obj_add_style(column_0, &style_base, 0);
-        lv_obj_bind_style_prop(column_0, LV_STYLE_BORDER_COLOR, 0, &sb_system_theme_color);
+        lv_obj_bind_style_prop(column_0, LV_STYLE_BORDER_COLOR, 0, sb_system_theme_color);
         lv_obj_t * wp_title_0 = wp_title_create(column_0);
         lv_obj_set_width(wp_title_0, lv_pct(100));
         lv_obj_set_style_text_align(wp_title_0, LV_TEXT_ALIGN_CENTER, 0);
@@ -96,7 +96,7 @@ lv_obj_t * wp_dialog_hhmm_create(lv_obj_t * parent, const char * title, const ch
         lv_obj_t * save_button = wp_button_create(row_1, "Save", "none");
         lv_obj_set_name(save_button, "save_button");
         lv_obj_set_flex_grow(save_button, 1);
-        lv_obj_set_state(save_button, LV_STATE_CHECKED, true);
+        lv_obj_set_checked(save_button, true);
 
         the_root = column_0;
     }

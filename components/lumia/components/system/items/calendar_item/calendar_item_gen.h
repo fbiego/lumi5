@@ -35,7 +35,7 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * calendar_item_create(lv_obj_t * parent);
+lv_obj_t * calendar_item_create(lv_obj_t * parent, const char * title, const char * time);
 
 /**********************
  *      MACROS

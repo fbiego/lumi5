@@ -61,11 +61,11 @@ lv_obj_t * app_panel_create(lv_obj_t * parent)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * container_0 = container_create(parent);
         lv_obj_set_name_static(container_0, "app_panel_#");
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_SCROLLABLE, false);
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_CLICKABLE, false);
+        lv_obj_set_scrollable(container_0, false);
+        lv_obj_set_clickable(container_0, false);
 
         lv_obj_add_style(container_0, &style_panel, 0);
-        lv_obj_bind_style(container_0, &style_panel_landscape, 0, &sb_system_orientation, 1);
+        lv_obj_bind_style(container_0, &style_panel_landscape, 0, sb_system_orientation, 1);
 
         the_root = container_0;
     }

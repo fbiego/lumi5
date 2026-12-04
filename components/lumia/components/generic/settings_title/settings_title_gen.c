@@ -26,6 +26,8 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void settings_title_container_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -73,14 +75,14 @@ lv_obj_t * settings_title_create(lv_obj_t * parent, const void * icon, const cha
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * container_0 = container_create(parent);
         lv_obj_set_name_static(container_0, "settings_title_#");
+        lv_subject_add_observer_obj(sb_system_orientation, settings_title_container_0_hidden_binding_cb, container_0, NULL);
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_bind_flag_if_eq(container_0, &sb_system_orientation, LV_OBJ_FLAG_HIDDEN, 1);
-        lv_obj_bind_style(container_0, &style_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(container_0, &style_dark, 0, sb_system_theme, 1);
         lv_obj_t * settings_back_button = a1_image_create(container_0);
         lv_obj_set_name(settings_back_button, "settings_back_button");
         lv_image_set_src(settings_back_button, icon_back);
-        lv_obj_set_flag(settings_back_button, LV_OBJ_FLAG_CLICKABLE, true);
+        lv_obj_set_clickable(settings_back_button, true);
         lv_obj_add_style(settings_back_button, &style_icon_pressed, LV_STATE_PRESSED);
 
         lv_obj_t * a1_image_0 = a1_image_create(container_0);
@@ -101,4 +103,11 @@ lv_obj_t * settings_title_create(lv_obj_t * parent, const void * icon, const cha
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void settings_title_container_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_hidden(obj, lv_subject_get_int(sb_system_orientation) == 1);
+}
 

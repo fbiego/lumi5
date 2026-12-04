@@ -59,7 +59,7 @@ static void request_sync(bool manual);
 
 static uint32_t offset_index(void)
 {
-    int32_t index = lv_subject_get_int(&sb_system_time_offset);
+    int32_t index = lv_subject_get_int(sb_system_time_offset);
     return index >= 0 && index < TAB5_CLOCK_OFFSET_COUNT ? index : TAB5_CLOCK_UTC_OFFSET_INDEX;
 }
 
@@ -68,10 +68,31 @@ static int32_t offset_seconds(void)
     return utc_offset_minutes[offset_index()] * 60;
 }
 
+static struct tm *time_at_offset(time_t utc, unsigned offset, struct tm *date)
+{
+    time_t local = utc + utc_offset_minutes[offset] * 60;
+    return gmtime_r(&local, date);
+}
+
 static struct tm *local_clock(time_t utc, struct tm *date)
 {
-    time_t local = utc + offset_seconds();
-    return gmtime_r(&local, date);
+    return time_at_offset(utc, offset_index(), date);
+}
+
+static void format_clock_time(const struct tm *date, char *text, size_t size)
+{
+    const char *format = lv_subject_get_int(sb_preview_use_24_hour_time) ? "%H:%M" : "%I:%M %p";
+    strftime(text, size, format, date);
+}
+
+void tab5_clock_format_offset(unsigned offset, char *text, size_t size)
+{
+    struct tm date;
+    if (clock_valid && offset < TAB5_CLOCK_OFFSET_COUNT && time_at_offset(time(NULL), offset, &date)) {
+        format_clock_time(&date, text, size);
+    } else {
+        snprintf(text, size, "--:--");
+    }
 }
 
 static esp_err_t rtc_read(uint8_t reg, uint8_t *data, size_t size)
@@ -198,20 +219,19 @@ static void clock_refresh(lv_timer_t *timer)
     time_t now = time(NULL);
     struct tm date;
     if (clock_valid && local_clock(now, &date)) {
-        const char *format = lv_subject_get_int(&sb_preview_use_24_hour_time) ? "%H:%M" : "%I:%M %p";
-        strftime(clock_text, sizeof(clock_text), format, &date);
+        format_clock_time(&date, clock_text, sizeof(clock_text));
         size_t used = strftime(date_text, sizeof(date_text), "%A, %B", &date);
         snprintf(date_text + used, sizeof(date_text) - used, " %d", date.tm_mday);
     }
-    if (strcmp(clock_text, lv_subject_get_string(&sb_system_time)) != 0) {
-        lv_subject_copy_string(&sb_system_time, clock_text);
+    if (strcmp(clock_text, lv_subject_get_string(sb_system_time)) != 0) {
+        lv_subject_copy_string(sb_system_time, clock_text);
     }
-    if (strcmp(date_text, lv_subject_get_string(&sb_system_date)) != 0) {
-        lv_subject_copy_string(&sb_system_date, date_text);
+    if (strcmp(date_text, lv_subject_get_string(sb_system_date)) != 0) {
+        lv_subject_copy_string(sb_system_date, date_text);
     }
 
-    if (timer && lv_subject_get_int(&sb_preview_automatic_time) &&
-        lv_subject_get_int(&sb_wifi_connected) && esp_timer_get_time() >= next_auto_sync) {
+    if (timer && lv_subject_get_int(sb_preview_automatic_time) &&
+        lv_subject_get_int(sb_wifi_connected) && esp_timer_get_time() >= next_auto_sync) {
         request_sync(false);
     }
 }
@@ -293,7 +313,7 @@ static void sync_clock_task(void *arg)
     esp_err_t result = read_network_time(&epoch);
     if (bsp_display_lock(0)) {
         sync_pending = false;
-        if (!sync_discard && (sync_requested || lv_subject_get_int(&sb_preview_automatic_time))) {
+        if (!sync_discard && (sync_requested || lv_subject_get_int(sb_preview_automatic_time))) {
             bool fetched = result == ESP_OK;
             if (fetched) result = save_utc_time(epoch);
             if (result == ESP_OK) {
@@ -323,7 +343,7 @@ static void request_sync(bool manual)
         }
         return;
     }
-    if (!lv_subject_get_int(&sb_wifi_connected)) {
+    if (!lv_subject_get_int(sb_wifi_connected)) {
         if (manual) set_sync_status("Connect to Wi-Fi to sync.");
         return;
     }
@@ -465,8 +485,8 @@ esp_err_t tab5_clock_start(void)
     lumia_settings_set_time_view_handler(attach_time_view);
     lv_timer_t *timer = lv_timer_create(clock_refresh, 1000, NULL);
     if (!timer) return ESP_ERR_NO_MEM;
-    lv_subject_add_observer(&sb_preview_automatic_time, automatic_time_changed, NULL);
-    lv_subject_add_observer(&sb_system_time_offset, time_offset_changed, NULL);
+    lv_subject_add_observer(sb_preview_automatic_time, automatic_time_changed, NULL);
+    lv_subject_add_observer(sb_system_time_offset, time_offset_changed, NULL);
 
     esp_err_t result = rtc_open();
     if (result != ESP_OK) return result;

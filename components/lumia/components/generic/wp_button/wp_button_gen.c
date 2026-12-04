@@ -55,8 +55,6 @@ lv_obj_t * wp_button_create(lv_obj_t * parent, const char * text, const char * u
         lv_style_set_text_font(&style_base, font_inter_24);
         lv_style_set_bg_opa(&style_checked, 200);
         lv_style_set_bg_opa(&style_pressed, 255);
-        lv_style_set_transform_scale_x(&style_pressed, 260);
-        lv_style_set_transform_scale_y(&style_pressed, 260);
 
         style_inited = true;
     }
@@ -71,8 +69,8 @@ lv_obj_t * wp_button_create(lv_obj_t * parent, const char * text, const char * u
 
         lv_obj_add_style(container_0, &style_base, 0);
         lv_obj_add_style(container_0, &style_checked, LV_STATE_CHECKED);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, LV_STATE_PRESSED, &sb_system_theme_color);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, LV_STATE_CHECKED, &sb_system_theme_color);
+        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, LV_STATE_PRESSED, sb_system_theme_color);
+        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, LV_STATE_CHECKED, sb_system_theme_color);
         lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, text);

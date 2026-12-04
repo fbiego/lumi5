@@ -147,8 +147,8 @@ static bool forget_network(void)
 static void publish_status(const char *status)
 {
     if (!bsp_display_lock(0)) return;
-    lv_subject_copy_string(&sb_wifi_connected_name, connected_name);
-    lv_subject_set_int(&sb_wifi_connected, connected_name[0] != '\0');
+    lv_subject_copy_string(sb_wifi_connected_name, connected_name);
+    lv_subject_set_int(sb_wifi_connected, connected_name[0] != '\0');
     tab5_wifi_ui_status(status);
     bsp_display_unlock();
 }
@@ -456,7 +456,7 @@ esp_err_t tab5_wifi_start(void)
                                                      NULL, &ip_handler);
     }
     if (result == ESP_OK && xTaskCreate(wifi_worker, "tab5_wifi", 6144, NULL, 3, NULL) == pdPASS) {
-        lv_subject_add_observer(&sb_system_wifi_enabled, wifi_preference_changed, NULL);
+        lv_subject_add_observer(sb_system_wifi_enabled, wifi_preference_changed, NULL);
         return ESP_OK;
     }
 

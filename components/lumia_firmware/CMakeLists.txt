@@ -14,6 +14,10 @@ idf_component_register(SRCS ${LV_EDITOR_PROJECT_SOURCES}
                        INCLUDE_DIRS "${lumia_dir}"
                        REQUIRES lvgl__lvgl)
 
+# Optimize LVGL's software rendering without changing the rest of the firmware's build mode.
+idf_component_get_property(lvgl_lib lvgl__lvgl COMPONENT_LIB)
+target_compile_options(${lvgl_lib} PRIVATE "$<$<COMPILE_LANGUAGE:C,CXX>:-O2>")
+
 idf_build_get_property(python PYTHON)
 set(wallpaper_converter "${CMAKE_CURRENT_LIST_DIR}/compress_wallpaper.py")
 foreach(source IN LISTS wallpaper_sources)

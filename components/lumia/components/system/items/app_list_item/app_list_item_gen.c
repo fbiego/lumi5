@@ -72,12 +72,12 @@ lv_obj_t * app_list_item_create(lv_obj_t * parent, const void * icon, const char
 
         lv_obj_add_style(container_0, &style_base, 0);
         lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
-        lv_obj_bind_style(container_0, &style_text_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(container_0, &style_text_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(container_0, &style_text_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(container_0, &style_text_dark, 0, sb_system_theme, 1);
         lv_obj_t * container_1 = container_create(container_0);
-        lv_obj_set_flag(container_1, LV_OBJ_FLAG_CLICKABLE, false);
+        lv_obj_set_clickable(container_1, false);
         lv_obj_add_style(container_1, &style_icon, 0);
-        lv_obj_bind_style_prop(container_1, LV_STYLE_BG_COLOR, 0, &sb_system_theme_color);
+        lv_obj_bind_style_prop(container_1, LV_STYLE_BG_COLOR, 0, sb_system_theme_color);
         lv_obj_t * a1_image_0 = a1_image_create(container_1);
         lv_image_set_src(a1_image_0, icon);
         lv_obj_set_align(a1_image_0, LV_ALIGN_CENTER);

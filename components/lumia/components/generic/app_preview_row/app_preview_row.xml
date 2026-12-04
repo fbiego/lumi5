@@ -17,8 +17,8 @@
 
 	<view extends="container" scrollable="false" clickable="false">
 		<style name="style_row" />
-		<bind_style name="style_row_light" subject="sb_system_theme" ref_value="0" />
-		<bind_style name="style_row_dark" subject="sb_system_theme" ref_value="1" />
+		<style name="style_row_light" enabled="{sb_system_theme == 0}" />
+		<style name="style_row_dark" enabled="{sb_system_theme == 1}" />
 		<wp_title text="$title" />
 		<wp_text text="$detail" />
 	</view>

@@ -1,6 +1,7 @@
 #include "tab5_sounds.h"
 
 #include "bsp/esp-bsp.h"
+#include "custom/falling_keys/falling_keys.h"
 #include "custom/keyboard/keyboard.h"
 #include "custom/lockscreen/lockscreen.h"
 #include "esp_codec_dev.h"
@@ -30,6 +31,7 @@ static const note_t boot_notes[] = { {523, 90}, {659, 90}, {784, 110}, {1047, 18
 static const note_t lock_notes[] = { {659, 60}, {392, 105} };
 static const note_t unlock_notes[] = { {392, 65}, {659, 110} };
 static const note_t key_notes[] = { {1350, 22} };
+static const note_t piano_notes[] = { {262, 110}, {330, 110}, {392, 110}, {523, 110} };
 
 static const char *TAG = "tab5_sounds";
 static esp_codec_dev_handle_t speaker;
@@ -92,6 +94,11 @@ static void play_key_sound(void)
     enqueue_sound(key_notes, sizeof(key_notes) / sizeof(key_notes[0]));
 }
 
+static void play_piano_note(unsigned lane)
+{
+    if (lane < sizeof(piano_notes) / sizeof(piano_notes[0])) enqueue_sound(&piano_notes[lane], 1);
+}
+
 void tab5_sounds_play_boot(void)
 {
     enqueue_sound(boot_notes, sizeof(boot_notes) / sizeof(boot_notes[0]));
@@ -126,6 +133,7 @@ esp_err_t tab5_sounds_start(void)
     }
 
     lumia_keyboard_set_key_sound_handler(play_key_sound);
+    lumia_falling_keys_set_note_handler(play_piano_note);
     lumia_lockscreen_set_sound_handler(play_lock_sound);
     return ESP_OK;
 }

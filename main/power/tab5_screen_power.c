@@ -1,6 +1,7 @@
 #include "tab5_screen_power.h"
 
 #include "bsp/esp-bsp.h"
+#include "custom/lockscreen/lockscreen.h"
 #include "custom/navigation_gesture/navigation_gesture.h"
 #include "custom/status_overlay/status_overlay.h"
 #include "driver/usb_serial_jtag.h"
@@ -163,6 +164,7 @@ esp_err_t tab5_screen_power_start(void)
         return ESP_ERR_NO_MEM;
     }
     lumia_navigation_set_sleep_handler(manual_sleep);
+    lumia_lockscreen_set_sleep_handler(manual_sleep);
     lv_display_trigger_activity(display);
     return ESP_OK;
 }

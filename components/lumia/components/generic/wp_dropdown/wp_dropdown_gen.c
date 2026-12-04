@@ -59,17 +59,17 @@ lv_obj_t * wp_dropdown_create(lv_obj_t * parent)
         lv_obj_set_name_static(lv_dropdown_0, "wp_dropdown_#");
 
         lv_obj_add_style(lv_dropdown_0, &style_base, 0);
-        lv_obj_bind_style(lv_dropdown_0, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(lv_dropdown_0, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(lv_dropdown_0, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(lv_dropdown_0, &style_base_dark, 0, sb_system_theme, 1);
         lv_obj_t * lv_dropdown_list_0 = lv_dropdown_get_list(lv_dropdown_0);
         lv_obj_set_style_bg_opa(lv_dropdown_list_0, 255, 0);
         lv_obj_set_style_bg_color(lv_dropdown_list_0, lv_color_hex(0x656565), 0);
         lv_obj_add_style(lv_dropdown_list_0, &style_base, 0);
-        lv_obj_bind_style(lv_dropdown_list_0, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(lv_dropdown_list_0, &style_base_dark, 0, &sb_system_theme, 1);
-        lv_obj_bind_style(lv_dropdown_list_0, &style_text_dark, LV_PART_SELECTED | LV_STATE_PRESSED, &sb_system_theme, 1);
-        lv_obj_bind_style_prop(lv_dropdown_list_0, LV_STYLE_BG_COLOR, LV_PART_SELECTED, &sb_system_theme_color);
-        lv_obj_bind_style_prop(lv_dropdown_list_0, LV_STYLE_BG_COLOR, LV_PART_SELECTED | LV_STATE_CHECKED, &sb_system_theme_color);
+        lv_obj_bind_style(lv_dropdown_list_0, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(lv_dropdown_list_0, &style_base_dark, 0, sb_system_theme, 1);
+        lv_obj_bind_style(lv_dropdown_list_0, &style_text_dark, LV_PART_SELECTED | LV_STATE_PRESSED, sb_system_theme, 1);
+        lv_obj_bind_style_prop(lv_dropdown_list_0, LV_STYLE_BG_COLOR, LV_PART_SELECTED, sb_system_theme_color);
+        lv_obj_bind_style_prop(lv_dropdown_list_0, LV_STYLE_BG_COLOR, LV_PART_SELECTED | LV_STATE_CHECKED, sb_system_theme_color);
 
         the_root = lv_dropdown_0;
     }

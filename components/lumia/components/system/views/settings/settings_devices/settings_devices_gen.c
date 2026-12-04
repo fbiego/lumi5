@@ -45,7 +45,7 @@ lv_obj_t * settings_devices_create(lv_obj_t * parent)
         lv_obj_t * wp_title_0 = wp_title_create(settings_detail_0);
         lv_label_set_text(wp_title_0, "USB");
 
-        wp_switch_create(settings_detail_0, "USB host power", &sb_preview_usb_host_power);
+        wp_switch_create(settings_detail_0, "USB host power", sb_preview_usb_host_power);
 
         lv_obj_t * wp_text_0 = wp_text_create(settings_detail_0);
         lv_label_set_text(wp_text_0, "USB-A host for peripherals. USB-C for charging and firmware flashing.");

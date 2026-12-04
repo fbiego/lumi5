@@ -251,6 +251,12 @@ static void show_live_frame(lv_obj_t *canvas, bool show)
     lv_obj_set_hidden(canvas, !show);
 }
 
+static bool display_is_landscape(lv_obj_t *canvas)
+{
+    lv_display_t *display = lv_obj_get_display(canvas);
+    return lv_display_get_horizontal_resolution(display) > lv_display_get_vertical_resolution(display);
+}
+
 static void update_preview(lv_timer_t *timer)
 {
     unsigned session = atomic_load(&requested_session);
@@ -271,7 +277,7 @@ static void update_preview(lv_timer_t *timer)
         return;
     }
 
-    bool wide = lv_display_get_rotation(lv_obj_get_display(active_canvas)) == LV_DISPLAY_ROTATION_90;
+    bool wide = display_is_landscape(active_canvas);
     atomic_store(&landscape, wide);
     if (xSemaphoreTake(frame_lock, 0) != pdTRUE) return;
     bool ready = pending_frame.session == session && pending_frame.landscape == wide;
@@ -300,8 +306,7 @@ static void set_preview_visible(bool visible)
             ESP_LOGW(TAG, "Could not allocate camera canvas buffer");
             return;
         }
-        lv_display_t *display = lv_obj_get_display(active_canvas);
-        atomic_store(&landscape, lv_display_get_rotation(display) == LV_DISPLAY_ROTATION_90);
+        atomic_store(&landscape, display_is_landscape(active_canvas));
         atomic_store(&requested_session, ++request_serial);
         lv_timer_resume(preview_timer);
         xTaskNotifyGive(capture_task);
@@ -325,7 +330,7 @@ static void camera_screen_event(lv_event_t *event)
     case LV_EVENT_SCREEN_LOADED:
         active_screen = screen;
         active_canvas = lv_event_get_user_data(event);
-        set_preview_visible(lv_subject_get_int(&sb_lockscreen_visible) == 0);
+        set_preview_visible(lv_subject_get_int(sb_lockscreen_visible) == 0);
         break;
     case LV_EVENT_SCREEN_UNLOAD_START:
     case LV_EVENT_DELETE:
@@ -370,7 +375,7 @@ static void attach_camera_preview(lv_obj_t *screen, lv_obj_t *preview)
     lv_obj_add_event_cb(screen, camera_screen_event, LV_EVENT_SCREEN_LOADED, canvas);
     lv_obj_add_event_cb(screen, camera_screen_event, LV_EVENT_SCREEN_UNLOAD_START, NULL);
     lv_obj_add_event_cb(screen, camera_screen_event, LV_EVENT_DELETE, NULL);
-    lv_subject_add_observer_obj(&sb_lockscreen_visible, lockscreen_changed, screen, NULL);
+    lv_subject_add_observer_obj(sb_lockscreen_visible, lockscreen_changed, screen, NULL);
 }
 
 void camera_preview_init(void)

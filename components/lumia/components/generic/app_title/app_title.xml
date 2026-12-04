@@ -34,7 +34,7 @@
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 
-		<bind_style name="style_dark" subject="sb_system_theme" ref_value="1" />
+		<style name="style_dark" enabled="{sb_system_theme == 1}" />
 
 		<a1_image src="$icon" />
 

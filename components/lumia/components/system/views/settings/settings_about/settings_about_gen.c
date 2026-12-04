@@ -99,10 +99,16 @@ lv_obj_t * settings_about_create(lv_obj_t * parent)
         lv_obj_set_width(column_1, lv_pct(100));
         lv_obj_set_style_pad_row(column_1, 8, 0);
         lv_obj_t * wp_text_13 = wp_text_create(column_1);
-        lv_label_set_text(wp_text_13, "Lumia UI");
+        lv_label_set_text(wp_text_13, "Lumi5");
 
         lv_obj_t * wp_text_14 = wp_text_create(column_1);
-        lv_label_set_text(wp_text_14, "LVGL v9.6.0");
+        lv_label_set_text(wp_text_14, "Firmware v0.5");
+
+        lv_obj_t * wp_text_15 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_15, "Lumia UI v0.1.0");
+
+        lv_obj_t * wp_text_16 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_16, "LVGL v9.6.0");
 
         lv_obj_t * lv_image_1 = lv_image_create(settings_detail_0);
         lv_image_set_src(lv_image_1, img_lvgl_logo_white);

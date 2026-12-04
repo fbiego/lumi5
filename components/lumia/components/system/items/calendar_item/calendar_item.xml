@@ -7,6 +7,8 @@
 		<!-- Add your API here here. For example 
 		<prop name="prop1" type="int" default="0" help="What is this property?"/>
 		-->
+		<prop name="title" type="string" default="Lumia UI Meeting" />
+		<prop name="time" type="string" default="12:00-12:30" />
 	</api>
 
 	<styles>
@@ -26,10 +28,10 @@
 		<style name="style_base" />
 		<bind_style_prop subject="sb_system_theme_color" prop="bg_color" />
 
-		<lv_label text="Lumia UI Meeting" />
+		<lv_label text="$title" />
 
 		<lv_label
-			text="12:00-12:30"
+			text="$time"
 			align="bottom_left"
 			style_text_font="font_inter_24"
 		/>

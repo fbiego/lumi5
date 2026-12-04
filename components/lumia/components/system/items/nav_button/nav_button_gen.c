@@ -66,11 +66,11 @@ lv_obj_t * nav_button_create(lv_obj_t * parent)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * a1_image_0 = a1_image_create(parent);
         lv_obj_set_name_static(a1_image_0, "nav_button_#");
-        lv_obj_set_flag(a1_image_0, LV_OBJ_FLAG_CLICKABLE, true);
+        lv_obj_set_clickable(a1_image_0, true);
 
         lv_obj_add_style(a1_image_0, &style_icon, 0);
         lv_obj_add_style(a1_image_0, &style_icon_pressed, LV_STATE_PRESSED);
-        lv_obj_bind_style(a1_image_0, &style_icon_vertical, 0, &sb_system_orientation, 1);
+        lv_obj_bind_style(a1_image_0, &style_icon_vertical, 0, sb_system_orientation, 1);
 
         the_root = a1_image_0;
     }

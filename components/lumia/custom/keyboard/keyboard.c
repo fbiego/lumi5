@@ -18,10 +18,15 @@ void lumia_keyboard_set_key_sound_handler(void (*handler)(void))
     key_sound_handler = handler;
 }
 
+void lumia_keyboard_play_key_sound(void)
+{
+    if (key_sound_handler && lumia_subject_get_sounds_keyboard()) key_sound_handler();
+}
+
 static void keyboard_key_sound(lv_event_t * e)
 {
     (void)e;
-    if (key_sound_handler && lumia_subject_get_sounds_keyboard()) key_sound_handler();
+    lumia_keyboard_play_key_sound();
 }
 
 static void keyboard_remove_inset(bool deleting)
@@ -46,7 +51,7 @@ static bool keyboard_close(bool deleting)
     lv_obj_remove_event_cb(lv_obj_get_screen(textarea), keyboard_screen_unload_cb);
     textarea = NULL;
     lv_keyboard_set_textarea(keyboard, NULL);
-    lv_obj_add_flag(keyboard_view, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(keyboard_view, true);
     keyboard_remove_inset(deleting);
     return true;
 }
@@ -78,7 +83,7 @@ void lumia_keyboard_init(lv_obj_t * layer)
     keyboard_view = wp_keyboard_create(layer);
     if (!keyboard_view) return;
 
-    keyboard = lv_obj_get_child_by_type(keyboard_view, 0, &lv_keyboard_class);
+    keyboard = lv_obj_get_child(keyboard_view, 0);
     if (!keyboard) {
         lv_obj_delete(keyboard_view);
         keyboard_view = NULL;
@@ -86,9 +91,10 @@ void lumia_keyboard_init(lv_obj_t * layer)
     }
 
     lv_style_init(&keyboard_inset);
-    lv_obj_add_flag(keyboard_view, LV_OBJ_FLAG_FLOATING | LV_OBJ_FLAG_HIDDEN);
-    lv_obj_remove_flag(keyboard_view, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_remove_flag(keyboard, LV_OBJ_FLAG_CLICK_FOCUSABLE);
+    lv_obj_set_hidden(keyboard_view, true);
+    lv_obj_set_floating(keyboard_view, true);
+    lv_obj_set_scrollable(keyboard_view, false);
+    lv_obj_set_click_focusable(keyboard, false);
 
     /* Keep Inter for display text and use a built-in font for the control keys. */
     static lv_font_t key_font;
@@ -116,7 +122,7 @@ static void keyboard_reveal_textarea(void)
     if (field.y2 < keys.y1) return;
 
     lv_obj_t * parent = lv_obj_get_parent(textarea);
-    while (parent && !(lv_obj_has_flag(parent, LV_OBJ_FLAG_SCROLLABLE) &&
+    while (parent && !(lv_obj_is_scrollable(parent) &&
                        (lv_obj_get_scroll_dir(parent) & LV_DIR_VER))) {
         parent = lv_obj_get_parent(parent);
     }
@@ -134,28 +140,47 @@ static void keyboard_reveal_textarea(void)
     lv_obj_scroll_by_bounded(parent, 0, LV_MIN(0, visible_bottom - field.y2), LV_ANIM_OFF);
 }
 
+void lumia_keyboard_open(lv_obj_t * field)
+{
+    if (field == textarea) return;
+
+    lv_display_t * display = lv_obj_get_display(field);
+    lv_obj_t * screen = lv_obj_get_screen(field);
+    if (screen != lv_display_get_screen_active(display)) return;
+
+    /* Also support the Editor when previewing a textarea outside the Home screen. */
+    lumia_keyboard_init(lv_display_get_layer_top(display));
+    if (!keyboard) return;
+
+    lumia_keyboard_close();
+    textarea = field;
+    lv_obj_add_event_cb(screen, keyboard_screen_unload_cb, LV_EVENT_SCREEN_UNLOAD_START, NULL);
+    const char * accepted = lv_textarea_get_accepted_chars(field);
+    lv_keyboard_set_mode(keyboard, accepted && lv_streq(accepted, "0123456789") ?
+                         LV_KEYBOARD_MODE_NUMBER : LV_KEYBOARD_MODE_TEXT_LOWER);
+    lv_keyboard_set_textarea(keyboard, field);
+    lv_obj_set_hidden(keyboard_view, false);
+    keyboard_reveal_textarea();
+}
+
+static void keyboard_align_dialog(lv_observer_t * observer, lv_subject_t * subject)
+{
+    lv_obj_t * dialog = lv_observer_get_target(observer);
+    int32_t top = lv_subject_get_int(subject) == 1 ? 44 : lv_pct(22);
+    lv_obj_align(dialog, LV_ALIGN_TOP_MID, 0, top);
+}
+
+void lumia_keyboard_align_dialog(lv_obj_t * dialog)
+{
+    lv_subject_add_observer_obj(sb_system_orientation, keyboard_align_dialog, dialog, NULL);
+}
+
 void wp_textarea_event_cb(lv_event_t * e)
 {
     lv_obj_t * target = lv_event_get_current_target_obj(e);
     lv_event_code_t code = lv_event_get_code(e);
     if (code == LV_EVENT_FOCUSED || code == LV_EVENT_CLICKED) {
-        if (target == textarea) return;
-
-        lv_display_t * display = lv_obj_get_display(target);
-        lv_obj_t * screen = lv_obj_get_screen(target);
-        if (screen != lv_display_get_screen_active(display)) return;
-
-        /* Also support the Editor when previewing a textarea outside the Home screen. */
-        lumia_keyboard_init(lv_display_get_layer_top(display));
-        if (!keyboard) return;
-
-        lumia_keyboard_close();
-        textarea = target;
-        lv_obj_add_event_cb(screen, keyboard_screen_unload_cb, LV_EVENT_SCREEN_UNLOAD_START, NULL);
-        lv_keyboard_set_mode(keyboard, LV_KEYBOARD_MODE_TEXT_LOWER);
-        lv_keyboard_set_textarea(keyboard, target);
-        lv_obj_remove_flag(keyboard_view, LV_OBJ_FLAG_HIDDEN);
-        keyboard_reveal_textarea();
+        lumia_keyboard_open(target);
     } else if (target == textarea &&
                (code == LV_EVENT_DEFOCUSED || code == LV_EVENT_LEAVE ||
                 code == LV_EVENT_READY || code == LV_EVENT_CANCEL || code == LV_EVENT_DELETE)) {

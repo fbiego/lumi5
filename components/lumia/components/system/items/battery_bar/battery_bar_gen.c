@@ -26,6 +26,8 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void battery_bar_a1_image_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -72,11 +74,17 @@ lv_obj_t * battery_bar_create(lv_obj_t * parent)
 
         lv_obj_add_style(themed_image_0, &style_base, 0);
         lv_obj_t * lv_bar_0 = lv_bar_create(themed_image_0);
-        lv_bar_bind_value(lv_bar_0, &sb_battery_percent);
+        lv_bar_bind_value(lv_bar_0, sb_battery_percent);
         lv_obj_add_style(lv_bar_0, &style_bar, 0);
         lv_obj_add_style(lv_bar_0, &style_bar_indicator, LV_PART_INDICATOR);
-        lv_obj_bind_style(lv_bar_0, &style_base_light, LV_PART_INDICATOR, &sb_system_theme, 1);
-        lv_obj_bind_style(lv_bar_0, &style_grey, LV_PART_INDICATOR, &sb_system_theme, 0);
+        lv_obj_bind_style(lv_bar_0, &style_base_light, LV_PART_INDICATOR, sb_system_theme, 1);
+        lv_obj_bind_style(lv_bar_0, &style_grey, LV_PART_INDICATOR, sb_system_theme, 0);
+
+        lv_obj_t * a1_image_0 = a1_image_create(themed_image_0);
+        lv_image_set_src(a1_image_0, icon_charge);
+        lv_obj_set_align(a1_image_0, LV_ALIGN_CENTER);
+        lv_obj_set_style_image_recolor(a1_image_0, lv_color_hex(0x00b106), 0);
+        lv_subject_add_observer_obj(sb_battery_charge_state, battery_bar_a1_image_0_hidden_binding_cb, a1_image_0, NULL);
 
         the_root = themed_image_0;
     }
@@ -90,4 +98,11 @@ lv_obj_t * battery_bar_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void battery_bar_a1_image_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_hidden(obj, lv_subject_get_int(sb_battery_charge_state) != 2);
+}
 

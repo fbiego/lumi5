@@ -12,6 +12,12 @@ typedef struct {
 
 static void (*time_view_handler)(lv_obj_t *content);
 static void (*wifi_view_handler)(lv_obj_t *list);
+static void (*accounts_view_handler)(lv_obj_t *content);
+
+void lumia_settings_set_accounts_view_handler(void (*handler)(lv_obj_t *content))
+{
+    accounts_view_handler = handler;
+}
 
 void lumia_settings_set_wifi_view_handler(void (*handler)(lv_obj_t *list))
 {
@@ -60,15 +66,15 @@ static void settings_panel_back_cb(lv_event_t * e)
 {
     lv_obj_t * panel = lv_event_get_user_data(e);
     lumia_keyboard_close();
-    lv_obj_add_flag(panel, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(panel, true);
 }
 
 bool lumia_settings_close_panel(lv_obj_t * screen)
 {
     lv_obj_t * panel = lv_obj_get_child_by_name(screen, "panel_view");
-    if (!panel || lv_obj_has_flag(panel, LV_OBJ_FLAG_HIDDEN)) return false;
+    if (!panel || lv_obj_is_hidden(panel)) return false;
 
-    lv_obj_add_flag(panel, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(panel, true);
     return true;
 }
 
@@ -86,6 +92,9 @@ static void settings_panel_show(lv_obj_t * panel, const settings_section_t * sec
         if (content && time_view_handler && lv_streq(section->id, "time")) {
             time_view_handler(content);
         }
+        if (content && accounts_view_handler && lv_streq(section->id, "accounts")) {
+            accounts_view_handler(content);
+        }
         if (content && wifi_view_handler) {
             lv_obj_t *list = lv_obj_find_by_name(content, "wifi_scan_list");
             if (list) wifi_view_handler(list);
@@ -93,7 +102,7 @@ static void settings_panel_show(lv_obj_t * panel, const settings_section_t * sec
         lv_obj_set_user_data(panel, (void *)section);
         lv_obj_scroll_to_y(panel, 0, LV_ANIM_OFF);
     }
-    lv_obj_remove_flag(panel, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(panel, false);
 }
 
 static void settings_orientation_cb(lv_observer_t * observer, lv_subject_t * subject)
@@ -104,7 +113,7 @@ static void settings_orientation_cb(lv_observer_t * observer, lv_subject_t * sub
         settings_panel_show(panel, selected ? selected : &sections[0]);
     } else {
         if (lv_obj_get_screen(panel) == lv_screen_active()) lumia_keyboard_close();
-        lv_obj_add_flag(panel, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(panel, true);
     }
 }
 
@@ -135,11 +144,11 @@ lv_obj_t * lumia_settings_screen_create(void)
     lv_obj_t * panel = lv_obj_get_child_by_name(screen, "panel_view");
     lv_obj_t * list = lv_obj_get_child(main, -1);
     for (uint32_t i = 0; i < lv_obj_get_child_count(list); i++) {
-        lv_obj_remove_flag(lv_obj_get_child(list, i), LV_OBJ_FLAG_CHECKABLE);
+        lv_obj_set_checkable(lv_obj_get_child(list, i), true);
     }
 
-    lv_obj_add_flag(panel, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(panel, true);
     lv_obj_clean(panel);
-    lv_subject_add_observer_obj(&sb_system_orientation, settings_orientation_cb, panel, NULL);
+    lv_subject_add_observer_obj(sb_system_orientation, settings_orientation_cb, panel, NULL);
     return screen;
 }

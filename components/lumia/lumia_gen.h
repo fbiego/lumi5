@@ -103,9 +103,10 @@ extern lv_style_t style_portrait_bottom_pad;
  *----------------*/
 
 /* Targets: any */
-extern lv_font_t * font_inter_42;
 extern lv_font_t * font_inter_24;
 extern lv_font_t * font_inter_36;
+extern lv_font_t * font_inter_42;
+extern lv_font_t * font_inter_96;
 extern lv_font_t * font_inter_120;
 
 
@@ -169,60 +170,68 @@ extern const void * img_windows_10_dark_preview;
 extern const void * icon_lvgl;
 extern const void * icon_bluetooth;
 extern const void * img_lvgl_preview;
+extern const void * icon_arrow_left;
+extern const void * icon_arrow_right;
+extern const void * icon_minus_sign;
+extern const void * icon_plus_sign;
 extern const void * img_lvgl_landscape;
 extern const void * img_lvgl_portrait;
 extern const void * img_lvgl_logo_white;
 extern const void * icon_lock;
+extern const void * icon_backspace;
+extern const void * icon_charge;
 extern const void * img_m5stack_128;
 
 /*----------------
  * Subjects
  *----------------*/
 
-extern lv_subject_t sb_placeholder_int;
-extern lv_subject_t sb_system_theme;
-extern lv_subject_t sb_system_orientation;
-extern lv_subject_t sb_system_brightness;
-extern lv_subject_t sb_system_time;
-extern lv_subject_t sb_system_date;
-extern lv_subject_t sb_system_theme_color;
-extern lv_subject_t sb_home_tile_opa;
-extern lv_subject_t sb_home_tile_expand;
-extern lv_subject_t sb_system_pad_right;
-extern lv_subject_t sb_system_pad_bottom;
-extern lv_subject_t sb_navbar_opa;
-extern lv_subject_t sb_navbar_theme_color;
-extern lv_subject_t sb_navbar_follow_theme;
-extern lv_subject_t sb_navbar_visible;
-extern lv_subject_t sb_navbar_hideable;
-extern lv_subject_t sb_status_view_visible;
-extern lv_subject_t sb_lockscreen_visible;
-extern lv_subject_t sb_homescreen_wallpaper;
-extern lv_subject_t sb_lockscreen_wallpaper;
-extern lv_subject_t sb_battery_percent;
-extern lv_subject_t sb_battery_voltage_mv;
-extern lv_subject_t sb_battery_current_ma;
-extern lv_subject_t sb_battery_power_mw;
-extern lv_subject_t sb_battery_charge_state;
-extern lv_subject_t sb_battery_presence;
-extern lv_subject_t sb_battery_charge_enabled;
-extern lv_subject_t sb_preview_usb_host_power;
-extern lv_subject_t sb_system_wifi_enabled;
-extern lv_subject_t sb_wifi_connected;
-extern lv_subject_t sb_wifi_connected_name;
-extern lv_subject_t sb_preview_external_antenna;
-extern lv_subject_t sb_preview_show_system_apps;
-extern lv_subject_t sb_preview_automatic_time;
-extern lv_subject_t sb_preview_use_24_hour_time;
-extern lv_subject_t sb_preview_automatic_sync;
-extern lv_subject_t sb_preview_automatic_update_checks;
-extern lv_subject_t sb_sounds_lock;
-extern lv_subject_t sb_sounds_keyboard;
-extern lv_subject_t sb_wake_double_tap;
-extern lv_subject_t sb_screen_timeout;
-extern lv_subject_t sb_screen_charger_on;
-extern lv_subject_t sb_system_volume;
-extern lv_subject_t sb_system_time_offset;
+extern lv_subject_t * sb_placeholder_int;
+extern lv_subject_t * sb_system_theme;
+extern lv_subject_t * sb_system_orientation;
+extern lv_subject_t * sb_system_auto_rotate;
+extern lv_subject_t * sb_system_brightness;
+extern lv_subject_t * sb_system_time;
+extern lv_subject_t * sb_system_date;
+extern lv_subject_t * sb_system_theme_color;
+extern lv_subject_t * sb_home_tile_opa;
+extern lv_subject_t * sb_home_tile_expand;
+extern lv_subject_t * sb_system_pad_right;
+extern lv_subject_t * sb_system_pad_bottom;
+extern lv_subject_t * sb_navbar_opa;
+extern lv_subject_t * sb_navbar_theme_color;
+extern lv_subject_t * sb_navbar_follow_theme;
+extern lv_subject_t * sb_navbar_visible;
+extern lv_subject_t * sb_navbar_hideable;
+extern lv_subject_t * sb_status_view_visible;
+extern lv_subject_t * sb_lockscreen_visible;
+extern lv_subject_t * sb_homescreen_wallpaper;
+extern lv_subject_t * sb_lockscreen_wallpaper;
+extern lv_subject_t * sb_battery_percent;
+extern lv_subject_t * sb_battery_voltage_mv;
+extern lv_subject_t * sb_battery_current_ma;
+extern lv_subject_t * sb_battery_power_mw;
+extern lv_subject_t * sb_battery_charge_state;
+extern lv_subject_t * sb_battery_presence;
+extern lv_subject_t * sb_battery_charge_enabled;
+extern lv_subject_t * sb_screen_lock;
+extern lv_subject_t * sb_preview_usb_host_power;
+extern lv_subject_t * sb_system_wifi_enabled;
+extern lv_subject_t * sb_wifi_connected;
+extern lv_subject_t * sb_wifi_connected_name;
+extern lv_subject_t * sb_preview_external_antenna;
+extern lv_subject_t * sb_preview_show_system_apps;
+extern lv_subject_t * sb_preview_automatic_time;
+extern lv_subject_t * sb_preview_use_24_hour_time;
+extern lv_subject_t * sb_preview_automatic_sync;
+extern lv_subject_t * sb_preview_automatic_update_checks;
+extern lv_subject_t * sb_sounds_lock;
+extern lv_subject_t * sb_sounds_keyboard;
+extern lv_subject_t * sb_wake_double_tap;
+extern lv_subject_t * sb_screen_timeout;
+extern lv_subject_t * sb_screen_charger_on;
+extern lv_subject_t * sb_system_volume;
+extern lv_subject_t * sb_system_time_offset;
 
 /**********************
  * GLOBAL PROTOTYPES
@@ -259,8 +268,10 @@ void lumia_init_gen(const char * asset_path);
  **********************/
 
 /*Include all the widgets, components and screens of this library*/
+#include "components/dialogs/wp_dialog_clock_city/wp_dialog_clock_city_gen.h"
 #include "components/dialogs/wp_dialog_hhmm/wp_dialog_hhmm_gen.h"
 #include "components/dialogs/wp_dialog_text_input/wp_dialog_text_input_gen.h"
+#include "components/dialogs/wp_dialog_text/wp_dialog_text_gen.h"
 #include "components/generic/a1_image/a1_image_gen.h"
 #include "components/generic/app_keypad/app_keypad_gen.h"
 #include "components/generic/app_page_plain/app_page_plain_gen.h"
@@ -270,8 +281,12 @@ void lumia_init_gen(const char * asset_path);
 #include "components/generic/app_title/app_title_gen.h"
 #include "components/generic/column/column_gen.h"
 #include "components/generic/container/container_gen.h"
+#include "components/generic/key_button/key_button_gen.h"
+#include "components/generic/lock_keypad/lock_keypad_gen.h"
 #include "components/generic/row/row_gen.h"
 #include "components/generic/settings_title/settings_title_gen.h"
+#include "components/generic/textarea_plain/textarea_plain_gen.h"
+#include "components/generic/themed_dark_image/themed_dark_image_gen.h"
 #include "components/generic/themed_image/themed_image_gen.h"
 #include "components/generic/wp_accent/wp_accent_gen.h"
 #include "components/generic/wp_bar/wp_bar_gen.h"
@@ -287,10 +302,13 @@ void lumia_init_gen(const char * asset_path);
 #include "components/generic/wp_text/wp_text_gen.h"
 #include "components/generic/wp_textarea/wp_textarea_gen.h"
 #include "components/generic/wp_title/wp_title_gen.h"
+#include "components/system/items/action_bar/action_bar_gen.h"
+#include "components/system/items/action_button/action_button_gen.h"
 #include "components/system/items/action_item/action_item_gen.h"
 #include "components/system/items/app_list_item/app_list_item_gen.h"
 #include "components/system/items/battery_bar/battery_bar_gen.h"
 #include "components/system/items/calendar_item/calendar_item_gen.h"
+#include "components/system/items/clock_item/clock_item_gen.h"
 #include "components/system/items/home_tile_wide/home_tile_wide_gen.h"
 #include "components/system/items/home_tile/home_tile_gen.h"
 #include "components/system/items/nav_button/nav_button_gen.h"
@@ -317,6 +335,7 @@ void lumia_init_gen(const char * asset_path);
 #include "screens/apps/screen_alarms/screen_alarms_gen.h"
 #include "screens/apps/screen_calculator/screen_calculator_gen.h"
 #include "screens/apps/screen_camera/screen_camera_gen.h"
+#include "screens/apps/screen_clock/screen_clock_gen.h"
 #include "screens/apps/screen_contacts/screen_contacts_gen.h"
 #include "screens/apps/screen_files/screen_files_gen.h"
 #include "screens/apps/screen_level/screen_level_gen.h"
@@ -336,6 +355,7 @@ void lumia_init_gen(const char * asset_path);
 #include "screens/core/screen_calendar/screen_calendar_gen.h"
 #include "screens/core/screen_home/screen_home_gen.h"
 #include "screens/core/screen_settings/screen_settings_gen.h"
+#include "widgets/wd_keyboard/wd_keyboard_gen.h"
 
 #ifdef __cplusplus
 } /*extern "C"*/

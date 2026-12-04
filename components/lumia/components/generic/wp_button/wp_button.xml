@@ -24,12 +24,7 @@
 		/>
 
 		<style name="style_checked" bg_opa="200" />
-		<style
-			name="style_pressed"
-			bg_opa="255"
-			transform_scale_x="260"
-			transform_scale_y="260"
-		/>
+		<style name="style_pressed" bg_opa="255" />
 	</styles>
 
 	<view extends="container">

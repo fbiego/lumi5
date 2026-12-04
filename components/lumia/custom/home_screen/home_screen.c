@@ -55,6 +55,14 @@ static void replace_screen(lv_obj_t * screen)
     }
 }
 
+static lv_obj_t * create_system_screen(lv_obj_t * (*create)(void))
+{
+    lumia_app_orientation_t previous = lumia_app_set_orientation(LUMIA_APP_ORIENTATION_SYSTEM);
+    lv_obj_t * screen = create();
+    if (!screen) lumia_app_set_orientation(previous);
+    return screen;
+}
+
 static void remember_home_position(lv_obj_t * launcher)
 {
     if (!home_screen || lv_screen_active() != home_screen) return;
@@ -79,7 +87,7 @@ void lumia_open_settings(lv_obj_t * launcher)
 {
     if (settings_screen && lv_screen_active() == settings_screen) return;
 
-    lv_obj_t * settings = lumia_settings_screen_create();
+    lv_obj_t * settings = create_system_screen(lumia_settings_screen_create);
     if (!settings) return;
 
     remember_home_position(launcher);
@@ -99,9 +107,9 @@ void app_launch_event_cb(lv_event_t * e)
         return;
     }
 
+    remember_home_position(entry);
     lv_obj_t * screen = lumia_app_screen_create(app);
     if (!screen) return;
-    remember_home_position(entry);
     replace_screen(screen);
 }
 
@@ -114,7 +122,7 @@ void lumia_back_button_cb(lv_event_t * e)
     if (!current || current == home_screen) return;
     if (current == settings_screen && lumia_settings_close_panel(current)) return;
 
-    lv_obj_t * home = screen_home_create();
+    lv_obj_t * home = create_system_screen(screen_home_create);
     if (!home) return;
     replace_screen(home);
 
@@ -133,7 +141,7 @@ void lumia_home_button_cb(lv_event_t * e)
 {
     (void)e;
     if (lv_screen_active() != home_screen) {
-        lv_obj_t * home = screen_home_create();
+        lv_obj_t * home = create_system_screen(screen_home_create);
         if (!home) return;
         home_return.valid = false;
         replace_screen(home);
@@ -174,7 +182,15 @@ void on_home_screen_cb(lv_event_t * e)
     home_view_create(tile_home);
 
     lv_obj_t * tile_apps = lv_tileview_add_tile(tv, HOME_APPS, 0, LV_DIR_LEFT);
-    apps_view_create(tile_apps);
+    lv_obj_t * apps = apps_view_create(tile_apps);
+    if (apps) {
+        lv_obj_t * circuit = app_list_item_create(apps, icon_app_calculator, "Circuit Paths", "screen_circuit_paths");
+        if (circuit) lv_obj_move_to_index(circuit, 4);
+        lv_obj_t * game = app_list_item_create(apps, icon_app_music, "Falling Keys", "screen_falling_keys");
+        if (game) lv_obj_move_to_index(game, 7);
+        lv_obj_t * memory = app_list_item_create(apps, icon_app_photos, "Memory Cards", "screen_memory_cards");
+        if (memory) lv_obj_move_to_index(memory, 10);
+    }
 
     lv_tileview_set_tile(tv, tile_home, LV_ANIM_OFF);
     lv_display_add_event_cb(lv_obj_get_display(tv), home_resolution_changed_cb,

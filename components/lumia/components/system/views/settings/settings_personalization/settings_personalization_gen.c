@@ -81,8 +81,8 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
         lv_obj_set_height(preview_item_0, 204);
         lv_obj_set_style_bg_opa(preview_item_0, 255, 0);
         lv_obj_set_style_border_opa(preview_item_0, 100, 0);
-        lv_obj_bind_style(preview_item_0, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(preview_item_0, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(preview_item_0, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(preview_item_0, &style_base_dark, 0, sb_system_theme, 1);
         lv_obj_t * lv_label_0 = lv_label_create(preview_item_0);
         lv_label_set_text(lv_label_0, "None");
         lv_obj_set_align(lv_label_0, LV_ALIGN_CENTER);
@@ -90,7 +90,7 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
 
         lv_obj_t * preview_item_1 = preview_item_create(homescreen_bg_selector);
         lv_image_set_src(preview_item_1, img_lvgl_preview);
-        lv_obj_set_state(preview_item_1, LV_STATE_CHECKED, true);
+        lv_obj_set_checked(preview_item_1, true);
 
         lv_obj_t * preview_item_2 = preview_item_create(homescreen_bg_selector);
         lv_image_set_src(preview_item_2, img_windows_10_dark_preview);
@@ -117,8 +117,8 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
         lv_obj_set_height(preview_item_6, 204);
         lv_obj_set_style_bg_opa(preview_item_6, 255, 0);
         lv_obj_set_style_border_opa(preview_item_6, 100, 0);
-        lv_obj_bind_style(preview_item_6, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(preview_item_6, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(preview_item_6, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(preview_item_6, &style_base_dark, 0, sb_system_theme, 1);
         lv_obj_t * lv_label_1 = lv_label_create(preview_item_6);
         lv_label_set_text(lv_label_1, "None");
         lv_obj_set_align(lv_label_1, LV_ALIGN_CENTER);
@@ -126,7 +126,7 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
 
         lv_obj_t * preview_item_7 = preview_item_create(lockscreen_bg_selector);
         lv_image_set_src(preview_item_7, img_lvgl_preview);
-        lv_obj_set_state(preview_item_7, LV_STATE_CHECKED, true);
+        lv_obj_set_checked(preview_item_7, true);
 
         lv_obj_t * preview_item_8 = preview_item_create(lockscreen_bg_selector);
         lv_image_set_src(preview_item_8, img_windows_10_dark_preview);
@@ -145,7 +145,7 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
         lv_obj_t * wp_title_2 = wp_title_create(container_0);
         lv_label_set_text(wp_title_2, "Theme");
 
-        wp_switch_create(container_0, "Dark Mode", &sb_system_theme);
+        wp_switch_create(container_0, "Dark Mode", sb_system_theme);
 
         lv_obj_t * wp_space_2 = wp_space_create(container_0);
         lv_obj_set_height(wp_space_2, 8);
@@ -201,7 +201,7 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
         lv_obj_t * wp_text_1 = wp_text_create(container_0);
         lv_label_set_text(wp_text_1, "Home tiles opacity");
 
-        wp_slider_create(container_0, 0, 255, &sb_home_tile_opa);
+        wp_slider_create(container_0, 0, 255, sb_home_tile_opa);
 
         wp_space_create(container_0);
 
@@ -211,12 +211,12 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
         lv_obj_t * wp_text_2 = wp_text_create(container_0);
         lv_label_set_text(wp_text_2, "Opacity");
 
-        wp_slider_create(container_0, 20, 255, &sb_navbar_opa);
+        wp_slider_create(container_0, 20, 255, sb_navbar_opa);
 
         lv_obj_t * wp_space_5 = wp_space_create(container_0);
         lv_obj_set_height(wp_space_5, 8);
 
-        wp_switch_create(container_0, "Apply theme color to Navbar", &sb_navbar_follow_theme);
+        wp_switch_create(container_0, "Apply theme color to Navbar", sb_navbar_follow_theme);
 
         wp_space_create(container_0);
 

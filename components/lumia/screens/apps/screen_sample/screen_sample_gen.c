@@ -42,8 +42,8 @@ lv_obj_t * screen_sample_create(void)
         lv_obj_t * lv_obj_0 = lv_obj_create(NULL);
         lv_obj_set_name_static(lv_obj_0, "screen_sample_#");
 
-        lv_obj_bind_style(lv_obj_0, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(lv_obj_0, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(lv_obj_0, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(lv_obj_0, &style_base_dark, 0, sb_system_theme, 1);
         app_title_create(lv_obj_0, icon_app_settings, "Settings");
 
         the_root = lv_obj_0;

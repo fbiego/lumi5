@@ -56,10 +56,10 @@ lv_obj_t * wp_checkbox_create(lv_obj_t * parent)
         lv_obj_set_name_static(lv_checkbox_0, "wp_checkbox_#");
 
         lv_obj_add_style(lv_checkbox_0, &style_base, 0);
-        lv_obj_bind_style(lv_checkbox_0, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(lv_checkbox_0, &style_base_dark, 0, &sb_system_theme, 1);
-        lv_obj_bind_style_prop(lv_checkbox_0, LV_STYLE_BORDER_COLOR, LV_PART_INDICATOR, &sb_system_theme_color);
-        lv_obj_bind_style_prop(lv_checkbox_0, LV_STYLE_BG_COLOR, LV_PART_INDICATOR | LV_STATE_CHECKED, &sb_system_theme_color);
+        lv_obj_bind_style(lv_checkbox_0, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(lv_checkbox_0, &style_base_dark, 0, sb_system_theme, 1);
+        lv_obj_bind_style_prop(lv_checkbox_0, LV_STYLE_BORDER_COLOR, LV_PART_INDICATOR, sb_system_theme_color);
+        lv_obj_bind_style_prop(lv_checkbox_0, LV_STYLE_BG_COLOR, LV_PART_INDICATOR | LV_STATE_CHECKED, sb_system_theme_color);
 
         the_root = lv_checkbox_0;
     }

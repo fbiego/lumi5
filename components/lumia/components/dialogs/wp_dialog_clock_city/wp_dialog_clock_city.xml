@@ -1,0 +1,60 @@
+<component>
+	<previews>
+		<preview width="720" height="1080" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+		<prop name="title" type="string" default="Title" />
+		<prop name="text" type="string" default="Description text" />
+		<prop name="confirm_text" type="string" default="Save" />
+		<prop name="cancel_text" type="string" default="Cancel" />
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="500"
+			bg_opa="255"
+			pad_all="24"
+			border_width="2"
+		/>
+	</styles>
+
+	<view
+		extends="column"
+		align="center"
+		style_border_color="{sb_system_theme_color}"
+	>
+		<!-- Add widgets/components here -->
+		<style name="style_base_grey" enabled="{sb_system_theme == 0}" />
+		<style name="style_base_dark" enabled="{sb_system_theme == 1}" />
+		<style name="style_base" />
+
+		<wp_title width="100%" style_text_align="center" text="$title" />
+		<wp_text text="$text" />
+		<wp_textarea placeholder_text="City Name" />
+		<wp_text text="Time Offset" />
+		<wp_dropdown
+			width="100%"
+			options="UTC-12:00&#10;UTC-11:00&#10;UTC-10:00&#10;UTC-09:30&#10;UTC-09:00&#10;UTC-08:00&#10;UTC-07:00&#10;UTC-06:00&#10;UTC-05:00&#10;UTC-04:00&#10;UTC-03:30&#10;UTC-03:00&#10;UTC-02:00&#10;UTC-01:00&#10;UTC+00:00&#10;UTC+01:00&#10;UTC+02:00&#10;UTC+03:00&#10;UTC+03:30&#10;UTC+04:00&#10;UTC+04:30&#10;UTC+05:00&#10;UTC+05:30&#10;UTC+05:45&#10;UTC+06:00&#10;UTC+06:30&#10;UTC+07:00&#10;UTC+08:00&#10;UTC+08:45&#10;UTC+09:00&#10;UTC+09:30&#10;UTC+10:00&#10;UTC+10:30&#10;UTC+11:00&#10;UTC+12:00&#10;UTC+12:45&#10;UTC+13:00&#10;UTC+14:00"
+		/>
+		<wp_space />
+		<row width="100%">
+			<wp_button
+				name="cancel_button"
+				text="$cancel_text"
+				flex_grow="1"
+				hidden="false"
+			/>
+			<wp_button
+				name="save_button"
+				text="$confirm_text"
+				width="50%"
+				checked="true"
+			/>
+		</row>
+	</view>
+</component>

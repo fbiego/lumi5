@@ -69,7 +69,7 @@ lv_obj_t * app_title_create(lv_obj_t * parent, const void * icon, const char * t
         lv_obj_set_name_static(container_0, "app_title_#");
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_bind_style(container_0, &style_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(container_0, &style_dark, 0, sb_system_theme, 1);
         lv_obj_t * a1_image_0 = a1_image_create(container_0);
         lv_image_set_src(a1_image_0, icon);
 

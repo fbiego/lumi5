@@ -15,6 +15,7 @@
 			width="100%"
 			height="content"
 			align="bottom_mid"
+			bg_opa="255"
 		/>
 		<style name="style_keyboard" height="360" />
 		<style
@@ -48,6 +49,16 @@
 
 		<style name="style_base" />
 		<bind_style
+			name="style_base_light"
+			subject="sb_system_theme"
+			ref_value="0"
+		/>
+		<bind_style
+			name="style_base_dark"
+			subject="sb_system_theme"
+			ref_value="1"
+		/>
+		<bind_style
 			name="style_portrait_bottom_pad"
 			subject="sb_system_pad_bottom"
 			ref_value="1"
@@ -58,33 +69,6 @@
 			ref_value="1"
 		/>
 
-		<lv_keyboard>
-			<style name="style_keyboard" />
-			<bind_style
-				name="style_base_light"
-				subject="sb_system_theme"
-				ref_value="0"
-			/>
-			<bind_style
-				name="style_base_dark"
-				subject="sb_system_theme"
-				ref_value="1"
-			/>
-			<style name="style_keys_light" selector="items" />
-			<style name="style_keys_light_checked" selector="items|checked" />
-
-			<bind_style
-				name="style_keys_dark"
-				subject="sb_system_theme"
-				ref_value="1"
-				selector="items"
-			/>
-			<bind_style
-				name="style_keys_dark_checked"
-				subject="sb_system_theme"
-				ref_value="1"
-				selector="items|checked"
-			/>
-		</lv_keyboard>
+		<wd_keyboard />
 	</view>
 </component>

@@ -70,10 +70,10 @@ lv_obj_t * home_tile_wide_create(lv_obj_t * parent, const void * icon, const cha
         lv_obj_set_name_static(container_0, "home_tile_wide_#");
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_bind_style(container_0, &style_expanded, 0, &sb_home_tile_expand, 1);
+        lv_obj_bind_style(container_0, &style_expanded, 0, sb_home_tile_expand, 1);
         lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, 0, &sb_system_theme_color);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_OPA, 0, &sb_home_tile_opa);
+        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, 0, sb_system_theme_color);
+        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_OPA, 0, sb_home_tile_opa);
         lv_obj_t * a1_image_0 = a1_image_create(container_0);
         lv_image_set_src(a1_image_0, icon);
         lv_obj_set_align(a1_image_0, LV_ALIGN_CENTER);

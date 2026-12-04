@@ -11,11 +11,13 @@
 
 	<styles>
 		<style name="style_base" image_recolor_opa="255" />
+		<style name="style_pressed" opa="150" />
 	</styles>
 
 	<view extends="lv_image">
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
+		<style name="style_pressed" selector="pressed" />
 
 		<bind_style
 			name="style_image_grey"

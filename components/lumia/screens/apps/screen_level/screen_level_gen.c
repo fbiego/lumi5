@@ -41,7 +41,7 @@ lv_obj_t * screen_level_create(void)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * lv_obj_0 = lv_obj_create(NULL);
         lv_obj_set_name_static(lv_obj_0, "screen_level_#");
-        lv_obj_set_flag(lv_obj_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(lv_obj_0, false);
         lv_obj_set_style_pad_all(lv_obj_0, 0, 0);
 
         lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_level, "Level");
@@ -54,7 +54,7 @@ lv_obj_t * screen_level_create(void)
         lv_obj_t * container_0 = container_create(app_panel_0);
         lv_obj_set_width(container_0, 228);
         lv_obj_set_height(container_0, 228);
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(container_0, false);
         lv_obj_set_style_radius(container_0, 114, 0);
         lv_obj_set_style_border_color(container_0, lv_color_hex(0x777777), 0);
         lv_obj_set_style_border_width(container_0, 3, 0);
@@ -62,7 +62,7 @@ lv_obj_t * screen_level_create(void)
         lv_obj_set_width(container_1, lv_pct(100));
         lv_obj_set_height(container_1, 2);
         lv_obj_set_align(container_1, LV_ALIGN_CENTER);
-        lv_obj_set_flag(container_1, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(container_1, false);
         lv_obj_set_style_bg_opa(container_1, 255, 0);
         lv_obj_set_style_bg_color(container_1, lv_color_hex(0x777777), 0);
 
@@ -70,7 +70,7 @@ lv_obj_t * screen_level_create(void)
         lv_obj_set_width(container_2, 2);
         lv_obj_set_height(container_2, lv_pct(100));
         lv_obj_set_align(container_2, LV_ALIGN_CENTER);
-        lv_obj_set_flag(container_2, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(container_2, false);
         lv_obj_set_style_bg_opa(container_2, 255, 0);
         lv_obj_set_style_bg_color(container_2, lv_color_hex(0x777777), 0);
 
@@ -78,10 +78,10 @@ lv_obj_t * screen_level_create(void)
         lv_obj_set_width(container_3, 48);
         lv_obj_set_height(container_3, 48);
         lv_obj_set_align(container_3, LV_ALIGN_CENTER);
-        lv_obj_set_flag(container_3, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(container_3, false);
         lv_obj_set_style_radius(container_3, 24, 0);
         lv_obj_set_style_bg_opa(container_3, 255, 0);
-        lv_obj_bind_style_prop(container_3, LV_STYLE_BG_COLOR, 0, &sb_system_theme_color);
+        lv_obj_bind_style_prop(container_3, LV_STYLE_BG_COLOR, 0, sb_system_theme_color);
 
         lv_obj_t * wp_text_0 = wp_text_create(app_panel_0);
         lv_label_set_text(wp_text_0, "The centered bubble is an example.");

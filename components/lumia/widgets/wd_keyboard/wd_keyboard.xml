@@ -1,0 +1,78 @@
+<widget>
+	<previews>
+		<preview width="720" height="480" style_bg_color="0x818181" />
+	</previews>
+
+	<api>
+		<!-- Add your API here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style
+			name="style_keyboard"
+			height="360"
+			pad_row="8"
+			pad_column="8"
+			pad_all="8"
+		/>
+		<style
+			name="style_keys_light"
+			bg_color="0xcfcfcf"
+			radius="0"
+			text_color="0x000000"
+			bg_opa="255"
+			text_font="font_inter_36"
+		/>
+		<style
+			name="style_keys_light_checked"
+			bg_color="0xa0a0a0"
+			text_color="0x000000"
+			bg_opa="255"
+		/>
+		<style name="style_keys_light_pressed" bg_opa="155" />
+		<style
+			name="style_keys_dark"
+			bg_color="0x464646"
+			radius="0"
+			text_color="0xffffff"
+			text_font="font_inter_36"
+		/>
+		<style
+			name="style_keys_dark_checked"
+			bg_color="0x2a2a2a"
+			text_color="0xffffff"
+		/>
+	</styles>
+
+	<view extends="lv_keyboard">
+		<style name="style_keyboard" />
+		<bind_style
+			name="style_base_light"
+			subject="sb_system_theme"
+			ref_value="0"
+		/>
+		<bind_style
+			name="style_base_dark"
+			subject="sb_system_theme"
+			ref_value="1"
+		/>
+		<style name="style_keys_light" selector="items" />
+		<style name="style_keys_light_checked" selector="items|checked" />
+		<style name="style_keys_light_pressed" selector="items|pressed" />
+
+		<bind_style
+			name="style_keys_dark"
+			subject="sb_system_theme"
+			ref_value="1"
+			selector="items"
+		/>
+		<bind_style
+			name="style_keys_dark_checked"
+			subject="sb_system_theme"
+			ref_value="1"
+			selector="items|checked"
+		/>
+	</view>
+</widget>

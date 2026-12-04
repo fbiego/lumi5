@@ -64,7 +64,7 @@ lv_obj_t * wp_bar_create(lv_obj_t * parent)
 
         lv_obj_add_style(lv_bar_0, &style_base, 0);
         lv_obj_add_style(lv_bar_0, &style_indicator, LV_PART_INDICATOR);
-        lv_obj_bind_style_prop(lv_bar_0, LV_STYLE_BG_COLOR, LV_PART_INDICATOR, &sb_system_theme_color);
+        lv_obj_bind_style_prop(lv_bar_0, LV_STYLE_BG_COLOR, LV_PART_INDICATOR, sb_system_theme_color);
 
         the_root = lv_bar_0;
     }

@@ -18,10 +18,8 @@ extern "C" {
 
 #ifdef LV_LVGL_H_INCLUDE_SIMPLE
     #include "lvgl.h"
-    #include "lvgl_private.h"
 #else
     #include "lvgl/lvgl.h"
-    #include "lvgl/lvgl_private.h"
 #endif
 
                  
@@ -50,6 +48,12 @@ void lumia_subject_set_system_theme(int32_t value);
  * @param value    New value
  */
 void lumia_subject_set_system_orientation(int32_t value);
+
+/**
+ * Screen auto rotate set function.
+ * @param value    New value
+ */
+void lumia_subject_set_system_auto_rotate(int32_t value);
 
 /**
  * System brightness set function.
@@ -196,6 +200,12 @@ void lumia_subject_set_battery_presence(int32_t value);
 void lumia_subject_set_battery_charge_enabled(int32_t value);
 
 /**
+ * Screen lock set function.
+ * @param value    New value
+ */
+void lumia_subject_set_screen_lock(int32_t value);
+
+/**
  * System wifi enabled set function.
  * @param value    New value
  */
@@ -271,6 +281,12 @@ int32_t lumia_subject_get_system_theme(void);
  * @return         Current value
  */
 int32_t lumia_subject_get_system_orientation(void);
+
+/**
+ * Screen auto rotate get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_system_auto_rotate(void);
 
 /**
  * System brightness get function.
@@ -393,6 +409,12 @@ int32_t lumia_subject_get_battery_presence(void);
 int32_t lumia_subject_get_battery_charge_enabled(void);
 
 /**
+ * Screen lock get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_screen_lock(void);
+
+/**
  * System wifi enabled get function.
  * @return         Current value
  */
@@ -456,6 +478,12 @@ void lumia_subject_system_theme_change(int32_t value);
  * @param value    Updated value
  */
 void lumia_subject_system_orientation_change(int32_t value);
+
+/**
+ * Screen auto rotate change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_system_auto_rotate_change(int32_t value);
 
 /**
  * System brightness change callback.
@@ -576,6 +604,12 @@ void lumia_subject_battery_presence_change(int32_t value);
  * @param value    Updated value
  */
 void lumia_subject_battery_charge_enabled_change(int32_t value);
+
+/**
+ * Screen lock change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_screen_lock_change(int32_t value);
 
 /**
  * System wifi enabled change callback.

@@ -74,22 +74,22 @@ lv_obj_t * settings_list_item_create(lv_obj_t * parent, const void * icon, const
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * container_0 = container_create(parent);
         lv_obj_set_name_static(container_0, "settings_list_item_#");
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_CHECKABLE, true);
+        lv_obj_set_checkable(container_0, true);
         lv_obj_set_radio_button(container_0, true);
 
         lv_obj_add_style(container_0, &style_base, 0);
         lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
-        lv_obj_bind_style(container_0, &style_checked, LV_STATE_CHECKED, &sb_system_orientation, 1);
+        lv_obj_bind_style(container_0, &style_checked, LV_STATE_CHECKED, sb_system_orientation, 1);
         lv_obj_t * lv_image_0 = lv_image_create(container_0);
         lv_image_set_src(lv_image_0, icon);
         lv_obj_set_style_image_recolor_opa(lv_image_0, 255, 0);
-        lv_obj_bind_style_prop(lv_image_0, LV_STYLE_IMAGE_RECOLOR, 0, &sb_system_theme_color);
+        lv_obj_bind_style_prop(lv_image_0, LV_STYLE_IMAGE_RECOLOR, 0, sb_system_theme_color);
 
         lv_obj_t * container_1 = container_create(container_0);
-        lv_obj_set_flag(container_1, LV_OBJ_FLAG_CLICKABLE, false);
+        lv_obj_set_clickable(container_1, false);
         lv_obj_add_style(container_1, &style_text, 0);
-        lv_obj_bind_style(container_1, &style_text_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(container_1, &style_text_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(container_1, &style_text_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(container_1, &style_text_dark, 0, sb_system_theme, 1);
         lv_obj_t * lv_label_0 = lv_label_create(container_1);
         lv_label_set_text(lv_label_0, title);
 

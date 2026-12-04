@@ -5,12 +5,15 @@
 
 	<view extends="settings_detail">
 		<wp_title text="Device profile" />
-		<wp_textarea placeholder_text="Device name" text="Tab5" one_line="true" />
+		<wp_textarea
+			placeholder_text="Device name"
+			text="Tab5"
+			one_line="true"
+		/>
 		<wp_button width="160" text="Save name" />
 
 		<wp_space />
-		<wp_title text="Sign-in and sync" />
-		<wp_button width="180" text="Add account" />
-		<wp_switch text="Sync automatically" bind_value="sb_preview_automatic_sync" />
+		<wp_title text="Sign-in" />
+		<wp_switch text="Enable screen lock" />
 	</view>
 </component>

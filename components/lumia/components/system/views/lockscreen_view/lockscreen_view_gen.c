@@ -69,20 +69,32 @@ lv_obj_t * lockscreen_view_create(lv_obj_t * parent)
         lv_obj_set_name_static(container_0, "lockscreen_view_#");
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_IMAGE_SRC, 0, &sb_lockscreen_wallpaper);
+        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_IMAGE_SRC, 0, sb_lockscreen_wallpaper);
+        lv_obj_t * lock_view = column_create(container_0);
+        lv_obj_set_name(lock_view, "lock_view");
+        lv_obj_set_width(lock_view, 720);
+        lv_obj_set_align(lock_view, LV_ALIGN_BOTTOM_RIGHT);
+        lv_obj_set_style_pad_bottom(lock_view, 40, 0);
+        lv_obj_set_hidden(lock_view, true);
+        lv_obj_t * textarea_plain_0 = textarea_plain_create(lock_view);
+        lv_textarea_set_password_mode(textarea_plain_0, true);
+        lv_textarea_set_text(textarea_plain_0, "1234");
+
+        lock_keypad_create(lock_view);
+
         lv_obj_t * container_view = container_create(container_0);
         lv_obj_set_name(container_view, "container_view");
         lv_obj_add_style(container_view, &style_base, 0);
         lv_obj_t * container_1 = container_create(container_view);
-        lv_obj_set_flag(container_1, LV_OBJ_FLAG_CLICKABLE, false);
+        lv_obj_set_clickable(container_1, false);
         lv_obj_add_style(container_1, &style_cont, 0);
-        lv_obj_bind_style(container_1, &style_cont_land, 0, &sb_system_orientation, 1);
+        lv_obj_bind_style(container_1, &style_cont_land, 0, sb_system_orientation, 1);
         lv_obj_t * lv_label_0 = lv_label_create(container_1);
-        lv_label_bind_text(lv_label_0, &sb_system_time, NULL);
+        lv_label_bind_text(lv_label_0, sb_system_time, NULL);
         lv_obj_set_style_text_font(lv_label_0, font_inter_120, 0);
 
         lv_obj_t * lv_label_1 = lv_label_create(container_1);
-        lv_label_bind_text(lv_label_1, &sb_system_date, NULL);
+        lv_label_bind_text(lv_label_1, sb_system_date, NULL);
         lv_obj_set_style_text_font(lv_label_1, font_inter_42, 0);
 
         the_root = container_0;

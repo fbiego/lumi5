@@ -37,17 +37,11 @@
 		/>
 	</styles>
 
-	<view extends="container">
+	<view extends="container" hidden="{sb_system_orientation == 1}">
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 
-		<bind_flag_if_eq
-			subject="sb_system_orientation"
-			flag="hidden"
-			ref_value="1"
-		/>
-
-		<bind_style name="style_dark" subject="sb_system_theme" ref_value="1" />
+		<style name="style_dark" enabled="{sb_system_theme == 1}" />
 
 		<a1_image name="settings_back_button" src="icon_back" clickable="true">
 			<style name="style_icon_pressed" selector="pressed" />

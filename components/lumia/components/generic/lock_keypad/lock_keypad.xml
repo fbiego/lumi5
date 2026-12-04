@@ -1,0 +1,42 @@
+<component>
+	<previews>
+		<preview width="720" height="720" style_bg_color="0x565656" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style
+			name="style_keypad"
+			width="720"
+			height="518"
+			pad_all="24"
+			pad_row="10"
+			pad_column="24"
+			layout="flex"
+			flex_flow="row_wrap"
+		/>
+	</styles>
+
+	<view extends="container">
+		<style name="style_keypad" />
+		<key_button text="1" />
+		<key_button text="2" />
+		<key_button text="3" />
+		<key_button text="4" />
+		<key_button text="5" />
+		<key_button text="6" />
+		<key_button text="7" />
+		<key_button text="8" />
+		<key_button text="9" />
+		<key_button text="" disabled="true" />
+		<key_button text="0" />
+		<key_button text="">
+			<themed_image src="icon_backspace" align="center" />
+		</key_button>
+	</view>
+</component>

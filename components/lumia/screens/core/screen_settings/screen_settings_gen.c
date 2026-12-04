@@ -75,23 +75,23 @@ lv_obj_t * screen_settings_create(void)
         lv_obj_t * lv_obj_0 = lv_obj_create(NULL);
         lv_obj_set_name_static(lv_obj_0, "screen_settings_#");
 
-        lv_obj_bind_style(lv_obj_0, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(lv_obj_0, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(lv_obj_0, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(lv_obj_0, &style_base_dark, 0, sb_system_theme, 1);
         lv_obj_t * main_view = container_create(lv_obj_0);
         lv_obj_set_name(main_view, "main_view");
         lv_obj_add_style(main_view, &style_home_cont, 0);
-        lv_obj_bind_style(main_view, &style_home_cont_land, 0, &sb_system_orientation, 1);
+        lv_obj_bind_style(main_view, &style_home_cont_land, 0, sb_system_orientation, 1);
         app_title_create(main_view, icon_app_settings, "Settings");
 
         settings_home_create(main_view);
 
         lv_obj_t * panel_view = container_create(lv_obj_0);
         lv_obj_set_name(panel_view, "panel_view");
-        lv_obj_bind_style(panel_view, &style_base_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(panel_view, &style_base_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(panel_view, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(panel_view, &style_base_dark, 0, sb_system_theme, 1);
         lv_obj_add_style(panel_view, &style_sub_cont, 0);
-        lv_obj_bind_style(panel_view, &style_sub_cont_land, 0, &sb_system_orientation, 1);
-        lv_obj_bind_style(panel_view, &style_landscape_right_pad, 0, &sb_system_pad_right, 1);
+        lv_obj_bind_style(panel_view, &style_sub_cont_land, 0, sb_system_orientation, 1);
+        lv_obj_bind_style(panel_view, &style_landscape_right_pad, 0, sb_system_pad_right, 1);
         settings_title_create(panel_view, icon_app_settings, "Settings");
 
         settings_system_create(panel_view);

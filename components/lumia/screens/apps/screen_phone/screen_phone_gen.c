@@ -34,6 +34,35 @@ lv_obj_t * screen_phone_create(void)
 {
     LV_TRACE_OBJ_CREATE("begin");
 
+    static lv_style_t style_cont;
+    static lv_style_t style_cont_land;
+    static lv_style_t style_panel;
+    static lv_style_t style_keypad;
+
+    static bool style_inited = false;
+
+    if (!style_inited) {
+        /*Init all styles*/
+        lv_style_init(&style_cont);
+        lv_style_init(&style_cont_land);
+        lv_style_init(&style_panel);
+        lv_style_init(&style_keypad);
+
+        lv_style_set_width(&style_cont, lv_pct(100));
+        lv_style_set_flex_cross_place(&style_cont, LV_FLEX_ALIGN_CENTER);
+        lv_style_set_pad_all(&style_cont, 24);
+        lv_style_set_pad_top(&style_cont, 120);
+        lv_style_set_width(&style_cont_land, 460);
+        lv_style_set_pad_all(&style_panel, 24);
+        lv_style_set_align(&style_panel, LV_ALIGN_BOTTOM_RIGHT);
+        lv_style_set_pad_row(&style_keypad, 10);
+        lv_style_set_pad_column(&style_keypad, 24);
+        lv_style_set_layout(&style_keypad, LV_LAYOUT_FLEX);
+        lv_style_set_flex_flow(&style_keypad, LV_FLEX_FLOW_ROW_WRAP);
+
+        style_inited = true;
+    }
+
 
     lv_obj_t * the_root = NULL;
 
@@ -41,44 +70,60 @@ lv_obj_t * screen_phone_create(void)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * lv_obj_0 = lv_obj_create(NULL);
         lv_obj_set_name_static(lv_obj_0, "screen_phone_#");
-        lv_obj_set_flag(lv_obj_0, LV_OBJ_FLAG_SCROLLABLE, false);
-        lv_obj_set_style_pad_all(lv_obj_0, 0, 0);
+        lv_obj_set_scrollable(lv_obj_0, false);
 
-        lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_phone, "Phone");
-        lv_obj_t * app_page_0_body = app_page_get_body(app_page_0);
-        if (app_page_0_body) {
-        lv_obj_t * app_panel_0 = app_panel_create(app_page_0_body);
-        lv_obj_t * wp_title_0 = wp_title_create(app_panel_0);
-        lv_label_set_text(wp_title_0, "Dial pad");
+        lv_obj_bind_style(lv_obj_0, &style_base_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(lv_obj_0, &style_base_dark, 0, sb_system_theme, 1);
+        lv_obj_bind_style(lv_obj_0, &style_portrait_bottom_pad, 0, sb_system_pad_bottom, 1);
+        lv_obj_bind_style(lv_obj_0, &style_landscape_right_pad, 0, sb_system_pad_right, 1);
+        lv_obj_t * row_0 = row_create(lv_obj_0);
+        lv_obj_add_style(row_0, &style_cont, 0);
+        lv_obj_bind_style(row_0, &style_cont_land, 0, sb_system_orientation, 1);
+        lv_obj_t * textarea_plain_0 = textarea_plain_create(row_0);
+        lv_obj_set_height(textarea_plain_0, LV_SIZE_CONTENT);
+        lv_obj_set_style_text_letter_space(textarea_plain_0, 0, 0);
+        lv_obj_set_flex_grow(textarea_plain_0, 1);
+        lv_textarea_set_text(textarea_plain_0, "123435435");
 
-        lv_obj_t * wp_textarea_0 = wp_textarea_create(app_panel_0);
-        lv_textarea_set_one_line(wp_textarea_0, true);
-        lv_textarea_set_placeholder_text(wp_textarea_0, "Enter a number");
+        lv_obj_t * themed_image_0 = themed_image_create(row_0);
+        lv_image_set_src(themed_image_0, icon_backspace);
+        lv_obj_set_clickable(themed_image_0, true);
 
-        lv_obj_t * app_keypad_0 = app_keypad_create(app_panel_0);
-        static const char *app_keypad_0_map_0[] = {"1", "2", "3", "\\n", "4", "5", "6", "\\n", "7", "8", "9", "\\n", "*", "0", "#", NULL};
-        lv_buttonmatrix_set_map(app_keypad_0, app_keypad_0_map_0);
+        lv_obj_t * column_0 = column_create(lv_obj_0);
+        lv_obj_set_width(column_0, 720);
+        lv_obj_set_height(column_0, 650);
+        lv_obj_add_style(column_0, &style_panel, 0);
+        lv_obj_t * container_0 = container_create(column_0);
+        lv_obj_set_width(container_0, lv_pct(100));
+        lv_obj_add_style(container_0, &style_keypad, 0);
+        key_button_create(container_0, "1");
 
-        lv_obj_t * row_0 = row_create(app_panel_0);
-        lv_obj_set_width(row_0, lv_pct(100));
-        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Call", "none");
-        lv_obj_set_style_flex_grow(wp_button_0, 2, 0);
+        key_button_create(container_0, "2");
 
-        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Delete", "none");
-        lv_obj_set_style_flex_grow(wp_button_1, 1, 0);
+        key_button_create(container_0, "3");
 
-        lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);
-        lv_obj_t * wp_title_1 = wp_title_create(app_panel_1);
-        lv_label_set_text(wp_title_1, "Recent calls");
+        key_button_create(container_0, "4");
 
-        lv_obj_t * wp_text_0 = wp_text_create(app_panel_1);
-        lv_label_set_text(wp_text_0, "No calls yet.");
+        key_button_create(container_0, "5");
 
-        lv_obj_t * wp_text_1 = wp_text_create(app_panel_1);
-        lv_label_set_text(wp_text_1, "Calls require a paired phone or VoIP service.");
-        } else {
-        LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");
-        }
+        key_button_create(container_0, "6");
+
+        key_button_create(container_0, "7");
+
+        key_button_create(container_0, "8");
+
+        key_button_create(container_0, "9");
+
+        key_button_create(container_0, "*");
+
+        key_button_create(container_0, "0");
+
+        key_button_create(container_0, "#");
+
+        lv_obj_t * wp_button_0 = wp_button_create(column_0, "Call", "none");
+        lv_obj_set_width(wp_button_0, lv_pct(100));
+        lv_obj_set_height(wp_button_0, 110);
+        lv_obj_set_style_text_font(wp_button_0, font_inter_42, 0);
 
         the_root = lv_obj_0;
     }

@@ -117,7 +117,7 @@ void tab5_wifi_ui_password(const tab5_wifi_network_t *network)
         return;
     }
 
-    lv_obj_align(dialog, LV_ALIGN_TOP_MID, 0, 44);
+    lumia_keyboard_align_dialog(dialog);
     password_network = *network;
     lv_textarea_set_one_line(field, true);
     lv_textarea_set_max_length(field, WIFI_PASSWORD_SIZE - 1);

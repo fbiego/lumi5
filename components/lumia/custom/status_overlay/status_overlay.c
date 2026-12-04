@@ -16,6 +16,7 @@ enum {
 
 static lv_obj_t * shared_status_bar;
 static lv_obj_t * shared_status_panel;
+static int32_t status_reveal_height;
 
 static struct {
     lv_indev_t * indev;
@@ -23,11 +24,6 @@ static struct {
     bool opening;
     bool dragging;
 } status_drag;
-
-static void status_panel_set_height(void * obj, int32_t height)
-{
-    lv_obj_set_height(obj, height);
-}
 
 static void status_bar_set_opacity(void * obj, int32_t opacity)
 {
@@ -42,7 +38,42 @@ static void status_bar_fade(lv_opa_t opacity, uint32_t duration)
     lv_anim_set_exec_cb(&anim, status_bar_set_opacity);
     lv_anim_set_values(&anim, lv_obj_get_style_opa(shared_status_bar, LV_PART_MAIN), opacity);
     lv_anim_set_duration(&anim, duration);
-    lv_anim_start(&anim);
+    if (!lv_anim_start(&anim)) status_bar_set_opacity(shared_status_bar, opacity);
+}
+
+static void status_show_details(bool visible)
+{
+    if (lv_subject_get_int(sb_status_view_visible) == visible) return;
+    lv_subject_set_int(sb_status_view_visible, visible);
+    status_bar_fade(visible ? LV_OPA_COVER : LV_OPA_TRANSP,
+                    visible ? STATUS_BAR_FADE_IN_MS : STATUS_BAR_FADE_OUT_MS);
+}
+
+static void status_panel_set_height(void * obj, int32_t height)
+{
+    lv_obj_set_height(obj, height);
+    status_show_details(height >= status_reveal_height);
+}
+
+static int32_t status_measure_reveal_height(lv_obj_t * panel)
+{
+    /* The action buttons are in the container immediately above the drag handle. */
+    lv_obj_t * actions = lv_obj_get_child(panel, -2);
+    lv_obj_t * handle = lv_obj_get_child(panel, -1);
+    if (!actions || !handle) return lv_display_get_vertical_resolution(lv_obj_get_display(panel));
+
+    lv_obj_update_layout(panel);
+    lv_area_t bounds;
+    lv_obj_get_coords(panel, &bounds);
+    int32_t top = bounds.y1;
+    int32_t bottom = top;
+    for (uint32_t i = 0; i < lv_obj_get_child_count(actions); i++) {
+        lv_obj_t * button = lv_obj_get_child(actions, i);
+        if (lv_obj_is_hidden(button)) continue;
+        lv_obj_get_coords(button, &bounds);
+        bottom = LV_MAX(bottom, bounds.y2);
+    }
+    return bottom - top + 1 + lv_obj_get_height(handle);
 }
 
 static void status_panel_settled(lv_anim_t * anim)
@@ -51,16 +82,17 @@ static void status_panel_settled(lv_anim_t * anim)
     bool open = anim->end_value != 0;
     if (open) {
         lv_obj_set_height(panel, lv_pct(100));
+        status_show_details(true);
     } else {
-        lv_obj_add_flag(panel, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(panel, true);
+        lv_subject_set_int(sb_status_view_visible, 0);
+        status_bar_fade(LV_OPA_COVER, STATUS_BAR_FADE_IN_MS);
     }
-    status_bar_fade(LV_OPA_COVER, STATUS_BAR_FADE_IN_MS);
-    lv_subject_set_int(&sb_status_view_visible, open);
 }
 
 static void status_panel_settle(lv_obj_t * panel, int32_t target_height)
 {
-    lv_obj_update_layout(panel);
+    status_reveal_height = status_measure_reveal_height(panel);
     lv_anim_t anim;
     lv_anim_init(&anim);
     lv_anim_set_var(&anim, panel);
@@ -69,16 +101,17 @@ static void status_panel_settle(lv_obj_t * panel, int32_t target_height)
     lv_anim_set_duration(&anim, STATUS_SETTLE_MS);
     lv_anim_set_path_cb(&anim, lv_anim_path_ease_out);
     lv_anim_set_completed_cb(&anim, status_panel_settled);
-    lv_anim_start(&anim);
+    if (!lv_anim_start(&anim)) {
+        status_panel_set_height(panel, target_height);
+        status_panel_settled(&anim);
+    }
 }
 
 void action_settings_event_cb(lv_event_t * e)
 {
     lv_obj_t * panel = shared_status_panel;
-    if (panel && !lv_obj_has_flag(panel, LV_OBJ_FLAG_HIDDEN)) {
+    if (panel && !lv_obj_is_hidden(panel)) {
         status_drag.indev = NULL;
-        lv_subject_set_int(&sb_status_view_visible, 0);
-        status_bar_fade(LV_OPA_TRANSP, STATUS_BAR_FADE_OUT_MS);
         status_panel_settle(panel, 0);
     }
     lumia_open_settings(lv_event_get_current_target_obj(e));
@@ -96,7 +129,7 @@ static void status_drag_cb(lv_event_t * e)
         if (!indev || lv_indev_get_type(indev) != LV_INDEV_TYPE_POINTER ||
             status_drag.indev || lv_anim_get(panel, status_panel_set_height)) return;
 
-        bool opening = lv_obj_has_flag(panel, LV_OBJ_FLAG_HIDDEN);
+        bool opening = lv_obj_is_hidden(panel);
         lv_obj_t * target = lv_event_get_current_target(e);
         bool from_handle = lv_obj_get_parent(target) == panel;
         if (opening == from_handle) return;
@@ -125,16 +158,20 @@ static void status_drag_cb(lv_event_t * e)
     int32_t dy = point.y - status_drag.origin.y;
     int32_t travel = status_drag.opening ? dy : -dy;
 
-    if (!status_drag.dragging && travel >= STATUS_DRAG_SLOP && travel > LV_ABS(dx)) {
+    bool starting_drag = !status_drag.dragging && travel >= STATUS_DRAG_SLOP && travel > LV_ABS(dx);
+    if (starting_drag) {
         status_drag.dragging = true;
-        if (status_drag.opening) lumia_keyboard_close();
-        lv_subject_set_int(&sb_status_view_visible, 0);
-        status_bar_fade(LV_OPA_TRANSP, STATUS_BAR_FADE_OUT_MS);
+        if (status_drag.opening) {
+            lumia_keyboard_close();
+            status_bar_fade(LV_OPA_TRANSP, STATUS_BAR_FADE_OUT_MS);
+        }
     }
     if (status_drag.dragging) {
-        int32_t panel_height = (status_drag.opening ? 0 : height) + dy;
-        lv_obj_set_height(panel, LV_CLAMP(0, panel_height, height));
-        lv_obj_remove_flag(panel, LV_OBJ_FLAG_HIDDEN);
+        int32_t panel_height = LV_CLAMP(0, (status_drag.opening ? 0 : height) + dy, height);
+        lv_obj_set_height(panel, panel_height);
+        lv_obj_set_hidden(panel, false);
+        if (starting_drag) status_reveal_height = status_measure_reveal_height(panel);
+        status_show_details(panel_height >= status_reveal_height);
     }
 
     if (code == LV_EVENT_RELEASED) {
@@ -148,8 +185,10 @@ static void status_drag_cb(lv_event_t * e)
 
 static void status_drag_enable(lv_obj_t * target, lv_obj_t * panel)
 {
-    lv_obj_add_flag(target, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_PRESS_LOCK);
-    lv_obj_remove_flag(target, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_SCROLL_CHAIN);
+    lv_obj_set_clickable(target, true);
+    lv_obj_set_press_lock(target, true);
+    lv_obj_set_scrollable(target, false);
+    lv_obj_set_scroll_chain(target, false);
     lv_obj_add_event_cb(target, status_drag_cb, LV_EVENT_ALL, panel);
 }
 
@@ -174,8 +213,10 @@ void lumia_status_overlay_init(void)
     lv_obj_t * panel = status_view_create(layer);
     shared_status_panel = panel;
     lv_obj_null_on_delete(&shared_status_panel);
-    lv_obj_add_flag(panel, LV_OBJ_FLAG_FLOATING | LV_OBJ_FLAG_HIDDEN);
-    lv_obj_remove_flag(panel, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_SCROLL_CHAIN);
+    lv_obj_set_floating(panel,  true);
+    lv_obj_set_hidden(panel, true);
+    lv_obj_set_scrollable(panel, false);
+    lv_obj_set_scroll_chain(panel, false);
     lv_obj_align(panel, LV_ALIGN_TOP_LEFT, 0, 0);
     lv_obj_set_height(panel, 0);
 
@@ -187,7 +228,7 @@ void lumia_status_overlay_init(void)
     /* Capture presses across the whole bar, including over its indicators. */
     lv_obj_t * hit_area = lv_obj_create(shared_status_bar);
     lv_obj_remove_style_all(hit_area);
-    lv_obj_add_flag(hit_area, LV_OBJ_FLAG_FLOATING);
+    lv_obj_set_floating(hit_area, true);
     lv_obj_set_size(hit_area, lv_pct(100), lv_pct(100));
     lv_obj_center(hit_area);
     status_drag_enable(hit_area, panel);

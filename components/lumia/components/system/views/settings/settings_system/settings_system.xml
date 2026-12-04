@@ -33,14 +33,18 @@
 		<wp_space />
 
 		<wp_title text="Orientation" />
-		<wp_switch bind_value="sb_system_orientation" text="Landscape" />
+		<wp_switch bind_value="sb_system_auto_rotate" text="Auto Rotate" />
+		<wp_switch
+			bind_value="sb_system_orientation"
+			text="Landscape"
+			hidden="{sb_system_auto_rotate == 1}"
+		/>
 
 		<wp_space />
 		<wp_title text="Battery" />
 		<wp_bar bind_value="sb_battery_percent" />
-		<container
+		<row
 			width="100%"
-			style_layout="flex"
 			style_pad_column="16"
 			style_flex_main_place="space_between"
 			style_flex_cross_place="center"
@@ -55,10 +59,9 @@
 				bind_text-fmt="%d"
 				width="content"
 			/>
-		</container>
-		<container
+		</row>
+		<row
 			width="100%"
-			style_layout="flex"
 			style_pad_column="16"
 			style_flex_main_place="space_between"
 			style_flex_cross_place="center"
@@ -78,7 +81,7 @@
 				bind_text="sb_battery_power_mw"
 				bind_text-fmt="Power: %d mW"
 			/>
-		</container>
+		</row>
 
 		<wp_space height="24" />
 

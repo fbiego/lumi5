@@ -93,13 +93,13 @@ static void publish_battery(bool valid, int voltage_mv, int current_ma,
         // USB supplies the system when the battery is charging or sourcing near-zero current.
         external_power = (charger_enabled && charger_active) ||
                          (valid && current_ma <= BATTERY_EXTERNAL_POWER_MAX_MA);
-        lv_subject_set_int(&sb_battery_percent, percent);
-        lv_subject_set_int(&sb_battery_voltage_mv, voltage_mv);
-        lv_subject_set_int(&sb_battery_current_ma, current_ma);
-        lv_subject_set_int(&sb_battery_power_mw, voltage_mv * current_ma / 1000);
-        lv_subject_set_int(&sb_battery_charge_state, state);
-        lv_subject_set_int(&sb_battery_presence, presence);
-        lv_subject_set_int(&sb_battery_charge_enabled, charger_enabled);
+        lv_subject_set_int(sb_battery_percent, percent);
+        lv_subject_set_int(sb_battery_voltage_mv, voltage_mv);
+        lv_subject_set_int(sb_battery_current_ma, current_ma);
+        lv_subject_set_int(sb_battery_power_mw, voltage_mv * current_ma / 1000);
+        lv_subject_set_int(sb_battery_charge_state, state);
+        lv_subject_set_int(sb_battery_presence, presence);
+        lv_subject_set_int(sb_battery_charge_enabled, charger_enabled);
         bsp_display_unlock();
     }
 }

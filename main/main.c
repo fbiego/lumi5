@@ -1,4 +1,5 @@
 #include "bsp/esp-bsp.h"
+#include "apps/tab5_city_clocks.h"
 #include "esp_err.h"
 #include "esp_log.h"
 #include "lumia.h"
@@ -8,12 +9,34 @@
 #include "power/tab5_charging.h"
 #include "power/tab5_screen_power.h"
 #include "system/settings_store.h"
+#include "system/tab5_auto_rotate.h"
 #include "system/tab5_clock.h"
+#include "system/tab5_screen_lock.h"
 #include "system/tab5_system_actions.h"
 #include "wifi/tab5_wifi.h"
 #include "wifi/tab5_wifi_ui.h"
 
 static const char *TAG = "lumi5";
+
+static lv_display_t *start_display(void)
+{
+    bsp_display_cfg_t config = {
+        .lvgl_port_cfg = ESP_LVGL_PORT_INIT_CONFIG(),
+        .buffer_size = BSP_LCD_H_RES * CONFIG_BSP_LCD_DRAW_BUF_HEIGHT,
+#if CONFIG_BSP_LCD_DRAW_BUF_DOUBLE
+        .double_buffer = true,
+#endif
+        .flags = {
+            .buff_dma = true,
+            .sw_rotate = true,
+        },
+    };
+#if LV_USE_LOTTIE
+    // With LV_OS_NONE, ThorVG rasterizes on taskLVGL and needs a 16 KiB local render pool.
+    config.lvgl_port_cfg.task_stack = 32 * 1024;
+#endif
+    return bsp_display_start_with_config(&config);
+}
 
 void wp_button_events_cb(lv_event_t *event)
 {
@@ -45,6 +68,10 @@ static void show_home(lv_obj_t *boot)
     if (result != ESP_OK) {
         ESP_LOGW(TAG, "Could not initialize screen timeout (%s)", esp_err_to_name(result));
     }
+    result = tab5_auto_rotate_start();
+    if (result != ESP_OK) {
+        ESP_LOGW(TAG, "Could not start auto-rotate (%s)", esp_err_to_name(result));
+    }
     ESP_LOGI(TAG, "Home screen ready");
 }
 
@@ -67,22 +94,6 @@ static void start_boot_screen(void)
     tab5_sounds_play_boot();
 }
 
-void lumia_subject_system_orientation_change(int32_t value)
-{
-    if (value != 0 && value != 1) {
-        return;
-    }
-
-    const bool landscape = value == 1;
-    lv_display_t *display = lv_display_get_default();
-    lv_display_rotation_t rotation = landscape ? LV_DISPLAY_ROTATION_90 : LV_DISPLAY_ROTATION_0;
-
-    lumia_set_target(landscape ? LUMIA_TARGET_LANDSCAPE : LUMIA_TARGET_PORTRAIT);
-    if (lv_display_get_rotation(display) != rotation) {
-        bsp_display_rotate(display, rotation);
-    }
-}
-
 void lumia_subject_system_brightness_change(int32_t value)
 {
     if (!tab5_screen_power_is_off()) ESP_ERROR_CHECK(bsp_display_brightness_set(value));
@@ -97,7 +108,7 @@ void app_main(void)
         ESP_LOGW(TAG, "Could not enable battery charger (%s)", esp_err_to_name(charge_result));
     }
 
-    if (bsp_display_start() == NULL) {
+    if (start_display() == NULL) {
         ESP_LOGE(TAG, "Could not start the display");
         return;
     }
@@ -114,10 +125,14 @@ void app_main(void)
 
     lumia_set_target(LUMIA_TARGET_PORTRAIT);
     lumia_init(NULL);
-    lv_subject_set_int(&sb_system_time_offset, TAB5_CLOCK_UTC_OFFSET_INDEX);
+    lv_subject_set_int(sb_system_time_offset, TAB5_CLOCK_UTC_OFFSET_INDEX);
     esp_err_t settings_result = settings_store_start();
     if (settings_result != ESP_OK) {
         ESP_LOGW(TAG, "Could not start settings storage (%s)", esp_err_to_name(settings_result));
+    }
+    esp_err_t screen_lock_result = tab5_screen_lock_start();
+    if (screen_lock_result != ESP_OK) {
+        ESP_LOGW(TAG, "Could not load the screen lock (%s)", esp_err_to_name(screen_lock_result));
     }
     esp_err_t wifi_result = tab5_wifi_start();
     if (wifi_result != ESP_OK) {
@@ -127,7 +142,11 @@ void app_main(void)
     if (clock_result != ESP_OK) {
         ESP_LOGW(TAG, "Could not restore RTC (%s)", esp_err_to_name(clock_result));
     }
-    lv_subject_set_int(&sb_battery_charge_enabled, charge_result == ESP_OK);
+    esp_err_t city_clocks_result = tab5_city_clocks_start();
+    if (city_clocks_result != ESP_OK) {
+        ESP_LOGW(TAG, "Could not load city clocks (%s)", esp_err_to_name(city_clocks_result));
+    }
+    lv_subject_set_int(sb_battery_charge_enabled, charge_result == ESP_OK);
     camera_preview_init();
     start_boot_screen();
     bsp_display_unlock();

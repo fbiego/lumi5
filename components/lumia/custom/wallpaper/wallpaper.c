@@ -64,12 +64,12 @@ void lumia_wallpaper_set_id(lv_subject_t * subject, int32_t id)
 
 lumia_wallpaper_pair_t lumia_get_homescreen_wallpaper_pair(void)
 {
-    return wallpaper_pair_for(lv_subject_get_pointer(&sb_homescreen_wallpaper));
+    return wallpaper_pair_for(lv_subject_get_pointer(sb_homescreen_wallpaper));
 }
 
 lumia_wallpaper_pair_t lumia_get_lockscreen_wallpaper_pair(void)
 {
-    return wallpaper_pair_for(lv_subject_get_pointer(&sb_lockscreen_wallpaper));
+    return wallpaper_pair_for(lv_subject_get_pointer(sb_lockscreen_wallpaper));
 }
 
 static void wallpaper_update_orientation(lv_subject_t * wallpaper_subject, bool landscape)
@@ -83,8 +83,8 @@ static void wallpaper_orientation_cb(lv_observer_t * observer, lv_subject_t * su
 {
     (void)observer;
     bool landscape = lv_subject_get_int(subject) != 0;
-    wallpaper_update_orientation(&sb_homescreen_wallpaper, landscape);
-    wallpaper_update_orientation(&sb_lockscreen_wallpaper, landscape);
+    wallpaper_update_orientation(sb_homescreen_wallpaper, landscape);
+    wallpaper_update_orientation(sb_lockscreen_wallpaper, landscape);
 }
 
 static const void * wallpaper_option_preview(lv_obj_t * option)
@@ -134,7 +134,7 @@ static void wallpaper_selector_sync(lv_observer_t * observer, lv_subject_t * sub
 
 void lumia_wallpaper_init(void)
 {
-    lv_subject_add_observer(&sb_system_orientation, wallpaper_orientation_cb, NULL);
+    lv_subject_add_observer(sb_system_orientation, wallpaper_orientation_cb, NULL);
 }
 
 static void wallpaper_selector_bind(lv_obj_t * selector, lv_subject_t * subject)
@@ -151,7 +151,7 @@ static void wallpaper_selector_bind(lv_obj_t * selector, lv_subject_t * subject)
 void lumia_wallpaper_bind_selectors(lv_obj_t * personalization)
 {
     wallpaper_selector_bind(lv_obj_get_child_by_name(personalization, "homescreen_bg_selector"),
-                            &sb_homescreen_wallpaper);
+                            sb_homescreen_wallpaper);
     wallpaper_selector_bind(lv_obj_get_child_by_name(personalization, "lockscreen_bg_selector"),
-                            &sb_lockscreen_wallpaper);
+                            sb_lockscreen_wallpaper);
 }

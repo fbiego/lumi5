@@ -19,10 +19,10 @@
 					<lv_calendar
 						width="100%"
 						height="390"
-						today_day="28"
-						today_month="11"
+						today_day="4"
+						today_month="12"
 						today_year="2026"
-						shown_month="11"
+						shown_month="12"
 						shown_year="2026"
 					>
 						<style name="style_calendar" />
@@ -54,7 +54,7 @@
 				</app_panel>
 
 				<app_panel>
-					<wp_title text="Example agenda" />
+					<wp_title text="Schedule" />
 					<calendar_item />
 					<wp_button text="New event" width="100%" />
 				</app_panel>

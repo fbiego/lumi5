@@ -69,11 +69,11 @@ lv_obj_t * preview_item_create(lv_obj_t * parent)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * lv_image_0 = lv_image_create(parent);
         lv_obj_set_name_static(lv_image_0, "preview_item_#");
-        lv_obj_set_flag(lv_image_0, LV_OBJ_FLAG_CLICKABLE, true);
+        lv_obj_set_clickable(lv_image_0, true);
 
         lv_obj_add_style(lv_image_0, &style_image_border, 0);
         lv_obj_add_style(lv_image_0, &style_image_clicked, LV_STATE_PRESSED);
-        lv_obj_bind_style_prop(lv_image_0, LV_STYLE_BORDER_COLOR, LV_STATE_CHECKED, &sb_system_theme_color);
+        lv_obj_bind_style_prop(lv_image_0, LV_STYLE_BORDER_COLOR, LV_STATE_CHECKED, sb_system_theme_color);
 
         the_root = lv_image_0;
     }

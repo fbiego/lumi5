@@ -70,7 +70,7 @@ lv_obj_t * home_view_create(lv_obj_t * parent)
 
         home_tile_wide_create(container_0, icon_app_contacts, "Contacts", "screen_contacts");
 
-        home_tile_create(container_0, icon_app_recorder, "Recorder", "screen_recorder");
+        home_tile_create(container_0, icon_settings_time, "Clock", "screen_clock");
 
         home_tile_create(container_0, icon_app_calculator, "Calculator", "screen_calculator");
 
@@ -101,6 +101,8 @@ lv_obj_t * home_view_create(lv_obj_t * parent)
         home_tile_wide_create(container_0, icon_app_weather, "Weather", "screen_weather");
 
         home_tile_create(container_0, icon_app_sound, "Sound Meter", "screen_sound_meter");
+
+        home_tile_create(container_0, icon_app_recorder, "Recorder", "screen_recorder");
 
         the_root = container_0;
     }

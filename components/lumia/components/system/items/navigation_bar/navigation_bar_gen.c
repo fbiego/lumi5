@@ -78,9 +78,9 @@ lv_obj_t * navigation_bar_create(lv_obj_t * parent)
         lv_obj_set_name_static(container_0, "navigation_bar_#");
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, 0, &sb_navbar_theme_color);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_OPA, 0, &sb_navbar_opa);
-        lv_obj_bind_style(container_0, &style_landscape_right, 0, &sb_system_orientation, 1);
+        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, 0, sb_navbar_theme_color);
+        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_OPA, 0, sb_navbar_opa);
+        lv_obj_bind_style(container_0, &style_landscape_right, 0, sb_system_orientation, 1);
         lv_obj_t * nav_back = nav_button_create(container_0);
         lv_obj_set_name(nav_back, "nav_back");
         lv_image_set_src(nav_back, icon_back);

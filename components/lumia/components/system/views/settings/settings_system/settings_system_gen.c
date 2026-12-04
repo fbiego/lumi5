@@ -26,6 +26,8 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void settings_system_wp_switch_1_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -66,14 +68,17 @@ lv_obj_t * settings_system_create(lv_obj_t * parent)
         lv_obj_t * wp_title_0 = wp_title_create(container_0);
         lv_label_set_text(wp_title_0, "Brightness");
 
-        wp_slider_create(container_0, 0, 100, &sb_system_brightness);
+        wp_slider_create(container_0, 0, 100, sb_system_brightness);
 
         wp_space_create(container_0);
 
         lv_obj_t * wp_title_1 = wp_title_create(container_0);
         lv_label_set_text(wp_title_1, "Orientation");
 
-        wp_switch_create(container_0, "Landscape", &sb_system_orientation);
+        wp_switch_create(container_0, "Auto Rotate", sb_system_auto_rotate);
+
+        lv_obj_t * wp_switch_1 = wp_switch_create(container_0, "Landscape", sb_system_orientation);
+        lv_subject_add_observer_obj(sb_system_auto_rotate, settings_system_wp_switch_1_hidden_binding_cb, wp_switch_1, NULL);
 
         wp_space_create(container_0);
 
@@ -81,39 +86,37 @@ lv_obj_t * settings_system_create(lv_obj_t * parent)
         lv_label_set_text(wp_title_2, "Battery");
 
         lv_obj_t * wp_bar_0 = wp_bar_create(container_0);
-        lv_bar_bind_value(wp_bar_0, &sb_battery_percent);
+        lv_bar_bind_value(wp_bar_0, sb_battery_percent);
 
-        lv_obj_t * container_1 = container_create(container_0);
-        lv_obj_set_width(container_1, lv_pct(100));
-        lv_obj_set_style_layout(container_1, LV_LAYOUT_FLEX, 0);
-        lv_obj_set_style_pad_column(container_1, 16, 0);
-        lv_obj_set_style_flex_main_place(container_1, LV_FLEX_ALIGN_SPACE_BETWEEN, 0);
-        lv_obj_set_style_flex_cross_place(container_1, LV_FLEX_ALIGN_CENTER, 0);
-        lv_obj_t * wp_text_0 = wp_text_create(container_1);
+        lv_obj_t * row_0 = row_create(container_0);
+        lv_obj_set_width(row_0, lv_pct(100));
+        lv_obj_set_style_pad_column(row_0, 16, 0);
+        lv_obj_set_style_flex_main_place(row_0, LV_FLEX_ALIGN_SPACE_BETWEEN, 0);
+        lv_obj_set_style_flex_cross_place(row_0, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_t * wp_text_0 = wp_text_create(row_0);
         lv_obj_set_width(wp_text_0, LV_SIZE_CONTENT);
-        lv_label_bind_text(wp_text_0, &sb_battery_percent, "%d%%");
+        lv_label_bind_text(wp_text_0, sb_battery_percent, "%d%%");
 
-        lv_obj_t * wp_text_1 = wp_text_create(container_1);
-        lv_label_bind_text(wp_text_1, &sb_battery_charge_state, "%d");
+        lv_obj_t * wp_text_1 = wp_text_create(row_0);
+        lv_label_bind_text(wp_text_1, sb_battery_charge_state, "%d");
         lv_obj_set_width(wp_text_1, LV_SIZE_CONTENT);
 
-        lv_obj_t * container_2 = container_create(container_0);
-        lv_obj_set_width(container_2, lv_pct(100));
-        lv_obj_set_style_layout(container_2, LV_LAYOUT_FLEX, 0);
-        lv_obj_set_style_pad_column(container_2, 16, 0);
-        lv_obj_set_style_flex_main_place(container_2, LV_FLEX_ALIGN_SPACE_BETWEEN, 0);
-        lv_obj_set_style_flex_cross_place(container_2, LV_FLEX_ALIGN_CENTER, 0);
-        lv_obj_t * wp_text_2 = wp_text_create(container_2);
+        lv_obj_t * row_1 = row_create(container_0);
+        lv_obj_set_width(row_1, lv_pct(100));
+        lv_obj_set_style_pad_column(row_1, 16, 0);
+        lv_obj_set_style_flex_main_place(row_1, LV_FLEX_ALIGN_SPACE_BETWEEN, 0);
+        lv_obj_set_style_flex_cross_place(row_1, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_t * wp_text_2 = wp_text_create(row_1);
         lv_obj_set_width(wp_text_2, LV_SIZE_CONTENT);
-        lv_label_bind_text(wp_text_2, &sb_battery_voltage_mv, "Voltage: %d mV");
+        lv_label_bind_text(wp_text_2, sb_battery_voltage_mv, "Voltage: %d mV");
 
-        lv_obj_t * wp_text_3 = wp_text_create(container_2);
+        lv_obj_t * wp_text_3 = wp_text_create(row_1);
         lv_obj_set_width(wp_text_3, LV_SIZE_CONTENT);
-        lv_label_bind_text(wp_text_3, &sb_battery_current_ma, "Current: %d mA");
+        lv_label_bind_text(wp_text_3, sb_battery_current_ma, "Current: %d mA");
 
-        lv_obj_t * wp_text_4 = wp_text_create(container_2);
+        lv_obj_t * wp_text_4 = wp_text_create(row_1);
         lv_obj_set_width(wp_text_4, LV_SIZE_CONTENT);
-        lv_label_bind_text(wp_text_4, &sb_battery_power_mw, "Power: %d mW");
+        lv_label_bind_text(wp_text_4, sb_battery_power_mw, "Power: %d mW");
 
         lv_obj_t * wp_space_2 = wp_space_create(container_0);
         lv_obj_set_height(wp_space_2, 24);
@@ -123,15 +126,15 @@ lv_obj_t * settings_system_create(lv_obj_t * parent)
 
         lv_obj_t * wp_dropdown_0 = wp_dropdown_create(container_0);
         lv_obj_set_width(wp_dropdown_0, 300);
-        lv_dropdown_bind_value(wp_dropdown_0, &sb_screen_timeout);
+        lv_dropdown_bind_value(wp_dropdown_0, sb_screen_timeout);
         lv_dropdown_set_options(wp_dropdown_0, "30 Seconds\n1 Minute\n5 Minutes\n10 Minutes");
 
         lv_obj_t * wp_space_3 = wp_space_create(container_0);
         lv_obj_set_height(wp_space_3, 8);
 
-        wp_switch_create(container_0, "Double tap to wakeup", &sb_wake_double_tap);
+        wp_switch_create(container_0, "Double tap to wakeup", sb_wake_double_tap);
 
-        wp_switch_create(container_0, "Keep screen on if charger is connected", &sb_screen_charger_on);
+        wp_switch_create(container_0, "Keep screen on if charger is connected", sb_screen_charger_on);
 
         lv_obj_t * wp_space_4 = wp_space_create(container_0);
         lv_obj_set_height(wp_space_4, 24);
@@ -139,7 +142,7 @@ lv_obj_t * settings_system_create(lv_obj_t * parent)
         lv_obj_t * wp_title_4 = wp_title_create(container_0);
         lv_label_set_text(wp_title_4, "Navigation Bar");
 
-        wp_switch_create(container_0, "Swipe to hide Navigation bar", &sb_navbar_hideable);
+        wp_switch_create(container_0, "Swipe to hide Navigation bar", sb_navbar_hideable);
 
         lv_obj_t * wp_space_5 = wp_space_create(container_0);
         lv_obj_set_height(wp_space_5, 24);
@@ -153,11 +156,11 @@ lv_obj_t * settings_system_create(lv_obj_t * parent)
         lv_obj_t * wp_text_5 = wp_text_create(column_0);
         lv_label_set_text(wp_text_5, "System Volume");
 
-        wp_slider_create(column_0, 0, 100, &sb_system_volume);
+        wp_slider_create(column_0, 0, 100, sb_system_volume);
 
-        wp_switch_create(container_0, "Screen lock sounds", &sb_sounds_lock);
+        wp_switch_create(container_0, "Screen lock sounds", sb_sounds_lock);
 
-        wp_switch_create(container_0, "Keyboard sounds", &sb_sounds_keyboard);
+        wp_switch_create(container_0, "Keyboard sounds", sb_sounds_keyboard);
 
         wp_space_create(container_0);
 
@@ -173,4 +176,11 @@ lv_obj_t * settings_system_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void settings_system_wp_switch_1_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_hidden(obj, lv_subject_get_int(sb_system_auto_rotate) == 1);
+}
 

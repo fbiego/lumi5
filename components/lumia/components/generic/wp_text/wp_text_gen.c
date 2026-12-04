@@ -57,8 +57,8 @@ lv_obj_t * wp_text_create(lv_obj_t * parent)
         lv_obj_set_name_static(lv_label_0, "wp_text_#");
 
         lv_obj_add_style(lv_label_0, &style_base, 0);
-        lv_obj_bind_style(lv_label_0, &style_text_light, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(lv_label_0, &style_text_dark, 0, &sb_system_theme, 1);
+        lv_obj_bind_style(lv_label_0, &style_text_light, 0, sb_system_theme, 0);
+        lv_obj_bind_style(lv_label_0, &style_text_dark, 0, sb_system_theme, 1);
 
         the_root = lv_label_0;
     }

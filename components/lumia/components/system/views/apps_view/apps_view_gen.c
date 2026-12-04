@@ -70,6 +70,8 @@ lv_obj_t * apps_view_create(lv_obj_t * parent)
 
         app_list_item_create(container_0, icon_camera, "Camera", "screen_camera");
 
+        app_list_item_create(container_0, icon_settings_time, "Clock", "screen_clock");
+
         app_list_item_create(container_0, icon_app_contacts, "Contacts", "screen_contacts");
 
         app_list_item_create(container_0, icon_app_files, "Files", "screen_files");

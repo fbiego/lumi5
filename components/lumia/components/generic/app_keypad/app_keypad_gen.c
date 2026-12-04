@@ -79,9 +79,9 @@ lv_obj_t * app_keypad_create(lv_obj_t * parent)
 
         lv_obj_add_style(lv_buttonmatrix_0, &style_keypad, 0);
         lv_obj_add_style(lv_buttonmatrix_0, &style_key, LV_PART_ITEMS);
-        lv_obj_bind_style(lv_buttonmatrix_0, &style_key_light, LV_PART_ITEMS, &sb_system_theme, 0);
-        lv_obj_bind_style(lv_buttonmatrix_0, &style_key_dark, LV_PART_ITEMS, &sb_system_theme, 1);
-        lv_obj_bind_style_prop(lv_buttonmatrix_0, LV_STYLE_BG_COLOR, LV_PART_ITEMS | LV_STATE_PRESSED, &sb_system_theme_color);
+        lv_obj_bind_style(lv_buttonmatrix_0, &style_key_light, LV_PART_ITEMS, sb_system_theme, 0);
+        lv_obj_bind_style(lv_buttonmatrix_0, &style_key_dark, LV_PART_ITEMS, sb_system_theme, 1);
+        lv_obj_bind_style_prop(lv_buttonmatrix_0, LV_STYLE_BG_COLOR, LV_PART_ITEMS | LV_STATE_PRESSED, sb_system_theme_color);
 
         the_root = lv_buttonmatrix_0;
     }

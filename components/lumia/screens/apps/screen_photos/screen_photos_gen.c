@@ -41,7 +41,7 @@ lv_obj_t * screen_photos_create(void)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * lv_obj_0 = lv_obj_create(NULL);
         lv_obj_set_name_static(lv_obj_0, "screen_photos_#");
-        lv_obj_set_flag(lv_obj_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(lv_obj_0, false);
         lv_obj_set_style_pad_all(lv_obj_0, 0, 0);
 
         lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_photos, "Photos");
@@ -54,7 +54,7 @@ lv_obj_t * screen_photos_create(void)
         lv_obj_t * row_0 = row_create(app_panel_0);
         lv_obj_set_width(row_0, lv_pct(100));
         lv_obj_set_style_pad_column(row_0, 12, 0);
-        lv_obj_set_flag(row_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(row_0, false);
         lv_obj_t * container_0 = container_create(row_0);
         lv_obj_set_height(container_0, 196);
         lv_obj_set_style_flex_grow(container_0, 1, 0);
@@ -63,7 +63,7 @@ lv_obj_t * screen_photos_create(void)
         lv_obj_set_style_pad_all(container_0, 16, 0);
         lv_obj_set_style_text_font(container_0, font_inter_24, 0);
         lv_obj_set_style_text_color(container_0, lv_color_hex(0xffffff), 0);
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(container_0, false);
         lv_obj_t * a1_image_0 = a1_image_create(container_0);
         lv_image_set_src(a1_image_0, icon_camera);
         lv_obj_set_align(a1_image_0, LV_ALIGN_CENTER);
@@ -80,7 +80,7 @@ lv_obj_t * screen_photos_create(void)
         lv_obj_set_style_pad_all(container_1, 16, 0);
         lv_obj_set_style_text_font(container_1, font_inter_24, 0);
         lv_obj_set_style_text_color(container_1, lv_color_hex(0xffffff), 0);
-        lv_obj_set_flag(container_1, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(container_1, false);
         lv_obj_t * a1_image_1 = a1_image_create(container_1);
         lv_image_set_src(a1_image_1, icon_app_photos);
         lv_obj_set_align(a1_image_1, LV_ALIGN_CENTER);

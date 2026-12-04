@@ -71,12 +71,12 @@ lv_obj_t * action_item_create(lv_obj_t * parent, const void * icon, const char *
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * container_0 = container_create(parent);
         lv_obj_set_name_static(container_0, "action_item_#");
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_CHECKABLE, true);
+        lv_obj_set_checkable(container_0, true);
 
         lv_obj_add_style(container_0, &style_base, 0);
         lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
-        lv_obj_bind_style(container_0, &style_landscape, 0, &sb_system_orientation, 1);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, LV_STATE_CHECKED, &sb_system_theme_color);
+        lv_obj_bind_style(container_0, &style_landscape, 0, sb_system_orientation, 1);
+        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, LV_STATE_CHECKED, sb_system_theme_color);
         lv_obj_t * a1_image_0 = a1_image_create(container_0);
         lv_image_set_src(a1_image_0, icon);
 

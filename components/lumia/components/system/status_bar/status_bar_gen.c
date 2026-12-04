@@ -26,6 +26,9 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void status_bar_themed_image_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void status_bar_lv_label_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -67,17 +70,17 @@ lv_obj_t * status_bar_create(lv_obj_t * parent)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * container_0 = container_create(parent);
         lv_obj_set_name_static(container_0, "status_bar_#");
-        lv_obj_set_flag(container_0, LV_OBJ_FLAG_SCROLLABLE, false);
+        lv_obj_set_scrollable(container_0, false);
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_bind_style(container_0, &style_text_grey, 0, &sb_system_theme, 0);
-        lv_obj_bind_style(container_0, &style_text_dark, 0, &sb_system_theme, 1);
-        lv_obj_bind_style(container_0, &style_landscape_right_pad, 0, &sb_system_pad_right, 1);
+        lv_obj_bind_style(container_0, &style_text_grey, 0, sb_system_theme, 0);
+        lv_obj_bind_style(container_0, &style_text_dark, 0, sb_system_theme, 1);
+        lv_obj_bind_style(container_0, &style_landscape_right_pad, 0, sb_system_pad_right, 1);
         lv_obj_t * container_1 = container_create(container_0);
         lv_obj_add_style(container_1, &style_cont, 0);
         lv_obj_t * themed_image_0 = themed_image_create(container_1);
         lv_image_set_src(themed_image_0, icon_wifi);
-        lv_obj_bind_flag_if_eq(themed_image_0, &sb_wifi_connected, LV_OBJ_FLAG_HIDDEN, 0);
+        lv_subject_add_observer_obj(sb_wifi_connected, status_bar_themed_image_0_hidden_binding_cb, themed_image_0, NULL);
 
         lv_obj_t * themed_image_1 = themed_image_create(container_1);
         lv_image_set_src(themed_image_1, icon_bluetooth);
@@ -86,14 +89,14 @@ lv_obj_t * status_bar_create(lv_obj_t * parent)
         lv_image_set_src(themed_image_2, icon_airplane);
 
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
-        lv_label_bind_text(lv_label_0, &sb_battery_percent, "%d%%");
+        lv_label_bind_text(lv_label_0, sb_battery_percent, "%d%%");
         lv_obj_set_style_text_font(lv_label_0, font_inter_24, 0);
-        lv_obj_bind_flag_if_eq(lv_label_0, &sb_status_view_visible, LV_OBJ_FLAG_HIDDEN, 0);
+        lv_subject_add_observer_obj(sb_status_view_visible, status_bar_lv_label_0_hidden_binding_cb, lv_label_0, NULL);
 
         battery_bar_create(container_0);
 
         lv_obj_t * lv_label_1 = lv_label_create(container_0);
-        lv_label_bind_text(lv_label_1, &sb_system_time, NULL);
+        lv_label_bind_text(lv_label_1, sb_system_time, NULL);
 
         the_root = container_0;
     }
@@ -107,4 +110,18 @@ lv_obj_t * status_bar_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void status_bar_themed_image_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_hidden(obj, lv_subject_get_int(sb_wifi_connected) == 0);
+}
+
+static void status_bar_lv_label_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_hidden(obj, lv_subject_get_int(sb_status_view_visible) == 0);
+}
 

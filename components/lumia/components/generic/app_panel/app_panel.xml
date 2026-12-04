@@ -17,10 +17,9 @@
 
 	<view extends="container" scrollable="false" clickable="false">
 		<style name="style_panel" />
-		<bind_style
+		<style
 			name="style_panel_landscape"
-			subject="sb_system_orientation"
-			ref_value="1"
+			enabled="{sb_system_orientation == 1}"
 		/>
 	</view>
 </component>

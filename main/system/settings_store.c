@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "custom/app_screens/app_screens.h"
 #include "custom/wallpaper/wallpaper.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
@@ -13,29 +14,31 @@
 #include "tab5_clock.h"
 
 enum {
-    SETTINGS_VERSION = 4,
+    SETTINGS_VERSION = 5,
     SETTINGS_V1_COUNT = 18,
     SETTINGS_V2_COUNT = 21,
     SETTINGS_V3_COUNT = 23,
+    SETTINGS_V4_COUNT = 24,
     SAVE_DELAY_MS = 500,
     SAVE_RETRY_MS = 5000,
 };
 
 typedef enum {
     SETTING_INT,
+    SETTING_ORIENTATION,
     SETTING_COLOR,
     SETTING_WALLPAPER,
 } setting_type_t;
 
 /* Keep the on-flash field order. Restore orientation before wallpapers. */
 static const struct {
-    lv_subject_t *subject;
+    lv_subject_t **subject;
     setting_type_t type;
     int32_t min;
     int32_t max;
 } settings[] = {
     {&sb_system_theme, SETTING_INT, 0, 1},
-    {&sb_system_orientation, SETTING_INT, 0, 1},
+    {&sb_system_orientation, SETTING_ORIENTATION, 0, 1},
     {&sb_system_brightness, SETTING_INT, 1, 100},
     {&sb_system_theme_color, SETTING_COLOR, 0, 0xffffff},
     {&sb_home_tile_opa, SETTING_INT, 0, 255},
@@ -58,6 +61,7 @@ static const struct {
     {&sb_sounds_lock, SETTING_INT, 0, 1},
     {&sb_sounds_keyboard, SETTING_INT, 0, 1},
     {&sb_system_time_offset, SETTING_INT, 0, TAB5_CLOCK_OFFSET_COUNT - 1},
+    {&sb_system_auto_rotate, SETTING_INT, 0, 1},
 };
 
 #define SETTINGS_COUNT (sizeof(settings) / sizeof(settings[0]))
@@ -80,15 +84,22 @@ static SemaphoreHandle_t flush_done;
 static esp_err_t flush_result;
 static settings_snapshot_t saved;
 static bool observing;
+static int32_t manual_orientation;
 
 static settings_snapshot_t capture_settings(void)
 {
+    if (!lumia_subject_get_system_auto_rotate()) {
+        manual_orientation = lumia_app_preferred_orientation();
+    }
     settings_snapshot_t snapshot = { .version = SETTINGS_VERSION };
     for (size_t i = 0; i < SETTINGS_COUNT; i++) {
-        lv_subject_t *subject = settings[i].subject;
+        lv_subject_t *subject = *settings[i].subject;
         switch (settings[i].type) {
         case SETTING_INT:
             snapshot.values[i] = lv_subject_get_int(subject);
+            break;
+        case SETTING_ORIENTATION:
+            snapshot.values[i] = manual_orientation;
             break;
         case SETTING_COLOR:
             snapshot.values[i] = lv_color_to_int(lv_subject_get_color(subject)) & 0xffffff;
@@ -112,6 +123,7 @@ static void restore_settings(void)
     case 1: count = SETTINGS_V1_COUNT; break;
     case 2: count = SETTINGS_V2_COUNT; break;
     case 3: count = SETTINGS_V3_COUNT; break;
+    case 4: count = SETTINGS_V4_COUNT; break;
     case SETTINGS_VERSION: count = SETTINGS_COUNT; break;
     }
     size_t expected_size = sizeof(snapshot.version) + count * sizeof(snapshot.values[0]);
@@ -125,9 +137,10 @@ static void restore_settings(void)
         int32_t value = snapshot.values[i];
         if (value < settings[i].min || value > settings[i].max) continue;
 
-        lv_subject_t *subject = settings[i].subject;
+        lv_subject_t *subject = *settings[i].subject;
         switch (settings[i].type) {
         case SETTING_INT:
+        case SETTING_ORIENTATION:
             lv_subject_set_int(subject, value);
             break;
         case SETTING_COLOR:
@@ -191,6 +204,7 @@ esp_err_t settings_store_start(void)
     if (result != ESP_OK) return result;
 
     restore_settings();
+    manual_orientation = lumia_app_preferred_orientation();
     saved = capture_settings();
     save_queue = xQueueCreate(1, sizeof(save_request_t));
     flush_done = xSemaphoreCreateBinary();
@@ -203,7 +217,7 @@ esp_err_t settings_store_start(void)
     }
 
     for (size_t i = 0; i < SETTINGS_COUNT; i++) {
-        lv_subject_add_observer(settings[i].subject, settings_changed, NULL);
+        lv_subject_add_observer(*settings[i].subject, settings_changed, NULL);
     }
     observing = true;
     return ESP_OK;
