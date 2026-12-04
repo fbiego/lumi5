@@ -26,10 +26,9 @@
 		<style name="style_icon" />
 		<style name="style_icon_pressed" selector="pressed" />
 
-		<bind_style
+		<style
 			name="style_icon_vertical"
-			subject="sb_system_orientation"
-			ref_value="1"
+			enabled="{sb_system_orientation == 1}"
 		/>
 	</view>
 </component>

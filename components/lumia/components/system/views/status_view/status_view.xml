@@ -54,23 +54,20 @@
 
 	<view extends="container">
 		<style name="style_panel" />
-		<bind_style
+		<style
 			name="style_base_light"
-			subject="sb_system_theme"
-			ref_value="0"
+			enabled="{sb_system_theme == 0}"
 		/>
-		<bind_style
+		<style
 			name="style_base_dark"
-			subject="sb_system_theme"
-			ref_value="1"
+			enabled="{sb_system_theme == 1}"
 		/>
 
 		<container hidden="{sb_status_view_visible == 0}">
 			<style name="style_cont2" />
-			<bind_style
+			<style
 				name="style_cont2_land"
-				subject="sb_system_pad_right"
-				ref_value="1"
+				enabled="{sb_system_pad_right == 1}"
 			/>
 			<lv_label
 				bind_text="sb_wifi_connected_name"

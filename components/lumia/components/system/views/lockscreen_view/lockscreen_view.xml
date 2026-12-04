@@ -55,10 +55,9 @@
 			<style name="style_base" />
 			<container clickable="false">
 				<style name="style_cont" />
-				<bind_style
+				<style
 					name="style_cont_land"
-					subject="sb_system_orientation"
-					ref_value="1"
+					enabled="{sb_system_orientation == 1}"
 				/>
 				<lv_label
 					bind_text="sb_system_time"

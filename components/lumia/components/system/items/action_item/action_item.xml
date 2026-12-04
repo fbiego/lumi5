@@ -37,10 +37,9 @@
 		<style name="style_base" />
 		<style name="style_pressed" selector="pressed" />
 
-		<bind_style
+		<style
 			name="style_landscape"
-			subject="sb_system_orientation"
-			ref_value="1"
+			enabled="{sb_system_orientation == 1}"
 		/>
 		<bind_style_prop
 			subject="sb_system_theme_color"

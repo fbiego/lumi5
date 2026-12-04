@@ -31,49 +31,42 @@
 	<view extends="lv_obj">
 		<!-- Add your code here -->
 
-		<bind_style
+		<style
 			name="style_base_light"
-			subject="sb_system_theme"
-			ref_value="0"
+			enabled="{sb_system_theme == 0}"
 		/>
-		<bind_style
+		<style
 			name="style_base_dark"
-			subject="sb_system_theme"
-			ref_value="1"
+			enabled="{sb_system_theme == 1}"
 		/>
 
 		<container name="main_view">
 			<style name="style_home_cont" />
-			<bind_style
+			<style
 				name="style_home_cont_land"
-				subject="sb_system_orientation"
-				ref_value="1"
+				enabled="{sb_system_orientation == 1}"
 			/>
 			<app_title />
 			<settings_home />
 		</container>
 
 		<container name="panel_view">
-			<bind_style
+			<style
 				name="style_base_light"
-				subject="sb_system_theme"
-				ref_value="0"
+				enabled="{sb_system_theme == 0}"
 			/>
-			<bind_style
+			<style
 				name="style_base_dark"
-				subject="sb_system_theme"
-				ref_value="1"
+				enabled="{sb_system_theme == 1}"
 			/>
 			<style name="style_sub_cont" />
-			<bind_style
+			<style
 				name="style_sub_cont_land"
-				subject="sb_system_orientation"
-				ref_value="1"
+				enabled="{sb_system_orientation == 1}"
 			/>
-			<bind_style
+			<style
 				name="style_landscape_right_pad"
-				subject="sb_system_pad_right"
-				ref_value="1"
+				enabled="{sb_system_pad_right == 1}"
 			/>
 			<settings_title />
 			<settings_system />

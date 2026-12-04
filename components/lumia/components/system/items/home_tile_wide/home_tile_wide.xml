@@ -36,10 +36,9 @@
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 
-		<bind_style
+		<style
 			name="style_expanded"
-			subject="sb_home_tile_expand"
-			ref_value="1"
+			enabled="{sb_home_tile_expand == 1}"
 		/>
 		<style name="style_pressed" selector="pressed" />
 

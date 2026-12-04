@@ -31,15 +31,13 @@
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 		<style name="style_pressed" selector="pressed" />
-		<bind_style
+		<style
 			name="style_text_light"
-			subject="sb_system_theme"
-			ref_value="0"
+			enabled="{sb_system_theme == 0}"
 		/>
-		<bind_style
+		<style
 			name="style_text_dark"
-			subject="sb_system_theme"
-			ref_value="1"
+			enabled="{sb_system_theme == 1}"
 		/>
 
 		<container clickable="false">

@@ -36,15 +36,13 @@
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 
-		<bind_style
+		<style
 			name="style_text_light"
-			subject="sb_system_theme"
-			ref_value="0"
+			enabled="{sb_system_theme == 0}"
 		/>
-		<bind_style
+		<style
 			name="style_text_dark"
-			subject="sb_system_theme"
-			ref_value="1"
+			enabled="{sb_system_theme == 1}"
 		/>
 
 		<lv_switch bind_checked="$bind_value">
@@ -55,33 +53,28 @@
 				prop="bg_color"
 				selector="indicator|checked"
 			/>
-			<bind_style
+			<style
 				name="style_base_light"
-				subject="sb_system_theme"
-				ref_value="0"
+				enabled="{sb_system_theme == 0}"
 			/>
-			<bind_style
+			<style
 				name="style_base_dark"
-				subject="sb_system_theme"
-				ref_value="1"
+				enabled="{sb_system_theme == 1}"
 			/>
 			<style name="style_knob" selector="knob" />
-			<bind_style
+			<style
 				name="style_base_dark"
-				subject="sb_system_theme"
-				ref_value="0"
+				enabled="{sb_system_theme == 0}"
 				selector="knob"
 			/>
-			<bind_style
+			<style
 				name="style_base_light"
-				subject="sb_system_theme"
-				ref_value="0"
+				enabled="{sb_system_theme == 0}"
 				selector="knob|checked"
 			/>
-			<bind_style
+			<style
 				name="style_base_light"
-				subject="sb_system_theme"
-				ref_value="1"
+				enabled="{sb_system_theme == 1}"
 				selector="knob"
 			/>
 		</lv_switch>

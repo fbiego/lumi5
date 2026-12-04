@@ -13,22 +13,19 @@
 		<style name="style_camera_cont_land" width="1080" height="720" />
 	</styles>
 	<view scrollable="false">
-		<bind_style
+		<style
 			name="style_base_light"
-			subject="sb_system_theme"
-			ref_value="0"
+			enabled="{sb_system_theme == 0}"
 		/>
-		<bind_style
+		<style
 			name="style_base_dark"
-			subject="sb_system_theme"
-			ref_value="1"
+			enabled="{sb_system_theme == 1}"
 		/>
 		<container name="camera_view" scrollable="false">
 			<style name="style_camera_cont" />
-			<bind_style
+			<style
 				name="style_camera_cont_land"
-				subject="sb_system_orientation"
-				ref_value="1"
+				enabled="{sb_system_orientation == 1}"
 			/>
 			<a1_image src="icon_camera" align="center" />
 			<lv_label text="Preview unavailable" align="bottom_left" />

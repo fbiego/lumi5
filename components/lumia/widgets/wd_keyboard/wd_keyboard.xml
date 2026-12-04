@@ -48,30 +48,26 @@
 
 	<view extends="lv_keyboard">
 		<style name="style_keyboard" />
-		<bind_style
+		<style
 			name="style_base_light"
-			subject="sb_system_theme"
-			ref_value="0"
+			enabled="{sb_system_theme == 0}"
 		/>
-		<bind_style
+		<style
 			name="style_base_dark"
-			subject="sb_system_theme"
-			ref_value="1"
+			enabled="{sb_system_theme == 1}"
 		/>
 		<style name="style_keys_light" selector="items" />
 		<style name="style_keys_light_checked" selector="items|checked" />
 		<style name="style_keys_light_pressed" selector="items|pressed" />
 
-		<bind_style
+		<style
 			name="style_keys_dark"
-			subject="sb_system_theme"
-			ref_value="1"
+			enabled="{sb_system_theme == 1}"
 			selector="items"
 		/>
-		<bind_style
+		<style
 			name="style_keys_dark_checked"
-			subject="sb_system_theme"
-			ref_value="1"
+			enabled="{sb_system_theme == 1}"
 			selector="items|checked"
 		/>
 	</view>

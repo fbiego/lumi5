@@ -42,10 +42,9 @@
 		<bind_style_prop subject="sb_navbar_theme_color" prop="bg_color" />
 		<bind_style_prop subject="sb_navbar_opa" prop="bg_opa" />
 
-		<bind_style
+		<style
 			name="style_landscape_right"
-			subject="sb_system_orientation"
-			ref_value="1"
+			enabled="{sb_system_orientation == 1}"
 		/>
 
 		<nav_button name="nav_back" src="icon_back" />

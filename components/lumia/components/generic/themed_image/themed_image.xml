@@ -19,15 +19,13 @@
 		<style name="style_base" />
 		<style name="style_pressed" selector="pressed" />
 
-		<bind_style
+		<style
 			name="style_image_grey"
-			subject="sb_system_theme"
-			ref_value="0"
+			enabled="{sb_system_theme == 0}"
 		/>
-		<bind_style
+		<style
 			name="style_image_dark"
-			subject="sb_system_theme"
-			ref_value="1"
+			enabled="{sb_system_theme == 1}"
 		/>
 	</view>
 </component>

@@ -42,10 +42,9 @@
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 
-		<bind_style
+		<style
 			name="style_landscape_right"
-			subject="sb_system_orientation"
-			ref_value="1"
+			enabled="{sb_system_orientation == 1}"
 		/>
 	</view>
 </component>

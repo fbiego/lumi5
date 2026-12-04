@@ -7,15 +7,13 @@
 			prop="bg_image_src"
 		/>
 
-		<bind_style
+		<style
 			name="style_base_light"
-			subject="sb_system_theme"
-			ref_value="0"
+			enabled="{sb_system_theme == 0}"
 		/>
-		<bind_style
+		<style
 			name="style_base_dark"
-			subject="sb_system_theme"
-			ref_value="1"
+			enabled="{sb_system_theme == 1}"
 		/>
 
 		<event_cb callback="on_home_screen_cb" trigger="all" />

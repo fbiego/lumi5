@@ -32,16 +32,14 @@
 			<style name="style_bar" />
 			<style name="style_bar_indicator" selector="indicator" />
 
-			<bind_style
+			<style
 				name="style_base_light"
-				subject="sb_system_theme"
-				ref_value="1"
+				enabled="{sb_system_theme == 1}"
 				selector="indicator"
 			/>
-			<bind_style
+			<style
 				name="style_grey"
-				subject="sb_system_theme"
-				ref_value="0"
+				enabled="{sb_system_theme == 0}"
 				selector="indicator"
 			/>
 		</lv_bar>
