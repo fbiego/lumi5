@@ -45,14 +45,9 @@
 			enabled="{sb_system_theme == 1}"
 		/>
 
-		<lv_switch bind_checked="$bind_value">
+		<lv_switch bind_checked="$bind_value" style_bg_color-indicator-checked="{sb_system_theme_color}">
 			<style name="style_switch" />
 			<style name="style_checked" selector="checked" />
-			<bind_style_prop
-				subject="sb_system_theme_color"
-				prop="bg_color"
-				selector="indicator|checked"
-			/>
 			<style
 				name="style_base_light"
 				enabled="{sb_system_theme == 0}"

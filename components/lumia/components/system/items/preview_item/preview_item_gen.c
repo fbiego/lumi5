@@ -26,6 +26,8 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void preview_item_lv_image_0_style_border_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -70,10 +72,10 @@ lv_obj_t * preview_item_create(lv_obj_t * parent)
         lv_obj_t * lv_image_0 = lv_image_create(parent);
         lv_obj_set_name_static(lv_image_0, "preview_item_#");
         lv_obj_set_clickable(lv_image_0, true);
+        lv_subject_add_observer_obj(sb_system_theme_color, preview_item_lv_image_0_style_border_color_binding_cb, lv_image_0, NULL);
 
         lv_obj_add_style(lv_image_0, &style_image_border, 0);
         lv_obj_add_style(lv_image_0, &style_image_clicked, LV_STATE_PRESSED);
-        lv_obj_bind_style_prop(lv_image_0, LV_STYLE_BORDER_COLOR, LV_STATE_CHECKED, sb_system_theme_color);
 
         the_root = lv_image_0;
     }
@@ -87,4 +89,11 @@ lv_obj_t * preview_item_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void preview_item_lv_image_0_style_border_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_border_color(obj, lv_subject_get_color(sb_system_theme_color), LV_STATE_CHECKED);
+}
 

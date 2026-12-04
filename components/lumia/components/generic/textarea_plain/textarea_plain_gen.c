@@ -26,6 +26,11 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * textarea_plain_style_text_light_ref; /* set in create(), read by a binding callback */
+static lv_style_t * textarea_plain_style_text_dark_ref; /* set in create(), read by a binding callback */
+static void textarea_plain_lv_textarea_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void textarea_plain_lv_textarea_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -64,8 +69,12 @@ lv_obj_t * textarea_plain_create(lv_obj_t * parent)
 
         lv_obj_remove_style_all(lv_textarea_0);
         lv_obj_add_style(lv_textarea_0, &style_base, 0);
-        lv_obj_bind_style(lv_textarea_0, &style_text_light, 0, sb_system_theme, 0);
-        lv_obj_bind_style(lv_textarea_0, &style_text_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(lv_textarea_0, &style_text_light, 0);
+        textarea_plain_style_text_light_ref = &style_text_light;
+        lv_subject_add_observer_obj(sb_system_theme, textarea_plain_lv_textarea_0_style_enabled_cb, lv_textarea_0, NULL);
+        lv_obj_add_style(lv_textarea_0, &style_text_dark, 0);
+        textarea_plain_style_text_dark_ref = &style_text_dark;
+        lv_subject_add_observer_obj(sb_system_theme, textarea_plain_lv_textarea_0_style_enabled_cb_2, lv_textarea_0, NULL);
 
         the_root = lv_textarea_0;
     }
@@ -79,4 +88,18 @@ lv_obj_t * textarea_plain_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void textarea_plain_lv_textarea_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, textarea_plain_style_text_light_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void textarea_plain_lv_textarea_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, textarea_plain_style_text_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
 

@@ -28,7 +28,7 @@
 		/>
 	</styles>
 
-	<view extends="lv_buttonmatrix" map="'1' '2' '3' '\n' '4' '5' '6'">
+	<view extends="lv_buttonmatrix" map="'1' '2' '3' '\n' '4' '5' '6'" style_bg_color-items-pressed="{sb_system_theme_color}">
 		<style name="style_keypad" />
 		<style name="style_key" selector="items" />
 		<style
@@ -40,11 +40,6 @@
 			name="style_key_dark"
 			selector="items"
 			enabled="{sb_system_theme == 1}"
-		/>
-		<bind_style_prop
-			subject="sb_system_theme_color"
-			prop="bg_color"
-			selector="items|pressed"
 		/>
 	</view>
 </component>

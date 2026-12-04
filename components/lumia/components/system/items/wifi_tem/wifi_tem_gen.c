@@ -26,6 +26,11 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * wifi_tem_style_text_grey_ref; /* set in create(), read by a binding callback */
+static lv_style_t * wifi_tem_style_text_dark_ref; /* set in create(), read by a binding callback */
+static void wifi_tem_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void wifi_tem_container_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -69,8 +74,12 @@ lv_obj_t * wifi_tem_create(lv_obj_t * parent, const char * text, bool open)
 
         lv_obj_add_style(container_0, &style_base, 0);
         lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
-        lv_obj_bind_style(container_0, &style_text_grey, 0, sb_system_theme, 0);
-        lv_obj_bind_style(container_0, &style_text_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(container_0, &style_text_grey, 0);
+        wifi_tem_style_text_grey_ref = &style_text_grey;
+        lv_subject_add_observer_obj(sb_system_theme, wifi_tem_container_0_style_enabled_cb, container_0, NULL);
+        lv_obj_add_style(container_0, &style_text_dark, 0);
+        wifi_tem_style_text_dark_ref = &style_text_dark;
+        lv_subject_add_observer_obj(sb_system_theme, wifi_tem_container_0_style_enabled_cb_2, container_0, NULL);
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, text);
         lv_obj_set_flex_grow(lv_label_0, 1);
@@ -91,4 +100,18 @@ lv_obj_t * wifi_tem_create(lv_obj_t * parent, const char * text, bool open)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void wifi_tem_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, wifi_tem_style_text_grey_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void wifi_tem_container_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, wifi_tem_style_text_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
 

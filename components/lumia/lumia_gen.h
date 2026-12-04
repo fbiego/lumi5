@@ -232,6 +232,8 @@ extern lv_subject_t * sb_screen_timeout;
 extern lv_subject_t * sb_screen_charger_on;
 extern lv_subject_t * sb_system_volume;
 extern lv_subject_t * sb_system_time_offset;
+extern lv_subject_t * sb_system_airplane;
+extern lv_subject_t * sb_system_bluetooth;
 
 /**********************
  * GLOBAL PROTOTYPES

@@ -26,6 +26,12 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * wp_dialog_hhmm_style_base_grey_ref; /* set in create(), read by a binding callback */
+static lv_style_t * wp_dialog_hhmm_style_base_dark_ref; /* set in create(), read by a binding callback */
+static void wp_dialog_hhmm_column_0_style_border_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void wp_dialog_hhmm_column_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void wp_dialog_hhmm_column_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -58,11 +64,15 @@ lv_obj_t * wp_dialog_hhmm_create(lv_obj_t * parent, const char * title, const ch
         lv_obj_t * column_0 = column_create(parent);
         lv_obj_set_name_static(column_0, "wp_dialog_hhmm_#");
         lv_obj_set_align(column_0, LV_ALIGN_CENTER);
+        lv_subject_add_observer_obj(sb_system_theme_color, wp_dialog_hhmm_column_0_style_border_color_binding_cb, column_0, NULL);
 
-        lv_obj_bind_style(column_0, &style_base_grey, 0, sb_system_theme, 0);
-        lv_obj_bind_style(column_0, &style_base_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(column_0, &style_base_grey, 0);
+        wp_dialog_hhmm_style_base_grey_ref = &style_base_grey;
+        lv_subject_add_observer_obj(sb_system_theme, wp_dialog_hhmm_column_0_style_enabled_cb, column_0, NULL);
+        lv_obj_add_style(column_0, &style_base_dark, 0);
+        wp_dialog_hhmm_style_base_dark_ref = &style_base_dark;
+        lv_subject_add_observer_obj(sb_system_theme, wp_dialog_hhmm_column_0_style_enabled_cb_2, column_0, NULL);
         lv_obj_add_style(column_0, &style_base, 0);
-        lv_obj_bind_style_prop(column_0, LV_STYLE_BORDER_COLOR, 0, sb_system_theme_color);
         lv_obj_t * wp_title_0 = wp_title_create(column_0);
         lv_obj_set_width(wp_title_0, lv_pct(100));
         lv_obj_set_style_text_align(wp_title_0, LV_TEXT_ALIGN_CENTER, 0);
@@ -110,4 +120,25 @@ lv_obj_t * wp_dialog_hhmm_create(lv_obj_t * parent, const char * title, const ch
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void wp_dialog_hhmm_column_0_style_border_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_border_color(obj, lv_subject_get_color(sb_system_theme_color), 0);
+}
+
+static void wp_dialog_hhmm_column_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, wp_dialog_hhmm_style_base_grey_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void wp_dialog_hhmm_column_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, wp_dialog_hhmm_style_base_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
 

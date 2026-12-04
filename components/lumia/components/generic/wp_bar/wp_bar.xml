@@ -20,14 +20,9 @@
 		<style name="style_indicator" radius="2" />
 	</styles>
 
-	<view extends="lv_bar" value="50">
+	<view extends="lv_bar" value="50" style_bg_color-indicator="{sb_system_theme_color}">
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 		<style name="style_indicator" selector="indicator" />
-		<bind_style_prop
-			subject="sb_system_theme_color"
-			prop="bg_color"
-			selector="indicator"
-		/>
 	</view>
 </component>

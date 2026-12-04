@@ -26,6 +26,17 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * screen_phone_style_base_light_ref; /* set in create(), read by a binding callback */
+static lv_style_t * screen_phone_style_base_dark_ref; /* set in create(), read by a binding callback */
+static lv_style_t * screen_phone_style_portrait_bottom_pad_ref; /* set in create(), read by a binding callback */
+static lv_style_t * screen_phone_style_landscape_right_pad_ref; /* set in create(), read by a binding callback */
+static lv_style_t * screen_phone_style_cont_land_ref; /* set in create(), read by a binding callback */
+static void screen_phone_lv_obj_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void screen_phone_lv_obj_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+static void screen_phone_lv_obj_0_style_enabled_cb_3(lv_observer_t * observer, lv_subject_t * subject);
+static void screen_phone_lv_obj_0_style_enabled_cb_4(lv_observer_t * observer, lv_subject_t * subject);
+static void screen_phone_row_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -72,13 +83,23 @@ lv_obj_t * screen_phone_create(void)
         lv_obj_set_name_static(lv_obj_0, "screen_phone_#");
         lv_obj_set_scrollable(lv_obj_0, false);
 
-        lv_obj_bind_style(lv_obj_0, &style_base_light, 0, sb_system_theme, 0);
-        lv_obj_bind_style(lv_obj_0, &style_base_dark, 0, sb_system_theme, 1);
-        lv_obj_bind_style(lv_obj_0, &style_portrait_bottom_pad, 0, sb_system_pad_bottom, 1);
-        lv_obj_bind_style(lv_obj_0, &style_landscape_right_pad, 0, sb_system_pad_right, 1);
+        lv_obj_add_style(lv_obj_0, &style_base_light, 0);
+        screen_phone_style_base_light_ref = &style_base_light;
+        lv_subject_add_observer_obj(sb_system_theme, screen_phone_lv_obj_0_style_enabled_cb, lv_obj_0, NULL);
+        lv_obj_add_style(lv_obj_0, &style_base_dark, 0);
+        screen_phone_style_base_dark_ref = &style_base_dark;
+        lv_subject_add_observer_obj(sb_system_theme, screen_phone_lv_obj_0_style_enabled_cb_2, lv_obj_0, NULL);
+        lv_obj_add_style(lv_obj_0, &style_portrait_bottom_pad, 0);
+        screen_phone_style_portrait_bottom_pad_ref = &style_portrait_bottom_pad;
+        lv_subject_add_observer_obj(sb_system_pad_bottom, screen_phone_lv_obj_0_style_enabled_cb_3, lv_obj_0, NULL);
+        lv_obj_add_style(lv_obj_0, &style_landscape_right_pad, 0);
+        screen_phone_style_landscape_right_pad_ref = &style_landscape_right_pad;
+        lv_subject_add_observer_obj(sb_system_pad_right, screen_phone_lv_obj_0_style_enabled_cb_4, lv_obj_0, NULL);
         lv_obj_t * row_0 = row_create(lv_obj_0);
         lv_obj_add_style(row_0, &style_cont, 0);
-        lv_obj_bind_style(row_0, &style_cont_land, 0, sb_system_orientation, 1);
+        lv_obj_add_style(row_0, &style_cont_land, 0);
+        screen_phone_style_cont_land_ref = &style_cont_land;
+        lv_subject_add_observer_obj(sb_system_orientation, screen_phone_row_0_style_enabled_cb, row_0, NULL);
         lv_obj_t * textarea_plain_0 = textarea_plain_create(row_0);
         lv_obj_set_height(textarea_plain_0, LV_SIZE_CONTENT);
         lv_obj_set_style_text_letter_space(textarea_plain_0, 0, 0);
@@ -137,4 +158,39 @@ lv_obj_t * screen_phone_create(void)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void screen_phone_lv_obj_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, screen_phone_style_base_light_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void screen_phone_lv_obj_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, screen_phone_style_base_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
+
+static void screen_phone_lv_obj_0_style_enabled_cb_3(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, screen_phone_style_portrait_bottom_pad_ref, 0, lv_subject_get_int(sb_system_pad_bottom) == 1);
+}
+
+static void screen_phone_lv_obj_0_style_enabled_cb_4(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, screen_phone_style_landscape_right_pad_ref, 0, lv_subject_get_int(sb_system_pad_right) == 1);
+}
+
+static void screen_phone_row_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, screen_phone_style_cont_land_ref, 0, lv_subject_get_int(sb_system_orientation) == 1);
+}
 

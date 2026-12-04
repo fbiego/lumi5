@@ -20,14 +20,9 @@
 		/>
 	</styles>
 
-	<view extends="lv_roller">
+	<view extends="lv_roller" style_bg_color-selected="{sb_system_theme_color}">
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 
-		<bind_style_prop
-			subject="sb_system_theme_color"
-			prop="bg_color"
-			selector="selected"
-		/>
 	</view>
 </component>

@@ -26,6 +26,8 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void wp_roller_lv_roller_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -58,9 +60,9 @@ lv_obj_t * wp_roller_create(lv_obj_t * parent)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * lv_roller_0 = lv_roller_create(parent);
         lv_obj_set_name_static(lv_roller_0, "wp_roller_#");
+        lv_subject_add_observer_obj(sb_system_theme_color, wp_roller_lv_roller_0_style_bg_color_binding_cb, lv_roller_0, NULL);
 
         lv_obj_add_style(lv_roller_0, &style_base, 0);
-        lv_obj_bind_style_prop(lv_roller_0, LV_STYLE_BG_COLOR, LV_PART_SELECTED, sb_system_theme_color);
 
         the_root = lv_roller_0;
     }
@@ -74,4 +76,11 @@ lv_obj_t * wp_roller_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void wp_roller_lv_roller_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_color(obj, lv_subject_get_color(sb_system_theme_color), LV_PART_SELECTED);
+}
 

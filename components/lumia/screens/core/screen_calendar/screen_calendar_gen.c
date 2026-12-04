@@ -26,6 +26,15 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * screen_calendar_style_base_light_ref; /* set in create(), read by a binding callback */
+static lv_style_t * screen_calendar_style_base_dark_ref; /* set in create(), read by a binding callback */
+static lv_style_t * screen_calendar_style_text_light_ref; /* set in create(), read by a binding callback */
+static lv_style_t * screen_calendar_style_text_dark_ref; /* set in create(), read by a binding callback */
+static void screen_calendar_lv_calendar_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void screen_calendar_lv_calendar_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+static void screen_calendar_lv_calendar_0_style_enabled_cb_3(lv_observer_t * observer, lv_subject_t * subject);
+static void screen_calendar_lv_calendar_0_style_enabled_cb_4(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -82,10 +91,18 @@ lv_obj_t * screen_calendar_create(void)
         lv_calendar_set_shown_year(lv_calendar_0, 2026);
         lv_obj_add_style(lv_calendar_0, &style_calendar, 0);
         lv_obj_add_style(lv_calendar_0, &style_calendar_items, LV_PART_ITEMS);
-        lv_obj_bind_style(lv_calendar_0, &style_base_light, 0, sb_system_theme, 0);
-        lv_obj_bind_style(lv_calendar_0, &style_base_dark, 0, sb_system_theme, 1);
-        lv_obj_bind_style(lv_calendar_0, &style_text_light, 0, sb_system_theme, 0);
-        lv_obj_bind_style(lv_calendar_0, &style_text_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(lv_calendar_0, &style_base_light, 0);
+        screen_calendar_style_base_light_ref = &style_base_light;
+        lv_subject_add_observer_obj(sb_system_theme, screen_calendar_lv_calendar_0_style_enabled_cb, lv_calendar_0, NULL);
+        lv_obj_add_style(lv_calendar_0, &style_base_dark, 0);
+        screen_calendar_style_base_dark_ref = &style_base_dark;
+        lv_subject_add_observer_obj(sb_system_theme, screen_calendar_lv_calendar_0_style_enabled_cb_2, lv_calendar_0, NULL);
+        lv_obj_add_style(lv_calendar_0, &style_text_light, 0);
+        screen_calendar_style_text_light_ref = &style_text_light;
+        lv_subject_add_observer_obj(sb_system_theme, screen_calendar_lv_calendar_0_style_enabled_cb_3, lv_calendar_0, NULL);
+        lv_obj_add_style(lv_calendar_0, &style_text_dark, 0);
+        screen_calendar_style_text_dark_ref = &style_text_dark;
+        lv_subject_add_observer_obj(sb_system_theme, screen_calendar_lv_calendar_0_style_enabled_cb_4, lv_calendar_0, NULL);
         lv_calendar_add_header_arrow(lv_calendar_0);
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);
@@ -112,4 +129,32 @@ lv_obj_t * screen_calendar_create(void)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void screen_calendar_lv_calendar_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, screen_calendar_style_base_light_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void screen_calendar_lv_calendar_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, screen_calendar_style_base_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
+
+static void screen_calendar_lv_calendar_0_style_enabled_cb_3(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, screen_calendar_style_text_light_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void screen_calendar_lv_calendar_0_style_enabled_cb_4(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, screen_calendar_style_text_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
 

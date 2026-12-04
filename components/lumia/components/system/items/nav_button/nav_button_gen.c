@@ -26,6 +26,9 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * nav_button_style_icon_vertical_ref; /* set in create(), read by a binding callback */
+static void nav_button_a1_image_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -70,7 +73,9 @@ lv_obj_t * nav_button_create(lv_obj_t * parent)
 
         lv_obj_add_style(a1_image_0, &style_icon, 0);
         lv_obj_add_style(a1_image_0, &style_icon_pressed, LV_STATE_PRESSED);
-        lv_obj_bind_style(a1_image_0, &style_icon_vertical, 0, sb_system_orientation, 1);
+        lv_obj_add_style(a1_image_0, &style_icon_vertical, 0);
+        nav_button_style_icon_vertical_ref = &style_icon_vertical;
+        lv_subject_add_observer_obj(sb_system_orientation, nav_button_a1_image_0_style_enabled_cb, a1_image_0, NULL);
 
         the_root = a1_image_0;
     }
@@ -84,4 +89,11 @@ lv_obj_t * nav_button_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void nav_button_a1_image_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, nav_button_style_icon_vertical_ref, 0, lv_subject_get_int(sb_system_orientation) == 1);
+}
 

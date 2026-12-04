@@ -13,7 +13,7 @@
 		<style name="style_base" text_font="font_inter_24" />
 	</styles>
 
-	<view extends="lv_checkbox">
+	<view extends="lv_checkbox" style_border_color-indicator="{sb_system_theme_color}" style_bg_color-indicator-checked="{sb_system_theme_color}">
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 		<style
@@ -23,16 +23,6 @@
 		<style
 			name="style_base_dark"
 			enabled="{sb_system_theme == 1}"
-		/>
-		<bind_style_prop
-			subject="sb_system_theme_color"
-			prop="border_color"
-			selector="indicator"
-		/>
-		<bind_style_prop
-			subject="sb_system_theme_color"
-			prop="bg_color"
-			selector="indicator|checked"
 		/>
 	</view>
 </component>

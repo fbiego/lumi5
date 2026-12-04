@@ -273,6 +273,8 @@ lv_subject_t * sb_screen_timeout;
 lv_subject_t * sb_screen_charger_on;
 lv_subject_t * sb_system_volume;
 lv_subject_t * sb_system_time_offset;
+lv_subject_t * sb_system_airplane;
+lv_subject_t * sb_system_bluetooth;
 
 /**********************
  *      MACROS
@@ -806,6 +808,14 @@ void lumia_init_gen(const char * asset_path)
     lv_subject_set_int(sb_system_volume, 0);
     sb_system_time_offset = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_int(sb_system_time_offset, 0);
+    sb_system_airplane = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_min_value_int(sb_system_airplane, 0);
+    lv_subject_set_max_value_int(sb_system_airplane, 1);
+    lv_subject_set_int(sb_system_airplane, 0);
+    sb_system_bluetooth = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_min_value_int(sb_system_bluetooth, 0);
+    lv_subject_set_max_value_int(sb_system_bluetooth, 1);
+    lv_subject_set_int(sb_system_bluetooth, 1);
 
     /*----------------
      * Translations
@@ -882,6 +892,8 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "sb_screen_charger_on", sb_screen_charger_on);
     lv_xml_register_subject(NULL, "sb_system_volume", sb_system_volume);
     lv_xml_register_subject(NULL, "sb_system_time_offset", sb_system_time_offset);
+    lv_xml_register_subject(NULL, "sb_system_airplane", sb_system_airplane);
+    lv_xml_register_subject(NULL, "sb_system_bluetooth", sb_system_bluetooth);
 
     /* Register callbacks */
     lv_xml_register_event_cb(NULL, "theme_color_event_cb", theme_color_event_cb);

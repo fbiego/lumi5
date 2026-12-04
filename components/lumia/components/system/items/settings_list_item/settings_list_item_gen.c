@@ -26,6 +26,14 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * settings_list_item_style_checked_ref; /* set in create(), read by a binding callback */
+static lv_style_t * settings_list_item_style_text_light_ref; /* set in create(), read by a binding callback */
+static lv_style_t * settings_list_item_style_text_dark_ref; /* set in create(), read by a binding callback */
+static void settings_list_item_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void settings_list_item_lv_image_0_style_image_recolor_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void settings_list_item_container_1_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void settings_list_item_container_1_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -79,17 +87,23 @@ lv_obj_t * settings_list_item_create(lv_obj_t * parent, const void * icon, const
 
         lv_obj_add_style(container_0, &style_base, 0);
         lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
-        lv_obj_bind_style(container_0, &style_checked, LV_STATE_CHECKED, sb_system_orientation, 1);
+        lv_obj_add_style(container_0, &style_checked, LV_STATE_CHECKED);
+        settings_list_item_style_checked_ref = &style_checked;
+        lv_subject_add_observer_obj(sb_system_orientation, settings_list_item_container_0_style_enabled_cb, container_0, NULL);
         lv_obj_t * lv_image_0 = lv_image_create(container_0);
         lv_image_set_src(lv_image_0, icon);
         lv_obj_set_style_image_recolor_opa(lv_image_0, 255, 0);
-        lv_obj_bind_style_prop(lv_image_0, LV_STYLE_IMAGE_RECOLOR, 0, sb_system_theme_color);
+        lv_subject_add_observer_obj(sb_system_theme_color, settings_list_item_lv_image_0_style_image_recolor_binding_cb, lv_image_0, NULL);
 
         lv_obj_t * container_1 = container_create(container_0);
         lv_obj_set_clickable(container_1, false);
         lv_obj_add_style(container_1, &style_text, 0);
-        lv_obj_bind_style(container_1, &style_text_light, 0, sb_system_theme, 0);
-        lv_obj_bind_style(container_1, &style_text_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(container_1, &style_text_light, 0);
+        settings_list_item_style_text_light_ref = &style_text_light;
+        lv_subject_add_observer_obj(sb_system_theme, settings_list_item_container_1_style_enabled_cb, container_1, NULL);
+        lv_obj_add_style(container_1, &style_text_dark, 0);
+        settings_list_item_style_text_dark_ref = &style_text_dark;
+        lv_subject_add_observer_obj(sb_system_theme, settings_list_item_container_1_style_enabled_cb_2, container_1, NULL);
         lv_obj_t * lv_label_0 = lv_label_create(container_1);
         lv_label_set_text(lv_label_0, title);
 
@@ -111,4 +125,32 @@ lv_obj_t * settings_list_item_create(lv_obj_t * parent, const void * icon, const
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void settings_list_item_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, settings_list_item_style_checked_ref, LV_STATE_CHECKED, lv_subject_get_int(sb_system_orientation) == 1);
+}
+
+static void settings_list_item_lv_image_0_style_image_recolor_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_image_recolor(obj, lv_subject_get_color(sb_system_theme_color), 0);
+}
+
+static void settings_list_item_container_1_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, settings_list_item_style_text_light_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void settings_list_item_container_1_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, settings_list_item_style_text_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
 

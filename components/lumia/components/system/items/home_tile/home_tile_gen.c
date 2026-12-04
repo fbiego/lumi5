@@ -26,6 +26,11 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * home_tile_style_expanded_ref; /* set in create(), read by a binding callback */
+static void home_tile_container_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void home_tile_container_0_style_bg_opa_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void home_tile_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -68,12 +73,14 @@ lv_obj_t * home_tile_create(lv_obj_t * parent, const void * icon, const char * t
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * container_0 = container_create(parent);
         lv_obj_set_name_static(container_0, "home_tile_#");
+        lv_subject_add_observer_obj(sb_system_theme_color, home_tile_container_0_style_bg_color_binding_cb, container_0, NULL);
+        lv_subject_add_observer_obj(sb_home_tile_opa, home_tile_container_0_style_bg_opa_binding_cb, container_0, NULL);
 
         lv_obj_add_style(container_0, &style_base, 0);
         lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
-        lv_obj_bind_style(container_0, &style_expanded, 0, sb_home_tile_expand, 1);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, 0, sb_system_theme_color);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_OPA, 0, sb_home_tile_opa);
+        lv_obj_add_style(container_0, &style_expanded, 0);
+        home_tile_style_expanded_ref = &style_expanded;
+        lv_subject_add_observer_obj(sb_home_tile_expand, home_tile_container_0_style_enabled_cb, container_0, NULL);
         lv_obj_t * a1_image_0 = a1_image_create(container_0);
         lv_image_set_src(a1_image_0, icon);
         lv_obj_set_align(a1_image_0, LV_ALIGN_CENTER);
@@ -98,4 +105,25 @@ lv_obj_t * home_tile_create(lv_obj_t * parent, const void * icon, const char * t
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void home_tile_container_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_color(obj, lv_subject_get_color(sb_system_theme_color), 0);
+}
+
+static void home_tile_container_0_style_bg_opa_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_opa(obj, lv_subject_get_int(sb_home_tile_opa), 0);
+}
+
+static void home_tile_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, home_tile_style_expanded_ref, 0, lv_subject_get_int(sb_home_tile_expand) == 1);
+}
 

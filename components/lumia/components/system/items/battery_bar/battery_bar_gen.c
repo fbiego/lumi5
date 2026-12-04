@@ -26,6 +26,10 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * battery_bar_style_base_light_ref; /* set in create(), read by a binding callback */
+static lv_style_t * battery_bar_style_grey_ref; /* set in create(), read by a binding callback */
+static void battery_bar_lv_bar_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void battery_bar_lv_bar_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
 static void battery_bar_a1_image_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 
 /**********************
@@ -77,8 +81,12 @@ lv_obj_t * battery_bar_create(lv_obj_t * parent)
         lv_bar_bind_value(lv_bar_0, sb_battery_percent);
         lv_obj_add_style(lv_bar_0, &style_bar, 0);
         lv_obj_add_style(lv_bar_0, &style_bar_indicator, LV_PART_INDICATOR);
-        lv_obj_bind_style(lv_bar_0, &style_base_light, LV_PART_INDICATOR, sb_system_theme, 1);
-        lv_obj_bind_style(lv_bar_0, &style_grey, LV_PART_INDICATOR, sb_system_theme, 0);
+        lv_obj_add_style(lv_bar_0, &style_base_light, LV_PART_INDICATOR);
+        battery_bar_style_base_light_ref = &style_base_light;
+        lv_subject_add_observer_obj(sb_system_theme, battery_bar_lv_bar_0_style_enabled_cb, lv_bar_0, NULL);
+        lv_obj_add_style(lv_bar_0, &style_grey, LV_PART_INDICATOR);
+        battery_bar_style_grey_ref = &style_grey;
+        lv_subject_add_observer_obj(sb_system_theme, battery_bar_lv_bar_0_style_enabled_cb_2, lv_bar_0, NULL);
 
         lv_obj_t * a1_image_0 = a1_image_create(themed_image_0);
         lv_image_set_src(a1_image_0, icon_charge);
@@ -98,6 +106,20 @@ lv_obj_t * battery_bar_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void battery_bar_lv_bar_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, battery_bar_style_base_light_ref, LV_PART_INDICATOR, lv_subject_get_int(sb_system_theme) == 1);
+}
+
+static void battery_bar_lv_bar_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, battery_bar_style_grey_ref, LV_PART_INDICATOR, lv_subject_get_int(sb_system_theme) == 0);
+}
 
 static void battery_bar_a1_image_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
 {

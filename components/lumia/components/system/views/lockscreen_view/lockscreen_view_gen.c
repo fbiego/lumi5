@@ -26,6 +26,10 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * lockscreen_view_style_cont_land_ref; /* set in create(), read by a binding callback */
+static void lockscreen_view_container_0_style_bg_image_src_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void lockscreen_view_container_1_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -67,9 +71,9 @@ lv_obj_t * lockscreen_view_create(lv_obj_t * parent)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * container_0 = container_create(parent);
         lv_obj_set_name_static(container_0, "lockscreen_view_#");
+        lv_subject_add_observer_obj(sb_lockscreen_wallpaper, lockscreen_view_container_0_style_bg_image_src_binding_cb, container_0, NULL);
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_IMAGE_SRC, 0, sb_lockscreen_wallpaper);
         lv_obj_t * lock_view = column_create(container_0);
         lv_obj_set_name(lock_view, "lock_view");
         lv_obj_set_width(lock_view, 720);
@@ -88,7 +92,9 @@ lv_obj_t * lockscreen_view_create(lv_obj_t * parent)
         lv_obj_t * container_1 = container_create(container_view);
         lv_obj_set_clickable(container_1, false);
         lv_obj_add_style(container_1, &style_cont, 0);
-        lv_obj_bind_style(container_1, &style_cont_land, 0, sb_system_orientation, 1);
+        lv_obj_add_style(container_1, &style_cont_land, 0);
+        lockscreen_view_style_cont_land_ref = &style_cont_land;
+        lv_subject_add_observer_obj(sb_system_orientation, lockscreen_view_container_1_style_enabled_cb, container_1, NULL);
         lv_obj_t * lv_label_0 = lv_label_create(container_1);
         lv_label_bind_text(lv_label_0, sb_system_time, NULL);
         lv_obj_set_style_text_font(lv_label_0, font_inter_120, 0);
@@ -109,4 +115,18 @@ lv_obj_t * lockscreen_view_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void lockscreen_view_container_0_style_bg_image_src_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_image_src(obj, lv_subject_get_pointer(sb_lockscreen_wallpaper), 0);
+}
+
+static void lockscreen_view_container_1_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, lockscreen_view_style_cont_land_ref, 0, lv_subject_get_int(sb_system_orientation) == 1);
+}
 

@@ -42,6 +42,14 @@ void wd_keyboard_event_hook(lv_event_t * e);
 static void wd_keyboard_constructor(const lv_obj_class_t * class_p, lv_obj_t * obj);
 static void wd_keyboard_destructor(const lv_obj_class_t * class_p, lv_obj_t * obj);
 static void wd_keyboard_event(const lv_obj_class_t * class_p, lv_event_t * e);
+static lv_style_t * wd_keyboard_style_base_light_ref; /* set in create(), read by a binding callback */
+static lv_style_t * wd_keyboard_style_base_dark_ref; /* set in create(), read by a binding callback */
+static lv_style_t * wd_keyboard_style_keys_dark_ref; /* set in create(), read by a binding callback */
+static lv_style_t * wd_keyboard_style_keys_dark_checked_ref; /* set in create(), read by a binding callback */
+static void wd_keyboard_obj_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void wd_keyboard_obj_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+static void wd_keyboard_obj_style_enabled_cb_3(lv_observer_t * observer, lv_subject_t * subject);
+static void wd_keyboard_obj_style_enabled_cb_4(lv_observer_t * observer, lv_subject_t * subject);
 
 /**********************
  *  STATIC VARIABLES
@@ -123,13 +131,21 @@ static void wd_keyboard_constructor(const lv_obj_class_t * class_p, lv_obj_t * o
     #if LUMIA_CHECK_COMPILE_TARGET(LUMIA_TARGET_ALL)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_add_style(obj, &style_keyboard, 0);
-        lv_obj_bind_style(obj, &style_base_light, 0, sb_system_theme, 0);
-        lv_obj_bind_style(obj, &style_base_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(obj, &style_base_light, 0);
+        wd_keyboard_style_base_light_ref = &style_base_light;
+        lv_subject_add_observer_obj(sb_system_theme, wd_keyboard_obj_style_enabled_cb, obj, NULL);
+        lv_obj_add_style(obj, &style_base_dark, 0);
+        wd_keyboard_style_base_dark_ref = &style_base_dark;
+        lv_subject_add_observer_obj(sb_system_theme, wd_keyboard_obj_style_enabled_cb_2, obj, NULL);
         lv_obj_add_style(obj, &style_keys_light, LV_PART_ITEMS);
         lv_obj_add_style(obj, &style_keys_light_checked, LV_PART_ITEMS | LV_STATE_CHECKED);
         lv_obj_add_style(obj, &style_keys_light_pressed, LV_PART_ITEMS | LV_STATE_PRESSED);
-        lv_obj_bind_style(obj, &style_keys_dark, LV_PART_ITEMS, sb_system_theme, 1);
-        lv_obj_bind_style(obj, &style_keys_dark_checked, LV_PART_ITEMS | LV_STATE_CHECKED, sb_system_theme, 1);
+        lv_obj_add_style(obj, &style_keys_dark, LV_PART_ITEMS);
+        wd_keyboard_style_keys_dark_ref = &style_keys_dark;
+        lv_subject_add_observer_obj(sb_system_theme, wd_keyboard_obj_style_enabled_cb_3, obj, NULL);
+        lv_obj_add_style(obj, &style_keys_dark_checked, LV_PART_ITEMS | LV_STATE_CHECKED);
+        wd_keyboard_style_keys_dark_checked_ref = &style_keys_dark_checked;
+        lv_subject_add_observer_obj(sb_system_theme, wd_keyboard_obj_style_enabled_cb_4, obj, NULL);
 
         the_root = obj;
     }
@@ -159,3 +175,30 @@ static void wd_keyboard_event(const lv_obj_class_t * class_p, lv_event_t * e)
     wd_keyboard_event_hook(e);
 }
 
+static void wd_keyboard_obj_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, wd_keyboard_style_base_light_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void wd_keyboard_obj_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, wd_keyboard_style_base_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
+
+static void wd_keyboard_obj_style_enabled_cb_3(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, wd_keyboard_style_keys_dark_ref, LV_PART_ITEMS, lv_subject_get_int(sb_system_theme) == 1);
+}
+
+static void wd_keyboard_obj_style_enabled_cb_4(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, wd_keyboard_style_keys_dark_checked_ref, LV_PART_ITEMS | LV_STATE_CHECKED, lv_subject_get_int(sb_system_theme) == 1);
+}

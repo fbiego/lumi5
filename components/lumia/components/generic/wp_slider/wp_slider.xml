@@ -33,20 +33,12 @@
 			min_value="$min_value"
 			max_value="$max_value"
 			bind_value="$bind_value"
+			style_bg_color-indicator="{sb_system_theme_color}"
+			style_bg_color-knob="{sb_system_theme_color}"
 		>
 			<style name="style_slider" />
 			<style name="style_indicator" selector="knob" />
 
-			<bind_style_prop
-				subject="sb_system_theme_color"
-				prop="bg_color"
-				selector="indicator"
-			/>
-			<bind_style_prop
-				subject="sb_system_theme_color"
-				prop="bg_color"
-				selector="knob"
-			/>
 			<style name="style_knob" selector="knob" />
 		</lv_slider>
 	</view>

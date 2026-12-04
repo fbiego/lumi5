@@ -26,8 +26,15 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * status_view_style_base_light_ref; /* set in create(), read by a binding callback */
+static lv_style_t * status_view_style_base_dark_ref; /* set in create(), read by a binding callback */
+static lv_style_t * status_view_style_cont2_land_ref; /* set in create(), read by a binding callback */
+static void status_view_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void status_view_container_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
 static void status_view_container_1_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void status_view_container_1_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void status_view_lv_label_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void status_view_container_3_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 
 /**********************
  *   GLOBAL FUNCTIONS
@@ -96,12 +103,18 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
         lv_obj_set_name_static(container_0, "status_view_#");
 
         lv_obj_add_style(container_0, &style_panel, 0);
-        lv_obj_bind_style(container_0, &style_base_light, 0, sb_system_theme, 0);
-        lv_obj_bind_style(container_0, &style_base_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(container_0, &style_base_light, 0);
+        status_view_style_base_light_ref = &style_base_light;
+        lv_subject_add_observer_obj(sb_system_theme, status_view_container_0_style_enabled_cb, container_0, NULL);
+        lv_obj_add_style(container_0, &style_base_dark, 0);
+        status_view_style_base_dark_ref = &style_base_dark;
+        lv_subject_add_observer_obj(sb_system_theme, status_view_container_0_style_enabled_cb_2, container_0, NULL);
         lv_obj_t * container_1 = container_create(container_0);
         lv_subject_add_observer_obj(sb_status_view_visible, status_view_container_1_hidden_binding_cb, container_1, NULL);
         lv_obj_add_style(container_1, &style_cont2, 0);
-        lv_obj_bind_style(container_1, &style_cont2_land, 0, sb_system_pad_right, 1);
+        lv_obj_add_style(container_1, &style_cont2_land, 0);
+        status_view_style_cont2_land_ref = &style_cont2_land;
+        lv_subject_add_observer_obj(sb_system_pad_right, status_view_container_1_style_enabled_cb, container_1, NULL);
         lv_obj_t * lv_label_0 = lv_label_create(container_1);
         lv_label_bind_text(lv_label_0, sb_wifi_connected_name, NULL);
         lv_obj_set_flex_grow(lv_label_0, 1);
@@ -116,7 +129,8 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
         lv_obj_t * action_item_0 = action_item_create(container_2, icon_wifi, "WiFi");
         lv_obj_bind_checked(action_item_0, sb_system_wifi_enabled);
 
-        action_item_create(container_2, icon_bluetooth, "Bluetooth");
+        lv_obj_t * action_item_1 = action_item_create(container_2, icon_bluetooth, "Bluetooth");
+        lv_obj_bind_checked(action_item_1, sb_system_bluetooth);
 
         lv_obj_t * action_item_2 = action_item_create(container_2, icon_dark_mode, "Dark Mode");
         lv_obj_bind_checked(action_item_2, sb_system_theme);
@@ -124,7 +138,8 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
         lv_obj_t * action_item_3 = action_item_create(container_2, icon_rotation, "Auto Rotate");
         lv_obj_bind_checked(action_item_3, sb_system_auto_rotate);
 
-        action_item_create(container_2, icon_airplane, "Airplane");
+        lv_obj_t * action_item_4 = action_item_create(container_2, icon_airplane, "Airplane");
+        lv_obj_bind_checked(action_item_4, sb_system_airplane);
 
         action_item_create(container_2, icon_settings, "Settings");
 
@@ -144,8 +159,8 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
         lv_obj_add_event_cb(action_item_7, action_settings_event_cb, LV_EVENT_CLICKED, "screen_settings");
 
         lv_obj_t * container_3 = container_create(container_0);
+        lv_subject_add_observer_obj(sb_system_theme_color, status_view_container_3_style_bg_color_binding_cb, container_3, NULL);
         lv_obj_add_style(container_3, &style_drag, 0);
-        lv_obj_bind_style_prop(container_3, LV_STYLE_BG_COLOR, 0, sb_system_theme_color);
         lv_obj_t * container_4 = container_create(container_3);
         lv_obj_set_clickable(container_4, false);
         lv_obj_add_style(container_4, &style_pill, 0);
@@ -163,6 +178,20 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
  *   STATIC FUNCTIONS
  **********************/
 
+static void status_view_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, status_view_style_base_light_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void status_view_container_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, status_view_style_base_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
+
 static void status_view_container_1_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
 {
     LV_UNUSED(subject);
@@ -170,10 +199,24 @@ static void status_view_container_1_hidden_binding_cb(lv_observer_t * observer, 
     lv_obj_set_hidden(obj, lv_subject_get_int(sb_status_view_visible) == 0);
 }
 
+static void status_view_container_1_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, status_view_style_cont2_land_ref, 0, lv_subject_get_int(sb_system_pad_right) == 1);
+}
+
 static void status_view_lv_label_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
 {
     LV_UNUSED(subject);
     lv_obj_t * obj = lv_observer_get_target_obj(observer);
     lv_obj_set_hidden(obj, lv_subject_get_int(sb_wifi_connected) == 0);
+}
+
+static void status_view_container_3_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_color(obj, lv_subject_get_color(sb_system_theme_color), 0);
 }
 

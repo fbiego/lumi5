@@ -26,6 +26,8 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void screen_level_container_3_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -81,7 +83,7 @@ lv_obj_t * screen_level_create(void)
         lv_obj_set_scrollable(container_3, false);
         lv_obj_set_style_radius(container_3, 24, 0);
         lv_obj_set_style_bg_opa(container_3, 255, 0);
-        lv_obj_bind_style_prop(container_3, LV_STYLE_BG_COLOR, 0, sb_system_theme_color);
+        lv_subject_add_observer_obj(sb_system_theme_color, screen_level_container_3_style_bg_color_binding_cb, container_3, NULL);
 
         lv_obj_t * wp_text_0 = wp_text_create(app_panel_0);
         lv_label_set_text(wp_text_0, "The centered bubble is an example.");
@@ -117,4 +119,11 @@ lv_obj_t * screen_level_create(void)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void screen_level_container_3_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_color(obj, lv_subject_get_color(sb_system_theme_color), 0);
+}
 

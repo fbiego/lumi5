@@ -31,7 +31,7 @@
 			enabled="{sb_system_theme == 1}"
 		/>
 
-		<lv_dropdown-list style_bg_opa="255" style_bg_color="0x656565">
+		<lv_dropdown-list style_bg_opa="255" style_bg_color="0x656565" style_bg_color-selected="{sb_system_theme_color}" style_bg_color-selected-checked="{sb_system_theme_color}">
 			<style name="style_base" />
 			<style
 				name="style_base_light"
@@ -45,16 +45,6 @@
 				name="style_text_dark"
 				enabled="{sb_system_theme == 1}"
 				selector="selected|pressed"
-			/>
-			<bind_style_prop
-				subject="sb_system_theme_color"
-				prop="bg_color"
-				selector="selected"
-			/>
-			<bind_style_prop
-				subject="sb_system_theme_color"
-				prop="bg_color"
-				selector="selected|checked"
 			/>
 		</lv_dropdown-list>
 	</view>

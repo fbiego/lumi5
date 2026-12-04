@@ -26,28 +26,13 @@
 		<style name="style_placeholder" text_opa="100" text_color="0x242424" />
 	</styles>
 
-	<view extends="lv_textarea" placeholder_text="Text Area" scrollable="false">
+	<view extends="lv_textarea" placeholder_text="Text Area" scrollable="false" style_border_color-focused="{sb_system_theme_color}" style_text_color-focused="{sb_system_theme_color}" style_text_color-textarea_placeholder-focused="{sb_system_theme_color}">
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 		<style name="style_placeholder" selector="textarea_placeholder" />
 		<style name="style_focused" selector="focused" />
 
-		<bind_style_prop
-			subject="sb_system_theme_color"
-			prop="border_color"
-			selector="focused"
-		/>
-		<bind_style_prop
-			subject="sb_system_theme_color"
-			prop="text_color"
-			selector="focused"
-		/>
 
-		<bind_style_prop
-			subject="sb_system_theme_color"
-			prop="text_color"
-			selector="textarea_placeholder|focused"
-		/>
 
 		<event_cb callback="wp_textarea_event_cb" trigger="all" />
 	</view>

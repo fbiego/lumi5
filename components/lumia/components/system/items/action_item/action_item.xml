@@ -32,7 +32,7 @@
 		/>
 	</styles>
 
-	<view extends="container" checkable="true">
+	<view extends="container" checkable="true" style_bg_color-checked="{sb_system_theme_color}">
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 		<style name="style_pressed" selector="pressed" />
@@ -40,11 +40,6 @@
 		<style
 			name="style_landscape"
 			enabled="{sb_system_orientation == 1}"
-		/>
-		<bind_style_prop
-			subject="sb_system_theme_color"
-			prop="bg_color"
-			selector="checked"
 		/>
 
 		<a1_image src="$icon" />

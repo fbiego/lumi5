@@ -26,6 +26,10 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void wp_textarea_lv_textarea_0_style_border_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void wp_textarea_lv_textarea_0_style_text_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void wp_textarea_lv_textarea_0_style_text_color_binding_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -74,13 +78,13 @@ lv_obj_t * wp_textarea_create(lv_obj_t * parent)
         lv_obj_set_name_static(lv_textarea_0, "wp_textarea_#");
         lv_textarea_set_placeholder_text(lv_textarea_0, "Text Area");
         lv_obj_set_scrollable(lv_textarea_0, false);
+        lv_subject_add_observer_obj(sb_system_theme_color, wp_textarea_lv_textarea_0_style_border_color_binding_cb, lv_textarea_0, NULL);
+        lv_subject_add_observer_obj(sb_system_theme_color, wp_textarea_lv_textarea_0_style_text_color_binding_cb, lv_textarea_0, NULL);
+        lv_subject_add_observer_obj(sb_system_theme_color, wp_textarea_lv_textarea_0_style_text_color_binding_cb_2, lv_textarea_0, NULL);
 
         lv_obj_add_style(lv_textarea_0, &style_base, 0);
         lv_obj_add_style(lv_textarea_0, &style_placeholder, LV_PART_TEXTAREA_PLACEHOLDER);
         lv_obj_add_style(lv_textarea_0, &style_focused, LV_STATE_FOCUSED);
-        lv_obj_bind_style_prop(lv_textarea_0, LV_STYLE_BORDER_COLOR, LV_STATE_FOCUSED, sb_system_theme_color);
-        lv_obj_bind_style_prop(lv_textarea_0, LV_STYLE_TEXT_COLOR, LV_STATE_FOCUSED, sb_system_theme_color);
-        lv_obj_bind_style_prop(lv_textarea_0, LV_STYLE_TEXT_COLOR, LV_PART_TEXTAREA_PLACEHOLDER | LV_STATE_FOCUSED, sb_system_theme_color);
         lv_obj_add_event_cb(lv_textarea_0, wp_textarea_event_cb, LV_EVENT_ALL, NULL);
 
         the_root = lv_textarea_0;
@@ -95,4 +99,25 @@ lv_obj_t * wp_textarea_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void wp_textarea_lv_textarea_0_style_border_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_border_color(obj, lv_subject_get_color(sb_system_theme_color), LV_STATE_FOCUSED);
+}
+
+static void wp_textarea_lv_textarea_0_style_text_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_text_color(obj, lv_subject_get_color(sb_system_theme_color), LV_STATE_FOCUSED);
+}
+
+static void wp_textarea_lv_textarea_0_style_text_color_binding_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_text_color(obj, lv_subject_get_color(sb_system_theme_color), LV_PART_TEXTAREA_PLACEHOLDER | LV_STATE_FOCUSED);
+}
 

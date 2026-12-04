@@ -26,6 +26,11 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * navigation_bar_style_landscape_right_ref; /* set in create(), read by a binding callback */
+static void navigation_bar_container_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void navigation_bar_container_0_style_bg_opa_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void navigation_bar_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -76,11 +81,13 @@ lv_obj_t * navigation_bar_create(lv_obj_t * parent)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * container_0 = container_create(parent);
         lv_obj_set_name_static(container_0, "navigation_bar_#");
+        lv_subject_add_observer_obj(sb_navbar_theme_color, navigation_bar_container_0_style_bg_color_binding_cb, container_0, NULL);
+        lv_subject_add_observer_obj(sb_navbar_opa, navigation_bar_container_0_style_bg_opa_binding_cb, container_0, NULL);
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, 0, sb_navbar_theme_color);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_OPA, 0, sb_navbar_opa);
-        lv_obj_bind_style(container_0, &style_landscape_right, 0, sb_system_orientation, 1);
+        lv_obj_add_style(container_0, &style_landscape_right, 0);
+        navigation_bar_style_landscape_right_ref = &style_landscape_right;
+        lv_subject_add_observer_obj(sb_system_orientation, navigation_bar_container_0_style_enabled_cb, container_0, NULL);
         lv_obj_t * nav_back = nav_button_create(container_0);
         lv_obj_set_name(nav_back, "nav_back");
         lv_image_set_src(nav_back, icon_back);
@@ -105,4 +112,25 @@ lv_obj_t * navigation_bar_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void navigation_bar_container_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_color(obj, lv_subject_get_color(sb_navbar_theme_color), 0);
+}
+
+static void navigation_bar_container_0_style_bg_opa_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_opa(obj, lv_subject_get_int(sb_navbar_opa), 0);
+}
+
+static void navigation_bar_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, navigation_bar_style_landscape_right_ref, 0, lv_subject_get_int(sb_system_orientation) == 1);
+}
 

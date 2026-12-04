@@ -26,6 +26,11 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * app_preview_row_style_row_light_ref; /* set in create(), read by a binding callback */
+static lv_style_t * app_preview_row_style_row_dark_ref; /* set in create(), read by a binding callback */
+static void app_preview_row_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void app_preview_row_container_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -70,8 +75,12 @@ lv_obj_t * app_preview_row_create(lv_obj_t * parent, const char * title, const c
         lv_obj_set_clickable(container_0, false);
 
         lv_obj_add_style(container_0, &style_row, 0);
-        lv_obj_bind_style(container_0, &style_row_light, 0, sb_system_theme, 0);
-        lv_obj_bind_style(container_0, &style_row_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(container_0, &style_row_light, 0);
+        app_preview_row_style_row_light_ref = &style_row_light;
+        lv_subject_add_observer_obj(sb_system_theme, app_preview_row_container_0_style_enabled_cb, container_0, NULL);
+        lv_obj_add_style(container_0, &style_row_dark, 0);
+        app_preview_row_style_row_dark_ref = &style_row_dark;
+        lv_subject_add_observer_obj(sb_system_theme, app_preview_row_container_0_style_enabled_cb_2, container_0, NULL);
         lv_obj_t * wp_title_0 = wp_title_create(container_0);
         lv_label_set_text(wp_title_0, title);
 
@@ -90,4 +99,18 @@ lv_obj_t * app_preview_row_create(lv_obj_t * parent, const char * title, const c
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void app_preview_row_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, app_preview_row_style_row_light_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void app_preview_row_container_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, app_preview_row_style_row_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
 

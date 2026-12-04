@@ -26,6 +26,8 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void wp_bar_lv_bar_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -61,10 +63,10 @@ lv_obj_t * wp_bar_create(lv_obj_t * parent)
         lv_obj_t * lv_bar_0 = lv_bar_create(parent);
         lv_obj_set_name_static(lv_bar_0, "wp_bar_#");
         lv_bar_set_value(lv_bar_0, 50, false);
+        lv_subject_add_observer_obj(sb_system_theme_color, wp_bar_lv_bar_0_style_bg_color_binding_cb, lv_bar_0, NULL);
 
         lv_obj_add_style(lv_bar_0, &style_base, 0);
         lv_obj_add_style(lv_bar_0, &style_indicator, LV_PART_INDICATOR);
-        lv_obj_bind_style_prop(lv_bar_0, LV_STYLE_BG_COLOR, LV_PART_INDICATOR, sb_system_theme_color);
 
         the_root = lv_bar_0;
     }
@@ -78,4 +80,11 @@ lv_obj_t * wp_bar_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void wp_bar_lv_bar_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_color(obj, lv_subject_get_color(sb_system_theme_color), LV_PART_INDICATOR);
+}
 

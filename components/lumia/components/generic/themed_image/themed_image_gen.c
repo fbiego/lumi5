@@ -26,6 +26,11 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * themed_image_style_image_grey_ref; /* set in create(), read by a binding callback */
+static lv_style_t * themed_image_style_image_dark_ref; /* set in create(), read by a binding callback */
+static void themed_image_lv_image_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void themed_image_lv_image_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -60,8 +65,12 @@ lv_obj_t * themed_image_create(lv_obj_t * parent)
 
         lv_obj_add_style(lv_image_0, &style_base, 0);
         lv_obj_add_style(lv_image_0, &style_pressed, LV_STATE_PRESSED);
-        lv_obj_bind_style(lv_image_0, &style_image_grey, 0, sb_system_theme, 0);
-        lv_obj_bind_style(lv_image_0, &style_image_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(lv_image_0, &style_image_grey, 0);
+        themed_image_style_image_grey_ref = &style_image_grey;
+        lv_subject_add_observer_obj(sb_system_theme, themed_image_lv_image_0_style_enabled_cb, lv_image_0, NULL);
+        lv_obj_add_style(lv_image_0, &style_image_dark, 0);
+        themed_image_style_image_dark_ref = &style_image_dark;
+        lv_subject_add_observer_obj(sb_system_theme, themed_image_lv_image_0_style_enabled_cb_2, lv_image_0, NULL);
 
         the_root = lv_image_0;
     }
@@ -75,4 +84,18 @@ lv_obj_t * themed_image_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void themed_image_lv_image_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, themed_image_style_image_grey_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void themed_image_lv_image_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, themed_image_style_image_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
 

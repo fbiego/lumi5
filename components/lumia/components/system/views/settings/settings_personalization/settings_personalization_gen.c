@@ -26,6 +26,13 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * settings_personalization_style_base_light_ref; /* set in create(), read by a binding callback */
+static lv_style_t * settings_personalization_style_base_dark_ref; /* set in create(), read by a binding callback */
+static void settings_personalization_preview_item_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void settings_personalization_preview_item_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+static void settings_personalization_preview_item_6_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void settings_personalization_preview_item_6_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -81,8 +88,12 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
         lv_obj_set_height(preview_item_0, 204);
         lv_obj_set_style_bg_opa(preview_item_0, 255, 0);
         lv_obj_set_style_border_opa(preview_item_0, 100, 0);
-        lv_obj_bind_style(preview_item_0, &style_base_light, 0, sb_system_theme, 0);
-        lv_obj_bind_style(preview_item_0, &style_base_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(preview_item_0, &style_base_light, 0);
+        settings_personalization_style_base_light_ref = &style_base_light;
+        lv_subject_add_observer_obj(sb_system_theme, settings_personalization_preview_item_0_style_enabled_cb, preview_item_0, NULL);
+        lv_obj_add_style(preview_item_0, &style_base_dark, 0);
+        settings_personalization_style_base_dark_ref = &style_base_dark;
+        lv_subject_add_observer_obj(sb_system_theme, settings_personalization_preview_item_0_style_enabled_cb_2, preview_item_0, NULL);
         lv_obj_t * lv_label_0 = lv_label_create(preview_item_0);
         lv_label_set_text(lv_label_0, "None");
         lv_obj_set_align(lv_label_0, LV_ALIGN_CENTER);
@@ -117,8 +128,12 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
         lv_obj_set_height(preview_item_6, 204);
         lv_obj_set_style_bg_opa(preview_item_6, 255, 0);
         lv_obj_set_style_border_opa(preview_item_6, 100, 0);
-        lv_obj_bind_style(preview_item_6, &style_base_light, 0, sb_system_theme, 0);
-        lv_obj_bind_style(preview_item_6, &style_base_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(preview_item_6, &style_base_light, 0);
+        settings_personalization_style_base_light_ref = &style_base_light;
+        lv_subject_add_observer_obj(sb_system_theme, settings_personalization_preview_item_6_style_enabled_cb, preview_item_6, NULL);
+        lv_obj_add_style(preview_item_6, &style_base_dark, 0);
+        settings_personalization_style_base_dark_ref = &style_base_dark;
+        lv_subject_add_observer_obj(sb_system_theme, settings_personalization_preview_item_6_style_enabled_cb_2, preview_item_6, NULL);
         lv_obj_t * lv_label_1 = lv_label_create(preview_item_6);
         lv_label_set_text(lv_label_1, "None");
         lv_obj_set_align(lv_label_1, LV_ALIGN_CENTER);
@@ -232,4 +247,32 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void settings_personalization_preview_item_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, settings_personalization_style_base_light_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void settings_personalization_preview_item_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, settings_personalization_style_base_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
+
+static void settings_personalization_preview_item_6_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, settings_personalization_style_base_light_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void settings_personalization_preview_item_6_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, settings_personalization_style_base_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
 

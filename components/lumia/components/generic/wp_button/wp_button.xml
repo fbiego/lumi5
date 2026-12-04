@@ -27,20 +27,10 @@
 		<style name="style_pressed" bg_opa="255" />
 	</styles>
 
-	<view extends="container">
+	<view extends="container" style_bg_color-pressed="{sb_system_theme_color}" style_bg_color-checked="{sb_system_theme_color}">
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 		<style name="style_checked" selector="checked" />
-		<bind_style_prop
-			subject="sb_system_theme_color"
-			prop="bg_color"
-			selector="pressed"
-		/>
-		<bind_style_prop
-			subject="sb_system_theme_color"
-			prop="bg_color"
-			selector="checked"
-		/>
 		<style name="style_pressed" selector="pressed" />
 
 		<lv_label text="$text" align="center" />

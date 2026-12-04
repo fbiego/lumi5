@@ -26,6 +26,13 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * wp_checkbox_style_base_light_ref; /* set in create(), read by a binding callback */
+static lv_style_t * wp_checkbox_style_base_dark_ref; /* set in create(), read by a binding callback */
+static void wp_checkbox_lv_checkbox_0_style_border_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void wp_checkbox_lv_checkbox_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void wp_checkbox_lv_checkbox_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void wp_checkbox_lv_checkbox_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -54,12 +61,16 @@ lv_obj_t * wp_checkbox_create(lv_obj_t * parent)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * lv_checkbox_0 = lv_checkbox_create(parent);
         lv_obj_set_name_static(lv_checkbox_0, "wp_checkbox_#");
+        lv_subject_add_observer_obj(sb_system_theme_color, wp_checkbox_lv_checkbox_0_style_border_color_binding_cb, lv_checkbox_0, NULL);
+        lv_subject_add_observer_obj(sb_system_theme_color, wp_checkbox_lv_checkbox_0_style_bg_color_binding_cb, lv_checkbox_0, NULL);
 
         lv_obj_add_style(lv_checkbox_0, &style_base, 0);
-        lv_obj_bind_style(lv_checkbox_0, &style_base_light, 0, sb_system_theme, 0);
-        lv_obj_bind_style(lv_checkbox_0, &style_base_dark, 0, sb_system_theme, 1);
-        lv_obj_bind_style_prop(lv_checkbox_0, LV_STYLE_BORDER_COLOR, LV_PART_INDICATOR, sb_system_theme_color);
-        lv_obj_bind_style_prop(lv_checkbox_0, LV_STYLE_BG_COLOR, LV_PART_INDICATOR | LV_STATE_CHECKED, sb_system_theme_color);
+        lv_obj_add_style(lv_checkbox_0, &style_base_light, 0);
+        wp_checkbox_style_base_light_ref = &style_base_light;
+        lv_subject_add_observer_obj(sb_system_theme, wp_checkbox_lv_checkbox_0_style_enabled_cb, lv_checkbox_0, NULL);
+        lv_obj_add_style(lv_checkbox_0, &style_base_dark, 0);
+        wp_checkbox_style_base_dark_ref = &style_base_dark;
+        lv_subject_add_observer_obj(sb_system_theme, wp_checkbox_lv_checkbox_0_style_enabled_cb_2, lv_checkbox_0, NULL);
 
         the_root = lv_checkbox_0;
     }
@@ -73,4 +84,32 @@ lv_obj_t * wp_checkbox_create(lv_obj_t * parent)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void wp_checkbox_lv_checkbox_0_style_border_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_border_color(obj, lv_subject_get_color(sb_system_theme_color), LV_PART_INDICATOR);
+}
+
+static void wp_checkbox_lv_checkbox_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_color(obj, lv_subject_get_color(sb_system_theme_color), LV_PART_INDICATOR | LV_STATE_CHECKED);
+}
+
+static void wp_checkbox_lv_checkbox_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, wp_checkbox_style_base_light_ref, 0, lv_subject_get_int(sb_system_theme) == 0);
+}
+
+static void wp_checkbox_lv_checkbox_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, wp_checkbox_style_base_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
 

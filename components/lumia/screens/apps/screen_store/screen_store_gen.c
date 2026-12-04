@@ -26,6 +26,8 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static void screen_store_container_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -59,7 +61,7 @@ lv_obj_t * screen_store_create(void)
         lv_obj_set_style_pad_all(container_0, 20, 0);
         lv_obj_set_style_text_color(container_0, lv_color_hex(0xffffff), 0);
         lv_obj_set_style_text_font(container_0, font_inter_42, 0);
-        lv_obj_bind_style_prop(container_0, LV_STYLE_BG_COLOR, 0, sb_system_theme_color);
+        lv_subject_add_observer_obj(sb_system_theme_color, screen_store_container_0_style_bg_color_binding_cb, container_0, NULL);
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, "Workbench tools");
         lv_obj_set_align(lv_label_0, LV_ALIGN_BOTTOM_LEFT);
@@ -101,4 +103,11 @@ lv_obj_t * screen_store_create(void)
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void screen_store_container_0_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_color(obj, lv_subject_get_color(sb_system_theme_color), 0);
+}
 

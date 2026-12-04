@@ -26,6 +26,9 @@
  *  STATIC PROTOTYPES
  **********************/
 
+static lv_style_t * app_title_style_dark_ref; /* set in create(), read by a binding callback */
+static void app_title_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
+
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
@@ -69,7 +72,9 @@ lv_obj_t * app_title_create(lv_obj_t * parent, const void * icon, const char * t
         lv_obj_set_name_static(container_0, "app_title_#");
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_bind_style(container_0, &style_dark, 0, sb_system_theme, 1);
+        lv_obj_add_style(container_0, &style_dark, 0);
+        app_title_style_dark_ref = &style_dark;
+        lv_subject_add_observer_obj(sb_system_theme, app_title_container_0_style_enabled_cb, container_0, NULL);
         lv_obj_t * a1_image_0 = a1_image_create(container_0);
         lv_image_set_src(a1_image_0, icon);
 
@@ -88,4 +93,11 @@ lv_obj_t * app_title_create(lv_obj_t * parent, const void * icon, const char * t
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void app_title_container_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_enabled(obj, app_title_style_dark_ref, 0, lv_subject_get_int(sb_system_theme) == 1);
+}
 
