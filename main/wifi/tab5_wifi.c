@@ -23,6 +23,8 @@ enum {
     CONNECT_TIMEOUT_MS = 20000,
     UNLINK_TIMEOUT_MS = 2000,
     SCAN_TIMEOUT_MS = 12000,
+    RETRY_INITIAL_MS = 2000,
+    RETRY_MAX_MS = 30000,
 };
 
 typedef struct {
@@ -39,7 +41,7 @@ typedef struct {
     wifi_profile_t profile;
 } wifi_message_t;
 
-typedef enum { WIFI_IDLE, WIFI_UNLINKING, WIFI_CONNECTING, WIFI_CONNECTED } wifi_phase_t;
+typedef enum { WIFI_IDLE, WIFI_UNLINKING, WIFI_CONNECTING, WIFI_CONNECTED, WIFI_RETRY_WAIT } wifi_phase_t;
 
 static const char *TAG = "tab5_wifi";
 
@@ -63,6 +65,7 @@ static bool scan_requested;
 static TickType_t scan_started;
 static wifi_phase_t phase;
 static TickType_t phase_started;
+static unsigned retry_delay_ms;
 static wifi_profile_t target;
 static char connected_name[WIFI_NAME_SIZE];
 static nvs_handle_t nvs;
@@ -132,18 +135,6 @@ static bool remember_network(void)
     return save_profiles();
 }
 
-static bool forget_network(void)
-{
-    int index = profile_index(&target.network);
-    if (index < 0) return save_profiles();
-    profiles.count--;
-    memmove(&profiles.items[index], &profiles.items[index + 1],
-            (profiles.count - index) * sizeof(profiles.items[0]));
-    memset(&profiles.items[profiles.count], 0, sizeof(profiles.items[0]));
-    profiles_dirty = true;
-    return save_profiles();
-}
-
 static void publish_status(const char *status)
 {
     if (!bsp_display_lock(0)) return;
@@ -161,15 +152,13 @@ static void publish_results(const tab5_wifi_network_t *results, unsigned count, 
     bsp_display_unlock();
 }
 
-static void failed_connection(void)
+static void schedule_retry(const char *status)
 {
-    phase = WIFI_IDLE;
+    phase = WIFI_RETRY_WAIT;
+    phase_started = xTaskGetTickCount();
+    retry_delay_ms = retry_delay_ms ? LV_MIN(retry_delay_ms * 2, RETRY_MAX_MS) : RETRY_INITIAL_MS;
     connected_name[0] = '\0';
-    esp_wifi_disconnect();
-    bool removed = forget_network();
-    memset(&target, 0, sizeof(target));
-    publish_status(removed ? "Could not connect. Select the network to try again."
-                           : "Could not connect or update saved networks.");
+    publish_status(status);
 }
 
 static void connect_target(void)
@@ -184,7 +173,7 @@ static void connect_target(void)
     if (result == ESP_OK) result = esp_wifi_connect();
     if (result != ESP_OK) {
         ESP_LOGW(TAG, "Wi-Fi connect request failed (%s)", esp_err_to_name(result));
-        failed_connection();
+        schedule_retry("Could not connect. Retrying…");
         return;
     }
     phase = WIFI_CONNECTING;
@@ -193,11 +182,17 @@ static void connect_target(void)
 
 static void request_connection(const wifi_profile_t *profile)
 {
-    if (!enabled || scanning || phase == WIFI_CONNECTING || phase == WIFI_UNLINKING) return;
-    if (phase == WIFI_CONNECTED && same_network(&profile->network, &target.network)) return;
+    if (!enabled || scanning) return;
+    bool same_profile = same_network(&profile->network, &target.network) &&
+                        strcmp(profile->password, target.password) == 0;
+    if (same_profile && (phase == WIFI_CONNECTED || phase == WIFI_CONNECTING || phase == WIFI_UNLINKING)) return;
+    bool unlink = phase == WIFI_CONNECTED || phase == WIFI_CONNECTING;
     target = *profile;
+    retry_delay_ms = 0;
+    remember_network();
     publish_status("Connecting…");
-    if (phase == WIFI_CONNECTED && esp_wifi_disconnect() == ESP_OK) {
+    if (phase == WIFI_UNLINKING) return;
+    if (unlink && esp_wifi_disconnect() == ESP_OK) {
         phase = WIFI_UNLINKING;
         phase_started = xTaskGetTickCount();
     } else {
@@ -337,11 +332,9 @@ static void handle_disconnect(const char *ssid)
         publish_status("Connecting…");
         connect_target();
     } else if ((!ssid[0] || strcmp(ssid, target.network.name) == 0) && phase == WIFI_CONNECTING) {
-        failed_connection();
+        schedule_retry("Could not connect. Retrying…");
     } else if ((!ssid[0] || strcmp(ssid, connected_name) == 0) && phase == WIFI_CONNECTED) {
-        phase = WIFI_IDLE;
-        connected_name[0] = '\0';
-        publish_status("Disconnected. Select a network to reconnect.");
+        schedule_retry("Disconnected. Reconnecting…");
     }
 }
 
@@ -352,6 +345,7 @@ static void handle_got_ip(void)
     if (esp_wifi_sta_get_ap_info(&record) != ESP_OK ||
         strncmp((const char *)record.ssid, target.network.name, WIFI_NAME_SIZE) != 0) return;
     phase = WIFI_CONNECTED;
+    retry_delay_ms = 0;
     memcpy(connected_name, target.network.name, sizeof(connected_name));
     publish_status(remember_network() ? "Connected." : "Connected, but the network could not be saved.");
 }
@@ -389,7 +383,8 @@ static void wifi_worker(void *arg)
             publish_status("Connecting…");
             connect_target();
         } else if (phase == WIFI_CONNECTING && now - phase_started >= pdMS_TO_TICKS(CONNECT_TIMEOUT_MS)) {
-            failed_connection();
+            esp_wifi_disconnect();
+            schedule_retry("Connection timed out. Retrying…");
         }
         if (scanning && now - scan_started >= pdMS_TO_TICKS(SCAN_TIMEOUT_MS)) {
             scanning = false;
@@ -400,6 +395,12 @@ static void wifi_worker(void *arg)
         if (scan_requested && phase != WIFI_CONNECTING && phase != WIFI_UNLINKING) {
             scan_requested = false;
             scan_networks();
+        }
+        if (phase == WIFI_RETRY_WAIT && !scanning &&
+            xTaskGetTickCount() - phase_started >= pdMS_TO_TICKS(retry_delay_ms)) {
+            save_profiles();
+            publish_status("Reconnecting…");
+            connect_target();
         }
     }
 }

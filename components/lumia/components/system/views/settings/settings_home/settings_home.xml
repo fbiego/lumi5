@@ -29,7 +29,7 @@
 		<settings_list_item
 			icon="icon_settings_system"
 			title="System"
-			label="Display, Battery, Timeout"
+			label="Display, Battery, Sounds"
 			checked="true"
 			settings="system"
 		/>
@@ -66,7 +66,7 @@
 		<settings_list_item
 			icon="icon_settings_accounts"
 			title="Accounts"
-			label="Device profile, sign-in, sync"
+			label="Device profile, sign-in"
 			settings="accounts"
 		/>
 		<settings_list_item
@@ -78,7 +78,7 @@
 		<settings_list_item
 			icon="icon_settings_about"
 			title="About"
-			label="Hardware and software information"
+			label="System information"
 			settings="about"
 		/>
 	</view>

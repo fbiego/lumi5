@@ -103,6 +103,9 @@ lv_obj_t * lockscreen_view_create(lv_obj_t * parent)
         lv_label_bind_text(lv_label_1, sb_system_date, NULL);
         lv_obj_set_style_text_font(lv_label_1, font_inter_42, 0);
 
+        lv_obj_t * media_card_0 = media_card_create(container_view);
+        lv_obj_set_style_pad_top(media_card_0, 100, 0);
+
         the_root = container_0;
     }
     #endif

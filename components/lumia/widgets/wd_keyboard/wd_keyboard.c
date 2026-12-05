@@ -101,6 +101,21 @@ static const char *kb_map_spec_2[] = {
     "abcd", " ", ",", ".", KB_SYMBOL_OK, ""
 };
 
+/* KEYPAD */
+static const char *kb_map_num[] = {
+    "1", "2", "3", "+", "\n",
+    "4", "5", "6", "-", "\n",
+    "7", "8", "9", KB_SYMBOL_BACKSPACE, "\n",
+    " ", "0", ".", KB_SYMBOL_OK, "\0"
+};
+
+static const lv_buttonmatrix_ctrl_t kb_ctrl_num_map[] = {
+    1, 1, 1, 1,
+    1, 1, 1, 1,
+    1, 1, 1, 1,
+    LV_KB_BTN_HIDE(1), 1, 1,  LV_BUTTONMATRIX_CTRL_CHECKED | 1
+};
+
 /**********************
  *      MACROS
  **********************/
@@ -117,7 +132,7 @@ void wd_keyboard_constructor_hook(lv_obj_t * obj)
     lv_keyboard_set_map(obj, LV_KEYBOARD_MODE_TEXT_UPPER, kb_map_uc, kb_ctrl_uc_map);
     lv_keyboard_set_map(obj, LV_KEYBOARD_MODE_SPECIAL, kb_map_spec, kb_ctrl_spec_map);
     lv_keyboard_set_map(obj, LV_KEYBOARD_MODE_USER_1, kb_map_spec_2, kb_ctrl_spec_map);
-    // lv_keyboard_set_map(obj, LV_KEYBOARD_MODE_NUMBER, kb_map_num, kb_ctrl_num_map);
+    lv_keyboard_set_map(obj, LV_KEYBOARD_MODE_NUMBER, kb_map_num, kb_ctrl_num_map);
 
     lv_obj_add_event_cb(obj, keyboard_event_cb, LV_EVENT_VALUE_CHANGED, widget);
     lv_obj_add_event_cb(obj, keyboard_draw_event_cb, LV_EVENT_DRAW_TASK_ADDED, widget);

@@ -30,5 +30,5 @@ for path in png_files:
         fold = folders[0] + "_"
 
     # Print the XML line
-    print(f'<data name="{filename}" src_path="{full_relative}" color_format="rgb565" />')
+    print(f'<data name="{filename}" src_path="{full_relative}" color_format="a1" />')
     # <data name="icon_application" src_path="images/apps/application.png" color_format="rgb565a8" />

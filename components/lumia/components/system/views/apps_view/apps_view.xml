@@ -52,6 +52,11 @@
 			app="screen_contacts"
 		/>
 		<app_list_item icon="icon_app_files" text="Files" app="screen_files" />
+		<app_list_item
+			icon="icon_app_radio"
+			text="Internet Radio"
+			app="screen_radio"
+		/>
 		<app_list_item icon="icon_app_level" text="Level" app="screen_level" />
 		<app_list_item
 			icon="icon_app_message"
@@ -65,7 +70,6 @@
 			text="Photos"
 			app="screen_photos"
 		/>
-		<app_list_item icon="icon_app_radio" text="Radio" app="screen_radio" />
 		<app_list_item
 			icon="icon_app_recorder"
 			text="Recorder"

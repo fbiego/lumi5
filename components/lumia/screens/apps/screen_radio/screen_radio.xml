@@ -1,27 +1,33 @@
 <screen>
 	<view scrollable="false" style_pad_all="0">
-		<app_page icon="icon_app_radio" text="Radio">
+		<app_page icon="icon_app_radio" text="Internet Radio">
 			<app_page-body>
 				<app_panel>
-					<wp_title text="FM tuner" />
-					<row width="100%" style_flex_cross_place="end" style_pad_column="4">
-						<wp_title width="content" text="101" style_text_font="font_inter_120" />
-						<wp_title width="content" text=".1" />
-					</row>
-					<wp_text text="MHz  /  Example frequency" />
-					<lv_slider min_value="875" max_value="1080" value="1011" width="100%" height="16" />
+					<wp_title text="Kiss FM" />
+
+					<wp_text text="Volume" />
+					<wp_slider max_value="100" bind_value="sb_media_volume" />
 					<row width="100%">
-					    <wp_button text="Seek down" style_flex_grow="1" />
-					    <wp_button text="Seek up" style_flex_grow="1" />
+						<wp_button text="Play" style_flex_grow="1" />
+						<wp_button text="Sop" style_flex_grow="1" />
 					</row>
 				</app_panel>
 
 				<app_panel>
-					<wp_title text="Presets" />
-					<app_preview_row title="88.5 MHz" detail="Preset 1" />
-					<app_preview_row title="101.1 MHz" detail="Preset 2" />
-					<wp_button text="Save preset" width="100%" />
-					<wp_text text="FM tuning requires an external receiver." />
+					<wp_title text="Saved Stations" />
+					<app_preview_row
+						title="Classic 105"
+						detail="https://classic105-atunwadigital.streamguys1.com/classic105"
+					/>
+					<app_preview_row
+						title="Kiss FM"
+						detail="https://atunwadigital.streamguys1.com/kiss100fm"
+					/>
+					<app_preview_row
+						title="NRG Radio"
+						detail="https://uksouth.streaming.broadcast.radio/nrg"
+					/>
+					<wp_button text="Add stream link" width="100%" />
 				</app_panel>
 			</app_page-body>
 		</app_page>

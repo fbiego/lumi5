@@ -181,6 +181,10 @@ extern const void * icon_lock;
 extern const void * icon_backspace;
 extern const void * icon_charge;
 extern const void * img_m5stack_128;
+extern const void * icon_music_next;
+extern const void * icon_music_pause;
+extern const void * icon_music_play;
+extern const void * icon_music_previous;
 
 /*----------------
  * Subjects
@@ -234,6 +238,11 @@ extern lv_subject_t * sb_system_volume;
 extern lv_subject_t * sb_system_time_offset;
 extern lv_subject_t * sb_system_airplane;
 extern lv_subject_t * sb_system_bluetooth;
+extern lv_subject_t * sb_media_volume;
+extern lv_subject_t * sb_media_artist;
+extern lv_subject_t * sb_media_track;
+extern lv_subject_t * sb_media_app;
+extern lv_subject_t * sb_media_state;
 
 /**********************
  * GLOBAL PROTOTYPES
@@ -313,6 +322,8 @@ void lumia_init_gen(const char * asset_path);
 #include "components/system/items/clock_item/clock_item_gen.h"
 #include "components/system/items/home_tile_wide/home_tile_wide_gen.h"
 #include "components/system/items/home_tile/home_tile_gen.h"
+#include "components/system/items/image_button/image_button_gen.h"
+#include "components/system/items/media_card/media_card_gen.h"
 #include "components/system/items/nav_button/nav_button_gen.h"
 #include "components/system/items/navigation_bar/navigation_bar_gen.h"
 #include "components/system/items/preview_item/preview_item_gen.h"

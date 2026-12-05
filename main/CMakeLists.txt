@@ -2,7 +2,9 @@ idf_component_register(
     SRCS
         "main.c"
         "apps/tab5_city_clocks.c"
+        "apps/tab5_radio_ui.c"
         "media/camera_preview.c"
+        "media/tab5_radio.c"
         "media/tab5_sounds.c"
         "power/tab5_battery.c"
         "power/tab5_charging.c"
@@ -19,4 +21,5 @@ idf_component_register(
 
 target_link_options(${COMPONENT_LIB} INTERFACE
     "LINKER:--wrap=esp_io_expander_new_i2c_pi4ioe5v6408"
+    "LINKER:--wrap=i2s_new_channel"
     "LINKER:--wrap=esp_hosted_init")

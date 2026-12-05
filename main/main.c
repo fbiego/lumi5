@@ -1,5 +1,6 @@
 #include "bsp/esp-bsp.h"
 #include "apps/tab5_city_clocks.h"
+#include "apps/tab5_radio_ui.h"
 #include "esp_err.h"
 #include "esp_log.h"
 #include "lumia.h"
@@ -31,6 +32,8 @@ static lv_display_t *start_display(void)
             .sw_rotate = true,
         },
     };
+    // Keep display rendering on CPU 0 and continuous audio playback on CPU 1.
+    config.lvgl_port_cfg.task_affinity = 0;
 #if LV_USE_LOTTIE
     // With LV_OS_NONE, ThorVG rasterizes on taskLVGL and needs a 16 KiB local render pool.
     config.lvgl_port_cfg.task_stack = 32 * 1024;
@@ -148,6 +151,7 @@ void app_main(void)
     }
     lv_subject_set_int(sb_battery_charge_enabled, charge_result == ESP_OK);
     camera_preview_init();
+    tab5_radio_ui_init();
     start_boot_screen();
     bsp_display_unlock();
 

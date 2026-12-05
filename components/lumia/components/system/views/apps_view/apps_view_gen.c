@@ -76,6 +76,8 @@ lv_obj_t * apps_view_create(lv_obj_t * parent)
 
         app_list_item_create(container_0, icon_app_files, "Files", "screen_files");
 
+        app_list_item_create(container_0, icon_app_radio, "Internet Radio", "screen_radio");
+
         app_list_item_create(container_0, icon_app_level, "Level", "screen_level");
 
         app_list_item_create(container_0, icon_app_message, "Messages", "screen_messages");
@@ -85,8 +87,6 @@ lv_obj_t * apps_view_create(lv_obj_t * parent)
         app_list_item_create(container_0, icon_app_phone, "Phone", "screen_phone");
 
         app_list_item_create(container_0, icon_app_photos, "Photos", "screen_photos");
-
-        app_list_item_create(container_0, icon_app_radio, "Radio", "screen_radio");
 
         app_list_item_create(container_0, icon_app_recorder, "Recorder", "screen_recorder");
 

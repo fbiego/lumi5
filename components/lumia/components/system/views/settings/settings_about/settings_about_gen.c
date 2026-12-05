@@ -102,10 +102,10 @@ lv_obj_t * settings_about_create(lv_obj_t * parent)
         lv_label_set_text(wp_text_13, "Lumi5");
 
         lv_obj_t * wp_text_14 = wp_text_create(column_1);
-        lv_label_set_text(wp_text_14, "Firmware v0.5");
+        lv_label_set_text(wp_text_14, "Firmware v1.0");
 
         lv_obj_t * wp_text_15 = wp_text_create(column_1);
-        lv_label_set_text(wp_text_15, "Lumia UI v0.1.0");
+        lv_label_set_text(wp_text_15, "Lumia UI v0.2");
 
         lv_obj_t * wp_text_16 = wp_text_create(column_1);
         lv_label_set_text(wp_text_16, "LVGL v9.6.0");

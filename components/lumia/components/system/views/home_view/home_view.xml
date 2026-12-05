@@ -72,7 +72,11 @@
 			app="screen_settings"
 		/>
 		<home_tile_wide icon="icon_camera" text="Camera" app="screen_camera" />
-		<home_tile_wide icon="icon_app_radio" text="Radio" app="screen_radio" />
+		<home_tile_wide
+			icon="icon_app_radio"
+			text="Internet Radio"
+			app="screen_radio"
+		/>
 		<home_tile icon="icon_app_timer" text="Timers" app="screen_timers" />
 		<home_tile_wide icon="icon_app_music" text="Music" app="screen_music" />
 		<home_tile icon="icon_app_level" text="Level" app="screen_level" />

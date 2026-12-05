@@ -30,8 +30,8 @@
 		<wp_title text="Software" />
 		<column width="100%" style_pad_row="8">
 			<wp_text text="Lumi5" />
-			<wp_text text="Firmware v0.5" />
-			<wp_text text="Lumia UI v0.1.0" />
+			<wp_text text="Firmware v1.0" />
+			<wp_text text="Lumia UI v0.2" />
 			<wp_text text="LVGL v9.6.0" />
 		</column>
 

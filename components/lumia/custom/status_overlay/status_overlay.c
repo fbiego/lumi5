@@ -196,6 +196,19 @@ bool lumia_status_overlay_lock(bool animated, void (*ready)(void))
 {
     if (!shared_status_bar) return false;
     lumia_keyboard_close();
+
+    /* Cancel an in-progress drag or animation before showing the lock screen. */
+    status_drag.indev = NULL;
+    lv_obj_t * panel = shared_status_panel;
+    if (panel) {
+        lv_anim_delete(panel, status_panel_set_height);
+        lv_obj_set_hidden(panel, true);
+        lv_obj_set_height(panel, 0);
+    }
+    lv_subject_set_int(sb_status_view_visible, 0);
+    lv_anim_delete(shared_status_bar, status_bar_set_opacity);
+    status_bar_set_opacity(shared_status_bar, LV_OPA_COVER);
+
     return lumia_lockscreen_show(shared_status_bar, animated, ready);
 }
 

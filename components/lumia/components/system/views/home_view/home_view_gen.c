@@ -88,7 +88,7 @@ lv_obj_t * home_view_create(lv_obj_t * parent)
 
         home_tile_wide_create(container_0, icon_camera, "Camera", "screen_camera");
 
-        home_tile_wide_create(container_0, icon_app_radio, "Radio", "screen_radio");
+        home_tile_wide_create(container_0, icon_app_radio, "Internet Radio", "screen_radio");
 
         home_tile_create(container_0, icon_app_timer, "Timers", "screen_timers");
 

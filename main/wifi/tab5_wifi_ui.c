@@ -20,6 +20,11 @@ static void network_selected(lv_event_t *event)
     if (!tab5_wifi_select(network)) tab5_wifi_ui_status("Wi-Fi is busy. Try again.");
 }
 
+static void network_edit_password(lv_event_t *event)
+{
+    tab5_wifi_ui_password(lv_event_get_user_data(event));
+}
+
 static void render_networks(void)
 {
     if (!scan_list) return;
@@ -34,7 +39,10 @@ static void render_networks(void)
         lv_obj_t *item = wifi_tem_create(scan_list, networks[i].name, networks[i].open);
         if (item) {
             lv_obj_set_clickable(item, true);
-            lv_obj_add_event_cb(item, network_selected, LV_EVENT_CLICKED, &networks[i]);
+            lv_obj_add_event_cb(item, network_selected, LV_EVENT_SHORT_CLICKED, &networks[i]);
+            if (!networks[i].open) {
+                lv_obj_add_event_cb(item, network_edit_password, LV_EVENT_LONG_PRESSED, &networks[i]);
+            }
         }
     }
 }

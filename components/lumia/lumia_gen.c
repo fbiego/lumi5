@@ -206,6 +206,14 @@ const void * icon_charge = NULL;
 extern const void * icon_charge_data;
 const void * img_m5stack_128 = NULL;
 extern const void * img_m5stack_128_data;
+const void * icon_music_next = NULL;
+extern const void * icon_music_next_data;
+const void * icon_music_pause = NULL;
+extern const void * icon_music_pause_data;
+const void * icon_music_play = NULL;
+extern const void * icon_music_play_data;
+const void * icon_music_previous = NULL;
+extern const void * icon_music_previous_data;
 
 /*----------------
  * Global styles
@@ -275,6 +283,11 @@ lv_subject_t * sb_system_volume;
 lv_subject_t * sb_system_time_offset;
 lv_subject_t * sb_system_airplane;
 lv_subject_t * sb_system_bluetooth;
+lv_subject_t * sb_media_volume;
+lv_subject_t * sb_media_artist;
+lv_subject_t * sb_media_track;
+lv_subject_t * sb_media_app;
+lv_subject_t * sb_media_state;
 
 /**********************
  *      MACROS
@@ -599,6 +612,22 @@ void lumia_init_gen(const char * asset_path)
         if (!img_m5stack_128) {
             img_m5stack_128 = &img_m5stack_128_data;
         }
+        /* icon_music_next */
+        if (!icon_music_next) {
+            icon_music_next = &icon_music_next_data;
+        }
+        /* icon_music_pause */
+        if (!icon_music_pause) {
+            icon_music_pause = &icon_music_pause_data;
+        }
+        /* icon_music_play */
+        if (!icon_music_play) {
+            icon_music_play = &icon_music_play_data;
+        }
+        /* icon_music_previous */
+        if (!icon_music_previous) {
+            icon_music_previous = &icon_music_previous_data;
+        }
     }
     #endif
 
@@ -816,6 +845,29 @@ void lumia_init_gen(const char * asset_path)
     lv_subject_set_min_value_int(sb_system_bluetooth, 0);
     lv_subject_set_max_value_int(sb_system_bluetooth, 1);
     lv_subject_set_int(sb_system_bluetooth, 1);
+    sb_media_volume = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_min_value_int(sb_media_volume, 0);
+    lv_subject_set_max_value_int(sb_media_volume, 100);
+    lv_subject_set_int(sb_media_volume, 50);
+    static char sb_media_artist_buf[UI_SUBJECT_STRING_LENGTH];
+    static char sb_media_artist_prev_buf[UI_SUBJECT_STRING_LENGTH];
+    sb_media_artist = lv_subject_create(LV_SUBJECT_TYPE_STRING);
+    lv_subject_set_string_buffer_static(sb_media_artist, sb_media_artist_buf, sb_media_artist_prev_buf, UI_SUBJECT_STRING_LENGTH);
+    lv_subject_set_string(sb_media_artist, "Taylor Swift");
+    static char sb_media_track_buf[UI_SUBJECT_STRING_LENGTH];
+    static char sb_media_track_prev_buf[UI_SUBJECT_STRING_LENGTH];
+    sb_media_track = lv_subject_create(LV_SUBJECT_TYPE_STRING);
+    lv_subject_set_string_buffer_static(sb_media_track, sb_media_track_buf, sb_media_track_prev_buf, UI_SUBJECT_STRING_LENGTH);
+    lv_subject_set_string(sb_media_track, "marjorie");
+    static char sb_media_app_buf[UI_SUBJECT_STRING_LENGTH];
+    static char sb_media_app_prev_buf[UI_SUBJECT_STRING_LENGTH];
+    sb_media_app = lv_subject_create(LV_SUBJECT_TYPE_STRING);
+    lv_subject_set_string_buffer_static(sb_media_app, sb_media_app_buf, sb_media_app_prev_buf, UI_SUBJECT_STRING_LENGTH);
+    lv_subject_set_string(sb_media_app, "Music");
+    sb_media_state = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_min_value_int(sb_media_state, 0);
+    lv_subject_set_max_value_int(sb_media_state, 2);
+    lv_subject_set_int(sb_media_state, 1);
 
     /*----------------
      * Translations
@@ -894,6 +946,11 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "sb_system_time_offset", sb_system_time_offset);
     lv_xml_register_subject(NULL, "sb_system_airplane", sb_system_airplane);
     lv_xml_register_subject(NULL, "sb_system_bluetooth", sb_system_bluetooth);
+    lv_xml_register_subject(NULL, "sb_media_volume", sb_media_volume);
+    lv_xml_register_subject(NULL, "sb_media_artist", sb_media_artist);
+    lv_xml_register_subject(NULL, "sb_media_track", sb_media_track);
+    lv_xml_register_subject(NULL, "sb_media_app", sb_media_app);
+    lv_xml_register_subject(NULL, "sb_media_state", sb_media_state);
 
     /* Register callbacks */
     lv_xml_register_event_cb(NULL, "theme_color_event_cb", theme_color_event_cb);
@@ -977,6 +1034,10 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_image(NULL, "icon_backspace", icon_backspace);
     lv_xml_register_image(NULL, "icon_charge", icon_charge);
     lv_xml_register_image(NULL, "img_m5stack_128", img_m5stack_128);
+    lv_xml_register_image(NULL, "icon_music_next", icon_music_next);
+    lv_xml_register_image(NULL, "icon_music_pause", icon_music_pause);
+    lv_xml_register_image(NULL, "icon_music_play", icon_music_play);
+    lv_xml_register_image(NULL, "icon_music_previous", icon_music_previous);
 #endif
 
 #if !defined(LV_USE_XML) || LV_USE_XML == 0

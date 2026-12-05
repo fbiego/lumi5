@@ -1,0 +1,28 @@
+<component>
+	<previews>
+		<preview width="320" height="240" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style name="style_icon" width="200" height="70" radius="5" />
+		<style
+			name="style_icon_pressed"
+			bg_color="0xffffff"
+			bg_opa="0"
+			image_recolor="0xa0a0a0"
+			image_recolor_opa="200"
+		/>
+	</styles>
+
+	<view extends="themed_image" clickable="true">
+		<!-- Add widgets/components here -->
+		<style name="style_icon" />
+		<style name="style_icon_pressed" selector="pressed" />
+	</view>
+</component>

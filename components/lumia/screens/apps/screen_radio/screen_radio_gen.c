@@ -44,57 +44,38 @@ lv_obj_t * screen_radio_create(void)
         lv_obj_set_scrollable(lv_obj_0, false);
         lv_obj_set_style_pad_all(lv_obj_0, 0, 0);
 
-        lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_radio, "Radio");
+        lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_radio, "Internet Radio");
         lv_obj_t * app_page_0_body = app_page_get_body(app_page_0);
         if (app_page_0_body) {
         lv_obj_t * app_panel_0 = app_panel_create(app_page_0_body);
         lv_obj_t * wp_title_0 = wp_title_create(app_panel_0);
-        lv_label_set_text(wp_title_0, "FM tuner");
+        lv_label_set_text(wp_title_0, "Kiss FM");
+
+        lv_obj_t * wp_text_0 = wp_text_create(app_panel_0);
+        lv_label_set_text(wp_text_0, "Volume");
+
+        wp_slider_create(app_panel_0, 0, 100, sb_media_volume);
 
         lv_obj_t * row_0 = row_create(app_panel_0);
         lv_obj_set_width(row_0, lv_pct(100));
-        lv_obj_set_style_flex_cross_place(row_0, LV_FLEX_ALIGN_END, 0);
-        lv_obj_set_style_pad_column(row_0, 4, 0);
-        lv_obj_t * wp_title_1 = wp_title_create(row_0);
-        lv_obj_set_width(wp_title_1, LV_SIZE_CONTENT);
-        lv_label_set_text(wp_title_1, "101");
-        lv_obj_set_style_text_font(wp_title_1, font_inter_120, 0);
-
-        lv_obj_t * wp_title_2 = wp_title_create(row_0);
-        lv_obj_set_width(wp_title_2, LV_SIZE_CONTENT);
-        lv_label_set_text(wp_title_2, ".1");
-
-        lv_obj_t * wp_text_0 = wp_text_create(app_panel_0);
-        lv_label_set_text(wp_text_0, "MHz  /  Example frequency");
-
-        lv_obj_t * lv_slider_0 = lv_slider_create(app_panel_0);
-        lv_slider_set_min_value(lv_slider_0, 875);
-        lv_slider_set_max_value(lv_slider_0, 1080);
-        lv_slider_set_value(lv_slider_0, 1011, false);
-        lv_obj_set_width(lv_slider_0, lv_pct(100));
-        lv_obj_set_height(lv_slider_0, 16);
-
-        lv_obj_t * row_1 = row_create(app_panel_0);
-        lv_obj_set_width(row_1, lv_pct(100));
-        lv_obj_t * wp_button_0 = wp_button_create(row_1, "Seek down", "none");
+        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Play", "none");
         lv_obj_set_style_flex_grow(wp_button_0, 1, 0);
 
-        lv_obj_t * wp_button_1 = wp_button_create(row_1, "Seek up", "none");
+        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Sop", "none");
         lv_obj_set_style_flex_grow(wp_button_1, 1, 0);
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);
-        lv_obj_t * wp_title_3 = wp_title_create(app_panel_1);
-        lv_label_set_text(wp_title_3, "Presets");
+        lv_obj_t * wp_title_1 = wp_title_create(app_panel_1);
+        lv_label_set_text(wp_title_1, "Saved Stations");
 
-        app_preview_row_create(app_panel_1, "88.5 MHz", "Preset 1");
+        app_preview_row_create(app_panel_1, "Classic 105", "https://classic105-atunwadigital.streamguys1.com/classic105");
 
-        app_preview_row_create(app_panel_1, "101.1 MHz", "Preset 2");
+        app_preview_row_create(app_panel_1, "Kiss FM", "https://atunwadigital.streamguys1.com/kiss100fm");
 
-        lv_obj_t * wp_button_2 = wp_button_create(app_panel_1, "Save preset", "none");
+        app_preview_row_create(app_panel_1, "NRG Radio", "https://uksouth.streaming.broadcast.radio/nrg");
+
+        lv_obj_t * wp_button_2 = wp_button_create(app_panel_1, "Add stream link", "none");
         lv_obj_set_width(wp_button_2, lv_pct(100));
-
-        lv_obj_t * wp_text_1 = wp_text_create(app_panel_1);
-        lv_label_set_text(wp_text_1, "FM tuning requires an external receiver.");
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");
         }

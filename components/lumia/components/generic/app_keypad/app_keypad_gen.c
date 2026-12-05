@@ -80,7 +80,7 @@ lv_obj_t * app_keypad_create(lv_obj_t * parent)
     if (lumia_check_target(LUMIA_TARGET_ALL)) {
         lv_obj_t * lv_buttonmatrix_0 = lv_buttonmatrix_create(parent);
         lv_obj_set_name_static(lv_buttonmatrix_0, "app_keypad_#");
-        static const char *lv_buttonmatrix_0_map_0[] = {"1", "2", "3", "\\n", "4", "5", "6", NULL};
+        static const char *lv_buttonmatrix_0_map_0[] = {"1", "2", "3", "\n", "4", "5", "6", NULL};
         lv_buttonmatrix_set_map(lv_buttonmatrix_0, lv_buttonmatrix_0_map_0);
         lv_subject_add_observer_obj(sb_system_theme_color, app_keypad_lv_buttonmatrix_0_style_bg_color_binding_cb, lv_buttonmatrix_0, NULL);
 

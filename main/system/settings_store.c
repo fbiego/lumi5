@@ -14,11 +14,12 @@
 #include "tab5_clock.h"
 
 enum {
-    SETTINGS_VERSION = 5,
+    SETTINGS_VERSION = 6,
     SETTINGS_V1_COUNT = 18,
     SETTINGS_V2_COUNT = 21,
     SETTINGS_V3_COUNT = 23,
     SETTINGS_V4_COUNT = 24,
+    SETTINGS_V5_COUNT = 25,
     SAVE_DELAY_MS = 500,
     SAVE_RETRY_MS = 5000,
 };
@@ -62,6 +63,7 @@ static const struct {
     {&sb_sounds_keyboard, SETTING_INT, 0, 1},
     {&sb_system_time_offset, SETTING_INT, 0, TAB5_CLOCK_OFFSET_COUNT - 1},
     {&sb_system_auto_rotate, SETTING_INT, 0, 1},
+    {&sb_media_volume, SETTING_INT, 0, 100},
 };
 
 #define SETTINGS_COUNT (sizeof(settings) / sizeof(settings[0]))
@@ -124,6 +126,7 @@ static void restore_settings(void)
     case 2: count = SETTINGS_V2_COUNT; break;
     case 3: count = SETTINGS_V3_COUNT; break;
     case 4: count = SETTINGS_V4_COUNT; break;
+    case 5: count = SETTINGS_V5_COUNT; break;
     case SETTINGS_VERSION: count = SETTINGS_COUNT; break;
     }
     size_t expected_size = sizeof(snapshot.version) + count * sizeof(snapshot.values[0]);

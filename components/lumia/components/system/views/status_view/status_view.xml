@@ -50,18 +50,65 @@
 			bg_opa="255"
 			align="center"
 		/>
+
+		<style
+			name="style_status_cont"
+			width="100%"
+			height="100%"
+			pad_top="366"
+			pad_bottom="56"
+		/>
+		<style name="style_status_cont_land" pad_top="244" />
+		<style
+			name="style_status_cont2"
+			width="100%"
+			height="100%"
+			pad_hor="16"
+			pad_row="16"
+			pad_column="16"
+			layout="flex"
+			flex_flow="column"
+		/>
+		<style name="style_status_cont_land2" flex_flow="row" />
+
+		<style name="style_inner" width="100%" />
+		<style name="style_inner_land" height="100%" flex_grow="1" />
 	</styles>
 
 	<view extends="container">
 		<style name="style_panel" />
-		<style
-			name="style_base_light"
-			enabled="{sb_system_theme == 0}"
-		/>
-		<style
-			name="style_base_dark"
-			enabled="{sb_system_theme == 1}"
-		/>
+		<style name="style_base_light" enabled="{sb_system_theme == 0}" />
+		<style name="style_base_dark" enabled="{sb_system_theme == 1}" />
+
+		<container>
+			<style name="style_status_cont" />
+			<style
+				name="style_status_cont_land"
+				enabled="{sb_system_orientation == 1}"
+			/>
+			<container>
+				<style name="style_status_cont2" />
+				<style
+					name="style_status_cont_land2"
+					enabled="{sb_system_orientation == 1}"
+				/>
+				<column name="top_left_view">
+					<style name="style_inner" />
+					<style
+						name="style_inner_land"
+						enabled="{sb_system_orientation == 1}"
+					/>
+					<media_card />
+				</column>
+				<column name="bottom_right_view">
+					<style name="style_inner" />
+					<style
+						name="style_inner_land"
+						enabled="{sb_system_orientation == 1}"
+					/>
+				</column>
+			</container>
+		</container>
 
 		<container hidden="{sb_status_view_visible == 0}">
 			<style name="style_cont2" />

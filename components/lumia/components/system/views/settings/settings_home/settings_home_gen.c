@@ -62,7 +62,7 @@ lv_obj_t * settings_home_create(lv_obj_t * parent)
         lv_obj_set_name_static(container_0, "settings_home_#");
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_t * settings_list_item_0 = settings_list_item_create(container_0, icon_settings_system, "System", "Display, Battery, Timeout", "system");
+        lv_obj_t * settings_list_item_0 = settings_list_item_create(container_0, icon_settings_system, "System", "Display, Battery, Sounds", "system");
         lv_obj_set_checked(settings_list_item_0, true);
 
         settings_list_item_create(container_0, icon_settings_devices, "Devices", "USB, microSD, expansion", "devices");
@@ -75,11 +75,11 @@ lv_obj_t * settings_home_create(lv_obj_t * parent)
 
         settings_list_item_create(container_0, icon_settings_time, "Time & Language", "Date, time, device language", "time");
 
-        settings_list_item_create(container_0, icon_settings_accounts, "Accounts", "Device profile, sign-in, sync", "accounts");
+        settings_list_item_create(container_0, icon_settings_accounts, "Accounts", "Device profile, sign-in", "accounts");
 
         settings_list_item_create(container_0, icon_settings_updates, "Updates", "Firmware installation", "updates");
 
-        settings_list_item_create(container_0, icon_settings_about, "About", "Hardware and software information", "about");
+        settings_list_item_create(container_0, icon_settings_about, "About", "System information", "about");
 
         the_root = container_0;
     }

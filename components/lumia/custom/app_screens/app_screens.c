@@ -14,6 +14,7 @@ static lumia_app_orientation_t orientation_policy;
 static int32_t preferred_orientation;
 static void (*attach_camera_preview)(lv_obj_t * screen, lv_obj_t * preview);
 static void (*attach_clock)(lv_obj_t * screen);
+static void (*attach_radio)(lv_obj_t * screen);
 
 void lumia_app_screens_set_camera_preview(void (*attach)(lv_obj_t * screen, lv_obj_t * preview))
 {
@@ -23,6 +24,20 @@ void lumia_app_screens_set_camera_preview(void (*attach)(lv_obj_t * screen, lv_o
 void lumia_app_screens_set_clock(void (*attach)(lv_obj_t * screen))
 {
     attach_clock = attach;
+}
+
+#if __has_include("../../screens/apps/screen_radio/screen_radio_gen.h")
+static lv_obj_t * create_radio_screen(void)
+{
+    lv_obj_t * screen = screen_radio_create();
+    if (screen && attach_radio) attach_radio(screen);
+    return screen;
+}
+#endif
+
+void lumia_app_screens_set_radio(void (*attach)(lv_obj_t * screen))
+{
+    attach_radio = attach;
 }
 
 #if __has_include("../../screens/apps/screen_clock/screen_clock_gen.h")
@@ -166,7 +181,7 @@ static const app_screen_t apps[] = {
     {.id = "screen_photos", .create = screen_photos_create},
 #endif
 #if __has_include("../../screens/apps/screen_radio/screen_radio_gen.h")
-    {.id = "screen_radio", .create = screen_radio_create},
+    {.id = "screen_radio", .create = create_radio_screen},
 #endif
 #if __has_include("../../screens/apps/screen_recorder/screen_recorder_gen.h")
     {.id = "screen_recorder", .create = screen_recorder_create},

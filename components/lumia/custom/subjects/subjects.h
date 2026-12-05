@@ -265,6 +265,48 @@ void lumia_subject_set_system_volume(int32_t value);
  */
 void lumia_subject_set_system_time_offset(int32_t value);
 
+/**
+ * System airplane mode set function.
+ * @param value    New value
+ */
+void lumia_subject_set_system_airplane(int32_t value);
+
+/**
+ * System bluetooth set function.
+ * @param value    New value
+ */
+void lumia_subject_set_system_bluetooth(int32_t value);
+
+/**
+ * Media volume set function.
+ * @param value    New value
+ */
+void lumia_subject_set_media_volume(int32_t value);
+
+/**
+ * Media artist set function.
+ * @param value    New value
+ */
+void lumia_subject_set_media_artist(const char * value);
+
+/**
+ * Media track name set function.
+ * @param value    New value
+ */
+void lumia_subject_set_media_track(const char * value);
+
+/**
+ * App playing media set function.
+ * @param value    New value
+ */
+void lumia_subject_set_media_app(const char * value);
+
+/**
+ * Media state 0 stopped, 1 paused, 2 playing set function.
+ * @param value    New value
+ */
+void lumia_subject_set_media_state(int32_t value);
+
 
 /**********************
  * GET FUNCTIONS
@@ -462,6 +504,30 @@ int32_t lumia_subject_get_system_volume(void);
  */
 int32_t lumia_subject_get_system_time_offset(void);
 
+/**
+ * System airplane mode get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_system_airplane(void);
+
+/**
+ * System bluetooth get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_system_bluetooth(void);
+
+/**
+ * Media volume get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_media_volume(void);
+
+/**
+ * Media state 0 stopped, 1 paused, 2 playing get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_media_state(void);
+
 
 /**********************
  * CHANGE FUNCTIONS
@@ -658,6 +724,30 @@ void lumia_subject_system_volume_change(int32_t value);
  * @param value    Updated value
  */
 void lumia_subject_system_time_offset_change(int32_t value);
+
+/**
+ * System airplane mode change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_system_airplane_change(int32_t value);
+
+/**
+ * System bluetooth change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_system_bluetooth_change(int32_t value);
+
+/**
+ * Media volume change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_media_volume_change(int32_t value);
+
+/**
+ * Media state 0 stopped, 1 paused, 2 playing change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_media_state_change(int32_t value);
 
 
 #ifdef __cplusplus

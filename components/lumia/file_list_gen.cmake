@@ -44,6 +44,8 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/clock_item/clock_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/home_tile_wide/home_tile_wide_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/home_tile/home_tile_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/image_button/image_button_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/media_card/media_card_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/nav_button/nav_button_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/navigation_bar/navigation_bar_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/preview_item/preview_item_gen.c
@@ -104,6 +106,10 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_lock_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_lvgl_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_minus_sign_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_music_next_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_music_pause_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_music_play_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_music_previous_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_plus_sign_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_rotation_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_screen_off_data.c

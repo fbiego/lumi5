@@ -16,7 +16,6 @@ enum {
 
 static lv_obj_t * lockscreen;
 static lv_obj_t * clock_view;
-static lv_obj_t * swipe_input;
 static lv_obj_t * pin_view;
 static lv_obj_t * pin_field;
 static void (*entry_ready)(void);
@@ -111,7 +110,6 @@ static void lockscreen_swipe_complete(lv_anim_t * anim)
         return;
     }
     lv_obj_set_hidden(clock_view, true);
-    lv_obj_set_hidden(swipe_input, true);
     lv_obj_set_hidden(pin_view, false);
 }
 
@@ -213,8 +211,7 @@ static void lockscreen_touch_cb(lv_event_t * e)
     lv_obj_t * content = lv_event_get_user_data(e);
     lv_obj_t * target = lv_event_get_current_target_obj(e);
     if (lv_event_get_target_obj(e) != target) return;
-    bool swipe_enabled = target == swipe_input;
-    if (!swipe_enabled && (!pin_view || lv_obj_is_hidden(pin_view))) return;
+    bool swipe_enabled = !pin_view || lv_obj_is_hidden(pin_view);
 
     if (code == LV_EVENT_PRESSED) {
         lv_indev_t * indev = lv_event_get_indev(e);
@@ -307,7 +304,6 @@ bool lumia_lockscreen_show(lv_obj_t * status_bar, bool animated, void (*ready)(v
             lv_obj_set_hidden(pin_view, true);
             lockscreen_set_progress(clock_view, 0);
             lv_obj_set_hidden(clock_view, false);
-            lv_obj_set_hidden(swipe_input, false);
         }
         if (ready) ready();
         return true;
@@ -329,6 +325,7 @@ bool lumia_lockscreen_show(lv_obj_t * status_bar, bool animated, void (*ready)(v
     lockscreen_drag.dragging = false;
     lv_obj_set_size(lockscreen, lv_pct(100), lv_pct(100));
     lv_obj_set_clickable(lockscreen, true);
+    lv_obj_set_press_lock(lockscreen, true);
     lv_obj_set_floating(lockscreen, true);
     lv_obj_set_scrollable(lockscreen, false);
     lv_obj_set_scroll_chain(lockscreen,  false);
@@ -339,18 +336,11 @@ bool lumia_lockscreen_show(lv_obj_t * status_bar, bool animated, void (*ready)(v
 
     clock_view = lockscreen_content(view);
     prepare_pin_view(view);
-    lv_obj_set_clickable(view, true);
-    lv_obj_set_press_lock(view, true);
-    lv_obj_add_event_cb(view, lockscreen_touch_cb, LV_EVENT_ALL, clock_view);
-    /* Keep input blocked across the display even while the view is sliding in. */
-    swipe_input = lv_obj_create(lockscreen);
-    lv_obj_remove_style_all(swipe_input);
-    lv_obj_set_size(swipe_input, lv_pct(100), lv_pct(100));
-    lv_obj_set_clickable(swipe_input, true);
-    lv_obj_set_press_lock(swipe_input, true);
-    lv_obj_set_scrollable(swipe_input, false);
-    lv_obj_set_scroll_chain(swipe_input, false);
-    lv_obj_add_event_cb(swipe_input, lockscreen_touch_cb, LV_EVENT_ALL, clock_view);
+    lv_obj_set_clickable(view, false);
+    lv_obj_set_clickable(clock_view, false);
+    lv_obj_set_scrollable(clock_view, false);
+    /* The full-screen wrapper handles background gestures behind the controls. */
+    lv_obj_add_event_cb(lockscreen, lockscreen_touch_cb, LV_EVENT_ALL, clock_view);
 
     lumia_subject_set_lockscreen_visible(1);
     if (animated) lockscreen_slide_in(view, ready);

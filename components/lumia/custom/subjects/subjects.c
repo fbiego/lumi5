@@ -58,6 +58,10 @@ void lumia_subjects_init(void)
     lv_subject_add_observer(sb_screen_charger_on, int_subject_observer_cb, (void *)lumia_subject_screen_charger_on_change);
     lv_subject_add_observer(sb_system_volume, int_subject_observer_cb, (void *)lumia_subject_system_volume_change);
     lv_subject_add_observer(sb_system_time_offset, int_subject_observer_cb, (void *)lumia_subject_system_time_offset_change);
+    lv_subject_add_observer(sb_system_airplane, int_subject_observer_cb, (void *)lumia_subject_system_airplane_change);
+    lv_subject_add_observer(sb_system_bluetooth, int_subject_observer_cb, (void *)lumia_subject_system_bluetooth_change);
+    lv_subject_add_observer(sb_media_volume, int_subject_observer_cb, (void *)lumia_subject_media_volume_change);
+    lv_subject_add_observer(sb_media_state, int_subject_observer_cb, (void *)lumia_subject_media_state_change);
 
 }
 
@@ -331,6 +335,55 @@ void lumia_subject_set_system_time_offset(int32_t value)
     lv_unlock();
 }
 
+void lumia_subject_set_system_airplane(int32_t value)
+{
+    lv_lock();
+    lv_subject_set_int(sb_system_airplane, value);
+    lv_unlock();
+}
+
+void lumia_subject_set_system_bluetooth(int32_t value)
+{
+    lv_lock();
+    lv_subject_set_int(sb_system_bluetooth, value);
+    lv_unlock();
+}
+
+void lumia_subject_set_media_volume(int32_t value)
+{
+    lv_lock();
+    lv_subject_set_int(sb_media_volume, value);
+    lv_unlock();
+}
+
+void lumia_subject_set_media_artist(const char * value)
+{
+    lv_lock();
+    lv_subject_copy_string(sb_media_artist, value);
+    lv_unlock();
+}
+
+void lumia_subject_set_media_track(const char * value)
+{
+    lv_lock();
+    lv_subject_copy_string(sb_media_track, value);
+    lv_unlock();
+}
+
+void lumia_subject_set_media_app(const char * value)
+{
+    lv_lock();
+    lv_subject_copy_string(sb_media_app, value);
+    lv_unlock();
+}
+
+void lumia_subject_set_media_state(int32_t value)
+{
+    lv_lock();
+    lv_subject_set_int(sb_media_state, value);
+    lv_unlock();
+}
+
 /**********************
  * GET FUNCTIONS
  **********************/
@@ -495,6 +548,26 @@ int32_t lumia_subject_get_system_time_offset(void)
     return lv_subject_get_int(sb_system_time_offset);
 }
 
+int32_t lumia_subject_get_system_airplane(void)
+{
+    return lv_subject_get_int(sb_system_airplane);
+}
+
+int32_t lumia_subject_get_system_bluetooth(void)
+{
+    return lv_subject_get_int(sb_system_bluetooth);
+}
+
+int32_t lumia_subject_get_media_volume(void)
+{
+    return lv_subject_get_int(sb_media_volume);
+}
+
+int32_t lumia_subject_get_media_state(void)
+{
+    return lv_subject_get_int(sb_media_state);
+}
+
 /**********************
  * WEAK FUNCTIONS
  **********************/
@@ -624,6 +697,22 @@ void __attribute__((weak)) lumia_subject_system_volume_change(int32_t value)
 }
 
 void __attribute__((weak)) lumia_subject_system_time_offset_change(int32_t value)
+{
+}
+
+void __attribute__((weak)) lumia_subject_system_airplane_change(int32_t value)
+{
+}
+
+void __attribute__((weak)) lumia_subject_system_bluetooth_change(int32_t value)
+{
+}
+
+void __attribute__((weak)) lumia_subject_media_volume_change(int32_t value)
+{
+}
+
+void __attribute__((weak)) lumia_subject_media_state_change(int32_t value)
 {
 }
 

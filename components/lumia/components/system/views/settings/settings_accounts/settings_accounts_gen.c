@@ -58,6 +58,9 @@ lv_obj_t * settings_accounts_create(lv_obj_t * parent)
         lv_obj_t * wp_title_1 = wp_title_create(settings_detail_0);
         lv_label_set_text(wp_title_1, "Sign-in");
 
+        lv_obj_t * wp_text_0 = wp_text_create(settings_detail_0);
+        lv_label_set_text(wp_text_0, "Device Lock");
+
         wp_switch_create(settings_detail_0, "Enable screen lock", sb_placeholder_int);
 
         the_root = settings_detail_0;

@@ -49,6 +49,7 @@
 
 		<container name="container_view">
 			<style name="style_base" />
+
 			<container clickable="false">
 				<style name="style_cont" />
 				<style
@@ -64,6 +65,7 @@
 					style_text_font="font_inter_42"
 				/>
 			</container>
+			<media_card style_pad_top="100" />
 		</container>
 	</view>
 </component>

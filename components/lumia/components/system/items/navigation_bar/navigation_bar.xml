@@ -28,17 +28,20 @@
 			width="90"
 			height="100%"
 			align="right_mid"
-			flex_flow="column"
+			flex_flow="column_reverse"
 		/>
 
 		<style name="style_icon" height="100%" width="200" />
 		<style name="style_icon_pressed" bg_color="0xffffff" bg_opa="150" />
 	</styles>
 
-	<view extends="container" style_bg_color="{sb_navbar_theme_color}" style_bg_opa="{sb_navbar_opa}">
+	<view
+		extends="container"
+		style_bg_color="{sb_navbar_theme_color}"
+		style_bg_opa="{sb_navbar_opa}"
+	>
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
-
 
 		<style
 			name="style_landscape_right"

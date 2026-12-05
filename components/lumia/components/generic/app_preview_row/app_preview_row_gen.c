@@ -42,6 +42,7 @@ lv_obj_t * app_preview_row_create(lv_obj_t * parent, const char * title, const c
     static lv_style_t style_row;
     static lv_style_t style_row_light;
     static lv_style_t style_row_dark;
+    static lv_style_t style_pressed;
 
     static bool style_inited = false;
 
@@ -50,6 +51,7 @@ lv_obj_t * app_preview_row_create(lv_obj_t * parent, const char * title, const c
         lv_style_init(&style_row);
         lv_style_init(&style_row_light);
         lv_style_init(&style_row_dark);
+        lv_style_init(&style_pressed);
 
         lv_style_set_width(&style_row, lv_pct(100));
         lv_style_set_height(&style_row, LV_SIZE_CONTENT);
@@ -60,6 +62,8 @@ lv_obj_t * app_preview_row_create(lv_obj_t * parent, const char * title, const c
         lv_style_set_bg_opa(&style_row, 255);
         lv_style_set_bg_color(&style_row_light, lv_color_hex(0xeeeeee));
         lv_style_set_bg_color(&style_row_dark, lv_color_hex(0x242424));
+        lv_style_set_bg_color(&style_pressed, lv_color_hex(0x7c7c7c));
+        lv_style_set_bg_opa(&style_pressed, 150);
 
         style_inited = true;
     }
@@ -72,7 +76,6 @@ lv_obj_t * app_preview_row_create(lv_obj_t * parent, const char * title, const c
         lv_obj_t * container_0 = container_create(parent);
         lv_obj_set_name_static(container_0, "app_preview_row_#");
         lv_obj_set_scrollable(container_0, false);
-        lv_obj_set_clickable(container_0, false);
 
         lv_obj_add_style(container_0, &style_row, 0);
         lv_obj_add_style(container_0, &style_row_light, 0);
@@ -81,11 +84,14 @@ lv_obj_t * app_preview_row_create(lv_obj_t * parent, const char * title, const c
         lv_obj_add_style(container_0, &style_row_dark, 0);
         app_preview_row_style_row_dark_ref = &style_row_dark;
         lv_subject_add_observer_obj(sb_system_theme, app_preview_row_container_0_style_enabled_cb_2, container_0, NULL);
+        lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
         lv_obj_t * wp_title_0 = wp_title_create(container_0);
         lv_label_set_text(wp_title_0, title);
 
         lv_obj_t * wp_text_0 = wp_text_create(container_0);
         lv_label_set_text(wp_text_0, detail);
+        lv_obj_set_width(wp_text_0, lv_pct(100));
+        lv_label_set_long_mode(wp_text_0, LV_LABEL_LONG_MODE_SCROLL_CIRCULAR);
 
         the_root = container_0;
     }

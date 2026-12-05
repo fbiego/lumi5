@@ -28,7 +28,11 @@
 		/>
 	</styles>
 
-	<view extends="lv_buttonmatrix" map="'1' '2' '3' '\n' '4' '5' '6'" style_bg_color-items-pressed="{sb_system_theme_color}">
+	<view
+		extends="lv_buttonmatrix"
+		map="&apos;1&apos; &apos;2&apos; &apos;3&apos; &apos;&#10;&apos; &apos;4&apos; &apos;5&apos; &apos;6&apos;"
+		style_bg_color-items-pressed="{sb_system_theme_color}"
+	>
 		<style name="style_keypad" />
 		<style name="style_key" selector="items" />
 		<style
