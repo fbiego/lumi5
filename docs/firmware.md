@@ -25,7 +25,7 @@ After boot, swipe up to unlock and swipe left from Home to open the apps view. T
 
 ## Wi-Fi
 
-Open **Settings → Connectivity → Wi-Fi**, enable Wi-Fi, and select **Scan for networks**. Tap a network to connect. The firmware remembers up to 16 networks and tries the most recently connected one when Wi-Fi starts. A saved network is removed if its connection attempt fails. The next selection of that network prompts for a password again if it is secured.
+Open **Settings → Connectivity → Wi-Fi**, enable Wi-Fi, and select **Scan for networks**. Tap a network to connect. The firmware remembers up to 16 networks and tries the most recently selected one when Wi-Fi starts. Saved credentials survive failed connections and dropouts. Automatic retries start after 2 seconds and back off to 30 seconds. Press and hold a secured network to update its password.
 
 The Tab5 uses a separate ESP32-C6 radio over SDIO. Both Lumi5 binaries flash the ESP32-P4. If Wi-Fi cannot start with the installed C6 firmware, use the matching ESP-Hosted 2.12.4 coprocessor project in `managed_components/espressif__esp_hosted/slave` with target `esp32c6` and SDIO transport. Flash the C6 via its dedicated download connector. [ESP-Hosted 2.12.4](https://components.espressif.com/components/espressif/esp_hosted/versions/2.12.4/readme) · [M5Stack C6 download connector and factory recovery](https://docs.m5stack.com/en/guide/tab5/c6_wifi_restore)
 

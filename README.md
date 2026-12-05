@@ -1,15 +1,23 @@
 # Lumi5
 
-Lumi5 is a touch-first firmware project for the M5Stack Tab5. Its Lumia interface brings together a tile-based Home screen, an app launcher, and a customizable lock screen. Swipe left from Home to browse apps, or swipe down from the status bar to open quick settings.
+Lumi5 is touch-first firmware for the M5Stack Tab5. Its **Lumia interface is an editable LVGL Pro project** with a tile-based Home screen, an app launcher, and a customizable lock screen. Swipe left from Home to browse apps, or drag down from the status bar for quick settings and media controls.
 
 ## Features
 
-- **Home and lock screen** with separate wallpapers, an adjustable accent color, and light and dark themes.
-- **Portrait and landscape layouts** with adjustable brightness, an idle timeout, and optional double-tap wake.
+- **Personalization** with separate Home and lock screen wallpapers, a customizable accent color, and light and dark themes.
+- **Display and lock screen** with four-way auto-rotate, manual portrait and landscape modes, optional PIN protection, an idle timeout, and double-tap wake.
+- **Wi-Fi and internet radio** with saved networks, automatic reconnection, and playback from direct MP3 or AAC stream links. The status view and lock screen offer playback controls and media volume.
 - **Live camera preview** using the Tab5’s built-in camera.
-- **Clock and battery information** with manual time setting, battery percentage, voltage, current, and charging status.
-- **Speaker feedback** with a startup chime and optional lock, unlock, and keyboard sounds.
+- **Clock and battery information** with manual time setting, online time sync, world clocks, and battery and charging readings.
+- **Built-in games** including Falling Keys, Memory Cards, and Circuit Paths.
+- **System sounds** with a startup chime and optional lock, unlock, and keyboard sounds.
 - **Saved preferences** that are restored when the Tab5 restarts.
+
+## Edit the Lumia UI in LVGL Pro
+
+Open [`components/lumia/`](components/lumia/) as a project folder in **LVGL Pro Editor**. Its [`project.xml`](components/lumia/project.xml) defines the 720 × 1280 portrait and 1280 × 720 landscape preview targets.
+
+Edit screens and components in Design or XML mode, preview your changes, then export the C code before rebuilding the Tab5 firmware. [Lumia UI project guide](components/lumia/README.md) · [LVGL Pro Editor overview](https://lvgl.io/docs/pro/editor/overview)
 
 ## Screenshots
 

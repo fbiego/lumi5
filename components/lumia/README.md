@@ -1,7 +1,7 @@
-# LVGL Pro Empty Project
+# Lumia UI
 
-A clean **LVGL Pro** project with nothing in it yet. Everything is set up, so you can
-start adding your own screens and components right away.
+Lumia is the **LVGL Pro** UI project for Lumi5 on the M5Stack Tab5. Open this folder
+in LVGL Pro Editor to edit the interface and preview the portrait and landscape targets.
 
 ## What's inside
 
@@ -12,14 +12,12 @@ start adding your own screens and components right away.
 - `images/`, `fonts/`: Assets, converted and compiled in by the Editor
 - `sim/`: The built-in simulator, see [`sim/README.md`](sim/README.md)
 
-## Where to start
+## Edit and preview
 
-Create your first screen in `screens/` (e.g. `screens/home.xml` with a `<screen>` root tag)
-and watch it render live in the preview. **Ctrl+B** or the hammer icon exports the C code and
-compiles it, **F5** runs it in the simulator.
-
-If you would rather start from something that already works, create a project from the
-**basic** template, or from any of the examples and tutorials on the Editor's launch screen.
+Open a screen under `screens/` in Design or XML mode. Select **Portrait** or **Landscape**
+to preview how it fits the two display sizes. Use the hammer icon to export the C code and
+compile the simulator. The ESP-IDF build uses the exported files when building Lumi5 for
+the Tab5. [LVGL Pro Editor overview](https://lvgl.io/docs/pro/editor/overview) · [Firmware build guide](../../docs/firmware.md)
 
 ## Learn more
 
