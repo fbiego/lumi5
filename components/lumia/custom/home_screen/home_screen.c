@@ -25,6 +25,15 @@ static lv_obj_t * home_page_view(lv_obj_t * tileview, uint32_t page)
     return lv_obj_get_child(lv_obj_get_child(tileview, page), 0);
 }
 
+static bool show_home_tiles(lv_obj_t * tileview)
+{
+    if (!tileview) return false;
+    lv_obj_t * tile_home = lv_obj_get_child(tileview, HOME_TILES);
+    if (!tile_home || lv_tileview_get_tile_active(tileview) == tile_home) return false;
+    lv_tileview_set_tile(tileview, tile_home, LV_ANIM_ON);
+    return true;
+}
+
 static void home_resolution_changed_cb(lv_event_t * e)
 {
     lv_obj_t * tileview = lv_event_get_user_data(e);
@@ -120,7 +129,11 @@ void lumia_back_button_cb(lv_event_t * e)
     if (lumia_keyboard_close()) return;
 
     lv_obj_t * current = lv_screen_active();
-    if (!current || current == home_screen) return;
+    if (!current) return;
+    if (current == home_screen) {
+        show_home_tiles(lv_obj_get_child_by_type(current, 0, &lv_tileview_class));
+        return;
+    }
     if (current == settings_screen && lumia_settings_close_panel(current)) return;
     if (lumia_messages_close_thread(current)) return;
 
@@ -151,11 +164,7 @@ void lumia_home_button_cb(lv_event_t * e)
     }
 
     lv_obj_t * tv = lv_obj_get_child_by_type(home_screen, 0, &lv_tileview_class);
-    lv_obj_t * tile_home = lv_obj_get_child(tv, HOME_TILES);
-    if (lv_tileview_get_tile_active(tv) != tile_home) {
-        lv_tileview_set_tile(tv, tile_home, LV_ANIM_ON);
-        return;
-    }
+    if (!tv || show_home_tiles(tv)) return;
 
     lv_obj_scroll_to_y(home_page_view(tv, HOME_TILES), 0, LV_ANIM_ON);
 }

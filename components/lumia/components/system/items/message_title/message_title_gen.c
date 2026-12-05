@@ -63,6 +63,7 @@ lv_obj_t * message_title_create(lv_obj_t * parent, const void * icon, const char
         lv_style_set_text_font(&style_base, font_inter_42);
         lv_style_set_pad_all(&style_base, 30);
         lv_style_set_pad_column(&style_base, 30);
+        lv_style_set_pad_bottom(&style_base, 16);
         lv_style_set_flex_cross_place(&style_base, LV_FLEX_ALIGN_CENTER);
         lv_style_set_flex_track_place(&style_base, LV_FLEX_ALIGN_END);
         lv_style_set_bg_color(&style_dark, lv_color_hex(0x323232));

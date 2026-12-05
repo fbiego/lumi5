@@ -23,6 +23,7 @@
 			text_font="font_inter_42"
 			pad_all="30"
 			pad_column="30"
+			pad_bottom="16"
 			flex_cross_place="center"
 			flex_track_place="end"
 		/>

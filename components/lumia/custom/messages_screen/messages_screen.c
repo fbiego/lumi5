@@ -197,11 +197,11 @@ lv_obj_t * lumia_messages_screen_create(void)
 
     lv_obj_set_scrollable(screen, false);
     lv_obj_bind_style(panel, &style_portrait_bottom_pad, LV_PART_MAIN, sb_system_pad_bottom, 1);
-    lv_obj_set_style_width(composer, lv_pct(97), LV_PART_MAIN);
+    // lv_obj_set_style_width(composer, lv_pct(97), LV_PART_MAIN);
     // int32_t send_width = lv_obj_get_style_width(send, LV_PART_MAIN);
     // lv_obj_set_style_pad_right(composer, send_width + 8, LV_PART_MAIN);
     // lv_obj_set_x(send, send_width);
-    lv_textarea_set_one_line(composer, true);
+    // lv_textarea_set_one_line(composer, true);
     lv_textarea_set_max_length(composer, MESSAGE_MAX_CHARS);
     lv_obj_set_click_focusable(send, false);
     lv_obj_add_event_cb(send, send_message, LV_EVENT_CLICKED, view);
