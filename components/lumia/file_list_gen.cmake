@@ -7,10 +7,12 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/dialogs/wp_dialog_text/wp_dialog_text_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/a1_image/a1_image_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_keypad/app_keypad_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_main_list/app_main_list_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_page_plain/app_page_plain_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_page/app_page_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_panel/app_panel_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_preview_row/app_preview_row_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_secondary_list/app_secondary_list_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_title/app_title_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/column/column_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/container/container_gen.c
@@ -46,6 +48,9 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/home_tile/home_tile_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/image_button/image_button_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/media_card/media_card_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/message_list_item/message_list_item_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/message_text_item/message_text_item_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/message_title/message_title_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/nav_button/nav_button_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/navigation_bar/navigation_bar_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/preview_item/preview_item_gen.c
@@ -99,20 +104,24 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_backspace_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_battery_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_bluetooth_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_brainstorm_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_brightness_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_camera_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_charge_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_dark_mode_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_lock_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_lvgl_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_microchip_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_minus_sign_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_music_next_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_music_pause_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_music_play_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_music_previous_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_piano_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_plus_sign_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_rotation_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_screen_off_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_send_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_settings_about_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_settings_accounts_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_settings_apps_data.c

@@ -185,6 +185,10 @@ extern const void * icon_music_next;
 extern const void * icon_music_pause;
 extern const void * icon_music_play;
 extern const void * icon_music_previous;
+extern const void * icon_piano;
+extern const void * icon_brainstorm;
+extern const void * icon_microchip;
+extern const void * icon_send;
 
 /*----------------
  * Subjects
@@ -285,10 +289,12 @@ void lumia_init_gen(const char * asset_path);
 #include "components/dialogs/wp_dialog_text/wp_dialog_text_gen.h"
 #include "components/generic/a1_image/a1_image_gen.h"
 #include "components/generic/app_keypad/app_keypad_gen.h"
+#include "components/generic/app_main_list/app_main_list_gen.h"
 #include "components/generic/app_page_plain/app_page_plain_gen.h"
 #include "components/generic/app_page/app_page_gen.h"
 #include "components/generic/app_panel/app_panel_gen.h"
 #include "components/generic/app_preview_row/app_preview_row_gen.h"
+#include "components/generic/app_secondary_list/app_secondary_list_gen.h"
 #include "components/generic/app_title/app_title_gen.h"
 #include "components/generic/column/column_gen.h"
 #include "components/generic/container/container_gen.h"
@@ -324,6 +330,9 @@ void lumia_init_gen(const char * asset_path);
 #include "components/system/items/home_tile/home_tile_gen.h"
 #include "components/system/items/image_button/image_button_gen.h"
 #include "components/system/items/media_card/media_card_gen.h"
+#include "components/system/items/message_list_item/message_list_item_gen.h"
+#include "components/system/items/message_text_item/message_text_item_gen.h"
+#include "components/system/items/message_title/message_title_gen.h"
 #include "components/system/items/nav_button/nav_button_gen.h"
 #include "components/system/items/navigation_bar/navigation_bar_gen.h"
 #include "components/system/items/preview_item/preview_item_gen.h"

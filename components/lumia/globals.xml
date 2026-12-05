@@ -1,164 +1,793 @@
-
 <globals>
-  <api>
-    <!-- Add <enumdefs> here -->
-  </api>
-  <consts>
-    <!-- Add <px>, <int>, <color> etc here -->
-  </consts>
-  <subjects>
-    <!-- Add <int>, <string>, or <float> subjects here -->
-    <int name="sb_placeholder_int" value="0"/>
-    <int name="sb_system_theme" value="1" help="System theme light/dark [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_system_orientation" value="0" help="Screen orientation [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_system_auto_rotate" value="0" help="Screen auto rotate [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_system_brightness" value="70" help="System brightness [set|get|change]" min_value="1" max_value="100"/>
-    <string name="sb_system_time" value="14:36" help="System time [set]"/>
-    <string name="sb_system_date" value="Sunday, November 29" help="System date [set]"/>
-    <color name="sb_system_theme_color" value="0x0050ef" help="Systemtheme color [set|get|change]"/>
-    <int name="sb_home_tile_opa" value="255" help="Home Tile Opacity [set|get|change]" min_value="0" max_value="255"/>
-    <int name="sb_home_tile_expand" value="0" help="Expand hometile in landscape [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_system_pad_right" value="0" help="Activate pad right in landscape when navbar is shown [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_system_pad_bottom" value="1" help="Activate pad bottom in portrait when navbar is hidded [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_navbar_opa" value="255" help="Navbar Opacity [set|get|change]" min_value="20" max_value="255"/>
-    <color name="sb_navbar_theme_color" value="0x000000" help="Navbar opa [set|get|change]"/>
-    <int name="sb_navbar_follow_theme" value="0" help="Navbar follow theme [set|get|change]"/>
-    <int name="sb_navbar_visible" value="0" help="Navbar visibility [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_navbar_hideable" value="1" help="Navbar hideable [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_status_view_visible" value="0" help="Status view visibility [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_lockscreen_visible" value="1" help="Lockscreen visibility [set|get|change]" min_value="0" max_value="1"/>
-    <pointer name="sb_homescreen_wallpaper" value="img_lvgl_portrait" help="Homescreen wallpaper [set]"/>
-    <pointer name="sb_lockscreen_wallpaper" value="img_lvgl_portrait" help="Lockscreen wallpaper [set]"/>
-    <!-- Power -->
-    <int name="sb_battery_percent" value="0" help="Battery percentage [set|get|change]" min_value="0" max_value="100"/>
-    <int name="sb_battery_voltage_mv" value="0" help="Battery voltage millivolts [set|get|change]"/>
-    <int name="sb_battery_current_ma" value="0" help="Battery current milliamps [set|get|change]"/>
-    <int name="sb_battery_power_mw" value="0" help="Battery power milliwatts [set|get|change]"/>
-    <int name="sb_battery_charge_state" value="0" help="Battery charge state [set|get|change]"/>
-    <int name="sb_battery_presence" value="0" help="Battery presence [set|get|change]"/>
-    <int name="sb_battery_charge_enabled" value="0" help="Battery charge enabled [set|get|change]"/>
-    <int name="sb_screen_lock" value="0" help="Screen lock [set|get|change]"/>
-    <!-- Preview controls for settings awaiting firmware integration. -->
-    <int name="sb_preview_usb_host_power" value="1" min_value="0" max_value="1"/>
-    <int name="sb_system_wifi_enabled" value="0" min_value="0" max_value="1" help="System wifi enabled [set|get|change]"/>
-    <int name="sb_wifi_connected" value="0" min_value="0" max_value="1" help="Wifi Connected [set]"/>
-    <string name="sb_wifi_connected_name" value="GitHub-2.4G" help="Connected wifi name [set]"/>
-    <int name="sb_preview_external_antenna" value="0" min_value="0" max_value="1"/>
-    <int name="sb_preview_show_system_apps" value="1" min_value="0" max_value="1"/>
-    <int name="sb_preview_automatic_time" value="0" min_value="0" max_value="1"/>
-    <int name="sb_preview_use_24_hour_time" value="1" min_value="0" max_value="1"/>
-    <int name="sb_preview_automatic_sync" value="0" min_value="0" max_value="1"/>
-    <int name="sb_preview_automatic_update_checks" value="0" min_value="0" max_value="1"/>
-    <int name="sb_sounds_lock" value="0" help="Screen lock sounds [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_sounds_keyboard" value="0" help="Keyboard sounds [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_wake_double_tap" value="0" help="Wakeup screen with double tap [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_screen_timeout" value="0" help="Screen timeout [set|get|change]" min_value="0" max_value="3"/>
-    <int name="sb_screen_charger_on" value="0" help="Keep screen on if charger is connected [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_system_volume" value="0" help="System volume [set|get|change]" min_value="0" max_value="1"/>
-    <int name="sb_system_time_offset" value="0" help="Time offset [set|get|change]"/>
-    <int name="sb_system_airplane" value="0" min_value="0" max_value="1" help="System airplane mode [set|get|change]"/>
-    <int name="sb_system_bluetooth" value="1" min_value="0" max_value="1" help="System bluetooth [set|get|change]"/>
-    <int name="sb_media_volume" value="50" min_value="0" max_value="100" help="Media volume [set|get|change]"/>
-    <string name="sb_media_artist" value="Taylor Swift" help="Media artist [set]"/>
-    <string name="sb_media_track" value="marjorie" help="Media track name [set]"/>
-    <string name="sb_media_app" value="Music" help="App playing media [set]"/>
-    <int name="sb_media_state" value="1" help="Media state 0 stopped, 1 paused, 2 playing [set|get|change]" min_value="0" max_value="2"/>
-  </subjects>
-  <images>
-    <!-- Add <file> or <data> tags here -->
-    <data name="icon_camera" src_path="images/apps/icon_camera.png" color_format="a1"/>
-    <data name="icon_alarm" src_path="images/actions/icon_alarm.png" color_format="a1"/>
-    <data name="icon_battery" src_path="images/actions/icon_battery_64.png" color_format="a1"/>
-    <data name="icon_dark_mode" src_path="images/actions/icon_dark_mode.png" color_format="a1"/>
-    <data name="icon_window" src_path="images/actions/icon_window.png" color_format="a1"/>
-    <data name="icon_back" src_path="images/actions/icon_back.png" color_format="a1"/>
-    <data name="icon_screen_off" src_path="images/actions/icon_screen_off.png" color_format="a1"/>
-    <data name="icon_airplane" src_path="images/actions/icon_airplane.png" color_format="a1"/>
-    <data name="icon_rotation" src_path="images/actions/icon_rotation.png" color_format="a1"/>
-    <data name="icon_wifi" src_path="images/actions/icon_wifi.png" color_format="a1"/>
-    <data name="icon_settings" src_path="images/actions/icon_settings.png" color_format="a1"/>
-    <data name="icon_brightness" src_path="images/actions/icon_brightness.png" color_format="a1"/>
-    <data name="icon_app_settings" src_path="images/apps/icon_app_settings.png" color_format="a1"/>
-    <data name="icon_app_alarms" src_path="images/apps/icon_app_alarm.png" color_format="a1"/>
-    <data name="icon_app_calculator" src_path="images/apps/icon_app_calculator.png" color_format="a1"/>
-    <data name="icon_app_calendar" src_path="images/apps/icon_app_calendar.png" color_format="a1"/>
-    <data name="icon_app_clock" src_path="images/apps/icon_app_clock.png" color_format="a1"/>
-    <data name="icon_app_contacts" src_path="images/apps/icon_app_contacts.png" color_format="a1"/>
-    <data name="icon_app_files" src_path="images/apps/icon_app_files.png" color_format="a1"/>
-    <data name="icon_app_message" src_path="images/apps/icon_app_message.png" color_format="a1"/>
-    <data name="icon_app_music" src_path="images/apps/icon_app_music.png" color_format="a1"/>
-    <data name="icon_app_phone" src_path="images/apps/icon_app_phone.png" color_format="a1"/>
-    <data name="icon_app_photos" src_path="images/apps/icon_app_photos.png" color_format="a1"/>
-    <data name="icon_app_radio" src_path="images/apps/icon_app_radio.png" color_format="a1"/>
-    <data name="icon_app_recorder" src_path="images/apps/icon_app_recorder.png" color_format="a1"/>
-    <data name="icon_app_stopwatch" src_path="images/apps/icon_app_stopwatch.png" color_format="a1"/>
-    <data name="icon_app_store" src_path="images/apps/icon_app_store.png" color_format="a1"/>
-    <data name="icon_app_timer" src_path="images/apps/icon_app_timer.png" color_format="a1"/>
-    <data name="icon_app_weather" src_path="images/apps/icon_app_weather.png" color_format="a1"/>
-    <data name="icon_app_sound" src_path="images/apps/icon_app_sound.png" color_format="a1"/>
-    <data name="icon_app_level" src_path="images/apps/icon_app_level.png" color_format="a1"/>
-    <data name="icon_settings_time" src_path="images/actions/icon_settings_time.png" color_format="a1"/>
-    <data name="icon_settings_apps" src_path="images/actions/icon_settings_apps.png" color_format="a1"/>
-    <data name="icon_settings_accounts" src_path="images/actions/icon_settings_accounts.png" color_format="a1"/>
-    <data name="icon_settings_updates" src_path="images/actions/icon_settings_updates.png" color_format="a1"/>
-    <data name="icon_settings_about" src_path="images/actions/icon_settings_about.png" color_format="a1"/>
-    <data name="icon_settings_connectivity" src_path="images/actions/icon_settings_connectivity.png" color_format="a1"/>
-    <data name="icon_settings_devices" src_path="images/actions/icon_settings_devices.png" color_format="a1"/>
-    <data name="icon_settings_system" src_path="images/actions/icon_settings_system.png" color_format="a1"/>
-    <data name="icon_settings_personalization" src_path="images/actions/icon_settings_personalization.png" color_format="a1"/>
-    <!-- Wallpapers START -->
-    <data name="img_backpack_landscape" src_path="images/wallpaper/backpack_landscape.png" color_format="rgb565"/>
-    <data name="img_backpack_portrait" src_path="images/wallpaper/backpack_portrait.png" color_format="rgb565"/>
-    <data name="img_backpack_preview" src_path="images/wallpaper/backpack_preview.png" color_format="rgb565"/>
-    <data name="img_islands_landscape" src_path="images/wallpaper/islands_landscape.png" color_format="rgb565"/>
-    <data name="img_islands_portrait" src_path="images/wallpaper/islands_portrait.png" color_format="rgb565"/>
-    <data name="img_islands_preview" src_path="images/wallpaper/islands_preview.png" color_format="rgb565"/>
-    <data name="img_night_camp_landscape" src_path="images/wallpaper/night_camp_landscape.png" color_format="rgb565"/>
-    <data name="img_night_camp_portrait" src_path="images/wallpaper/night_camp_portrait.png" color_format="rgb565"/>
-    <data name="img_night_camp_preview" src_path="images/wallpaper/night_camp_preview.png" color_format="rgb565"/>
-    <data name="img_windows_10_dark_landscape" src_path="images/wallpaper/windows_10_dark_landscape.png" color_format="rgb565"/>
-    <data name="img_windows_10_dark_portrait" src_path="images/wallpaper/windows_10_dark_portrait.png" color_format="rgb565"/>
-    <data name="img_windows_10_dark_preview" src_path="images/wallpaper/windows_10_dark_preview.png" color_format="rgb565"/>
-    <data name="icon_lvgl" src_path="images/actions/lvgl_logo_60.png" color_format="a1"/>
-    <data name="icon_bluetooth" src_path="images/actions/icon_bluetooth.png" color_format="a1"/>
-    <data name="img_lvgl_preview" src_path="images/wallpaper/lvgl_preview.png" color_format="rgb565"/>
-    <data name="icon_arrow_left" src_path="images/actions/icon_arrow_left.png" color_format="a1"/>
-    <data name="icon_arrow_right" src_path="images/actions/icon_arrow_right.png" color_format="a1"/>
-    <data name="icon_minus_sign" src_path="images/actions/icon_minus_sign.png" color_format="a1"/>
-    <data name="icon_plus_sign" src_path="images/actions/icon_plus_sign.png" color_format="a1"/>
-    <!-- Wallpapers END -->
-    <data name="img_lvgl_landscape" src_path="images/wallpaper/lvgl_landscape.png" color_format="rgb565"/>
-    <data name="img_lvgl_portrait" src_path="images/wallpaper/lvgl_portrait.png" color_format="rgb565"/>
-    <data name="img_lvgl_logo_white" src_path="images/actions/lvgl_logo_white_128.png" color_format="rgb565a8"/>
-    <data name="icon_lock" src_path="images/actions/icon_lock.png" color_format="a1"/>
-    <data name="icon_backspace" src_path="images/actions/icon_backspace.png" color_format="a1"/>
-    <data name="icon_charge" src_path="images/actions/icon_charge.png" color_format="a1"/>
-    <data name="img_m5stack_128" src_path="images/actions/img_m5stack_128.png" color_format="rgb565a8"/>
-    <data name="icon_music_next" src_path="images/actions/icon_music_next.png" color_format="a1"/>
-    <data name="icon_music_pause" src_path="images/actions/icon_music_pause.png" color_format="a1"/>
-    <data name="icon_music_play" src_path="images/actions/icon_music_play.png" color_format="a1"/>
-    <data name="icon_music_previous" src_path="images/actions/icon_music_previous.png" color_format="a1"/>
-  </images>
-  <fonts>
-    <!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->
-    <bin name="font_inter_24" src_path="fonts/Inter_24pt-Regular.ttf" size="24" as_file="false" bpp="4" range="0x20-0x7f" symbols="…€¥" lv_fallback="lv_font_montserrat_24"/>
-    <bin name="font_inter_36" src_path="fonts/Inter_24pt-Regular.ttf" size="36" as_file="false" bpp="4" range="0x20-0x7f" symbols="…€¥" lv_fallback="lv_font_montserrat_36"/>
-    <bin name="font_inter_42" src_path="fonts/Inter_24pt-Regular.ttf" size="42" as_file="false" bpp="4" range="0x20-0x7f, 0x2022" symbols="…€¥"/>
-    <bin name="font_inter_96" src_path="fonts/Inter_24pt-Regular.ttf" size="96" as_file="false" bpp="4" range="0x30-0x3A" symbols="" lv_fallback="font_inter_42_data"/>
-    <bin name="font_inter_120" src_path="fonts/Inter_24pt-Regular.ttf" size="120" as_file="false" bpp="4" range="0x30-0x3A" symbols="" lv_fallback="font_inter_42_data"/>
-  </fonts>
-  <styles>
-    <!-- Add <style> tags here -->
-    <style name="style_base_light" bg_color="0xffffff" text_color="0x000000" border_color="0x000000"/>
-    <style name="style_base_grey" bg_color="0xa9a9a9" text_color="0x000000" border_color="0x808080"/>
-    <style name="style_base_dark" bg_color="0x000000" text_color="0xffffff" border_color="0xffffff"/>
-    <style name="style_text_light" text_color="0x000000"/>
-    <style name="style_text_grey" text_color="0x727272"/>
-    <style name="style_text_dark" text_color="0xffffff"/>
-    <style name="style_image_light" image_recolor="0x000000" image_recolor_opa="255"/>
-    <style name="style_image_grey" image_recolor="0x727272" image_recolor_opa="255"/>
-    <style name="style_image_dark" image_recolor="0xffffff" image_recolor_opa="255"/>
-    <style name="style_landscape_right_pad" pad_right="100"/>
-    <style name="style_portrait_bottom_pad" pad_bottom="100"/>
-  </styles>
+	<api>
+		<!-- Add <enumdefs> here -->
+	</api>
+	<consts>
+		<!-- Add <px>, <int>, <color> etc here -->
+	</consts>
+	<subjects>
+		<!-- Add <int>, <string>, or <float> subjects here -->
+		<int name="sb_placeholder_int" value="0" />
+		<int
+			name="sb_system_theme"
+			value="1"
+			help="System theme light/dark [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_system_orientation"
+			value="0"
+			help="Screen orientation [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_system_auto_rotate"
+			value="0"
+			help="Screen auto rotate [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_system_brightness"
+			value="70"
+			help="System brightness [set|get|change]"
+			min_value="1"
+			max_value="100"
+		/>
+		<string name="sb_system_time" value="14:36" help="System time [set]" />
+		<string
+			name="sb_system_date"
+			value="Sunday, November 29"
+			help="System date [set]"
+		/>
+		<color
+			name="sb_system_theme_color"
+			value="0x0050ef"
+			help="Systemtheme color [set|get|change]"
+		/>
+		<int
+			name="sb_home_tile_opa"
+			value="255"
+			help="Home Tile Opacity [set|get|change]"
+			min_value="0"
+			max_value="255"
+		/>
+		<int
+			name="sb_home_tile_expand"
+			value="0"
+			help="Expand hometile in landscape [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_system_pad_right"
+			value="0"
+			help="Activate pad right in landscape when navbar is shown [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_system_pad_bottom"
+			value="1"
+			help="Activate pad bottom in portrait when navbar is hidded [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_navbar_opa"
+			value="255"
+			help="Navbar Opacity [set|get|change]"
+			min_value="20"
+			max_value="255"
+		/>
+		<color
+			name="sb_navbar_theme_color"
+			value="0x000000"
+			help="Navbar opa [set|get|change]"
+		/>
+		<int
+			name="sb_navbar_follow_theme"
+			value="0"
+			help="Navbar follow theme [set|get|change]"
+		/>
+		<int
+			name="sb_navbar_visible"
+			value="0"
+			help="Navbar visibility [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_navbar_hideable"
+			value="1"
+			help="Navbar hideable [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_status_view_visible"
+			value="0"
+			help="Status view visibility [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_lockscreen_visible"
+			value="1"
+			help="Lockscreen visibility [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<pointer
+			name="sb_homescreen_wallpaper"
+			value="img_lvgl_portrait"
+			help="Homescreen wallpaper [set]"
+		/>
+		<pointer
+			name="sb_lockscreen_wallpaper"
+			value="img_lvgl_portrait"
+			help="Lockscreen wallpaper [set]"
+		/>
+		<!-- Power -->
+		<int
+			name="sb_battery_percent"
+			value="0"
+			help="Battery percentage [set|get|change]"
+			min_value="0"
+			max_value="100"
+		/>
+		<int
+			name="sb_battery_voltage_mv"
+			value="0"
+			help="Battery voltage millivolts [set|get|change]"
+		/>
+		<int
+			name="sb_battery_current_ma"
+			value="0"
+			help="Battery current milliamps [set|get|change]"
+		/>
+		<int
+			name="sb_battery_power_mw"
+			value="0"
+			help="Battery power milliwatts [set|get|change]"
+		/>
+		<int
+			name="sb_battery_charge_state"
+			value="0"
+			help="Battery charge state [set|get|change]"
+		/>
+		<int
+			name="sb_battery_presence"
+			value="0"
+			help="Battery presence [set|get|change]"
+		/>
+		<int
+			name="sb_battery_charge_enabled"
+			value="0"
+			help="Battery charge enabled [set|get|change]"
+		/>
+		<int
+			name="sb_screen_lock"
+			value="0"
+			help="Screen lock [set|get|change]"
+		/>
+		<!-- Preview controls for settings awaiting firmware integration. -->
+		<int
+			name="sb_preview_usb_host_power"
+			value="1"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_system_wifi_enabled"
+			value="0"
+			min_value="0"
+			max_value="1"
+			help="System wifi enabled [set|get|change]"
+		/>
+		<int
+			name="sb_wifi_connected"
+			value="0"
+			min_value="0"
+			max_value="1"
+			help="Wifi Connected [set]"
+		/>
+		<string
+			name="sb_wifi_connected_name"
+			value="GitHub-2.4G"
+			help="Connected wifi name [set]"
+		/>
+		<int
+			name="sb_preview_external_antenna"
+			value="0"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_preview_show_system_apps"
+			value="1"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_preview_automatic_time"
+			value="0"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_preview_use_24_hour_time"
+			value="1"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_preview_automatic_sync"
+			value="0"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_preview_automatic_update_checks"
+			value="0"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_sounds_lock"
+			value="0"
+			help="Screen lock sounds [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_sounds_keyboard"
+			value="0"
+			help="Keyboard sounds [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_wake_double_tap"
+			value="0"
+			help="Wakeup screen with double tap [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_screen_timeout"
+			value="0"
+			help="Screen timeout [set|get|change]"
+			min_value="0"
+			max_value="3"
+		/>
+		<int
+			name="sb_screen_charger_on"
+			value="0"
+			help="Keep screen on if charger is connected [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_system_volume"
+			value="0"
+			help="System volume [set|get|change]"
+			min_value="0"
+			max_value="1"
+		/>
+		<int
+			name="sb_system_time_offset"
+			value="0"
+			help="Time offset [set|get|change]"
+		/>
+		<int
+			name="sb_system_airplane"
+			value="0"
+			min_value="0"
+			max_value="1"
+			help="System airplane mode [set|get|change]"
+		/>
+		<int
+			name="sb_system_bluetooth"
+			value="1"
+			min_value="0"
+			max_value="1"
+			help="System bluetooth [set|get|change]"
+		/>
+		<int
+			name="sb_media_volume"
+			value="50"
+			min_value="0"
+			max_value="100"
+			help="Media volume [set|get|change]"
+		/>
+		<string
+			name="sb_media_artist"
+			value="Taylor Swift"
+			help="Media artist [set]"
+		/>
+		<string
+			name="sb_media_track"
+			value="marjorie"
+			help="Media track name [set]"
+		/>
+		<string
+			name="sb_media_app"
+			value="Music"
+			help="App playing media [set]"
+		/>
+		<int
+			name="sb_media_state"
+			value="1"
+			help="Media state 0 stopped, 1 paused, 2 playing [set|get|change]"
+			min_value="0"
+			max_value="2"
+		/>
+	</subjects>
+	<images>
+		<!-- Add <file> or <data> tags here -->
+		<data
+			name="icon_camera"
+			src_path="images/apps/icon_camera.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_alarm"
+			src_path="images/actions/icon_alarm.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_battery"
+			src_path="images/actions/icon_battery_64.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_dark_mode"
+			src_path="images/actions/icon_dark_mode.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_window"
+			src_path="images/actions/icon_window.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_back"
+			src_path="images/actions/icon_back.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_screen_off"
+			src_path="images/actions/icon_screen_off.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_airplane"
+			src_path="images/actions/icon_airplane.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_rotation"
+			src_path="images/actions/icon_rotation.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_wifi"
+			src_path="images/actions/icon_wifi.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_settings"
+			src_path="images/actions/icon_settings.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_brightness"
+			src_path="images/actions/icon_brightness.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_settings"
+			src_path="images/apps/icon_app_settings.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_alarms"
+			src_path="images/apps/icon_app_alarm.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_calculator"
+			src_path="images/apps/icon_app_calculator.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_calendar"
+			src_path="images/apps/icon_app_calendar.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_clock"
+			src_path="images/apps/icon_app_clock.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_contacts"
+			src_path="images/apps/icon_app_contacts.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_files"
+			src_path="images/apps/icon_app_files.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_message"
+			src_path="images/apps/icon_app_message.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_music"
+			src_path="images/apps/icon_app_music.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_phone"
+			src_path="images/apps/icon_app_phone.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_photos"
+			src_path="images/apps/icon_app_photos.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_radio"
+			src_path="images/apps/icon_app_radio.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_recorder"
+			src_path="images/apps/icon_app_recorder.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_stopwatch"
+			src_path="images/apps/icon_app_stopwatch.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_store"
+			src_path="images/apps/icon_app_store.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_timer"
+			src_path="images/apps/icon_app_timer.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_weather"
+			src_path="images/apps/icon_app_weather.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_sound"
+			src_path="images/apps/icon_app_sound.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_app_level"
+			src_path="images/apps/icon_app_level.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_settings_time"
+			src_path="images/actions/icon_settings_time.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_settings_apps"
+			src_path="images/actions/icon_settings_apps.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_settings_accounts"
+			src_path="images/actions/icon_settings_accounts.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_settings_updates"
+			src_path="images/actions/icon_settings_updates.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_settings_about"
+			src_path="images/actions/icon_settings_about.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_settings_connectivity"
+			src_path="images/actions/icon_settings_connectivity.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_settings_devices"
+			src_path="images/actions/icon_settings_devices.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_settings_system"
+			src_path="images/actions/icon_settings_system.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_settings_personalization"
+			src_path="images/actions/icon_settings_personalization.png"
+			color_format="a1"
+		/>
+		<!-- Wallpapers START -->
+		<data
+			name="img_backpack_landscape"
+			src_path="images/wallpaper/backpack_landscape.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_backpack_portrait"
+			src_path="images/wallpaper/backpack_portrait.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_backpack_preview"
+			src_path="images/wallpaper/backpack_preview.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_islands_landscape"
+			src_path="images/wallpaper/islands_landscape.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_islands_portrait"
+			src_path="images/wallpaper/islands_portrait.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_islands_preview"
+			src_path="images/wallpaper/islands_preview.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_night_camp_landscape"
+			src_path="images/wallpaper/night_camp_landscape.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_night_camp_portrait"
+			src_path="images/wallpaper/night_camp_portrait.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_night_camp_preview"
+			src_path="images/wallpaper/night_camp_preview.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_windows_10_dark_landscape"
+			src_path="images/wallpaper/windows_10_dark_landscape.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_windows_10_dark_portrait"
+			src_path="images/wallpaper/windows_10_dark_portrait.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_windows_10_dark_preview"
+			src_path="images/wallpaper/windows_10_dark_preview.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="icon_lvgl"
+			src_path="images/actions/lvgl_logo_60.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_bluetooth"
+			src_path="images/actions/icon_bluetooth.png"
+			color_format="a1"
+		/>
+		<data
+			name="img_lvgl_preview"
+			src_path="images/wallpaper/lvgl_preview.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="icon_arrow_left"
+			src_path="images/actions/icon_arrow_left.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_arrow_right"
+			src_path="images/actions/icon_arrow_right.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_minus_sign"
+			src_path="images/actions/icon_minus_sign.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_plus_sign"
+			src_path="images/actions/icon_plus_sign.png"
+			color_format="a1"
+		/>
+		<!-- Wallpapers END -->
+		<data
+			name="img_lvgl_landscape"
+			src_path="images/wallpaper/lvgl_landscape.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_lvgl_portrait"
+			src_path="images/wallpaper/lvgl_portrait.png"
+			color_format="rgb565"
+		/>
+		<data
+			name="img_lvgl_logo_white"
+			src_path="images/actions/lvgl_logo_white_128.png"
+			color_format="rgb565a8"
+		/>
+		<data
+			name="icon_lock"
+			src_path="images/actions/icon_lock.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_backspace"
+			src_path="images/actions/icon_backspace.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_charge"
+			src_path="images/actions/icon_charge.png"
+			color_format="a1"
+		/>
+		<data
+			name="img_m5stack_128"
+			src_path="images/actions/img_m5stack_128.png"
+			color_format="rgb565a8"
+		/>
+		<data
+			name="icon_music_next"
+			src_path="images/actions/icon_music_next.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_music_pause"
+			src_path="images/actions/icon_music_pause.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_music_play"
+			src_path="images/actions/icon_music_play.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_music_previous"
+			src_path="images/actions/icon_music_previous.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_piano"
+			src_path="images/actions/icon_piano.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_brainstorm"
+			src_path="images/actions/icon_brainstorm.png"
+			color_format="a1"
+		/>
+		<data
+			name="icon_microchip"
+			src_path="images/actions/icon_microchip.png"
+			color_format="a1"
+		/>
+		<data name="icon_send" src_path="images/actions/icon_send.png" color_format="a1" />
+	</images>
+	<fonts>
+		<!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->
+		<bin
+			name="font_inter_24"
+			src_path="fonts/Inter_24pt-Regular.ttf"
+			size="24"
+			as_file="false"
+			bpp="4"
+			range="0x20-0x7f"
+			symbols="…€¥"
+			lv_fallback="lv_font_montserrat_24"
+		/>
+		<bin
+			name="font_inter_36"
+			src_path="fonts/Inter_24pt-Regular.ttf"
+			size="36"
+			as_file="false"
+			bpp="4"
+			range="0x20-0x7f"
+			symbols="…€¥"
+			lv_fallback="lv_font_montserrat_36"
+		/>
+		<bin
+			name="font_inter_42"
+			src_path="fonts/Inter_24pt-Regular.ttf"
+			size="42"
+			as_file="false"
+			bpp="4"
+			range="0x20-0x7f, 0x2022"
+			symbols="…€¥"
+		/>
+		<bin
+			name="font_inter_96"
+			src_path="fonts/Inter_24pt-Regular.ttf"
+			size="96"
+			as_file="false"
+			bpp="4"
+			range="0x30-0x3A"
+			symbols=""
+			lv_fallback="font_inter_42_data"
+		/>
+		<bin
+			name="font_inter_120"
+			src_path="fonts/Inter_24pt-Regular.ttf"
+			size="120"
+			as_file="false"
+			bpp="4"
+			range="0x30-0x3A"
+			symbols=""
+			lv_fallback="font_inter_42_data"
+		/>
+	</fonts>
+	<styles>
+		<!-- Add <style> tags here -->
+		<style
+			name="style_base_light"
+			bg_color="0xffffff"
+			text_color="0x000000"
+			border_color="0x000000"
+		/>
+		<style
+			name="style_base_grey"
+			bg_color="0xa9a9a9"
+			text_color="0x000000"
+			border_color="0x808080"
+		/>
+		<style
+			name="style_base_dark"
+			bg_color="0x000000"
+			text_color="0xffffff"
+			border_color="0xffffff"
+		/>
+		<style name="style_text_light" text_color="0x000000" />
+		<style name="style_text_grey" text_color="0x727272" />
+		<style name="style_text_dark" text_color="0xffffff" />
+		<style
+			name="style_image_light"
+			image_recolor="0x000000"
+			image_recolor_opa="255"
+		/>
+		<style
+			name="style_image_grey"
+			image_recolor="0x727272"
+			image_recolor_opa="255"
+		/>
+		<style
+			name="style_image_dark"
+			image_recolor="0xffffff"
+			image_recolor_opa="255"
+		/>
+		<style name="style_landscape_right_pad" pad_right="100" />
+		<style name="style_portrait_bottom_pad" pad_bottom="100" />
+	</styles>
 </globals>

@@ -1,6 +1,7 @@
 #include "app_screens.h"
 
 #include "../keyboard/keyboard.h"
+#include "../messages_screen/messages_screen.h"
 #include "../falling_keys/falling_keys.h"
 #include "../puzzle_games/puzzle_games.h"
 
@@ -169,7 +170,7 @@ static const app_screen_t apps[] = {
     {.id = "screen_level", .create = screen_level_create},
 #endif
 #if __has_include("../../screens/apps/screen_messages/screen_messages_gen.h")
-    {.id = "screen_messages", .create = screen_messages_create},
+    {.id = "screen_messages", .create = lumia_messages_screen_create},
 #endif
 #if __has_include("../../screens/apps/screen_music/screen_music_gen.h")
     {.id = "screen_music", .create = screen_music_create},

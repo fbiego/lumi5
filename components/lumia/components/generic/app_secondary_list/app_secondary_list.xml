@@ -1,0 +1,30 @@
+<component>
+	<previews>
+		<preview width="720" height="1280" style_bg_color="0x000000" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="100%"
+			height="100%"
+			layout="flex"
+			flex_flow="column"
+			pad_all="36"
+			pad_row="24"
+			pad_ver="100"
+			flex_grow="1"
+		/>
+	</styles>
+
+	<view extends="container">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+	</view>
+</component>

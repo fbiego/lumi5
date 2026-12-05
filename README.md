@@ -1,6 +1,9 @@
 # Lumi5
 
-Lumi5 is touch-first firmware for the M5Stack Tab5. Its **Lumia interface is an editable LVGL Pro project** with a tile-based Home screen, an app launcher, and a customizable lock screen. Swipe left from Home to browse apps, or drag down from the status bar for quick settings and media controls.
+Lumi5 is touch-first firmware for the M5Stack Tab5. Its **Lumia interface is an LVGL Pro project** with a tile-based Home screen, an app launcher, and a customizable lock screen. Swipe left from Home to browse apps, or drag down from the status bar for quick settings and media controls.
+
+
+<a href="https://espverse.com/missions/lumi5"><img src="https://espverse.com/assets/images/espverse_badge.png" alt="Flashable on ESPVerse" width="200"></a>
 
 ## Features
 

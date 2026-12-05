@@ -2,6 +2,7 @@
 
 #include "../app_screens/app_screens.h"
 #include "../keyboard/keyboard.h"
+#include "../messages_screen/messages_screen.h"
 #include "../settings_screen/settings_screen.h"
 #include "../status_overlay/status_overlay.h"
 
@@ -121,6 +122,7 @@ void lumia_back_button_cb(lv_event_t * e)
     lv_obj_t * current = lv_screen_active();
     if (!current || current == home_screen) return;
     if (current == settings_screen && lumia_settings_close_panel(current)) return;
+    if (lumia_messages_close_thread(current)) return;
 
     lv_obj_t * home = create_system_screen(screen_home_create);
     if (!home) return;
@@ -184,11 +186,11 @@ void on_home_screen_cb(lv_event_t * e)
     lv_obj_t * tile_apps = lv_tileview_add_tile(tv, HOME_APPS, 0, LV_DIR_LEFT);
     lv_obj_t * apps = apps_view_create(tile_apps);
     if (apps) {
-        lv_obj_t * circuit = app_list_item_create(apps, icon_app_calculator, "Circuit Paths", "screen_circuit_paths");
+        lv_obj_t * circuit = app_list_item_create(apps, icon_microchip, "Circuit Paths", "screen_circuit_paths");
         if (circuit) lv_obj_move_to_index(circuit, 4);
-        lv_obj_t * game = app_list_item_create(apps, icon_app_music, "Falling Keys", "screen_falling_keys");
+        lv_obj_t * game = app_list_item_create(apps, icon_piano, "Falling Keys", "screen_falling_keys");
         if (game) lv_obj_move_to_index(game, 7);
-        lv_obj_t * memory = app_list_item_create(apps, icon_app_photos, "Memory Cards", "screen_memory_cards");
+        lv_obj_t * memory = app_list_item_create(apps, icon_brainstorm, "Memory Cards", "screen_memory_cards");
         if (memory) lv_obj_move_to_index(memory, 10);
     }
 

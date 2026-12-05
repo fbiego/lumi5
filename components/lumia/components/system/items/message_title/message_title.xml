@@ -1,0 +1,68 @@
+<component>
+	<previews>
+		<preview width="720" height="240" style_bg_color="0x545454" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+		<prop name="icon" type="image" default="icon_settings_accounts" />
+		<prop name="text" type="string" default="John Doe" />
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="100%"
+			height="180"
+			bg_color="0x575757"
+			bg_opa="255"
+			layout="flex"
+			text_color="0xfff"
+			text_font="font_inter_42"
+			pad_all="30"
+			pad_column="30"
+			flex_cross_place="center"
+			flex_track_place="end"
+		/>
+
+		<style name="style_dark" bg_color="0x323232" />
+		<style
+			name="style_icon_pressed"
+			bg_color="0xffffff"
+			bg_opa="0"
+			image_recolor="0xa0a0a0"
+			image_recolor_opa="200"
+		/>
+	</styles>
+
+	<view extends="container">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+
+		<style name="style_dark" enabled="{sb_system_theme == 1}" />
+
+		<a1_image
+			name="settings_back_button"
+			src="icon_back"
+			clickable="true"
+			hidden="{sb_system_orientation == 1}"
+		>
+			<style name="style_icon_pressed" selector="pressed" />
+			<!-- <bind_style_prop subject="sb_system_theme_color" prop="image_recolor" /> -->
+		</a1_image>
+
+		<container width="100" height="100" style_radius="50" style_bg_opa="50">
+			<style name="style_base_light" enabled="{sb_system_theme == 1}" />
+			<style name="style_base_dark" enabled="{sb_system_theme == 0}" />
+			<themed_dark_image
+				src="$icon"
+				style_image_recolor_opa="255"
+				align="center"
+			/>
+		</container>
+
+		<lv_label text="$text" />
+	</view>
+</component>

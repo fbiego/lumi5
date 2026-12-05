@@ -1,0 +1,82 @@
+<component>
+	<previews>
+		<preview width="720" height="240" style_bg_color="0x808080" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+		<prop name="icon" type="image" default="icon_settings_accounts" />
+		<prop name="title" type="string" default="John Doe" />
+		<prop name="label" type="string" default="Lorem ipsum" />
+		<prop name="unread" type="bool" default="false" />
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="100%"
+			height="110"
+			pad_all="16"
+			pad_hor="36"
+			pad_column="16"
+			layout="flex"
+			flex_track_place="center"
+			flex_cross_place="center"
+		/>
+		<style name="style_pressed" bg_color="0xe1e1e1" bg_opa="150" />
+		<style name="style_checked" bg_color="0xe1e1e1" bg_opa="100" />
+		<style
+			name="style_text"
+			layout="flex"
+			flex_flow="column"
+			text_font="font_inter_36"
+		/>
+	</styles>
+
+	<view
+		extends="container"
+		checkable="true"
+		radio_button="true"
+		scrollable="false"
+	>
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+
+		<style name="style_pressed" selector="pressed" />
+
+		<style
+			name="style_checked"
+			selector="checked"
+			enabled="{sb_system_orientation == 1}"
+		/>
+
+		<container width="100" height="100" style_radius="50" style_bg_opa="50">
+			<style name="style_base_light" enabled="{sb_system_theme == 1}" />
+			<style name="style_base_dark" enabled="{sb_system_theme == 0}" />
+			<themed_dark_image
+				src="$icon"
+				style_image_recolor_opa="255"
+				align="center"
+			/>
+		</container>
+
+		<container clickable="false">
+			<style name="style_text" />
+			<style name="style_text_light" enabled="{sb_system_theme == 0}" />
+			<style name="style_text_dark" enabled="{sb_system_theme == 1}" />
+			<lv_label
+				text="$title"
+				style_text_color-checked="{sb_system_theme_color}"
+				checked="{unread}"
+			/>
+			<lv_label
+				text="$label"
+				style_text_font="font_inter_24"
+				style_text_color-checked="{sb_system_theme_color}"
+				checked="{unread}"
+			/>
+		</container>
+	</view>
+</component>

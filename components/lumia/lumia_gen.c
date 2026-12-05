@@ -214,6 +214,14 @@ const void * icon_music_play = NULL;
 extern const void * icon_music_play_data;
 const void * icon_music_previous = NULL;
 extern const void * icon_music_previous_data;
+const void * icon_piano = NULL;
+extern const void * icon_piano_data;
+const void * icon_brainstorm = NULL;
+extern const void * icon_brainstorm_data;
+const void * icon_microchip = NULL;
+extern const void * icon_microchip_data;
+const void * icon_send = NULL;
+extern const void * icon_send_data;
 
 /*----------------
  * Global styles
@@ -628,6 +636,22 @@ void lumia_init_gen(const char * asset_path)
         if (!icon_music_previous) {
             icon_music_previous = &icon_music_previous_data;
         }
+        /* icon_piano */
+        if (!icon_piano) {
+            icon_piano = &icon_piano_data;
+        }
+        /* icon_brainstorm */
+        if (!icon_brainstorm) {
+            icon_brainstorm = &icon_brainstorm_data;
+        }
+        /* icon_microchip */
+        if (!icon_microchip) {
+            icon_microchip = &icon_microchip_data;
+        }
+        /* icon_send */
+        if (!icon_send) {
+            icon_send = &icon_send_data;
+        }
     }
     #endif
 
@@ -1038,6 +1062,10 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_image(NULL, "icon_music_pause", icon_music_pause);
     lv_xml_register_image(NULL, "icon_music_play", icon_music_play);
     lv_xml_register_image(NULL, "icon_music_previous", icon_music_previous);
+    lv_xml_register_image(NULL, "icon_piano", icon_piano);
+    lv_xml_register_image(NULL, "icon_brainstorm", icon_brainstorm);
+    lv_xml_register_image(NULL, "icon_microchip", icon_microchip);
+    lv_xml_register_image(NULL, "icon_send", icon_send);
 #endif
 
 #if !defined(LV_USE_XML) || LV_USE_XML == 0
