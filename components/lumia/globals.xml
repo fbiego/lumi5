@@ -325,6 +325,7 @@
 			min_value="0"
 			max_value="2"
 		/>
+		<int name="sb_split_selection" value="0" />
 	</subjects>
 	<images>
 		<!-- Add <file> or <data> tags here -->
@@ -695,7 +696,11 @@
 			src_path="images/actions/icon_microchip.png"
 			color_format="a1"
 		/>
-		<data name="icon_send" src_path="images/actions/icon_send.png" color_format="a1" />
+		<data
+			name="icon_send"
+			src_path="images/actions/icon_send.png"
+			color_format="a1"
+		/>
 	</images>
 	<fonts>
 		<!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->
@@ -789,5 +794,12 @@
 		/>
 		<style name="style_landscape_right_pad" pad_right="100" />
 		<style name="style_portrait_bottom_pad" pad_bottom="100" />
+		<style
+			name="style_icon_pressed"
+			bg_color="0xffffff"
+			bg_opa="0"
+			image_recolor="0xa0a0a0"
+			image_recolor_opa="200"
+		/>
 	</styles>
 </globals>

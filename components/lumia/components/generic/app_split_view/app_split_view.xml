@@ -1,0 +1,85 @@
+<component>
+	<api>
+		<prop
+			name="detail_open"
+			type="int"
+			default="0"
+			bindable="true"
+			help="Show the detail pane over the main pane in portrait when nonzero."
+		/>
+		<slot name="app_main" />
+		<slot name="app_detail" />
+	</api>
+
+	<previews>
+		<preview name="portrait" width="720" height="1280">
+			<set_subject name="sb_system_orientation" value="0" />
+			<set_subject name="sb_system_pad_bottom" value="1" />
+		</preview>
+		<preview name="landscape" width="1280" height="720">
+			<set_subject name="sb_system_orientation" value="1" />
+			<set_subject name="sb_system_pad_right" value="1" />
+		</preview>
+	</previews>
+
+	<styles>
+		<style name="style_split" width="100%" height="100%" bg_opa="255" />
+		<style name="style_split_landscape" layout="flex" flex_flow="row" />
+		<style
+			name="style_pane"
+			width="100%"
+			height="100%"
+			layout="flex"
+			flex_flow="column"
+		/>
+		<style
+			name="style_main_landscape"
+			width="44%"
+			bg_color="0x3b3b3b"
+			bg_opa="150"
+		/>
+		<style name="style_detail" bg_opa="255" />
+		<style name="style_detail_landscape" flex_grow="1" />
+	</styles>
+
+	<view extends="container" scrollable="false">
+		<style name="style_split" />
+		<style name="style_base_light" enabled="{sb_system_theme == 0}" />
+		<style name="style_base_dark" enabled="{sb_system_theme == 1}" />
+		<style
+			name="style_split_landscape"
+			enabled="{sb_system_orientation == 1}"
+		/>
+		<style
+			name="style_landscape_right_pad"
+			enabled="{sb_system_pad_right == 1}"
+		/>
+		<style
+			name="style_portrait_bottom_pad"
+			enabled="{sb_system_pad_bottom == 1}"
+		/>
+
+		<container name="app_main" scrollable="false">
+			<style name="style_pane" />
+			<style
+				name="style_main_landscape"
+				enabled="{sb_system_orientation == 1}"
+			/>
+		</container>
+
+		<container
+			name="app_detail"
+			scrollable="false"
+			hidden="{sb_system_orientation == 0 AND detail_open == 0}"
+		>
+			<style name="style_pane" />
+			<style name="style_detail" />
+			<style name="style_base_light" enabled="{sb_system_theme == 0}" />
+			<style name="style_base_dark" enabled="{sb_system_theme == 1}" />
+			<style
+				name="style_detail_landscape"
+				enabled="{sb_system_orientation == 1}"
+			/>
+		</container>
+	</view>
+</component>

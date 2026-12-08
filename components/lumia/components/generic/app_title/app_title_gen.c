@@ -56,6 +56,7 @@ lv_obj_t * app_title_create(lv_obj_t * parent, const void * icon, const char * t
         lv_style_set_text_font(&style_base, font_inter_42);
         lv_style_set_pad_all(&style_base, 30);
         lv_style_set_pad_column(&style_base, 30);
+        lv_style_set_flex_flow(&style_base, LV_FLEX_FLOW_ROW_REVERSE);
         lv_style_set_flex_cross_place(&style_base, LV_FLEX_ALIGN_CENTER);
         lv_style_set_flex_track_place(&style_base, LV_FLEX_ALIGN_END);
         lv_style_set_bg_color(&style_dark, lv_color_hex(0x404040));
@@ -75,11 +76,11 @@ lv_obj_t * app_title_create(lv_obj_t * parent, const void * icon, const char * t
         lv_obj_add_style(container_0, &style_dark, 0);
         app_title_style_dark_ref = &style_dark;
         lv_subject_add_observer_obj(sb_system_theme, app_title_container_0_style_enabled_cb, container_0, NULL);
-        lv_obj_t * a1_image_0 = a1_image_create(container_0);
-        lv_image_set_src(a1_image_0, icon);
-
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, text);
+
+        lv_obj_t * a1_image_0 = a1_image_create(container_0);
+        lv_image_set_src(a1_image_0, icon);
 
         the_root = container_0;
     }

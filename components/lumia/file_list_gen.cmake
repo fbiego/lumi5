@@ -13,6 +13,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_panel/app_panel_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_preview_row/app_preview_row_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_secondary_list/app_secondary_list_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_split_view/app_split_view_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/app_title/app_title_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/column/column_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/container/container_gen.c
@@ -160,6 +161,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_contacts/screen_contacts_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_files/screen_files_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_level/screen_level_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_m5burner/screen_m5burner_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_messages/screen_messages_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_music/screen_music_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_phone/screen_phone_gen.c

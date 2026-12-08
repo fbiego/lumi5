@@ -35,22 +35,16 @@ lv_obj_t * image_button_create(lv_obj_t * parent)
     LV_TRACE_OBJ_CREATE("begin");
 
     static lv_style_t style_icon;
-    static lv_style_t style_icon_pressed;
 
     static bool style_inited = false;
 
     if (!style_inited) {
         /*Init all styles*/
         lv_style_init(&style_icon);
-        lv_style_init(&style_icon_pressed);
 
         lv_style_set_width(&style_icon, 200);
         lv_style_set_height(&style_icon, 70);
         lv_style_set_radius(&style_icon, 5);
-        lv_style_set_bg_color(&style_icon_pressed, lv_color_hex(0xffffff));
-        lv_style_set_bg_opa(&style_icon_pressed, 0);
-        lv_style_set_image_recolor(&style_icon_pressed, lv_color_hex(0xa0a0a0));
-        lv_style_set_image_recolor_opa(&style_icon_pressed, 200);
 
         style_inited = true;
     }

@@ -23,6 +23,7 @@
 			text_font="font_inter_42"
 			pad_all="30"
 			pad_column="30"
+			flex_flow="row_reverse"
 			flex_cross_place="center"
 			flex_track_place="end"
 		/>
@@ -36,8 +37,8 @@
 
 		<style name="style_dark" enabled="{sb_system_theme == 1}" />
 
-		<a1_image src="$icon" />
-
 		<lv_label text="$text" />
+
+		<a1_image src="$icon" />
 	</view>
 </component>

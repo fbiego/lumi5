@@ -97,6 +97,7 @@ extern lv_style_t style_image_grey;
 extern lv_style_t style_image_dark;
 extern lv_style_t style_landscape_right_pad;
 extern lv_style_t style_portrait_bottom_pad;
+extern lv_style_t style_icon_pressed;
 
 /*----------------
  * Fonts
@@ -247,6 +248,7 @@ extern lv_subject_t * sb_media_artist;
 extern lv_subject_t * sb_media_track;
 extern lv_subject_t * sb_media_app;
 extern lv_subject_t * sb_media_state;
+extern lv_subject_t * sb_split_selection;
 
 /**********************
  * GLOBAL PROTOTYPES
@@ -295,6 +297,7 @@ void lumia_init_gen(const char * asset_path);
 #include "components/generic/app_panel/app_panel_gen.h"
 #include "components/generic/app_preview_row/app_preview_row_gen.h"
 #include "components/generic/app_secondary_list/app_secondary_list_gen.h"
+#include "components/generic/app_split_view/app_split_view_gen.h"
 #include "components/generic/app_title/app_title_gen.h"
 #include "components/generic/column/column_gen.h"
 #include "components/generic/container/container_gen.h"
@@ -361,6 +364,7 @@ void lumia_init_gen(const char * asset_path);
 #include "screens/apps/screen_contacts/screen_contacts_gen.h"
 #include "screens/apps/screen_files/screen_files_gen.h"
 #include "screens/apps/screen_level/screen_level_gen.h"
+#include "screens/apps/screen_m5burner/screen_m5burner_gen.h"
 #include "screens/apps/screen_messages/screen_messages_gen.h"
 #include "screens/apps/screen_music/screen_music_gen.h"
 #include "screens/apps/screen_phone/screen_phone_gen.h"

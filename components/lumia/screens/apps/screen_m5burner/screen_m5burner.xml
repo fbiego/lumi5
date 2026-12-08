@@ -1,0 +1,68 @@
+<screen>
+	<subjects>
+		<int name="split_selection" value="0" min_value="0" max_value="2" />
+	</subjects>
+
+	<view scrollable="false" style_pad_all="0">
+		<app_split_view detail_open="{split_selection != 0}">
+			<app_split_view-app_main>
+				<app_title text="Items" />
+				<column width="100%" flex_grow="1" style_pad_all="24">
+					<wp_button
+						name="first_item"
+						text="First item"
+						width="100%"
+						checked="{split_selection == 1}"
+					>
+						<set_subject_event
+							subject="split_selection"
+							value="1"
+						/>
+					</wp_button>
+					<wp_button
+						name="second_item"
+						text="Second item"
+						width="100%"
+						checked="{split_selection == 2}"
+					>
+						<set_subject_event
+							subject="split_selection"
+							value="2"
+						/>
+					</wp_button>
+				</column>
+			</app_split_view-app_main>
+
+			<app_split_view-app_detail>
+				<app_title text="Items" hidden="{sb_system_orientation == 1}">
+					<a1_image src="icon_back" clickable="true">
+						<style name="style_icon_pressed" selector="pressed" />
+						<set_subject_event
+							subject="split_selection"
+							value="0"
+						/>
+					</a1_image>
+				</app_title>
+				<column
+					width="100%"
+					flex_grow="1"
+					style_pad_all="24"
+					style_pad_top="100"
+				>
+					<wp_title
+						text="Select an item"
+						hidden="{split_selection != 0}"
+					/>
+					<wp_title
+						text="First item"
+						hidden="{split_selection != 1}"
+					/>
+					<wp_title
+						text="Second item"
+						hidden="{split_selection != 2}"
+					/>
+				</column>
+			</app_split_view-app_detail>
+		</app_split_view>
+	</view>
+</screen>

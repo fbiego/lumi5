@@ -35,7 +35,6 @@
 		/>
 
 		<style name="style_icon" height="100%" width="200" />
-		<style name="style_icon_pressed" bg_color="0xffffff" bg_opa="150" />
 	</styles>
 
 	<view extends="container">

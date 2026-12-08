@@ -238,6 +238,7 @@ lv_style_t style_image_grey;
 lv_style_t style_image_dark;
 lv_style_t style_landscape_right_pad;
 lv_style_t style_portrait_bottom_pad;
+lv_style_t style_icon_pressed;
 
 /*----------------
  * Subjects
@@ -296,6 +297,7 @@ lv_subject_t * sb_media_artist;
 lv_subject_t * sb_media_track;
 lv_subject_t * sb_media_app;
 lv_subject_t * sb_media_state;
+lv_subject_t * sb_split_selection;
 
 /**********************
  *      MACROS
@@ -674,6 +676,7 @@ void lumia_init_gen(const char * asset_path)
         lv_style_init(&style_image_dark);
         lv_style_init(&style_landscape_right_pad);
         lv_style_init(&style_portrait_bottom_pad);
+        lv_style_init(&style_icon_pressed);
 
         lv_style_set_bg_color(&style_base_light, lv_color_hex(0xffffff));
         lv_style_set_text_color(&style_base_light, lv_color_hex(0x000000));
@@ -695,6 +698,10 @@ void lumia_init_gen(const char * asset_path)
         lv_style_set_image_recolor_opa(&style_image_dark, 255);
         lv_style_set_pad_right(&style_landscape_right_pad, 100);
         lv_style_set_pad_bottom(&style_portrait_bottom_pad, 100);
+        lv_style_set_bg_color(&style_icon_pressed, lv_color_hex(0xffffff));
+        lv_style_set_bg_opa(&style_icon_pressed, 0);
+        lv_style_set_image_recolor(&style_icon_pressed, lv_color_hex(0xa0a0a0));
+        lv_style_set_image_recolor_opa(&style_icon_pressed, 200);
 
         style_inited = true;
     }
@@ -892,6 +899,8 @@ void lumia_init_gen(const char * asset_path)
     lv_subject_set_min_value_int(sb_media_state, 0);
     lv_subject_set_max_value_int(sb_media_state, 2);
     lv_subject_set_int(sb_media_state, 1);
+    sb_split_selection = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_int(sb_split_selection, 0);
 
     /*----------------
      * Translations
@@ -975,6 +984,7 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "sb_media_track", sb_media_track);
     lv_xml_register_subject(NULL, "sb_media_app", sb_media_app);
     lv_xml_register_subject(NULL, "sb_media_state", sb_media_state);
+    lv_xml_register_subject(NULL, "sb_split_selection", sb_split_selection);
 
     /* Register callbacks */
     lv_xml_register_event_cb(NULL, "theme_color_event_cb", theme_color_event_cb);
@@ -986,11 +996,7 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_event_cb(NULL, "on_home_screen_cb", on_home_screen_cb);
 
     /* Register easing callbacks */
-#endif
 
-    /* Register all the global assets so that they won't be created again when globals.xml is parsed.
-     * While running in the editor skip this step to update the preview when the XML changes */
-#if defined(LV_USE_XML) && LV_USE_XML && !defined(LV_EDITOR_PREVIEW)
     /* Register images */
     lv_xml_register_image(NULL, "icon_camera", icon_camera);
     lv_xml_register_image(NULL, "icon_alarm", icon_alarm);

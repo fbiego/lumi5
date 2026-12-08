@@ -44,7 +44,6 @@ lv_obj_t * message_title_create(lv_obj_t * parent, const void * icon, const char
 
     static lv_style_t style_base;
     static lv_style_t style_dark;
-    static lv_style_t style_icon_pressed;
 
     static bool style_inited = false;
 
@@ -52,7 +51,6 @@ lv_obj_t * message_title_create(lv_obj_t * parent, const void * icon, const char
         /*Init all styles*/
         lv_style_init(&style_base);
         lv_style_init(&style_dark);
-        lv_style_init(&style_icon_pressed);
 
         lv_style_set_width(&style_base, lv_pct(100));
         lv_style_set_height(&style_base, 180);
@@ -67,10 +65,6 @@ lv_obj_t * message_title_create(lv_obj_t * parent, const void * icon, const char
         lv_style_set_flex_cross_place(&style_base, LV_FLEX_ALIGN_CENTER);
         lv_style_set_flex_track_place(&style_base, LV_FLEX_ALIGN_END);
         lv_style_set_bg_color(&style_dark, lv_color_hex(0x323232));
-        lv_style_set_bg_color(&style_icon_pressed, lv_color_hex(0xffffff));
-        lv_style_set_bg_opa(&style_icon_pressed, 0);
-        lv_style_set_image_recolor(&style_icon_pressed, lv_color_hex(0xa0a0a0));
-        lv_style_set_image_recolor_opa(&style_icon_pressed, 200);
 
         style_inited = true;
     }

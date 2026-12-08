@@ -11,13 +11,6 @@
 
 	<styles>
 		<style name="style_icon" width="200" height="70" radius="5" />
-		<style
-			name="style_icon_pressed"
-			bg_color="0xffffff"
-			bg_opa="0"
-			image_recolor="0xa0a0a0"
-			image_recolor_opa="200"
-		/>
 	</styles>
 
 	<view extends="themed_image" clickable="true">

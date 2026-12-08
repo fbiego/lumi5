@@ -42,7 +42,6 @@ lv_obj_t * navigation_bar_create(lv_obj_t * parent)
     static lv_style_t style_base;
     static lv_style_t style_landscape_right;
     static lv_style_t style_icon;
-    static lv_style_t style_icon_pressed;
 
     static bool style_inited = false;
 
@@ -51,7 +50,6 @@ lv_obj_t * navigation_bar_create(lv_obj_t * parent)
         lv_style_init(&style_base);
         lv_style_init(&style_landscape_right);
         lv_style_init(&style_icon);
-        lv_style_init(&style_icon_pressed);
 
         lv_style_set_width(&style_base, lv_pct(100));
         lv_style_set_height(&style_base, 90);
@@ -68,8 +66,6 @@ lv_obj_t * navigation_bar_create(lv_obj_t * parent)
         lv_style_set_flex_flow(&style_landscape_right, LV_FLEX_FLOW_COLUMN_REVERSE);
         lv_style_set_height(&style_icon, lv_pct(100));
         lv_style_set_width(&style_icon, 200);
-        lv_style_set_bg_color(&style_icon_pressed, lv_color_hex(0xffffff));
-        lv_style_set_bg_opa(&style_icon_pressed, 150);
 
         style_inited = true;
     }
