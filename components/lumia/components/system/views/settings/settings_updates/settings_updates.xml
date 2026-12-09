@@ -10,17 +10,20 @@
 			bind_value="sb_preview_automatic_update_checks"
 		/>
 		<wp_button
-			width="240"
+			name="check_button"
+			width="300"
 			text="Check for updates"
 			user_data="check_system_update"
 		/>
 		<wp_text
+			name="status_label"
 			hidden="true"
 			text="Update available.&#10;v1.2&#10;Added system updates"
 		/>
 		<wp_button
+			name="install_button"
 			hidden="true"
-			width="240"
+			width="300"
 			text="Update Now"
 			user_data="system_run_update"
 		/>

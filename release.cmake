@@ -1,3 +1,3 @@
-set(LUMI5_VERSION "1.2.0")
-set(LUMI5_BUILD 3)
-set(LUMI5_RELEASE_NOTES "Added over-the-air update checks and Recovery handoff.")
+set(LUMI5_VERSION "1.2.1")
+set(LUMI5_BUILD 4)
+set(LUMI5_RELEASE_NOTES "Update settings and bug fixes.")

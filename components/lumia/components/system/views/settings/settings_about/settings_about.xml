@@ -4,6 +4,19 @@
 	</previews>
 
 	<view extends="settings_detail">
+		<wp_space />
+		<wp_title text="Software" />
+		<column width="100%" style_pad_row="8">
+			<wp_text text="Lumi5" />
+			<wp_text name="firmware_version" text="Firmware version: v1.1" />
+			<wp_text name="build_version" text="Build version: 2" />
+			<wp_text text="Lumia UI version: v0.2" />
+			<wp_text text="LVGL version: v9.6.0" />
+		</column>
+
+		<lv_image src="img_lvgl_logo_white" />
+
+		<wp_space />
 		<wp_title text="Device" />
 		<column width="100%" style_pad_row="8">
 			<wp_text text="M5Stack Tab5" />
@@ -23,21 +36,9 @@
 			<wp_text text="1W speaker + 3.5mm headphone jack" />
 			<wp_text text="BMI270 6-axis sensor" />
 			<wp_text text="RX8130CE real-time clock" />
+
+			<lv_image src="img_m5stack_128" />
 		</column>
-		<lv_image src="img_m5stack_128" />
-
-		<wp_space />
-		<wp_title text="Software" />
-		<column width="100%" style_pad_row="8">
-			<wp_text text="Lumi5" />
-			<wp_text text="Firmware version: v1.1" />
-			<wp_text text="Build version: 2" />
-			<wp_text text="Lumia UI version: v0.2" />
-			<wp_text text="LVGL version: v9.6.0" />
-		</column>
-
-		<lv_image src="img_lvgl_logo_white" />
-
 		<wp_space />
 
 		<row>

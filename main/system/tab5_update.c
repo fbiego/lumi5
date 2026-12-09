@@ -152,9 +152,9 @@ static void refresh_update_view(void)
 
 static void bind_updates_view(lv_obj_t *content)
 {
-    status_label = lv_obj_get_child_by_name(content, "wp_text_0");
-    check_button = lv_obj_get_child_by_name(content, "wp_button_0");
-    install_button = lv_obj_get_child_by_name(content, "wp_button_1");
+    status_label = lv_obj_get_child_by_name(content, "status_label");
+    check_button = lv_obj_get_child_by_name(content, "check_button");
+    install_button = lv_obj_get_child_by_name(content, "install_button");
     if (status_label) lv_obj_null_on_delete(&status_label);
     if (check_button) lv_obj_null_on_delete(&check_button);
     if (install_button) lv_obj_null_on_delete(&install_button);
@@ -163,10 +163,8 @@ static void bind_updates_view(lv_obj_t *content)
 
 static void bind_about_view(lv_obj_t *content)
 {
-    lv_obj_t *software = lv_obj_get_child_by_name(content, "column_1");
-    if (!software) return;
-    lv_obj_t *version = lv_obj_get_child_by_name(software, "wp_text_1");
-    lv_obj_t *build = lv_obj_get_child_by_name(software, "wp_text_2");
+    lv_obj_t *version = lv_obj_get_child_by_name(content, "firmware_version");
+    lv_obj_t *build = lv_obj_get_child_by_name(content, "build_version");
     if (version) lv_label_set_text(version, "Firmware version: v" LUMI5_VERSION);
     if (build) lv_label_set_text_fmt(build, "Build version: %u", (unsigned)LUMI5_BUILD);
 }

@@ -42,79 +42,83 @@ lv_obj_t * settings_about_create(lv_obj_t * parent)
         lv_obj_t * settings_detail_0 = settings_detail_create(parent);
         lv_obj_set_name_static(settings_detail_0, "settings_about_#");
 
+        wp_space_create(settings_detail_0);
+
         lv_obj_t * wp_title_0 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_0, "Device");
+        lv_label_set_text(wp_title_0, "Software");
 
         lv_obj_t * column_0 = column_create(settings_detail_0);
         lv_obj_set_width(column_0, lv_pct(100));
         lv_obj_set_style_pad_row(column_0, 8, 0);
         lv_obj_t * wp_text_0 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_0, "M5Stack Tab5");
+        lv_label_set_text(wp_text_0, "Lumi5");
+
+        lv_obj_t * firmware_version = wp_text_create(column_0);
+        lv_obj_set_name(firmware_version, "firmware_version");
+        lv_label_set_text(firmware_version, "Firmware version: v1.1");
+
+        lv_obj_t * build_version = wp_text_create(column_0);
+        lv_obj_set_name(build_version, "build_version");
+        lv_label_set_text(build_version, "Build version: 2");
 
         lv_obj_t * wp_text_1 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_1, "ESP32-P4 dual-core MCU");
+        lv_label_set_text(wp_text_1, "Lumia UI version: v0.2");
 
         lv_obj_t * wp_text_2 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_2, "16MB Flash & 32MB Octal PSRAM");
-
-        lv_obj_t * wp_text_3 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_3, "ESP32-C6 wireless module 2.4 GHz Wi-Fi 6");
-
-        lv_obj_t * wp_text_4 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_4, "Built-in 3D antenna & MMCX external antenna port");
-
-        lv_obj_t * wp_text_5 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_5, "5-inch IPS TFT display, resolution 1280x720 (720P)");
-
-        lv_obj_t * wp_text_6 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_6, "SC2356 2MP camera");
-
-        lv_obj_t * wp_text_7 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_7, "RS485 interface");
-
-        lv_obj_t * wp_text_8 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_8, "ES8388 audio codec");
-
-        lv_obj_t * wp_text_9 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_9, "ES7210 AEC dual microphones");
-
-        lv_obj_t * wp_text_10 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_10, "1W speaker + 3.5mm headphone jack");
-
-        lv_obj_t * wp_text_11 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_11, "BMI270 6-axis sensor");
-
-        lv_obj_t * wp_text_12 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_12, "RX8130CE real-time clock");
+        lv_label_set_text(wp_text_2, "LVGL version: v9.6.0");
 
         lv_obj_t * lv_image_0 = lv_image_create(settings_detail_0);
-        lv_image_set_src(lv_image_0, img_m5stack_128);
+        lv_image_set_src(lv_image_0, img_lvgl_logo_white);
 
         wp_space_create(settings_detail_0);
 
         lv_obj_t * wp_title_1 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_1, "Software");
+        lv_label_set_text(wp_title_1, "Device");
 
         lv_obj_t * column_1 = column_create(settings_detail_0);
         lv_obj_set_width(column_1, lv_pct(100));
         lv_obj_set_style_pad_row(column_1, 8, 0);
+        lv_obj_t * wp_text_3 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_3, "M5Stack Tab5");
+
+        lv_obj_t * wp_text_4 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_4, "ESP32-P4 dual-core MCU");
+
+        lv_obj_t * wp_text_5 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_5, "16MB Flash & 32MB Octal PSRAM");
+
+        lv_obj_t * wp_text_6 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_6, "ESP32-C6 wireless module 2.4 GHz Wi-Fi 6");
+
+        lv_obj_t * wp_text_7 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_7, "Built-in 3D antenna & MMCX external antenna port");
+
+        lv_obj_t * wp_text_8 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_8, "5-inch IPS TFT display, resolution 1280x720 (720P)");
+
+        lv_obj_t * wp_text_9 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_9, "SC2356 2MP camera");
+
+        lv_obj_t * wp_text_10 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_10, "RS485 interface");
+
+        lv_obj_t * wp_text_11 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_11, "ES8388 audio codec");
+
+        lv_obj_t * wp_text_12 = wp_text_create(column_1);
+        lv_label_set_text(wp_text_12, "ES7210 AEC dual microphones");
+
         lv_obj_t * wp_text_13 = wp_text_create(column_1);
-        lv_label_set_text(wp_text_13, "Lumi5");
+        lv_label_set_text(wp_text_13, "1W speaker + 3.5mm headphone jack");
 
         lv_obj_t * wp_text_14 = wp_text_create(column_1);
-        lv_label_set_text(wp_text_14, "Firmware version: v1.1");
+        lv_label_set_text(wp_text_14, "BMI270 6-axis sensor");
 
         lv_obj_t * wp_text_15 = wp_text_create(column_1);
-        lv_label_set_text(wp_text_15, "Build version: 2");
+        lv_label_set_text(wp_text_15, "RX8130CE real-time clock");
 
-        lv_obj_t * wp_text_16 = wp_text_create(column_1);
-        lv_label_set_text(wp_text_16, "Lumia UI version: v0.2");
-
-        lv_obj_t * wp_text_17 = wp_text_create(column_1);
-        lv_label_set_text(wp_text_17, "LVGL version: v9.6.0");
-
-        lv_obj_t * lv_image_1 = lv_image_create(settings_detail_0);
-        lv_image_set_src(lv_image_1, img_lvgl_logo_white);
+        lv_obj_t * lv_image_1 = lv_image_create(column_1);
+        lv_image_set_src(lv_image_1, img_m5stack_128);
 
         wp_space_create(settings_detail_0);
 
