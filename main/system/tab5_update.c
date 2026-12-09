@@ -141,7 +141,7 @@ static void refresh_update_view(void)
             lv_label_set_text(status_label, status);
         } else if (available) {
             lv_label_set_text_fmt(status_label,
-                                  "Update available.\nv%s (build %" PRIu32 ") · %" PRIu32 " bytes\n%s",
+                                  "Update available.\nv%s (build %" PRIu32 ") - %" PRIu32 " bytes\n%s",
                                   available_release.version, available_release.build,
                                   available_release.size, available_release.notes);
         }
