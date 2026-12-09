@@ -6,14 +6,14 @@ include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 idf_build_set_property(EXTRA_COMPONENT_EXCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/components/lumia" APPEND)
 set(TAB5_RECOVERY_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../tab5-recovery"
     CACHE PATH "Path to the Tab5 recovery project")
-set(TAB5_RECOVERY_IMAGE "${TAB5_RECOVERY_DIR}/build/tab5_recovery.bin"
-    CACHE FILEPATH "Path to the app-only Tab5 recovery binary")
+set(TAB5_RECOVERY_IMAGE "${CMAKE_CURRENT_SOURCE_DIR}/firmware/recovery.bin")
 list(APPEND EXTRA_COMPONENT_DIRS "${TAB5_RECOVERY_DIR}/components/tab5_recovery_client")
 
 include(release.cmake)
 set(PROJECT_VER "${LUMI5_VERSION}+${LUMI5_BUILD}")
 set(LUMI5_UPDATE_URL "https://raw.githubusercontent.com/fbiego/lumi5/main/firmware/metadata.json"
     CACHE STRING "Public HTTPS URL of the Lumi5 release metadata")
+string(REGEX REPLACE "[^/]+$" "recovery_metadata.json" recovery_update_url "${LUMI5_UPDATE_URL}")
 
 project(lumi5)
 
@@ -23,7 +23,8 @@ idf_component_get_property(main_lib main COMPONENT_LIB)
 target_compile_definitions(${main_lib} PRIVATE
     LUMI5_VERSION="${LUMI5_VERSION}"
     LUMI5_BUILD=${LUMI5_BUILD}
-    LUMI5_UPDATE_URL="${LUMI5_UPDATE_URL}")
+    LUMI5_UPDATE_URL="${LUMI5_UPDATE_URL}"
+    TAB5_RECOVERY_UPDATE_URL="${recovery_update_url}")
 
 # ESP-IDF registers the primary image against the default boot partition.
 # Move its flash records to the Lumi5 OTA slot before adding the recovery image.

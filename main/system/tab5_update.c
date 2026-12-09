@@ -6,24 +6,31 @@
 #include "cJSON.h"
 #include "custom/settings_screen/settings_screen.h"
 #include "esp_crt_bundle.h"
+#include "esp_heap_caps.h"
 #include "esp_http_client.h"
+#include "esp_image_format.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "lumia.h"
+#include "mbedtls/sha256.h"
 #include "settings_store.h"
 #include "tab5_recovery_client.h"
+#include "tab5_recovery_update.h"
+#include "tab5_system_actions.h"
 #include "tab5_update.h"
 
 #define METADATA_CAPACITY 4096
 #define AUTO_CHECK_INTERVAL_MS (6 * 60 * 60 * 1000)
 
 typedef struct {
+    bool recovery;
     char version[32];
     uint32_t build;
     uint32_t size;
     char notes[513];
     char url[TAB5_RECOVERY_LOCATION_SIZE];
+    uint8_t sha256[ESP_IMAGE_HASH_LEN];
 } release_t;
 
 static const char *TAG = "tab5_update";
@@ -35,10 +42,10 @@ static const char *status;
 static lv_obj_t *status_label;
 static lv_obj_t *check_button;
 static lv_obj_t *install_button;
+static lv_obj_t *recovery_version_label;
 
-static bool release_image_url(const char *file, char *url, size_t capacity)
+static bool release_image_url(const char *metadata_url, const char *file, char *url, size_t capacity)
 {
-    const char *metadata_url = LUMI5_UPDATE_URL;
     const char *last_slash = strrchr(metadata_url, '/');
     size_t length = strlen(file);
     if (strncmp(metadata_url, "https://", sizeof("https://") - 1) != 0 ||
@@ -65,7 +72,28 @@ static bool json_uint32(const cJSON *item, uint32_t max, uint32_t *value)
     return true;
 }
 
-static esp_err_t parse_release(const char *body, size_t length, release_t *release, bool *newer)
+static int hex_digit(char digit)
+{
+    if (digit >= '0' && digit <= '9') return digit - '0';
+    if (digit >= 'a' && digit <= 'f') return digit - 'a' + 10;
+    if (digit >= 'A' && digit <= 'F') return digit - 'A' + 10;
+    return -1;
+}
+
+static bool parse_sha256(const cJSON *value, uint8_t digest[ESP_IMAGE_HASH_LEN])
+{
+    if (!cJSON_IsString(value) || strlen(value->valuestring) != 2 * ESP_IMAGE_HASH_LEN) return false;
+    for (size_t i = 0; i < ESP_IMAGE_HASH_LEN; i++) {
+        int high = hex_digit(value->valuestring[2 * i]);
+        int low = hex_digit(value->valuestring[2 * i + 1]);
+        if (high < 0 || low < 0) return false;
+        digest[i] = (high << 4) | low;
+    }
+    return true;
+}
+
+static esp_err_t parse_release(const char *body, size_t length, const char *metadata_url,
+                               const esp_partition_t *slot, release_t *release)
 {
     cJSON *json = cJSON_ParseWithLengthOpts(body, length + 1, NULL, true);
     const cJSON *file = cJSON_GetObjectItemCaseSensitive(json, "file");
@@ -73,26 +101,29 @@ static esp_err_t parse_release(const char *body, size_t length, release_t *relea
     const cJSON *version = cJSON_GetObjectItemCaseSensitive(json, "version");
     const cJSON *build = cJSON_GetObjectItemCaseSensitive(json, "build");
     const cJSON *notes = cJSON_GetObjectItemCaseSensitive(json, "notes");
-    const esp_partition_t *slot = tab5_recovery_app_partition();
-    bool valid = cJSON_IsObject(json) && cJSON_IsString(file) && cJSON_IsString(version) &&
-                 strlen(version->valuestring) < sizeof(release->version) &&
+    bool valid = cJSON_IsObject(json) && cJSON_IsString(file) &&
                  json_uint32(build, UINT32_MAX, &release->build) &&
-                 slot && json_uint32(size, slot->size, &release->size) && release->size > 0 &&
-                 cJSON_IsString(notes) && strlen(notes->valuestring) < sizeof(release->notes) &&
-                 release_image_url(file->valuestring, release->url, sizeof(release->url));
-    if (valid) {
-        strcpy(release->version, version->valuestring);
-        strcpy(release->notes, notes->valuestring);
-        *newer = release->build > LUMI5_BUILD;
+                 json_uint32(size, slot->size, &release->size) && release->size > 0 &&
+                 release_image_url(metadata_url, file->valuestring, release->url, sizeof(release->url));
+    if (valid && release->recovery) {
+        valid = release->build > 0 && parse_sha256(cJSON_GetObjectItemCaseSensitive(json, "sha256"),
+                                                   release->sha256);
+    } else if (valid) {
+        valid = cJSON_IsString(version) && strlen(version->valuestring) < sizeof(release->version) &&
+                cJSON_IsString(notes) && strlen(notes->valuestring) < sizeof(release->notes);
+        if (valid) {
+            strcpy(release->version, version->valuestring);
+            strcpy(release->notes, notes->valuestring);
+        }
     }
     cJSON_Delete(json);
     return valid ? ESP_OK : ESP_ERR_INVALID_RESPONSE;
 }
 
-static esp_err_t fetch_release(release_t *release, bool *newer)
+static esp_err_t download(const char *url, void *body, size_t capacity, int *bytes)
 {
     const esp_http_client_config_t config = {
-        .url = LUMI5_UPDATE_URL,
+        .url = url,
         .transport_type = HTTP_TRANSPORT_OVER_SSL,
         .crt_bundle_attach = esp_crt_bundle_attach,
         .timeout_ms = 10000,
@@ -100,31 +131,71 @@ static esp_err_t fetch_release(release_t *release, bool *newer)
     };
     if (strncmp(config.url, "https://", sizeof("https://") - 1) != 0) return ESP_ERR_INVALID_ARG;
     esp_http_client_handle_t client = esp_http_client_init(&config);
-    char *body = malloc(METADATA_CAPACITY);
-    esp_err_t result = ESP_ERR_NO_MEM;
-    if (client && body) {
-        result = esp_http_client_set_header(client, "Cache-Control", "no-cache");
-        if (result == ESP_OK) result = esp_http_client_open(client, 0);
-        if (result == ESP_OK) {
-            int64_t length = esp_http_client_fetch_headers(client);
-            if (length < 0 || length >= METADATA_CAPACITY || esp_http_client_get_status_code(client) != 200) {
-                ESP_LOGW(TAG, "Metadata response HTTP %d, length %" PRId64,
-                         esp_http_client_get_status_code(client), length);
+    if (!client) return ESP_ERR_NO_MEM;
+    esp_err_t result = esp_http_client_set_header(client, "Cache-Control", "no-cache");
+    if (result == ESP_OK) result = esp_http_client_open(client, 0);
+    if (result == ESP_OK) {
+        int64_t length = esp_http_client_fetch_headers(client);
+        int status_code = esp_http_client_get_status_code(client);
+        if (length >= 0 && status_code == 404) {
+            result = ESP_ERR_NOT_FOUND;
+        } else if (length < 0 || length >= (int64_t)capacity || status_code != 200) {
+            ESP_LOGW(TAG, "Download response HTTP %d, length %" PRId64, status_code, length);
+            result = ESP_ERR_INVALID_RESPONSE;
+        } else {
+            int received = esp_http_client_read_response(client, body, capacity);
+            if (received <= 0 || (size_t)received == capacity || (length > 0 && received != length) ||
+                !esp_http_client_is_complete_data_received(client)) {
                 result = ESP_ERR_INVALID_RESPONSE;
             } else {
-                int bytes = esp_http_client_read_response(client, body, METADATA_CAPACITY);
-                if (bytes <= 0 || bytes == METADATA_CAPACITY || (length > 0 && bytes != length) ||
-                    !esp_http_client_is_complete_data_received(client) || memchr(body, '\0', bytes)) {
-                    result = ESP_ERR_INVALID_RESPONSE;
-                } else {
-                    body[bytes] = '\0';
-                    result = parse_release(body, bytes, release, newer);
-                }
+                *bytes = received;
             }
         }
     }
-    if (client) esp_http_client_cleanup(client);
+    esp_http_client_cleanup(client);
+    return result;
+}
+
+static esp_err_t fetch_release(const char *metadata_url, const esp_partition_t *slot, release_t *release)
+{
+    char *body = malloc(METADATA_CAPACITY);
+    if (!body) return ESP_ERR_NO_MEM;
+    int bytes;
+    esp_err_t result = download(metadata_url, body, METADATA_CAPACITY, &bytes);
+    if (result == ESP_OK) {
+        if (memchr(body, '\0', bytes)) {
+            result = ESP_ERR_INVALID_RESPONSE;
+        } else {
+            body[bytes] = '\0';
+            result = parse_release(body, bytes, metadata_url, slot, release);
+        }
+    }
     free(body);
+    return result;
+}
+
+static esp_err_t find_update(release_t *release, bool *newer)
+{
+    const esp_partition_t *recovery = tab5_recovery_partition();
+    const esp_partition_t *lumi5 = tab5_recovery_app_partition();
+    if (!recovery || !lumi5) return ESP_ERR_INVALID_STATE;
+
+    release->recovery = true;
+    esp_err_t result = fetch_release(TAB5_RECOVERY_UPDATE_URL, recovery, release);
+    if (result == ESP_OK) {
+        uint32_t current_build;
+        if (tab5_recovery_get_build_number(&current_build) != ESP_OK ||
+            release->build > current_build || !tab5_recovery_image_valid(recovery)) {
+            *newer = true;
+            return ESP_OK;
+        }
+    } else if (result != ESP_ERR_NOT_FOUND) {
+        return result;
+    }
+
+    release->recovery = false;
+    result = fetch_release(LUMI5_UPDATE_URL, lumi5, release);
+    if (result == ESP_OK) *newer = release->build > LUMI5_BUILD;
     return result;
 }
 
@@ -139,6 +210,9 @@ static void refresh_update_view(void)
         lv_obj_set_hidden(status_label, !status && !available);
         if (status) {
             lv_label_set_text(status_label, status);
+        } else if (available && available_release.recovery) {
+            lv_label_set_text_fmt(status_label, "Recovery update available.\nBuild %" PRIu32 " - %" PRIu32 " bytes",
+                                  available_release.build, available_release.size);
         } else if (available) {
             lv_label_set_text_fmt(status_label,
                                   "Update available.\nv%s (build %" PRIu32 ") - %" PRIu32 " bytes\n%s",
@@ -152,21 +226,35 @@ static void refresh_update_view(void)
 
 static void bind_updates_view(lv_obj_t *content)
 {
-    status_label = lv_obj_get_child_by_name(content, "status_label");
-    check_button = lv_obj_get_child_by_name(content, "check_button");
-    install_button = lv_obj_get_child_by_name(content, "install_button");
+    status_label = lv_obj_find_by_name(content, "status_label");
+    check_button = lv_obj_find_by_name(content, "check_button");
+    install_button = lv_obj_find_by_name(content, "install_button");
     if (status_label) lv_obj_null_on_delete(&status_label);
     if (check_button) lv_obj_null_on_delete(&check_button);
     if (install_button) lv_obj_null_on_delete(&install_button);
     refresh_update_view();
 }
 
+static void refresh_recovery_version(void)
+{
+    if (!recovery_version_label) return;
+    uint32_t build;
+    if (tab5_recovery_get_build_number(&build) == ESP_OK) {
+        lv_label_set_text_fmt(recovery_version_label, "Recovery build: %" PRIu32, build);
+    } else {
+        lv_label_set_text(recovery_version_label, "Recovery build: Unknown");
+    }
+}
+
 static void bind_about_view(lv_obj_t *content)
 {
-    lv_obj_t *version = lv_obj_get_child_by_name(content, "firmware_version");
-    lv_obj_t *build = lv_obj_get_child_by_name(content, "build_version");
+    lv_obj_t *version = lv_obj_find_by_name(content, "firmware_version");
+    lv_obj_t *build = lv_obj_find_by_name(content, "build_version");
     if (version) lv_label_set_text(version, "Firmware version: v" LUMI5_VERSION);
     if (build) lv_label_set_text_fmt(build, "Build version: %u", (unsigned)LUMI5_BUILD);
+    recovery_version_label = lv_obj_find_by_name(content, "recovery_version");
+    if (recovery_version_label) lv_obj_null_on_delete(&recovery_version_label);
+    refresh_recovery_version();
 }
 
 static void check_task(void *arg)
@@ -174,7 +262,7 @@ static void check_task(void *arg)
     (void)arg;
     release_t release;
     bool newer = false;
-    esp_err_t result = fetch_release(&release, &newer);
+    esp_err_t result = find_update(&release, &newer);
     if (result != ESP_OK) ESP_LOGW(TAG, "Update check failed (%s)", esp_err_to_name(result));
 
     if (bsp_display_lock(0)) {
@@ -206,14 +294,42 @@ void tab5_update_check(void)
     refresh_update_view();
 }
 
+static esp_err_t install_recovery(const release_t *release)
+{
+    uint8_t *image = heap_caps_malloc(release->size + 1, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!image) return ESP_ERR_NO_MEM;
+
+    int bytes;
+    uint8_t digest[ESP_IMAGE_HASH_LEN];
+    esp_err_t result = download(release->url, image, release->size + 1, &bytes);
+    if (result == ESP_OK) {
+        if ((uint32_t)bytes != release->size || mbedtls_sha256(image, bytes, digest, 0) != 0 ||
+            memcmp(digest, release->sha256, sizeof(digest)) != 0) {
+            result = ESP_ERR_INVALID_CRC;
+        } else {
+            result = tab5_recovery_write_image(tab5_recovery_partition(), image, bytes, release->build);
+        }
+    }
+    free(image);
+    return result;
+}
+
 static void install_task(void *arg)
 {
     (void)arg;
-    esp_err_t result = tab5_recovery_reboot_update(TAB5_RECOVERY_HTTPS, available_release.url);
-    ESP_LOGW(TAG, "Could not start Recovery update (%s)", esp_err_to_name(result));
+    const bool recovery = available_release.recovery;
+    esp_err_t result = recovery ? install_recovery(&available_release) :
+                       tab5_recovery_reboot_update(TAB5_RECOVERY_HTTPS, available_release.url);
+    if (result != ESP_OK) ESP_LOGW(TAG, "Update failed (%s)", esp_err_to_name(result));
     if (bsp_display_lock(0)) {
         installing = false;
-        status = "Could not start Recovery. Try again.";
+        if (result == ESP_OK) {
+            available = false;
+            status = "Recovery updated. Check again for Lumi5 updates.";
+            refresh_recovery_version();
+        } else {
+            status = recovery ? "Could not update Recovery. Try again." : "Could not start Recovery. Try again.";
+        }
         refresh_update_view();
         bsp_display_unlock();
     }
@@ -222,20 +338,26 @@ static void install_task(void *arg)
 
 void tab5_update_install(void)
 {
-    if (!available || checking || installing) return;
+    if (!available || checking || installing || tab5_system_action_pending()) return;
     if (!wifi_connected()) {
         status = "Connect to Wi-Fi to install the update.";
-    } else if (settings_store_flush() != ESP_OK) {
+    } else if (!available_release.recovery && settings_store_flush() != ESP_OK) {
         status = "Could not save settings. Try again.";
     } else {
         installing = true;
-        status = "Restarting into Recovery to install the update…";
-        if (xTaskCreate(install_task, "update_install", 5120, NULL, 3, NULL) != pdPASS) {
+        status = available_release.recovery ? "Downloading and installing Recovery…" :
+                 "Restarting into Recovery to install the update…";
+        if (xTaskCreate(install_task, "update_install", 8192, NULL, 3, NULL) != pdPASS) {
             installing = false;
-            status = "Could not start Recovery. Try again.";
+            status = "Could not start the update. Try again.";
         }
     }
     refresh_update_view();
+}
+
+bool tab5_update_installing(void)
+{
+    return installing;
 }
 
 static void check_automatically(void)

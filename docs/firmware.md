@@ -7,7 +7,7 @@ The firmware targets the M5Stack Tab5 with the original ILI9881C display and GT9
 ## Build and flash
 
 1. Install ESP-IDF 5.5.3 with the ESP32-P4 tools. Open an ESP-IDF terminal or source `export.sh` from your ESP-IDF checkout.
-2. Keep the Tab5 recovery checkout next to Lumi5 as `../tab5-recovery` and run `idf.py build` there to produce `build/tab5_recovery.bin`. Lumi5 links the recovery client from that checkout and bundles the app-only recovery image. For other locations, configure `TAB5_RECOVERY_DIR` and `TAB5_RECOVERY_IMAGE` with `idf.py -D NAME=VALUE`.
+2. Keep the Tab5 Recovery checkout next to Lumi5 as `../tab5-recovery` for its client library. Configure `TAB5_RECOVERY_DIR` if the checkout is elsewhere. The merged image and full USB flash use `firmware/recovery.bin`. Building the Recovery project exports this file and `firmware/recovery_metadata.json`.
 3. From the Lumi5 repository root, build the firmware. ESP-IDF downloads the BSP and LVGL on the first build.
 
    ```sh
@@ -68,7 +68,11 @@ Each `idf.py build` overwrites these two files for publishing:
 
 Publish both generated files from the same build in one commit on `main`. The default metadata URL is [GitHub's raw file URL for Lumi5](https://raw.githubusercontent.com/fbiego/lumi5/main/firmware/metadata.json). To use another host or branch, configure `idf.py -D LUMI5_UPDATE_URL=https://your-host/path/metadata.json build`. The metadata must be publicly accessible over HTTPS and the binary must be in the same directory.
 
-With Wi-Fi connected, open **Settings → Updates → Check for updates**. **Check automatically** also checks when Wi-Fi connects and every six hours while connected. The panel displays the available version, build, size, and notes. **Update Now** reboots into Recovery with the binary's HTTPS URL. Recovery reconnects using saved Wi-Fi credentials, downloads and verifies the app image, and writes it to the Lumi5 slot. Devices need the combined Lumi5 and Recovery partition layout for this flow.
+With Wi-Fi connected, open **Settings → Updates → Check for updates**. **Check automatically** also checks when Wi-Fi connects and every six hours while connected. Devices need the combined Lumi5 and Recovery partition layout.
+
+Publish `firmware/recovery.bin` and `firmware/recovery_metadata.json` from the same Recovery build in a single commit. The updater checks for `recovery_metadata.json` in the same HTTPS directory as the Lumi5 metadata. It offers an available Recovery build first. **Update Now** downloads the Recovery image into PSRAM, checks its size, SHA-256 and embedded build number, then writes it to the Recovery partition while Lumi5 is running. Check again after installing Recovery to see if Lumi5 has an update.
+
+When Recovery is current or its manifest returns HTTP 404, the updater checks for a newer Lumi5 build and displays its version, build, size, and notes. **Update Now** then reboots into Recovery with the Lumi5 binary's HTTPS URL. Recovery reconnects using saved Wi-Fi credentials, downloads and verifies the app image, and writes it to the Lumi5 slot.
 
 ## Source layout
 

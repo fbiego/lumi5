@@ -69,6 +69,19 @@ lv_obj_t * settings_updates_create(lv_obj_t * parent)
         lv_obj_t * wp_text_0 = wp_text_create(settings_detail_0);
         lv_label_set_text(wp_text_0, "Install a firmware update from MicroSD card using the System recovery. Reboot to recovery then select the update.");
 
+        lv_obj_t * install_recovery = wp_button_create(settings_detail_0, "Update Recovery", "system_recovery_update");
+        lv_obj_set_name(install_recovery, "install_recovery");
+        lv_obj_set_hidden(install_recovery, true);
+        lv_obj_set_width(install_recovery, 300);
+
+        lv_obj_t * recovery_status = wp_text_create(settings_detail_0);
+        lv_obj_set_name(recovery_status, "recovery_status");
+        lv_obj_set_hidden(recovery_status, true);
+
+        lv_obj_t * recovery_bar = wp_bar_create(settings_detail_0);
+        lv_obj_set_name(recovery_bar, "recovery_bar");
+        lv_obj_set_hidden(recovery_bar, true);
+
         lv_obj_t * wp_button_0 = wp_button_create(settings_detail_0, "Reboot to recovery", "system_recovery");
         lv_obj_set_width(wp_button_0, 300);
 

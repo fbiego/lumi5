@@ -13,6 +13,7 @@ idf_component_register(
         "system/settings_store.c"
         "system/tab5_auto_rotate.c"
         "system/tab5_clock.c"
+        "system/tab5_recovery_update.c"
         "system/tab5_screen_lock.c"
         "system/tab5_system_actions.c"
         "system/tab5_update.c"

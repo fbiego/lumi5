@@ -1,3 +1,3 @@
-set(LUMI5_VERSION "1.2.1")
-set(LUMI5_BUILD 4)
-set(LUMI5_RELEASE_NOTES "Update settings and bug fixes.")
+set(LUMI5_VERSION "1.2.2")
+set(LUMI5_BUILD 5)
+set(LUMI5_RELEASE_NOTES "Update settings, bug fixes & Recovery update.")

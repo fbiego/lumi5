@@ -34,6 +34,15 @@
 			text="Install a firmware update from MicroSD card using the System recovery. Reboot to recovery then select the update."
 		/>
 		<wp_button
+			name="install_recovery"
+			hidden="true"
+			width="300"
+			text="Update Recovery"
+			user_data="system_recovery_update"
+		/>
+		<wp_text name="recovery_status" hidden="true" />
+		<wp_bar name="recovery_bar" hidden="true" />
+		<wp_button
 			width="300"
 			text="Reboot to recovery"
 			user_data="system_recovery"

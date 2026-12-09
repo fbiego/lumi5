@@ -8,6 +8,7 @@
 #include "settings_store.h"
 #include "tab5_system_actions.h"
 #include "tab5_recovery_client.h"
+#include "tab5_update.h"
 
 static const char *TAG = "system_actions";
 typedef enum {
@@ -44,7 +45,7 @@ static void system_action_task(void *arg)
 
 static void request_action(system_action_t action)
 {
-    if (action_pending) return;
+    if (action_pending || tab5_update_installing()) return;
 
     esp_err_t result = settings_store_flush();
     if (result != ESP_OK) ESP_LOGW(TAG, "Could not flush settings (%s)", esp_err_to_name(result));
@@ -64,4 +65,9 @@ void tab5_system_action_request(bool shutdown)
 void tab5_system_recovery_request(void)
 {
     request_action(SYSTEM_RECOVERY);
+}
+
+bool tab5_system_action_pending(void)
+{
+    return action_pending;
 }
