@@ -62,9 +62,9 @@
 			app="screen_photos"
 		/>
 		<home_tile
-			icon="icon_app_stopwatch"
-			text="Stopwatch"
-			app="screen_stopwatch"
+			icon="img_m5stack_64"
+			text="M5Burner Stats"
+			app="screen_m5burner"
 		/>
 		<home_tile
 			icon="icon_app_settings"
@@ -95,6 +95,11 @@
 			icon="icon_app_recorder"
 			text="Recorder"
 			app="screen_recorder"
+		/>
+		<home_tile
+			icon="icon_app_stopwatch"
+			text="Stopwatch"
+			app="screen_stopwatch"
 		/>
 	</view>
 </component>

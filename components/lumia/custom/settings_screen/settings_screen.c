@@ -13,6 +13,15 @@ typedef struct {
 static void (*time_view_handler)(lv_obj_t *content);
 static void (*wifi_view_handler)(lv_obj_t *list);
 static void (*accounts_view_handler)(lv_obj_t *content);
+static void (*updates_view_handler)(lv_obj_t *content);
+static void (*about_view_handler)(lv_obj_t *content);
+
+void lumia_settings_set_update_view_handlers(void (*updates)(lv_obj_t *content),
+                                             void (*about)(lv_obj_t *content))
+{
+    updates_view_handler = updates;
+    about_view_handler = about;
+}
 
 void lumia_settings_set_accounts_view_handler(void (*handler)(lv_obj_t *content))
 {
@@ -94,6 +103,12 @@ static void settings_panel_show(lv_obj_t * panel, const settings_section_t * sec
         }
         if (content && accounts_view_handler && lv_streq(section->id, "accounts")) {
             accounts_view_handler(content);
+        }
+        if (content && updates_view_handler && lv_streq(section->id, "updates")) {
+            updates_view_handler(content);
+        }
+        if (content && about_view_handler && lv_streq(section->id, "about")) {
+            about_view_handler(content);
         }
         if (content && wifi_view_handler) {
             lv_obj_t *list = lv_obj_find_by_name(content, "wifi_scan_list");

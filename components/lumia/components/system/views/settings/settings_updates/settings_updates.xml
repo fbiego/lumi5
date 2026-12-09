@@ -4,12 +4,6 @@
 	</previews>
 
 	<view extends="settings_detail">
-		<wp_title text="Firmware update" />
-		<wp_text
-			text="Connect the USB-C port to a computer to flash an ESP-IDF firmware build."
-		/>
-
-		<wp_space />
 		<wp_title text="Over-the-air updates" />
 		<wp_switch
 			text="Check automatically"
@@ -20,9 +14,26 @@
 			text="Check for updates"
 			user_data="check_system_update"
 		/>
+		<wp_text
+			hidden="true"
+			text="Update available.&#10;v1.2&#10;Added system updates"
+		/>
+		<wp_button
+			hidden="true"
+			width="240"
+			text="Update Now"
+			user_data="system_run_update"
+		/>
 
 		<wp_space />
-		<wp_title text="Offline update" />
-		<wp_button width="240" text="Browse microSD" />
+		<wp_title text="System Recovery" />
+		<wp_text
+			text="Install a firmware update from MicroSD card using the System recovery. Reboot to recovery then select the update."
+		/>
+		<wp_button
+			width="300"
+			text="Reboot to recovery"
+			user_data="system_recovery"
+		/>
 	</view>
 </component>

@@ -2,6 +2,7 @@ idf_component_register(
     SRCS
         "main.c"
         "apps/tab5_city_clocks.c"
+        "apps/tab5_m5burner.c"
         "apps/tab5_radio_ui.c"
         "media/camera_preview.c"
         "media/tab5_radio.c"
@@ -14,6 +15,7 @@ idf_component_register(
         "system/tab5_clock.c"
         "system/tab5_screen_lock.c"
         "system/tab5_system_actions.c"
+        "system/tab5_update.c"
         "wifi/tab5_wifi.c"
         "wifi/tab5_wifi_ui.c"
     PRIV_INCLUDE_DIRS "."

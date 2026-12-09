@@ -1,0 +1,7 @@
+{
+  "file": "lumi5.bin",
+  "size": 11454000,
+  "version": "1.2.0",
+  "build": 3,
+  "notes": "Added over-the-air update checks and Recovery handoff."
+}

@@ -7,19 +7,24 @@ The firmware targets the M5Stack Tab5 with the original ILI9881C display and GT9
 ## Build and flash
 
 1. Install ESP-IDF 5.5.3 with the ESP32-P4 tools. Open an ESP-IDF terminal or source `export.sh` from your ESP-IDF checkout.
-2. From the Lumi5 repository root, build the firmware. ESP-IDF downloads the BSP and LVGL on the first build.
+2. Keep the Tab5 recovery checkout next to Lumi5 as `../tab5-recovery` and run `idf.py build` there to produce `build/tab5_recovery.bin`. Lumi5 links the recovery client from that checkout and bundles the app-only recovery image. For other locations, configure `TAB5_RECOVERY_DIR` and `TAB5_RECOVERY_IMAGE` with `idf.py -D NAME=VALUE`.
+3. From the Lumi5 repository root, build the firmware. ESP-IDF downloads the BSP and LVGL on the first build.
 
    ```sh
    idf.py build
    ```
 
-3. Connect the Tab5 over USB-C with a data cable. Replace `/dev/cu.usbmodemXXXX` with the board’s serial port, then flash and open the monitor.
+4. Connect the Tab5 over USB-C with a data cable. Replace `/dev/cu.usbmodemXXXX` with the board’s serial port, then flash and open the monitor.
 
    ```sh
    idf.py -p /dev/cu.usbmodemXXXX flash monitor
    ```
 
 If the activated ESP-IDF environment leaves `idf.py` off `PATH`, use `python "$IDF_PATH/tools/idf.py"` in its place. If the Tab5 needs to enter download mode manually, hold **Reset/Boot** until the green LED blinks, then release it. Press `Ctrl+]` to exit the serial monitor. [M5Stack download mode](https://docs.m5stack.com/en/core/Tab5#download-mode)
+
+Full flash installs both apps and initializes the OTA boot metadata. On first boot, select **Boot Lumi5** in Recovery. To return to Recovery from Lumi5, open **Settings → Updates → Reboot to recovery**.
+
+The new layout keeps NVS at `0x9000` and Lumi5 at `0x10000`. It reduces LittleFS to 1,976 KiB. Back up data from the previous LittleFS partition before migrating if that partition is in use.
 
 After boot, swipe up to unlock and swipe left from Home to open the apps view. To test rotation, open **Settings → System → Orientation**, or use the rotation toggle in the status shade.
 
@@ -35,8 +40,8 @@ The Tab5 uses a separate ESP32-C6 radio over SDIO. Both Lumi5 binaries flash the
 
 | File | Flash address | Use |
 | --- | --- | --- |
-| `merged-binary.bin` | `0x0` | Full installation image containing the bootloader, partition table, and app. |
-| `lumi5.bin` | `0x10000` | App-only update for a device that already uses the Lumi5 partition table. |
+| `merged-binary.bin` | `0x0` | Full installation image containing the bootloader, partition table, OTA metadata, Lumi5, and Recovery. |
+| `lumi5.bin` | `0x10000` | App-only binary for Recovery or USB updates on the combined layout. |
 
 To flash the merged image, run:
 
@@ -50,6 +55,21 @@ The raw merged image spans the NVS region, so flashing it resets saved settings.
 idf.py -p /dev/cu.usbmodemXXXX app-flash monitor
 ```
 
+## OTA releases
+
+Set the firmware version, integer build number, and release notes in [`release.cmake`](../release.cmake). **Settings → About** shows the version and build compiled into the app. Update checks compare build numbers only. Increase the build number for every OTA release, including when the display version changes.
+
+Each `idf.py build` overwrites these two files for publishing:
+
+| File | Contents |
+| --- | --- |
+| `firmware/lumi5.bin` | App-only image for the Lumi5 OTA slot. |
+| `firmware/metadata.json` | Image filename, size in bytes, firmware version, build number, and release notes. |
+
+Publish both generated files from the same build in one commit on `main`. The default metadata URL is [GitHub's raw file URL for Lumi5](https://raw.githubusercontent.com/fbiego/lumi5/main/firmware/metadata.json). To use another host or branch, configure `idf.py -D LUMI5_UPDATE_URL=https://your-host/path/metadata.json build`. The metadata must be publicly accessible over HTTPS and the binary must be in the same directory.
+
+With Wi-Fi connected, open **Settings → Updates → Check for updates**. **Check automatically** also checks when Wi-Fi connects and every six hours while connected. The panel displays the available version, build, size, and notes. **Update Now** reboots into Recovery with the binary's HTTPS URL. Recovery reconnects using saved Wi-Fi credentials, downloads and verifies the app image, and writes it to the Lumi5 slot. Devices need the combined Lumi5 and Recovery partition layout for this flow.
+
 ## Source layout
 
 | Path | Purpose |
@@ -62,4 +82,4 @@ idf.py -p /dev/cu.usbmodemXXXX app-flash monitor
 | [`components/lumia/`](../components/lumia) | LVGL Pro project, exported C code, assets, and desktop simulator. |
 | [`components/lumia_firmware/`](../components/lumia_firmware) | Builds the Lumia export as an ESP-IDF component using the generated source list. |
 | [`sdkconfig.defaults`](../sdkconfig.defaults) | Sets the target, flash size, PSRAM, and USB serial console defaults. |
-| [`partitions.csv`](../partitions.csv) | Defines the 12 MiB factory app slot, the NVS partition, and LittleFS storage. |
+| [`partitions.csv`](../partitions.csv) | Defines the 12 MiB Lumi5 OTA slot, the 2 MiB factory recovery slot, and shared storage. |

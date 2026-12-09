@@ -97,6 +97,8 @@ extern lv_style_t style_image_grey;
 extern lv_style_t style_image_dark;
 extern lv_style_t style_landscape_right_pad;
 extern lv_style_t style_portrait_bottom_pad;
+extern lv_style_t style_top_pad;
+extern lv_style_t style_obj_pressed;
 extern lv_style_t style_icon_pressed;
 
 /*----------------
@@ -190,6 +192,7 @@ extern const void * icon_piano;
 extern const void * icon_brainstorm;
 extern const void * icon_microchip;
 extern const void * icon_send;
+extern const void * img_m5stack_64;
 
 /*----------------
  * Subjects
@@ -318,6 +321,7 @@ void lumia_init_gen(const char * asset_path);
 #include "components/generic/wp_slider/wp_slider_gen.h"
 #include "components/generic/wp_space/wp_space_gen.h"
 #include "components/generic/wp_spinbox/wp_spinbox_gen.h"
+#include "components/generic/wp_spinner/wp_spinner_gen.h"
 #include "components/generic/wp_switch/wp_switch_gen.h"
 #include "components/generic/wp_text/wp_text_gen.h"
 #include "components/generic/wp_textarea/wp_textarea_gen.h"
@@ -332,6 +336,9 @@ void lumia_init_gen(const char * asset_path);
 #include "components/system/items/home_tile_wide/home_tile_wide_gen.h"
 #include "components/system/items/home_tile/home_tile_gen.h"
 #include "components/system/items/image_button/image_button_gen.h"
+#include "components/system/items/m5_dev_item/m5_dev_item_gen.h"
+#include "components/system/items/m5_project_item/m5_project_item_gen.h"
+#include "components/system/items/m5_trending_item/m5_trending_item_gen.h"
 #include "components/system/items/media_card/media_card_gen.h"
 #include "components/system/items/message_list_item/message_list_item_gen.h"
 #include "components/system/items/message_text_item/message_text_item_gen.h"
@@ -373,6 +380,7 @@ void lumia_init_gen(const char * asset_path);
 #include "screens/apps/screen_recorder/screen_recorder_gen.h"
 #include "screens/apps/screen_sample/screen_sample_gen.h"
 #include "screens/apps/screen_sound_meter/screen_sound_meter_gen.h"
+#include "screens/apps/screen_split_view_example/screen_split_view_example_gen.h"
 #include "screens/apps/screen_stopwatch/screen_stopwatch_gen.h"
 #include "screens/apps/screen_store/screen_store_gen.h"
 #include "screens/apps/screen_timers/screen_timers_gen.h"

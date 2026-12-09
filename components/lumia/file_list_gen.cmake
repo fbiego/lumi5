@@ -34,6 +34,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_slider/wp_slider_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_space/wp_space_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_spinbox/wp_spinbox_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_spinner/wp_spinner_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_switch/wp_switch_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_text/wp_text_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_textarea/wp_textarea_gen.c
@@ -48,6 +49,9 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/home_tile_wide/home_tile_wide_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/home_tile/home_tile_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/image_button/image_button_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/m5_dev_item/m5_dev_item_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/m5_project_item/m5_project_item_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/m5_trending_item/m5_trending_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/media_card/media_card_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/message_list_item/message_list_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/message_text_item/message_text_item_gen.c
@@ -145,6 +149,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/img_lvgl_logo_white_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_lvgl_portrait_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_lvgl_preview_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_m5stack_64_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_m5stack_128_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_night_camp_landscape_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_night_camp_portrait_data.c
@@ -170,6 +175,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_recorder/screen_recorder_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_sample/screen_sample_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_sound_meter/screen_sound_meter_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_split_view_example/screen_split_view_example_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_stopwatch/screen_stopwatch_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_store/screen_store_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_timers/screen_timers_gen.c

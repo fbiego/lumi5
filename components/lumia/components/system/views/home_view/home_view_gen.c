@@ -82,7 +82,7 @@ lv_obj_t * home_view_create(lv_obj_t * parent)
 
         home_tile_wide_create(container_0, icon_app_photos, "Photos", "screen_photos");
 
-        home_tile_create(container_0, icon_app_stopwatch, "Stopwatch", "screen_stopwatch");
+        home_tile_create(container_0, img_m5stack_64, "M5Burner Stats", "screen_m5burner");
 
         home_tile_create(container_0, icon_app_settings, "Settings", "screen_settings");
 
@@ -103,6 +103,8 @@ lv_obj_t * home_view_create(lv_obj_t * parent)
         home_tile_create(container_0, icon_app_sound, "Sound Meter", "screen_sound_meter");
 
         home_tile_create(container_0, icon_app_recorder, "Recorder", "screen_recorder");
+
+        home_tile_create(container_0, icon_app_stopwatch, "Stopwatch", "screen_stopwatch");
 
         the_root = container_0;
     }

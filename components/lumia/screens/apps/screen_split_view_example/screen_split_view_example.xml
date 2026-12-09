@@ -31,7 +31,7 @@
 						/>
 					</wp_button>
 				</column>
-			</app_split_view-main>
+			</app_split_view-app_main>
 
 			<app_split_view-app_detail>
 				<app_title text="Items" hidden="{sb_system_orientation == 1}">
@@ -62,7 +62,7 @@
 						hidden="{split_selection != 2}"
 					/>
 				</column>
-			</app_split_view-detail>
+			</app_split_view-app_detail>
 		</app_split_view>
 	</view>
 </screen>

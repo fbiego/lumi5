@@ -1,5 +1,6 @@
 #include "bsp/esp-bsp.h"
 #include "apps/tab5_city_clocks.h"
+#include "apps/tab5_m5burner.h"
 #include "apps/tab5_radio_ui.h"
 #include "esp_err.h"
 #include "esp_log.h"
@@ -14,6 +15,7 @@
 #include "system/tab5_clock.h"
 #include "system/tab5_screen_lock.h"
 #include "system/tab5_system_actions.h"
+#include "system/tab5_update.h"
 #include "wifi/tab5_wifi.h"
 #include "wifi/tab5_wifi_ui.h"
 
@@ -49,6 +51,12 @@ void wp_button_events_cb(lv_event_t *event)
         tab5_system_action_request(false);
     } else if (lv_streq(action, "system_shutdown")) {
         tab5_system_action_request(true);
+    } else if (lv_streq(action, "system_recovery")) {
+        tab5_system_recovery_request();
+    } else if (lv_streq(action, "check_system_update")) {
+        tab5_update_check();
+    } else if (lv_streq(action, "system_run_update")) {
+        tab5_update_install();
     } else if (lv_streq(action, "time_sync")) {
         tab5_clock_request_sync();
     } else if (lv_streq(action, "wifi_scan") && !tab5_wifi_scan()) {
@@ -152,6 +160,8 @@ void app_main(void)
     lv_subject_set_int(sb_battery_charge_enabled, charge_result == ESP_OK);
     camera_preview_init();
     tab5_radio_ui_init();
+    tab5_m5burner_init();
+    tab5_update_init();
     start_boot_screen();
     bsp_display_unlock();
 

@@ -2,6 +2,7 @@
 
 #include "../keyboard/keyboard.h"
 #include "../messages_screen/messages_screen.h"
+#include "../m5burner/m5burner.h"
 #include "../falling_keys/falling_keys.h"
 #include "../puzzle_games/puzzle_games.h"
 
@@ -149,6 +150,7 @@ static lv_obj_t *create_phone_screen(void)
 
 static const app_screen_t apps[] = {
     {.id = "screen_calendar", .create = screen_calendar_create},
+    {.id = "screen_m5burner", .create = lumia_m5burner_create},
 
     /* Each new screen factory becomes available when its XML is exported. */
 #if __has_include("../../screens/apps/screen_alarms/screen_alarms_gen.h")

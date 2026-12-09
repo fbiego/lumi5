@@ -1,0 +1,76 @@
+<component>
+	<previews>
+		<preview width="540" height="720" style_bg_color="0xeee" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+
+		<prop name="comments" type="int" default="15" />
+		<prop name="likes" type="int" default="3" />
+		<prop name="downloads" type="int" default="376" />
+		<prop name="project" type="string" default="Chronos Navio" />
+		<prop
+			name="description"
+			type="string"
+			default="Navio is a navigation firmware for ESP32 devices that shows turn by turn navigation data sent via BLE from the Chronos app."
+		/>
+		<prop name="category" type="string" default="UI &amp; Launcher" />
+		<prop name="developer" type="string" default="fbiego" />
+		<prop name="version" type="string" default="1.2" />
+	</api>
+
+	<styles>
+		<style
+			name="style_base"
+			width="100%"
+			pad_all="16"
+			pad_row="8"
+			bg_opa="255"
+			text_color="0xffffff"
+		/>
+	</styles>
+
+	<view extends="column" style_bg_color="{sb_system_theme_color}">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+		<lv_label
+			width="100%"
+			text="$project"
+			style_text_font="font_inter_42"
+		/>
+		<lv_label
+			width="100%"
+			text="$description"
+			style_text_font="font_inter_24"
+		/>
+		<lv_label
+			width="100%"
+			text="$category"
+			style_text_font="font_inter_24"
+		/>
+		<row width="100%" style_pad_top="16" style_text_font="font_inter_24">
+			<lv_label
+				flex_grow="1"
+				style_text_align="center"
+				text="$developer"
+			/>
+			<lv_label flex_grow="1" style_text_align="center" text="$version" />
+		</row>
+		<row width="100%" style_pad_top="16" style_text_font="font_inter_24">
+			<lv_label
+				flex_grow="1"
+				style_text_align="center"
+				text="{comments}"
+			/>
+			<lv_label flex_grow="1" style_text_align="center" text="{likes}" />
+			<lv_label
+				flex_grow="1"
+				style_text_align="center"
+				text="{downloads}"
+			/>
+		</row>
+	</view>
+</component>

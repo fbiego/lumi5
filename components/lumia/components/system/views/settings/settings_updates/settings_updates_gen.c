@@ -43,28 +43,31 @@ lv_obj_t * settings_updates_create(lv_obj_t * parent)
         lv_obj_set_name_static(settings_detail_0, "settings_updates_#");
 
         lv_obj_t * wp_title_0 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_0, "Firmware update");
-
-        lv_obj_t * wp_text_0 = wp_text_create(settings_detail_0);
-        lv_label_set_text(wp_text_0, "Connect the USB-C port to a computer to flash an ESP-IDF firmware build.");
-
-        wp_space_create(settings_detail_0);
-
-        lv_obj_t * wp_title_1 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_1, "Over-the-air updates");
+        lv_label_set_text(wp_title_0, "Over-the-air updates");
 
         wp_switch_create(settings_detail_0, "Check automatically", sb_preview_automatic_update_checks);
 
         lv_obj_t * wp_button_0 = wp_button_create(settings_detail_0, "Check for updates", "check_system_update");
         lv_obj_set_width(wp_button_0, 240);
 
+        lv_obj_t * wp_text_0 = wp_text_create(settings_detail_0);
+        lv_obj_set_hidden(wp_text_0, true);
+        lv_label_set_text(wp_text_0, "Update available.\nv1.2\nAdded system updates");
+
+        lv_obj_t * wp_button_1 = wp_button_create(settings_detail_0, "Update Now", "system_run_update");
+        lv_obj_set_hidden(wp_button_1, true);
+        lv_obj_set_width(wp_button_1, 240);
+
         wp_space_create(settings_detail_0);
 
-        lv_obj_t * wp_title_2 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_2, "Offline update");
+        lv_obj_t * wp_title_1 = wp_title_create(settings_detail_0);
+        lv_label_set_text(wp_title_1, "System Recovery");
 
-        lv_obj_t * wp_button_1 = wp_button_create(settings_detail_0, "Browse microSD", "none");
-        lv_obj_set_width(wp_button_1, 240);
+        lv_obj_t * wp_text_1 = wp_text_create(settings_detail_0);
+        lv_label_set_text(wp_text_1, "Install a firmware update from MicroSD card using the System recovery. Reboot to recovery then select the update.");
+
+        lv_obj_t * wp_button_2 = wp_button_create(settings_detail_0, "Reboot to recovery", "system_recovery");
+        lv_obj_set_width(wp_button_2, 300);
 
         the_root = settings_detail_0;
     }

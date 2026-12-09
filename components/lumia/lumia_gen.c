@@ -222,6 +222,8 @@ const void * icon_microchip = NULL;
 extern const void * icon_microchip_data;
 const void * icon_send = NULL;
 extern const void * icon_send_data;
+const void * img_m5stack_64 = NULL;
+extern const void * img_m5stack_64_data;
 
 /*----------------
  * Global styles
@@ -238,6 +240,8 @@ lv_style_t style_image_grey;
 lv_style_t style_image_dark;
 lv_style_t style_landscape_right_pad;
 lv_style_t style_portrait_bottom_pad;
+lv_style_t style_top_pad;
+lv_style_t style_obj_pressed;
 lv_style_t style_icon_pressed;
 
 /*----------------
@@ -654,6 +658,10 @@ void lumia_init_gen(const char * asset_path)
         if (!icon_send) {
             icon_send = &icon_send_data;
         }
+        /* img_m5stack_64 */
+        if (!img_m5stack_64) {
+            img_m5stack_64 = &img_m5stack_64_data;
+        }
     }
     #endif
 
@@ -676,6 +684,8 @@ void lumia_init_gen(const char * asset_path)
         lv_style_init(&style_image_dark);
         lv_style_init(&style_landscape_right_pad);
         lv_style_init(&style_portrait_bottom_pad);
+        lv_style_init(&style_top_pad);
+        lv_style_init(&style_obj_pressed);
         lv_style_init(&style_icon_pressed);
 
         lv_style_set_bg_color(&style_base_light, lv_color_hex(0xffffff));
@@ -698,6 +708,8 @@ void lumia_init_gen(const char * asset_path)
         lv_style_set_image_recolor_opa(&style_image_dark, 255);
         lv_style_set_pad_right(&style_landscape_right_pad, 100);
         lv_style_set_pad_bottom(&style_portrait_bottom_pad, 100);
+        lv_style_set_pad_top(&style_top_pad, 100);
+        lv_style_set_bg_opa(&style_obj_pressed, 150);
         lv_style_set_bg_color(&style_icon_pressed, lv_color_hex(0xffffff));
         lv_style_set_bg_opa(&style_icon_pressed, 0);
         lv_style_set_image_recolor(&style_icon_pressed, lv_color_hex(0xa0a0a0));
@@ -1072,6 +1084,7 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_image(NULL, "icon_brainstorm", icon_brainstorm);
     lv_xml_register_image(NULL, "icon_microchip", icon_microchip);
     lv_xml_register_image(NULL, "icon_send", icon_send);
+    lv_xml_register_image(NULL, "img_m5stack_64", img_m5stack_64);
 #endif
 
 #if !defined(LV_USE_XML) || LV_USE_XML == 0

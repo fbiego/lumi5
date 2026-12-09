@@ -82,6 +82,8 @@ lv_obj_t * apps_view_create(lv_obj_t * parent)
 
         app_list_item_create(container_0, icon_app_message, "Messages", "screen_messages");
 
+        app_list_item_create(container_0, img_m5stack_64, "M5Burner Stats", "screen_m5burner");
+
         app_list_item_create(container_0, icon_app_music, "Music", "screen_music");
 
         app_list_item_create(container_0, icon_app_phone, "Phone", "screen_phone");

@@ -3,6 +3,7 @@
 #include "../app_screens/app_screens.h"
 #include "../keyboard/keyboard.h"
 #include "../messages_screen/messages_screen.h"
+#include "../m5burner/m5burner.h"
 #include "../settings_screen/settings_screen.h"
 #include "../status_overlay/status_overlay.h"
 
@@ -136,6 +137,7 @@ void lumia_back_button_cb(lv_event_t * e)
     }
     if (current == settings_screen && lumia_settings_close_panel(current)) return;
     if (lumia_messages_close_thread(current)) return;
+    if (lumia_m5burner_close_detail(current)) return;
 
     lv_obj_t * home = create_system_screen(screen_home_create);
     if (!home) return;

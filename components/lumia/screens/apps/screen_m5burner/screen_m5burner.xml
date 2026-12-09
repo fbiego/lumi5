@@ -6,35 +6,101 @@
 	<view scrollable="false" style_pad_all="0">
 		<app_split_view detail_open="{split_selection != 0}">
 			<app_split_view-app_main>
-				<app_title text="Items" />
+				<app_title icon="img_m5stack_64" text="M5Burner Stats" />
 				<column width="100%" flex_grow="1" style_pad_all="24">
-					<wp_button
-						name="first_item"
-						text="First item"
+					<wp_text
+						text="This is an unofficial app that shows stats from &#10;https://burner.m5stack.com/"
+					/>
+
+					<row width="100%" style_text_align="center">
+						<column
+							flex_grow="1"
+							style_pad_row="0"
+							style_pad_all="8"
+							style_border_width="2"
+							style_border_color="{sb_system_theme_color}"
+						>
+							<wp_title text="1203" />
+							<wp_text text="Firmwares" />
+						</column>
+						<column
+							flex_grow="1"
+							style_pad_row="0"
+							style_pad_all="8"
+							style_border_width="2"
+							style_border_color="{sb_system_theme_color}"
+						>
+							<wp_title text="450" />
+							<wp_text text="Developers" />
+						</column>
+					</row>
+
+					<wp_text text="Explore Categories" />
+					<row
 						width="100%"
-						checked="{split_selection == 1}"
+						style_bg_color="{sb_system_theme_color}"
+						style_bg_opa="255"
+						style_pad_all="16"
 					>
-						<set_subject_event
-							subject="split_selection"
-							value="1"
-						/>
-					</wp_button>
-					<wp_button
-						name="second_item"
-						text="Second item"
-						width="100%"
-						checked="{split_selection == 2}"
-					>
+						<style name="style_obj_pressed" selector="pressed" />
+						<wp_title text="Developers" />
 						<set_subject_event
 							subject="split_selection"
 							value="2"
 						/>
-					</wp_button>
+					</row>
+					<row
+						width="100%"
+						style_bg_color="{sb_system_theme_color}"
+						style_bg_opa="255"
+						style_pad_all="16"
+					>
+						<style name="style_obj_pressed" selector="pressed" />
+						<wp_title text="Trending Firmware" />
+						<set_subject_event
+							subject="split_selection"
+							value="2"
+						/>
+					</row>
+					<row
+						width="100%"
+						style_bg_color="{sb_system_theme_color}"
+						style_bg_opa="255"
+						style_pad_all="16"
+					>
+						<style name="style_obj_pressed" selector="pressed" />
+						<wp_title text="Tab5 Firmware" />
+						<set_subject_event
+							subject="split_selection"
+							value="2"
+						/>
+					</row>
+					<row
+						width="100%"
+						style_bg_color="{sb_system_theme_color}"
+						style_bg_opa="255"
+						style_pad_all="16"
+					>
+						<style name="style_obj_pressed" selector="pressed" />
+						<wp_title text="More from fbiego" />
+						<set_subject_event
+							subject="split_selection"
+							value="2"
+						/>
+					</row>
 				</column>
 			</app_split_view-app_main>
 
 			<app_split_view-app_detail>
-				<app_title text="Items" hidden="{sb_system_orientation == 1}">
+				<style
+					name="style_top_pad"
+					enabled="{sb_system_orientation == 1}"
+				/>
+				<app_title
+					icon="img_m5stack_64"
+					text="M5Burner Stats"
+					hidden="{sb_system_orientation == 1}"
+				>
 					<a1_image src="icon_back" clickable="true">
 						<style name="style_icon_pressed" selector="pressed" />
 						<set_subject_event
@@ -43,24 +109,22 @@
 						/>
 					</a1_image>
 				</app_title>
-				<column
-					width="100%"
-					flex_grow="1"
-					style_pad_all="24"
-					style_pad_top="100"
-				>
-					<wp_title
-						text="Select an item"
-						hidden="{split_selection != 0}"
-					/>
-					<wp_title
-						text="First item"
-						hidden="{split_selection != 1}"
-					/>
-					<wp_title
-						text="Second item"
-						hidden="{split_selection != 2}"
-					/>
+				<column width="100%" flex_grow="1" style_pad_all="24">
+					<row
+						width="100%"
+						style_flex_main_place="space_between"
+						style_flex_cross_place="center"
+					>
+						<wp_text text="Sort by" />
+						<wp_dropdown
+							width="30%"
+							options="Firmware&#10;Likes&#10;Downloads"
+						/>
+					</row>
+					<m5_dev_item />
+					<m5_dev_item />
+					<m5_dev_item />
+					<m5_dev_item />
 				</column>
 			</app_split_view-app_detail>
 		</app_split_view>
