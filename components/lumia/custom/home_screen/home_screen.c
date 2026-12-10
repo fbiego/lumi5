@@ -94,17 +94,35 @@ static void remember_home_position(lv_obj_t * launcher)
     home_return.valid = true;
 }
 
-void lumia_open_settings(lv_obj_t * launcher)
+bool lumia_open_app(const char * app, lv_obj_t * launcher)
 {
-    if (settings_screen && lv_screen_active() == settings_screen) return;
-
-    lv_obj_t * settings = create_system_screen(lumia_settings_screen_create);
-    if (!settings) return;
+    if (!app) return false;
+    bool is_settings = lv_streq(app, "screen_settings");
+    if (is_settings && settings_screen && lv_screen_active() == settings_screen) return true;
 
     remember_home_position(launcher);
-    settings_screen = settings;
-    lv_obj_null_on_delete(&settings_screen);
-    replace_screen(settings);
+    lv_obj_t * screen = is_settings ? create_system_screen(lumia_settings_screen_create) :
+                                     lumia_app_screen_create(app);
+    if (!screen) return false;
+
+    lumia_keyboard_close();
+    if (is_settings) {
+        settings_screen = screen;
+        lv_obj_null_on_delete(&settings_screen);
+    }
+    replace_screen(screen);
+    return true;
+}
+
+void lumia_open_settings(lv_obj_t * launcher)
+{
+    lumia_open_app("screen_settings", launcher);
+}
+
+bool lumia_open_settings_section(const char * section)
+{
+    return lumia_settings_has_section(section) && lumia_open_app("screen_settings", NULL) &&
+           lumia_settings_select_section(settings_screen, section);
 }
 
 void app_launch_event_cb(lv_event_t * e)
@@ -113,15 +131,7 @@ void app_launch_event_cb(lv_event_t * e)
     lv_obj_t * entry = lv_event_get_current_target_obj(e);
     if (!app || lv_obj_get_screen(entry) != home_screen || lv_screen_active() != home_screen) return;
 
-    if (lv_streq(app, "screen_settings")) {
-        lumia_open_settings(entry);
-        return;
-    }
-
-    remember_home_position(entry);
-    lv_obj_t * screen = lumia_app_screen_create(app);
-    if (!screen) return;
-    replace_screen(screen);
+    lumia_open_app(app, entry);
 }
 
 void lumia_back_button_cb(lv_event_t * e)

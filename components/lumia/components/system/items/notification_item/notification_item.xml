@@ -1,0 +1,81 @@
+<component>
+	<previews>
+		<preview width="720" height="840" style_bg_color="0x242424" />
+	</previews>
+
+	<api>
+		<!-- Add your API here here. For example 
+		<prop name="prop1" type="int" default="0" help="What is this property?"/>
+		-->
+		<prop name="icon" type="image" default="icon_app_settings" />
+		<prop name="app" type="string" default="Settings" />
+		<prop name="title" type="string" default="Update Available" />
+		<prop
+			name="text"
+			type="string"
+			default="v1.2 is released. Settings updated with a new recovery image"
+		/>
+		<prop name="time" type="string" default="11:34" />
+	</api>
+
+	<styles>
+		<style name="style_base" width="100%" pad_row="8" pad_all="8" />
+		<style name="style_icon" width="80" height="80" bg_opa="255" />
+		<style name="style_pressed" bg_opa="150" />
+		<style name="style_unchecked" width="content" />
+		<style name="style_checked" width="100%" />
+	</styles>
+
+	<view extends="column">
+		<!-- Add widgets/components here -->
+		<style name="style_base" />
+		<style name="style_text_light" enabled="{sb_system_theme == 0}" />
+		<style name="style_text_dark" enabled="{sb_system_theme == 1}" />
+		<row
+			width="100%"
+			style_text_font="font_inter_42"
+			style_flex_cross_place="center"
+		>
+			<style name="style_pressed" selector="pressed" />
+			<container
+				clickable="false"
+				style_bg_color="{sb_system_theme_color}"
+			>
+				<style name="style_icon" />
+
+				<a1_image
+					src="$icon"
+					align="center"
+					scale_x="200"
+					scale_y="200"
+				/>
+			</container>
+			<lv_label text="$app" />
+		</row>
+		<row width="100%" state_trickle="true" checkable="true">
+			<style name="style_pressed" selector="pressed" />
+			<column
+				flex_grow="1"
+				style_pad_row="8"
+				style_pad_column="8"
+				clickable="false"
+				state_trickle="true"
+			>
+				<wp_title
+					text="$title"
+					style_text_font="font_inter_36"
+					long_mode="clip"
+				/>
+				<wp_text text="$text" style_text_opa="150">
+					<style name="style_unchecked" />
+					<style name="style_checked" selector="checked" />
+				</wp_text>
+			</column>
+			<lv_label
+				text="$time"
+				style_text_font="font_inter_24"
+				style_text_opa="150"
+			/>
+		</row>
+	</view>
+</component>

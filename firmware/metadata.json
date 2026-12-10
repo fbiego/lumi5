@@ -1,7 +1,7 @@
 {
   "file": "lumi5.bin",
-  "size": 11457264,
-  "version": "1.2.2",
+  "size": 11463744,
+  "version": "1.2.3",
   "build": 5,
-  "notes": "Update settings, bug fixes & Recovery update."
+  "notes": "Add notification support and fix minor bugs."
 }

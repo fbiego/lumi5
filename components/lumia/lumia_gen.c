@@ -224,6 +224,10 @@ const void * icon_send = NULL;
 extern const void * icon_send_data;
 const void * img_m5stack_64 = NULL;
 extern const void * img_m5stack_64_data;
+const void * icon_notification = NULL;
+extern const void * icon_notification_data;
+const void * img_notification = NULL;
+extern const void * img_notification_data;
 
 /*----------------
  * Global styles
@@ -302,6 +306,7 @@ lv_subject_t * sb_media_track;
 lv_subject_t * sb_media_app;
 lv_subject_t * sb_media_state;
 lv_subject_t * sb_split_selection;
+lv_subject_t * sb_notification_count;
 
 /**********************
  *      MACROS
@@ -662,6 +667,14 @@ void lumia_init_gen(const char * asset_path)
         if (!img_m5stack_64) {
             img_m5stack_64 = &img_m5stack_64_data;
         }
+        /* icon_notification */
+        if (!icon_notification) {
+            icon_notification = &icon_notification_data;
+        }
+        /* img_notification */
+        if (!img_notification) {
+            img_notification = &img_notification_data;
+        }
     }
     #endif
 
@@ -913,6 +926,8 @@ void lumia_init_gen(const char * asset_path)
     lv_subject_set_int(sb_media_state, 1);
     sb_split_selection = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_int(sb_split_selection, 0);
+    sb_notification_count = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_int(sb_notification_count, 0);
 
     /*----------------
      * Translations
@@ -997,6 +1012,7 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "sb_media_app", sb_media_app);
     lv_xml_register_subject(NULL, "sb_media_state", sb_media_state);
     lv_xml_register_subject(NULL, "sb_split_selection", sb_split_selection);
+    lv_xml_register_subject(NULL, "sb_notification_count", sb_notification_count);
 
     /* Register callbacks */
     lv_xml_register_event_cb(NULL, "theme_color_event_cb", theme_color_event_cb);
@@ -1085,6 +1101,8 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_image(NULL, "icon_microchip", icon_microchip);
     lv_xml_register_image(NULL, "icon_send", icon_send);
     lv_xml_register_image(NULL, "img_m5stack_64", img_m5stack_64);
+    lv_xml_register_image(NULL, "icon_notification", icon_notification);
+    lv_xml_register_image(NULL, "img_notification", img_notification);
 #endif
 
 #if !defined(LV_USE_XML) || LV_USE_XML == 0

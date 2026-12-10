@@ -20,6 +20,8 @@
 			hidden="true"
 			text="Update available.&#10;v1.2&#10;Added system updates"
 		/>
+
+		<wp_bar name="status_bar" hidden="true" />
 		<wp_button
 			name="install_button"
 			hidden="true"
@@ -33,15 +35,7 @@
 		<wp_text
 			text="Install a firmware update from MicroSD card using the System recovery. Reboot to recovery then select the update."
 		/>
-		<wp_button
-			name="install_recovery"
-			hidden="true"
-			width="300"
-			text="Update Recovery"
-			user_data="system_recovery_update"
-		/>
-		<wp_text name="recovery_status" hidden="true" />
-		<wp_bar name="recovery_bar" hidden="true" />
+
 		<wp_button
 			width="300"
 			text="Reboot to recovery"

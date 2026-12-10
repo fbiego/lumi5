@@ -1,4 +1,5 @@
 #include <inttypes.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -35,6 +36,8 @@ typedef struct {
 
 static const char *TAG = "tab5_update";
 static release_t available_release;
+static uint32_t update_notification_id;
+static uint32_t last_notified_build[2];
 static bool available;
 static bool checking;
 static bool installing;
@@ -257,9 +260,42 @@ static void bind_about_view(lv_obj_t *content)
     refresh_recovery_version();
 }
 
+static void clear_update_notification(void)
+{
+    uint32_t id = update_notification_id;
+    update_notification_id = 0;
+    if (id) lumia_notification_dismiss(id);
+}
+
+static void notify_available_update(const release_t *release)
+{
+    uint32_t *last_build = &last_notified_build[release->recovery];
+    if (release->build <= *last_build) return;
+
+    char message[96];
+    if (release->recovery) {
+        snprintf(message, sizeof(message), "Recovery build %" PRIu32 " is ready to install.", release->build);
+    } else {
+        snprintf(message, sizeof(message), "Lumi5 v%s is ready to install.", release->version);
+    }
+    const lumia_notification_t notification = {
+        .icon = icon_app_settings,
+        .app_name = "Settings",
+        .title = "System update available",
+        .text = message,
+        .settings_section = "updates",
+    };
+    uint32_t id = lumia_notification_post(&notification);
+    if (!id) return;
+
+    *last_build = release->build;
+    clear_update_notification();
+    update_notification_id = id;
+}
+
 static void check_task(void *arg)
 {
-    (void)arg;
+    bool automatic = (uintptr_t)arg != 0;
     release_t release;
     bool newer = false;
     esp_err_t result = find_update(&release, &newer);
@@ -272,12 +308,17 @@ static void check_task(void *arg)
         status = result != ESP_OK ? "Could not check for updates. Try again." :
                  available ? NULL : "Lumi5 is up to date.";
         refresh_update_view();
+        if (available && automatic && lv_subject_get_int(sb_preview_automatic_update_checks)) {
+            notify_available_update(&available_release);
+        } else if (result == ESP_OK && !available) {
+            clear_update_notification();
+        }
         bsp_display_unlock();
     }
     vTaskDelete(NULL);
 }
 
-void tab5_update_check(void)
+static void start_update_check(bool automatic)
 {
     if (checking || installing) return;
     if (!wifi_connected()) {
@@ -286,12 +327,17 @@ void tab5_update_check(void)
         available = false;
         checking = true;
         status = "Checking for updates…";
-        if (xTaskCreate(check_task, "update_check", 8192, NULL, 3, NULL) != pdPASS) {
+        if (xTaskCreate(check_task, "update_check", 8192, (void *)(uintptr_t)automatic, 3, NULL) != pdPASS) {
             checking = false;
             status = "Could not start the update check. Try again.";
         }
     }
     refresh_update_view();
+}
+
+void tab5_update_check(void)
+{
+    start_update_check(false);
 }
 
 static esp_err_t install_recovery(const release_t *release)
@@ -325,6 +371,7 @@ static void install_task(void *arg)
         installing = false;
         if (result == ESP_OK) {
             available = false;
+            clear_update_notification();
             status = "Recovery updated. Check again for Lumi5 updates.";
             refresh_recovery_version();
         } else {
@@ -362,7 +409,7 @@ bool tab5_update_installing(void)
 
 static void check_automatically(void)
 {
-    if (lv_subject_get_int(sb_preview_automatic_update_checks) && wifi_connected()) tab5_update_check();
+    if (lv_subject_get_int(sb_preview_automatic_update_checks) && wifi_connected()) start_update_check(true);
 }
 
 static void update_preference_changed(lv_observer_t *observer, lv_subject_t *subject)

@@ -47,6 +47,10 @@
 				hidden="{sb_system_airplane == 0}"
 			/>
 		</container>
+		<themed_image
+			src="icon_notification"
+			hidden="{sb_notification_count == 0}"
+		/>
 		<!-- <themed_image src="icon_alarm" /> -->
 		<lv_label
 			bind_text="sb_battery_percent"

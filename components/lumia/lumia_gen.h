@@ -193,6 +193,8 @@ extern const void * icon_brainstorm;
 extern const void * icon_microchip;
 extern const void * icon_send;
 extern const void * img_m5stack_64;
+extern const void * icon_notification;
+extern const void * img_notification;
 
 /*----------------
  * Subjects
@@ -252,6 +254,7 @@ extern lv_subject_t * sb_media_track;
 extern lv_subject_t * sb_media_app;
 extern lv_subject_t * sb_media_state;
 extern lv_subject_t * sb_split_selection;
+extern lv_subject_t * sb_notification_count;
 
 /**********************
  * GLOBAL PROTOTYPES
@@ -306,6 +309,7 @@ void lumia_init_gen(const char * asset_path);
 #include "components/generic/container/container_gen.h"
 #include "components/generic/key_button/key_button_gen.h"
 #include "components/generic/lock_keypad/lock_keypad_gen.h"
+#include "components/generic/notification_panel/notification_panel_gen.h"
 #include "components/generic/row/row_gen.h"
 #include "components/generic/settings_title/settings_title_gen.h"
 #include "components/generic/textarea_plain/textarea_plain_gen.h"
@@ -345,6 +349,7 @@ void lumia_init_gen(const char * asset_path);
 #include "components/system/items/message_title/message_title_gen.h"
 #include "components/system/items/nav_button/nav_button_gen.h"
 #include "components/system/items/navigation_bar/navigation_bar_gen.h"
+#include "components/system/items/notification_item/notification_item_gen.h"
 #include "components/system/items/preview_item/preview_item_gen.h"
 #include "components/system/items/settings_list_item/settings_list_item_gen.h"
 #include "components/system/items/wifi_tem/wifi_tem_gen.h"
@@ -359,6 +364,7 @@ void lumia_init_gen(const char * asset_path);
 #include "components/system/views/settings/settings_detail/settings_detail_gen.h"
 #include "components/system/views/settings/settings_devices/settings_devices_gen.h"
 #include "components/system/views/settings/settings_home/settings_home_gen.h"
+#include "components/system/views/settings/settings_notifications/settings_notifications_gen.h"
 #include "components/system/views/settings/settings_personalization/settings_personalization_gen.h"
 #include "components/system/views/settings/settings_system/settings_system_gen.h"
 #include "components/system/views/settings/settings_time/settings_time_gen.h"

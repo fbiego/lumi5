@@ -71,7 +71,7 @@
 		/>
 		<style name="style_status_cont_land2" flex_flow="row" />
 
-		<style name="style_inner" width="100%" />
+		<style name="style_inner" width="100%" pad_ver="24" />
 		<style name="style_inner_land" height="100%" flex_grow="1" />
 	</styles>
 
@@ -106,6 +106,10 @@
 						name="style_inner_land"
 						enabled="{sb_system_orientation == 1}"
 					/>
+					<!-- <notification_item />
+					<notification_item />
+					<notification_item />
+					<notification_item /> -->
 				</column>
 			</container>
 		</container>

@@ -19,6 +19,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/container/container_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/key_button/key_button_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/lock_keypad/lock_keypad_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/notification_panel/notification_panel_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/row/row_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/settings_title/settings_title_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/textarea_plain/textarea_plain_gen.c
@@ -58,6 +59,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/message_title/message_title_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/nav_button/nav_button_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/navigation_bar/navigation_bar_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/notification_item/notification_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/preview_item/preview_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/settings_list_item/settings_list_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/wifi_tem/wifi_tem_gen.c
@@ -72,6 +74,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/system/views/settings/settings_detail/settings_detail_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/views/settings/settings_devices/settings_devices_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/views/settings/settings_home/settings_home_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/system/views/settings/settings_notifications/settings_notifications_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/views/settings/settings_personalization/settings_personalization_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/views/settings/settings_system/settings_system_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/views/settings/settings_time/settings_time_gen.c
@@ -122,6 +125,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_music_pause_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_music_play_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_music_previous_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_notification_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_piano_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_plus_sign_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_rotation_data.c
@@ -154,6 +158,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/img_night_camp_landscape_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_night_camp_portrait_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_night_camp_preview_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_notification_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_windows_10_dark_landscape_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_windows_10_dark_portrait_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_windows_10_dark_preview_data.c

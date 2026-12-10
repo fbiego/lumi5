@@ -41,6 +41,7 @@ void lumia_init(const char * asset_path)
 
     lumia_init_gen(asset_path);
 
+    lumia_subject_set_notification_count(0);
     lumia_subjects_init();
 #ifndef LV_EDITOR_PREVIEW
     lumia_status_overlay_init();

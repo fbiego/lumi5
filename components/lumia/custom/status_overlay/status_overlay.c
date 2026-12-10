@@ -5,6 +5,7 @@
 #include "../keyboard/keyboard.h"
 #include "../lockscreen/lockscreen.h"
 #include "../navigation_gesture/navigation_gesture.h"
+#include "../notifications/notifications_ui.h"
 
 enum {
     STATUS_DRAG_SLOP = 12,
@@ -107,13 +108,18 @@ static void status_panel_settle(lv_obj_t * panel, int32_t target_height)
     }
 }
 
-void action_settings_event_cb(lv_event_t * e)
+void lumia_status_overlay_close(void)
 {
     lv_obj_t * panel = shared_status_panel;
     if (panel && !lv_obj_is_hidden(panel)) {
         status_drag.indev = NULL;
         status_panel_settle(panel, 0);
     }
+}
+
+void action_settings_event_cb(lv_event_t * e)
+{
+    lumia_status_overlay_close();
     lumia_open_settings(lv_event_get_current_target_obj(e));
 }
 
@@ -163,6 +169,7 @@ static void status_drag_cb(lv_event_t * e)
         status_drag.dragging = true;
         if (status_drag.opening) {
             lumia_keyboard_close();
+            lumia_notification_hide_banner();
             status_bar_fade(LV_OPA_TRANSP, STATUS_BAR_FADE_OUT_MS);
         }
     }
@@ -196,6 +203,7 @@ bool lumia_status_overlay_lock(bool animated, void (*ready)(void))
 {
     if (!shared_status_bar) return false;
     lumia_keyboard_close();
+    lumia_notification_hide_banner();
 
     /* Cancel an in-progress drag or animation before showing the lock screen. */
     status_drag.indev = NULL;
@@ -232,6 +240,7 @@ void lumia_status_overlay_init(void)
     lv_obj_set_scroll_chain(panel, false);
     lv_obj_align(panel, LV_ALIGN_TOP_LEFT, 0, 0);
     lv_obj_set_height(panel, 0);
+    lumia_notifications_attach(lv_obj_find_by_name(panel, "bottom_right_view"));
 
     /* Keep the shared bar above the shade and lock screen. */
     shared_status_bar = status_bar_create(layer);

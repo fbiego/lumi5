@@ -42,8 +42,6 @@ lv_obj_t * settings_about_create(lv_obj_t * parent)
         lv_obj_t * settings_detail_0 = settings_detail_create(parent);
         lv_obj_set_name_static(settings_detail_0, "settings_about_#");
 
-        wp_space_create(settings_detail_0);
-
         lv_obj_t * wp_title_0 = wp_title_create(settings_detail_0);
         lv_label_set_text(wp_title_0, "Software");
 

@@ -64,6 +64,7 @@
     <string name="sb_media_app" value="Music" help="App playing media [set]"/>
     <int name="sb_media_state" value="1" help="Media state 0 stopped, 1 paused, 2 playing [set|get|change]" min_value="0" max_value="2"/>
     <int name="sb_split_selection" value="0"/>
+    <int name="sb_notification_count" value="0" help="Number of active notifications [set|get|change]"/>
   </subjects>
   <images>
     <!-- Add <file> or <data> tags here -->
@@ -144,6 +145,8 @@
     <data name="icon_microchip" src_path="images/actions/icon_microchip.png" color_format="a1"/>
     <data name="icon_send" src_path="images/actions/icon_send.png" color_format="a1"/>
     <data name="img_m5stack_64" src_path="images/actions/img_m5stack_64.png" color_format="a8"/>
+    <data name="icon_notification" src_path="images/actions/icon_notification.png" color_format="a1"/>
+    <data name="img_notification" src_path="images/apps/notification.png" color_format="a1"/>
   </images>
   <fonts>
     <!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->

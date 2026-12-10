@@ -71,6 +71,8 @@ lv_obj_t * settings_home_create(lv_obj_t * parent)
 
         settings_list_item_create(container_0, icon_settings_personalization, "Personalization", "Themes, Wallpapers, Lock Screen", "personalization");
 
+        settings_list_item_create(container_0, img_notification, "Notification", "Sounds, Vibration, test", "notifications");
+
         settings_list_item_create(container_0, icon_settings_apps, "Apps", "Built-in apps, app management", "apps");
 
         settings_list_item_create(container_0, icon_settings_time, "Time & Language", "Date, time, device language", "time");

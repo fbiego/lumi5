@@ -32,6 +32,7 @@ list(APPEND LV_EDITOR_PROJECT_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/custom/messages_screen/messages_screen.c"
     "${CMAKE_CURRENT_LIST_DIR}/custom/m5burner/m5burner.c"
     "${CMAKE_CURRENT_LIST_DIR}/custom/navigation_gesture/navigation_gesture.c"
+    "${CMAKE_CURRENT_LIST_DIR}/custom/notifications/notifications.c"
     "${CMAKE_CURRENT_LIST_DIR}/custom/settings_screen/settings_screen.c"
     "${CMAKE_CURRENT_LIST_DIR}/custom/status_overlay/status_overlay.c"
     "${CMAKE_CURRENT_LIST_DIR}/custom/subjects/subjects.c"

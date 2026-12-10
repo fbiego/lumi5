@@ -4,14 +4,13 @@
 	</previews>
 
 	<view extends="settings_detail">
-		<wp_space />
 		<wp_title text="Software" />
 		<column width="100%" style_pad_row="8">
 			<wp_text text="Lumi5" />
 			<wp_text name="firmware_version" text="Firmware version: v1.1" />
 			<wp_text name="build_version" text="Build version: 2" />
 			<wp_text name="recovery_version" text="Recovery version: 1" />
-			<wp_text text="Lumia UI version: v0.2" />
+			<wp_text text="Lumia UI version: v0.3" />
 			<wp_text text="LVGL version: v9.6.0" />
 		</column>
 

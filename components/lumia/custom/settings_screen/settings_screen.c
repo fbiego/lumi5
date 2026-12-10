@@ -1,6 +1,7 @@
 #include "settings_screen.h"
 
 #include "../keyboard/keyboard.h"
+#include "../notifications/notifications_ui.h"
 #include "../wallpaper/wallpaper.h"
 
 typedef struct {
@@ -46,6 +47,7 @@ static const settings_section_t sections[] = {
     {"devices", "Devices", &icon_settings_devices, settings_devices_create},
     {"connectivity", "Connectivity", &icon_settings_connectivity, settings_connectivity_create},
     {"apps", "Apps", &icon_settings_apps, settings_apps_create},
+    {"notifications", "Notifications", &img_notification, lumia_notification_settings_create},
     {"time", "Time & Language", &icon_settings_time, settings_time_create},
     {"accounts", "Accounts", &icon_settings_accounts, settings_accounts_create},
     {"updates", "Updates", &icon_settings_updates, settings_updates_create},
@@ -53,20 +55,33 @@ static const settings_section_t sections[] = {
 #endif
 };
 
+static const settings_section_t * settings_section_find(const char * id)
+{
+    if (!id) return NULL;
+    for (unsigned i = 0; i < sizeof(sections) / sizeof(sections[0]); i++) {
+        if (lv_streq(id, sections[i].id)) return &sections[i];
+    }
+    return NULL;
+}
+
+bool lumia_settings_has_section(const char * id)
+{
+    return settings_section_find(id) != NULL;
+}
+
+static const void * settings_row_icon(lv_obj_t * row)
+{
+    lv_obj_t * image = lv_obj_get_child_by_type(row, 0, &lv_image_class);
+    return image ? lv_image_get_src(image) : NULL;
+}
+
 static const settings_section_t * settings_section_for_row(lv_obj_t * row, const char * id)
 {
-    const void * icon = NULL;
-    if (!id || lv_streq(id, "none")) {
-        /* The existing export still supplies "none" for these category rows. */
-        lv_obj_t * image = lv_obj_get_child_by_type(row, 0, &lv_image_class);
-        if (image) icon = lv_image_get_src(image);
-    }
-
+    if (id && !lv_streq(id, "none")) return settings_section_find(id);
+    const void * icon = settings_row_icon(row);
+    if (!icon) return NULL;
     for (unsigned i = 0; i < sizeof(sections) / sizeof(sections[0]); i++) {
-        const settings_section_t * section = &sections[i];
-        if ((id && lv_streq(id, section->id)) || (icon && icon == *section->icon)) {
-            return section;
-        }
+        if (*sections[i].icon == icon) return &sections[i];
     }
     return NULL;
 }
@@ -132,22 +147,33 @@ static void settings_orientation_cb(lv_observer_t * observer, lv_subject_t * sub
     }
 }
 
-void settings_view_event_cb(lv_event_t * e)
+static bool settings_select(lv_obj_t * screen, const settings_section_t * section)
 {
-    lv_obj_t * row = lv_event_get_current_target(e);
-    const settings_section_t * section = settings_section_for_row(row, lv_event_get_user_data(e));
-    if (!section) return;
-
-    lv_obj_t * panel = lv_obj_get_child_by_name(lv_obj_get_screen(row), "panel_view");
-    if (!panel) return;
-
+    if (!screen || !section) return false;
+    lv_obj_t * panel = lv_obj_get_child_by_name(screen, "panel_view");
+    if (!panel) return false;
+    lumia_keyboard_close();
     settings_panel_show(panel, section);
 
-    lv_obj_t * list = lv_obj_get_parent(row);
+    lv_obj_t * main = lv_obj_get_child_by_name(screen, "main_view");
+    lv_obj_t * list = lv_obj_get_child(main, -1);
     for (uint32_t i = 0; i < lv_obj_get_child_count(list); i++) {
         lv_obj_t * item = lv_obj_get_child(list, i);
-        lv_obj_set_state(item, LV_STATE_CHECKED, item == row);
+        lv_obj_set_state(item, LV_STATE_CHECKED, settings_row_icon(item) == *section->icon);
     }
+    return true;
+}
+
+bool lumia_settings_select_section(lv_obj_t * screen, const char * id)
+{
+    return settings_select(screen, settings_section_find(id));
+}
+
+void settings_view_event_cb(lv_event_t * e)
+{
+    lv_obj_t * row = lv_event_get_current_target_obj(e);
+    const settings_section_t * section = settings_section_for_row(row, lv_event_get_user_data(e));
+    settings_select(lv_obj_get_screen(row), section);
 }
 
 lv_obj_t * lumia_settings_screen_create(void)

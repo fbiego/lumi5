@@ -23,6 +23,7 @@ extern "C" {
  *********************/
 
 #include "lumia_gen.h"
+#include "custom/notifications/notifications.h"
 #include "custom/subjects/subjects.h"
 
 /**********************

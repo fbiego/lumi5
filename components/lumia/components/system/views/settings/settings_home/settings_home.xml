@@ -52,6 +52,12 @@
 			settings="personalization"
 		/>
 		<settings_list_item
+			icon="img_notification"
+			title="Notification"
+			label="Sounds, Vibration, test"
+			settings="notifications"
+		/>
+		<settings_list_item
 			icon="icon_settings_apps"
 			title="Apps"
 			label="Built-in apps, app management"

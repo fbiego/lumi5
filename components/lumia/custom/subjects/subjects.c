@@ -62,6 +62,7 @@ void lumia_subjects_init(void)
     lv_subject_add_observer(sb_system_bluetooth, int_subject_observer_cb, (void *)lumia_subject_system_bluetooth_change);
     lv_subject_add_observer(sb_media_volume, int_subject_observer_cb, (void *)lumia_subject_media_volume_change);
     lv_subject_add_observer(sb_media_state, int_subject_observer_cb, (void *)lumia_subject_media_state_change);
+    lv_subject_add_observer(sb_notification_count, int_subject_observer_cb, (void *)lumia_subject_notification_count_change);
 
 }
 
@@ -384,6 +385,13 @@ void lumia_subject_set_media_state(int32_t value)
     lv_unlock();
 }
 
+void lumia_subject_set_notification_count(int32_t value)
+{
+    lv_lock();
+    lv_subject_set_int(sb_notification_count, value);
+    lv_unlock();
+}
+
 /**********************
  * GET FUNCTIONS
  **********************/
@@ -568,6 +576,11 @@ int32_t lumia_subject_get_media_state(void)
     return lv_subject_get_int(sb_media_state);
 }
 
+int32_t lumia_subject_get_notification_count(void)
+{
+    return lv_subject_get_int(sb_notification_count);
+}
+
 /**********************
  * WEAK FUNCTIONS
  **********************/
@@ -713,6 +726,10 @@ void __attribute__((weak)) lumia_subject_media_volume_change(int32_t value)
 }
 
 void __attribute__((weak)) lumia_subject_media_state_change(int32_t value)
+{
+}
+
+void __attribute__((weak)) lumia_subject_notification_count_change(int32_t value)
 {
 }
 

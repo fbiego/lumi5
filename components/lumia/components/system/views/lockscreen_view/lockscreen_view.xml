@@ -22,15 +22,8 @@
 			text_color="0xffffff"
 		/>
 
-		<style
-			name="style_cont"
-			layout="flex"
-			flex_flow="column"
-			align="bottom_left"
-			x="50"
-			y="-250"
-		/>
-		<style name="style_cont_land" x="50" y="-100" />
+		<style name="style_cont" align="bottom_left" x="50" y="-100" />
+		<style name="style_cont_land" x="50" y="-30" />
 	</styles>
 
 	<view extends="container" style_bg_image_src="{sb_lockscreen_wallpaper}">
@@ -50,7 +43,7 @@
 		<container name="container_view">
 			<style name="style_base" />
 
-			<container clickable="false">
+			<column clickable="false" style_pad_row="24">
 				<style name="style_cont" />
 				<style
 					name="style_cont_land"
@@ -64,7 +57,17 @@
 					bind_text="sb_system_date"
 					style_text_font="font_inter_42"
 				/>
-			</container>
+				<row style_pad_column="5" style_flex_cross_place="end">
+					<a1_image
+						src="icon_notification"
+						hidden="{sb_notification_count == 0}"
+					/>
+					<wp_text
+						bind_text="sb_notification_count"
+						hidden="{sb_notification_count == 0}"
+					/>
+				</row>
+			</column>
 			<media_card style_pad_top="100" />
 		</container>
 	</view>

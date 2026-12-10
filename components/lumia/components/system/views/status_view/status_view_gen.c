@@ -123,6 +123,7 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
         lv_style_set_flex_flow(&style_status_cont2, LV_FLEX_FLOW_COLUMN);
         lv_style_set_flex_flow(&style_status_cont_land2, LV_FLEX_FLOW_ROW);
         lv_style_set_width(&style_inner, lv_pct(100));
+        lv_style_set_pad_ver(&style_inner, 24);
         lv_style_set_height(&style_inner_land, lv_pct(100));
         lv_style_set_flex_grow(&style_inner_land, 1);
 

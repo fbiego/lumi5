@@ -1,0 +1,13 @@
+<component>
+	<previews>
+		<preview width="720" height="1280" style_bg_color="0x000000" />
+	</previews>
+
+	<view extends="settings_detail">
+		<wp_title text="Notification Test" />
+
+		<wp_textarea placeholder_text="Title" />
+		<wp_textarea placeholder_text="Text" />
+		<wp_button text="Send" width="200" />
+	</view>
+</component>

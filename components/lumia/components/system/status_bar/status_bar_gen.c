@@ -35,6 +35,7 @@ static void status_bar_container_0_style_enabled_cb_3(lv_observer_t * observer, 
 static void status_bar_themed_image_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void status_bar_themed_image_1_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void status_bar_themed_image_2_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void status_bar_themed_image_3_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void status_bar_lv_label_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 
 /**********************
@@ -104,6 +105,10 @@ lv_obj_t * status_bar_create(lv_obj_t * parent)
         lv_image_set_src(themed_image_2, icon_airplane);
         lv_subject_add_observer_obj(sb_system_airplane, status_bar_themed_image_2_hidden_binding_cb, themed_image_2, NULL);
 
+        lv_obj_t * themed_image_3 = themed_image_create(container_0);
+        lv_image_set_src(themed_image_3, icon_notification);
+        lv_subject_add_observer_obj(sb_notification_count, status_bar_themed_image_3_hidden_binding_cb, themed_image_3, NULL);
+
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_bind_text(lv_label_0, sb_battery_percent, "%d%%");
         lv_obj_set_style_text_font(lv_label_0, font_inter_24, 0);
@@ -167,6 +172,13 @@ static void status_bar_themed_image_2_hidden_binding_cb(lv_observer_t * observer
     LV_UNUSED(subject);
     lv_obj_t * obj = lv_observer_get_target_obj(observer);
     lv_obj_set_hidden(obj, lv_subject_get_int(sb_system_airplane) == 0);
+}
+
+static void status_bar_themed_image_3_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_hidden(obj, lv_subject_get_int(sb_notification_count) == 0);
 }
 
 static void status_bar_lv_label_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
