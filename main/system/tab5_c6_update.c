@@ -1,5 +1,6 @@
 #include "tab5_c6_update.h"
 
+#include <inttypes.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -44,8 +45,16 @@ static esp_err_t read_c6_info(void *arg)
     esp_hosted_coprocessor_fwver_t hosted;
     esp_err_t result = esp_hosted_get_coprocessor_fwversion(&hosted);
     if (result != ESP_OK) return result;
-    if (hosted.major1 != 2) return ESP_ERR_NOT_SUPPORTED;
-    info->explicit_activation = hosted.minor1 >= 6;
+    ESP_LOGI(TAG, "Installed C6 ESP-Hosted version %" PRIu32 ".%" PRIu32 ".%" PRIu32,
+             hosted.major1, hosted.minor1, hosted.patch1);
+    /* M5Stack's Tab5 updater requires wired recovery for C6 firmware 1.2.0. */
+    if (hosted.major1 == 1 && hosted.minor1 == 2 && hosted.patch1 == 0) {
+        return ESP_ERR_INVALID_VERSION;
+    }
+    if (hosted.major1 != 1 && hosted.major1 != 2) return ESP_ERR_NOT_SUPPORTED;
+    info->explicit_activation = hosted.major1 == 2 && hosted.minor1 >= 6;
+    if (hosted.major1 == 1) return ESP_OK;
+
     esp_hosted_app_desc_t description = {0};
     if (esp_hosted_get_coprocessor_app_desc(&description) == ESP_OK) {
         info->build = parse_c6_build(description.project_name, description.version);

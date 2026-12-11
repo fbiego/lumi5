@@ -426,6 +426,8 @@ static void check_task(void *arg)
         } else if (c6 && result == ESP_ERR_NOT_FOUND) {
             status = request == CHECK_C6_CARD ? "Copy c6.json and c6.bin to the microSD card." :
                      "No Wi-Fi radio release is published.";
+        } else if (c6 && result == ESP_ERR_INVALID_VERSION) {
+            status = "C6 firmware 1.2.0 requires the C6 USB-TTL downloader.";
         } else if (c6 && result == ESP_ERR_NOT_SUPPORTED) {
             status = "The installed C6 firmware uses an unsupported OTA protocol.";
         } else {
