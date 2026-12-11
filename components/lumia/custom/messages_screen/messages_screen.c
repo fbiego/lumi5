@@ -61,7 +61,7 @@ static messages_view_t * messages_view;
 static void (*nearby_open)(bool);
 static bool (*nearby_send)(const char *);
 static size_t nearby_max_bytes;
-static const char * nearby_status = "Starting Nearby Chat…";
+static char nearby_status[128] = "Starting Nearby Chat…";
 static bool nearby_ready;
 static bool nearby_unread;
 static uint32_t nearby_notification;
@@ -75,11 +75,11 @@ void lumia_messages_set_nearby_handler(void (*open)(bool), bool (*send)(const ch
 
 void lumia_messages_nearby_status(const char * status, bool ready)
 {
-    nearby_status = status;
+    lv_snprintf(nearby_status, sizeof(nearby_status), "%s", status);
     nearby_ready = ready;
     messages_view_t * view = messages_view;
     if (view && view->selected == NEARBY_THREAD) {
-        lv_label_set_text(view->status, status);
+        lv_label_set_text(view->status, nearby_status);
         lv_obj_set_state(view->send, LV_STATE_DISABLED, !ready);
     }
 }

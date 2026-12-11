@@ -13,6 +13,7 @@
 #include "esp_wifi_default.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
+#include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "lumia.h"
 #include "nvs.h"
@@ -36,11 +37,23 @@ typedef struct {
 
 typedef enum {
     MSG_UPDATE, MSG_SCAN, MSG_SELECT, MSG_PASSWORD, MSG_SCAN_DONE, MSG_DISCONNECTED, MSG_GOT_IP,
+    MSG_C6_CALL,
 } wifi_message_type_t;
 
 typedef struct {
+    esp_err_t (*run)(void *);
+    void *arg;
+    bool exclusive;
+    SemaphoreHandle_t done;
+    esp_err_t result;
+} c6_call_t;
+
+typedef struct {
     wifi_message_type_t type;
-    wifi_profile_t profile;
+    union {
+        wifi_profile_t profile;
+        c6_call_t *c6_call;
+    };
 } wifi_message_t;
 
 typedef enum { WIFI_IDLE, WIFI_UNLINKING, WIFI_CONNECTING, WIFI_CONNECTED, WIFI_RETRY_WAIT } wifi_phase_t;
@@ -395,8 +408,15 @@ static chat_mode_t desired_chat_mode(void)
 
 static void service_chat(void)
 {
+    static bool was_open;
+    static uint8_t warned_channel;
+    bool open = tab5_nearby_chat_requested();
+    bool reopened = open && !was_open;
+    was_open = open;
     chat_mode_t desired = desired_chat_mode();
-    if (desired != chat_mode) {
+    bool can_start = desired == CHAT_OFFLINE || desired == CHAT_CONNECTED;
+    bool mismatch_changed = desired == CHAT_WRONG_CHANNEL && connected_channel != warned_channel;
+    if (desired != chat_mode || mismatch_changed || (reopened && can_start && !chat_active)) {
         tab5_nearby_chat_stop();
         chat_active = false;
         chat_mode = desired;
@@ -405,27 +425,46 @@ static void service_chat(void)
             if (!enabled) stop_radio();
             break;
         case CHAT_WRONG_CHANNEL:
-            tab5_nearby_chat_channel_mismatch();
+            warned_channel = connected_channel;
+            tab5_nearby_chat_channel_mismatch(connected_channel);
             break;
         case CHAT_WAITING:
             tab5_nearby_chat_wait_for_wifi();
             break;
         case CHAT_OFFLINE:
-        case CHAT_CONNECTED:
-            chat_active = start_radio() == ESP_OK && tab5_nearby_chat_start(desired == CHAT_CONNECTED);
+        case CHAT_CONNECTED: {
+            esp_err_t result = start_radio();
+            if (result == ESP_OK) {
+                chat_active = tab5_nearby_chat_start(desired == CHAT_CONNECTED);
+            } else {
+                tab5_nearby_chat_radio_failed(result);
+            }
             if (!chat_active) {
                 if (!enabled) stop_radio();
-                tab5_nearby_chat_radio_failed();
             }
             break;
         }
+        }
     }
     if (chat_active && !tab5_nearby_chat_poll()) {
-        tab5_nearby_chat_stop();
         chat_active = false;
         if (!enabled) stop_radio();
-        tab5_nearby_chat_radio_failed();
     }
+}
+
+static void handle_c6_call(c6_call_t *call)
+{
+    if (call->exclusive) {
+        set_wifi_enabled(false);
+        tab5_nearby_chat_stop();
+        chat_active = false;
+        chat_mode = CHAT_CLOSED;
+        stop_radio();
+    }
+    call->result = initialize_radio();
+    if (call->result == ESP_OK) call->result = call->run(call->arg);
+    if (call->exclusive) set_wifi_enabled(atomic_load(&enabled_requested));
+    xSemaphoreGive(call->done);
 }
 
 static void wifi_worker(void *arg)
@@ -440,7 +479,9 @@ static void wifi_worker(void *arg)
             last_enabled_request = requested;
             set_wifi_enabled(requested);
         }
-        if (received && requested && message.type == MSG_SCAN) {
+        if (received && message.type == MSG_C6_CALL) {
+            handle_c6_call(message.c6_call);
+        } else if (received && requested && message.type == MSG_SCAN) {
             set_wifi_enabled(true);
             scan_requested = enabled && !scanning;
         } else if (received && enabled) {
@@ -512,6 +553,22 @@ bool tab5_wifi_connect_password(const tab5_wifi_network_t *network, const char *
     return xQueueSend(messages, &message, 0) == pdTRUE;
 }
 
+esp_err_t tab5_wifi_c6_call(esp_err_t (*run)(void *), void *arg, bool exclusive)
+{
+    if (!messages) return ESP_ERR_INVALID_STATE;
+    SemaphoreHandle_t done = xSemaphoreCreateBinary();
+    if (!done) return ESP_ERR_NO_MEM;
+
+    c6_call_t call = { .run = run, .arg = arg, .exclusive = exclusive, .done = done };
+    wifi_message_t message = { .type = MSG_C6_CALL, .c6_call = &call };
+    esp_err_t result = ESP_ERR_TIMEOUT;
+    if (xQueueSend(messages, &message, pdMS_TO_TICKS(1000)) == pdTRUE) {
+        xSemaphoreTake(done, portMAX_DELAY);
+        result = call.result;
+    }
+    vSemaphoreDelete(done);
+    return result;
+}
 esp_err_t tab5_wifi_start(void)
 {
     lumia_settings_set_wifi_view_handler(tab5_wifi_ui_attach);

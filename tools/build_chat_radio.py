@@ -6,6 +6,8 @@ import shutil
 import subprocess
 import sys
 
+from export_firmware import export
+
 
 def main():
     root = Path(__file__).resolve().parents[1]
@@ -15,11 +17,20 @@ def main():
     if not (hosted / "slave" / "main" / "CMakeLists.txt").is_file():
         sys.exit("Build Lumi5 first to download its ESP-Hosted dependency.")
     idf = Path(os.environ["IDF_PATH"]) / "tools" / "idf.py"
+    build = int((root / "radio" / "build_number.txt").read_text().strip())
+    if not 0 < build <= 0xFFFFFFFF:
+        sys.exit("Set radio/build_number.txt to a positive 32-bit integer.")
 
     shutil.copytree(hosted / "slave", project, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("build", "managed_components", "sdkconfig",
                                                  "sdkconfig.old", "dependencies.lock"))
     shutil.copytree(hosted / "common", build_root / "common", dirs_exist_ok=True)
+    cmake = project / "CMakeLists.txt"
+    source = cmake.read_text()
+    if source.count("\nproject(network_adapter)") != 1:
+        sys.exit("The installed ESP-Hosted slave has an unexpected project name.")
+    cmake.write_text(source.replace("\nproject(network_adapter)",
+                                   f'\nset(PROJECT_VER "Lumi5 C6 {build}")\nproject(network_adapter)'))
     for filename in ("chat_radio.c", "chat_wire.h"):
         shutil.copyfile(root / "radio" / filename, project / "main" / filename)
     cmake = project / "main" / "CMakeLists.txt"
@@ -38,9 +49,10 @@ def main():
         file.write("\n" + (root / "radio" / "sdkconfig.chat").read_text())
     output = build_root / "build"
     subprocess.run([sys.executable, str(idf), "-C", str(project), "-B", str(output),
-                    "-D", "IDF_TARGET=esp32c6", "build"], check=True)
-    subprocess.run([sys.executable, str(idf), "-C", str(project), "-B", str(output),
-                    "merge-bin"], check=True)
+                    "-D", "IDF_TARGET=esp32c6", "merge-bin"], check=True)
+    export(output / "network_adapter.bin", root / "firmware", f"Build {build}", build,
+           "Tab5 Wi-Fi and Nearby Chat radio firmware.", filename="c6.bin",
+           manifest="c6_metadata.json", include_sha256=True)
     print(f"ESP32-C6 full image: {output / 'merged-binary.bin'}")
 
 

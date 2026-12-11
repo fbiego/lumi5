@@ -108,11 +108,16 @@ static void handle_request(uint32_t id, const uint8_t *data, size_t size, void *
     chat_packet_t reply = { .session = request->session, .sequence = request->sequence };
     switch (request->kind) {
     case CHAT_START:
-    case CHAT_START_ON_WIFI:
+    case CHAT_START_ON_WIFI: {
         if (size != CHAT_HEADER_BYTES) return;
-        reply.kind = start_chat(request->session, request->kind == CHAT_START_ON_WIFI) == ESP_OK ?
-                     CHAT_READY : CHAT_UNAVAILABLE;
+        esp_err_t result = start_chat(request->session, request->kind == CHAT_START_ON_WIFI);
+        if (result != ESP_OK) {
+            ESP_LOGW("nearby_chat", "Could not start ESP-NOW: %s (0x%x)",
+                     esp_err_to_name(result), (unsigned)result);
+        }
+        reply.kind = result == ESP_OK ? CHAT_READY : CHAT_UNAVAILABLE;
         break;
+    }
     case CHAT_STOP:
         if (size == CHAT_HEADER_BYTES && initialized && request->session == session) stop_chat();
         return;

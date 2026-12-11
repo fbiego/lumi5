@@ -59,12 +59,16 @@ lv_obj_t * settings_about_create(lv_obj_t * parent)
         lv_obj_set_name(build_version, "build_version");
         lv_label_set_text(build_version, "Build version: 2");
 
+        lv_obj_t * radio_version = wp_text_create(column_0);
+        lv_obj_set_name(radio_version, "radio_version");
+        lv_label_set_text(radio_version, "C6 Radio version: 1");
+
         lv_obj_t * recovery_version = wp_text_create(column_0);
         lv_obj_set_name(recovery_version, "recovery_version");
         lv_label_set_text(recovery_version, "Recovery version: 1");
 
         lv_obj_t * wp_text_1 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_1, "Lumia UI version: v0.2");
+        lv_label_set_text(wp_text_1, "Lumia UI version: v0.3");
 
         lv_obj_t * wp_text_2 = wp_text_create(column_0);
         lv_label_set_text(wp_text_2, "LVGL version: v9.6.0");

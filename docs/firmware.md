@@ -40,7 +40,15 @@ The Tab5 uses a separate ESP32-C6 radio over SDIO. Both Lumi5 binaries flash the
 
 Keep Wi-Fi enabled for background reception. Incoming broadcasts show a Messages banner and an unread Nearby Chat thread when you are outside the conversation. The notification list keeps the latest Nearby Chat alert. With Wi-Fi disabled, the radio listens only while the conversation is open.
 
-The Tab5 needs both the Lumi5 P4 firmware and the chat-enabled C6 radio firmware. After a normal Lumi5 build, run `python tools/build_chat_radio.py` in the activated ESP-IDF environment. This builds the matching ESP-Hosted radio image and writes `build/chat-radio/build/merged-binary.bin`. Flash that image at address `0x0` through the **C6 download connector**. The Cardputer can keep its factory firmware. [M5Stack C6 download procedure](https://docs.m5stack.com/en/guide/tab5/c6_wifi_restore)
+The Tab5 needs both the Lumi5 P4 firmware and the chat-enabled C6 radio firmware. After a normal Lumi5 build, run `python -B tools/build_chat_radio.py` in the activated ESP-IDF environment. Install the resulting C6 release using the steps below. The build also writes `build/chat-radio/build/merged-binary.bin` for USB flashing at `0x0` through the C6 download connector. The Cardputer can keep its factory firmware. [M5Stack C6 download procedure](https://docs.m5stack.com/en/guide/tab5/c6_wifi_restore)
+
+## C6 radio updates
+
+In **Settings → Updates**, choose **Check for Wi-Fi firmware** to look for a release over HTTPS, then choose **Update Now** to download and install it. For an offline update, copy `c6.bin` and `c6_metadata.json` to the root of a FAT microSD card and name the metadata file `c6.json` on the card. Choose **Check microSD for C6 update**, then **Update Now**.
+
+Lumi5 checks the image size, SHA-256, chip ID, and build before sending it over SDIO. The C6 writes to its inactive OTA slot and validates the app. The Tab5 restarts after activation. This flow requires a running ESP-Hosted 2.x C6 image with compatible OTA support and slots. The C6 download connector remains available for initial provisioning and recovery. [Espressif host-driven OTA example](https://components.espressif.com/components/espressif/esp_hosted/versions/2.12.4/examples?language=en)
+
+Increment [`radio/build_number.txt`](../radio/build_number.txt) for each radio release. The C6 build exports `firmware/c6.bin` and `firmware/c6_metadata.json`. Publish both from the same build beside the Lumi5 metadata. `c6.bin` is the app-only image used by the updater.
 
 ## Binary outputs
 

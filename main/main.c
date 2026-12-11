@@ -56,6 +56,10 @@ void wp_button_events_cb(lv_event_t *event)
         tab5_system_recovery_request();
     } else if (lv_streq(action, "check_system_update")) {
         tab5_update_check();
+    } else if (lv_streq(action, "check_c6_online")) {
+        tab5_update_check_c6(false);
+    } else if (lv_streq(action, "check_c6_card")) {
+        tab5_update_check_c6(true);
     } else if (lv_streq(action, "system_run_update")) {
         tab5_update_install();
     } else if (lv_streq(action, "time_sync")) {

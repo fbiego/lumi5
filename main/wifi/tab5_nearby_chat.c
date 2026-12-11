@@ -7,6 +7,7 @@
 #include "chat_wire.h"
 #include "custom/messages_screen/messages_screen.h"
 #include "esp_hosted_misc.h"
+#include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
@@ -29,6 +30,7 @@ static bool ready;
 static bool sending;
 static TickType_t request_started;
 static char pending_text[CHAT_TEXT_BYTES + 1];
+static const char *TAG = "nearby_chat";
 
 static void publish(const char *status, bool can_send)
 {
@@ -110,15 +112,25 @@ bool tab5_nearby_chat_start(bool connected)
     publish("Starting Nearby Chat…", false);
     xQueueReset(events);
     xQueueReset(outgoing);
-    if (esp_hosted_register_custom_callback(CHAT_RPC_EVENT, receive_event, NULL) != ESP_OK) return false;
+    esp_err_t result = esp_hosted_register_custom_callback(CHAT_RPC_EVENT, receive_event, NULL);
+    if (result != ESP_OK) {
+        ESP_LOGW(TAG, "Could not register chat events: %s (0x%x)", esp_err_to_name(result), (unsigned)result);
+        publish("Nearby Chat could not register radio events.", false);
+        return false;
+    }
     chat_packet_t start = { .kind = connected ? CHAT_START_ON_WIFI : CHAT_START, .session = ++session };
+    result = esp_hosted_send_custom_data(CHAT_RPC_REQUEST, (const uint8_t *)&start, CHAT_HEADER_BYTES);
+    if (result != ESP_OK) {
+        esp_hosted_register_custom_callback(CHAT_RPC_EVENT, NULL, NULL);
+        ESP_LOGW(TAG, "C6 rejected the chat start request: %s (0x%x)", esp_err_to_name(result), (unsigned)result);
+        publish(result == ESP_ERR_NOT_FOUND || result == ESP_ERR_NOT_SUPPORTED ?
+                "Install the chat-enabled ESP32-C6 firmware." :
+                "C6 chat request failed. See the Lumi5 serial log.", false);
+        return false;
+    }
     active = true;
     starting = true;
     request_started = xTaskGetTickCount();
-    if (esp_hosted_send_custom_data(CHAT_RPC_REQUEST, (const uint8_t *)&start, CHAT_HEADER_BYTES) != ESP_OK) {
-        tab5_nearby_chat_stop();
-        return false;
-    }
     return true;
 }
 
@@ -132,9 +144,10 @@ void tab5_nearby_chat_stop(void)
     publish("Starting Nearby Chat…", false);
 }
 
-void tab5_nearby_chat_radio_failed(void)
+void tab5_nearby_chat_radio_failed(esp_err_t reason)
 {
-    publish("Nearby Chat unavailable. Check the Tab5 C6 chat firmware.", false);
+    ESP_LOGW(TAG, "Could not start the Wi-Fi radio: %s (0x%x)", esp_err_to_name(reason), (unsigned)reason);
+    publish("The Tab5 Wi-Fi radio could not start.", false);
 }
 
 void tab5_nearby_chat_wait_for_wifi(void)
@@ -142,9 +155,18 @@ void tab5_nearby_chat_wait_for_wifi(void)
     publish("Waiting for Wi-Fi to finish connecting or scanning…", false);
 }
 
-void tab5_nearby_chat_channel_mismatch(void)
+void tab5_nearby_chat_channel_mismatch(unsigned channel)
 {
-    publish("Nearby Chat needs Wi-Fi channel 1 to reach the factory Cardputer chat.", false);
+    char status[128];
+    if (channel) {
+        lv_snprintf(status, sizeof(status),
+                    "Wi-Fi is connected on channel %u. Nearby Chat requires channel %u.",
+                    channel, (unsigned)CHAT_CHANNEL);
+    } else {
+        lv_snprintf(status, sizeof(status),
+                    "Wi-Fi channel is unknown. Nearby Chat requires channel %u.", (unsigned)CHAT_CHANNEL);
+    }
+    publish(status, false);
 }
 
 static void show_message(const char *text, bool received)
@@ -166,6 +188,9 @@ bool tab5_nearby_chat_poll(void)
             ready = true;
             publish("Public broadcast · Channel 1", true);
         } else if (event.kind == CHAT_UNAVAILABLE && starting) {
+            tab5_nearby_chat_stop();
+            ESP_LOGW(TAG, "C6 accepted the request but could not start ESP-NOW");
+            publish("C6 could not start ESP-NOW. See the radio serial log.", false);
             return false;
         } else if (event.kind == CHAT_RECEIVED && ready) {
             show_message(event.text, true);
@@ -178,7 +203,12 @@ bool tab5_nearby_chat_poll(void)
         }
     }
     if ((starting || sending) && xTaskGetTickCount() - request_started > pdMS_TO_TICKS(1800)) {
-        if (starting) return false;
+        if (starting) {
+            tab5_nearby_chat_stop();
+            ESP_LOGW(TAG, "C6 accepted the request but sent no chat startup event");
+            publish("No chat reply from the C6. Check for matching P4 and C6 images.", false);
+            return false;
+        }
         publish("Broadcast result unknown. Tap Send to retry.", true);
         sending = false;
     }

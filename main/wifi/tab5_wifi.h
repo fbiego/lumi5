@@ -15,3 +15,5 @@ esp_err_t tab5_wifi_start(void);
 bool tab5_wifi_scan(void);
 bool tab5_wifi_select(const tab5_wifi_network_t *network);
 bool tab5_wifi_connect_password(const tab5_wifi_network_t *network, const char *password);
+/* Call outside the LVGL lock. The Wi-Fi worker serializes the SDIO operation. */
+esp_err_t tab5_wifi_c6_call(esp_err_t (*run)(void *), void *arg, bool exclusive);

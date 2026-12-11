@@ -14,6 +14,7 @@ set(PROJECT_VER "${LUMI5_VERSION}+${LUMI5_BUILD}")
 set(LUMI5_UPDATE_URL "https://raw.githubusercontent.com/fbiego/lumi5/main/firmware/metadata.json"
     CACHE STRING "Public HTTPS URL of the Lumi5 release metadata")
 string(REGEX REPLACE "[^/]+$" "recovery_metadata.json" recovery_update_url "${LUMI5_UPDATE_URL}")
+string(REGEX REPLACE "[^/]+$" "c6_metadata.json" c6_update_url "${LUMI5_UPDATE_URL}")
 
 project(lumi5)
 
@@ -24,7 +25,8 @@ target_compile_definitions(${main_lib} PRIVATE
     LUMI5_VERSION="${LUMI5_VERSION}"
     LUMI5_BUILD=${LUMI5_BUILD}
     LUMI5_UPDATE_URL="${LUMI5_UPDATE_URL}"
-    TAB5_RECOVERY_UPDATE_URL="${recovery_update_url}")
+    TAB5_RECOVERY_UPDATE_URL="${recovery_update_url}"
+    TAB5_C6_UPDATE_URL="${c6_update_url}")
 
 # ESP-IDF registers the primary image against the default boot partition.
 # Move its flash records to the Lumi5 OTA slot before adding the recovery image.

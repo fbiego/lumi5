@@ -12,6 +12,7 @@ idf_component_register(
         "power/tab5_screen_power.c"
         "system/settings_store.c"
         "system/tab5_auto_rotate.c"
+        "system/tab5_c6_update.c"
         "system/tab5_clock.c"
         "system/tab5_recovery_update.c"
         "system/tab5_screen_lock.c"
