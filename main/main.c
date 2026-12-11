@@ -17,6 +17,7 @@
 #include "system/tab5_system_actions.h"
 #include "system/tab5_update.h"
 #include "wifi/tab5_wifi.h"
+#include "wifi/tab5_nearby_chat.h"
 #include "wifi/tab5_wifi_ui.h"
 
 static const char *TAG = "lumi5";
@@ -145,6 +146,7 @@ void app_main(void)
     if (screen_lock_result != ESP_OK) {
         ESP_LOGW(TAG, "Could not load the screen lock (%s)", esp_err_to_name(screen_lock_result));
     }
+    tab5_nearby_chat_init();
     esp_err_t wifi_result = tab5_wifi_start();
     if (wifi_result != ESP_OK) {
         ESP_LOGW(TAG, "Could not initialize Wi-Fi settings (%s)", esp_err_to_name(wifi_result));

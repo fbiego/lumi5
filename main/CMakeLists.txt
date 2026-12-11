@@ -18,8 +18,9 @@ idf_component_register(
         "system/tab5_system_actions.c"
         "system/tab5_update.c"
         "wifi/tab5_wifi.c"
+        "wifi/tab5_nearby_chat.c"
         "wifi/tab5_wifi_ui.c"
-    PRIV_INCLUDE_DIRS "."
+    PRIV_INCLUDE_DIRS "." "../radio"
 )
 
 target_link_options(${COMPONENT_LIB} INTERFACE

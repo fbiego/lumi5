@@ -34,6 +34,14 @@ Open **Settings → Connectivity → Wi-Fi**, enable Wi-Fi, and select **Scan fo
 
 The Tab5 uses a separate ESP32-C6 radio over SDIO. Both Lumi5 binaries flash the ESP32-P4. If Wi-Fi cannot start with the installed C6 firmware, use the matching ESP-Hosted 2.12.4 coprocessor project in `managed_components/espressif__esp_hosted/slave` with target `esp32c6` and SDIO transport. Flash the C6 via its dedicated download connector. [ESP-Hosted 2.12.4](https://components.espressif.com/components/espressif/esp_hosted/versions/2.12.4/readme) · [M5Stack C6 download connector and factory recovery](https://docs.m5stack.com/en/guide/tab5/c6_wifi_restore)
 
+## Nearby Chat
+
+**Messages → Nearby Chat** exchanges short text broadcasts with the factory Chat app on the Cardputer. With the Tab5 connected to Wi-Fi, use a 2.4 GHz access point on channel 1 so both radios share the Cardputer chat channel. If Wi-Fi uses another channel, Lumi5 keeps the connection and shows the mismatch. When the Tab5 is disconnected, Nearby Chat can use channel 1 directly. Nearby Chat history stays in memory.
+
+Keep Wi-Fi enabled for background reception. Incoming broadcasts show a Messages banner and an unread Nearby Chat thread when you are outside the conversation. The notification list keeps the latest Nearby Chat alert. With Wi-Fi disabled, the radio listens only while the conversation is open.
+
+The Tab5 needs both the Lumi5 P4 firmware and the chat-enabled C6 radio firmware. After a normal Lumi5 build, run `python tools/build_chat_radio.py` in the activated ESP-IDF environment. This builds the matching ESP-Hosted radio image and writes `build/chat-radio/build/merged-binary.bin`. Flash that image at address `0x0` through the **C6 download connector**. The Cardputer can keep its factory firmware. [M5Stack C6 download procedure](https://docs.m5stack.com/en/guide/tab5/c6_wifi_restore)
+
 ## Binary outputs
 
 `idf.py build` produces both files in `build/`.

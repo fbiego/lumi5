@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "bsp/esp-bsp.h"
+#include "chat_wire.h"
 #include "custom/settings_screen/settings_screen.h"
 #include "esp_event.h"
 #include "esp_log.h"
@@ -15,6 +16,7 @@
 #include "freertos/task.h"
 #include "lumia.h"
 #include "nvs.h"
+#include "tab5_nearby_chat.h"
 #include "tab5_wifi_ui.h"
 
 enum {
@@ -42,6 +44,7 @@ typedef struct {
 } wifi_message_t;
 
 typedef enum { WIFI_IDLE, WIFI_UNLINKING, WIFI_CONNECTING, WIFI_CONNECTED, WIFI_RETRY_WAIT } wifi_phase_t;
+typedef enum { CHAT_CLOSED, CHAT_WAITING, CHAT_OFFLINE, CHAT_CONNECTED, CHAT_WRONG_CHANNEL } chat_mode_t;
 
 static const char *TAG = "tab5_wifi";
 
@@ -60,10 +63,15 @@ static atomic_bool enabled_requested;
 static bool enabled;
 static bool last_enabled_request;
 static bool initialized;
+static bool radio_started;
 static bool scanning;
 static bool scan_requested;
 static TickType_t scan_started;
 static wifi_phase_t phase;
+static uint8_t connected_channel;
+static TickType_t channel_checked;
+static chat_mode_t chat_mode;
+static bool chat_active;
 static TickType_t phase_started;
 static unsigned retry_delay_ms;
 static wifi_profile_t target;
@@ -296,6 +304,21 @@ static esp_err_t initialize_radio(void)
     return ESP_OK;
 }
 
+static esp_err_t start_radio(void)
+{
+    if (radio_started) return ESP_OK;
+    esp_err_t result = initialize_radio();
+    if (result == ESP_OK) result = esp_wifi_start();
+    radio_started = result == ESP_OK;
+    return result;
+}
+
+static void stop_radio(void)
+{
+    if (!radio_started) return;
+    if (esp_wifi_stop() == ESP_OK) radio_started = false;
+}
+
 static void set_wifi_enabled(bool requested)
 {
     if (requested == enabled) return;
@@ -306,15 +329,17 @@ static void set_wifi_enabled(bool requested)
         scan_requested = false;
         connected_name[0] = '\0';
         memset(&target, 0, sizeof(target));
-        esp_wifi_stop();
+        tab5_nearby_chat_stop();
+        chat_active = false;
+        chat_mode = CHAT_CLOSED;
+        stop_radio();
         publish_results(NULL, 0, "Scan for nearby networks.");
         publish_status("Wi-Fi is off.");
         return;
     }
 
     publish_status("Starting Wi-Fi…");
-    esp_err_t result = initialize_radio();
-    if (result == ESP_OK) result = esp_wifi_start();
+    esp_err_t result = start_radio();
     if (result != ESP_OK) {
         ESP_LOGW(TAG, "Could not start Wi-Fi (%s)", esp_err_to_name(result));
         publish_status("Wi-Fi could not start. Scan to retry.");
@@ -345,9 +370,62 @@ static void handle_got_ip(void)
     if (esp_wifi_sta_get_ap_info(&record) != ESP_OK ||
         strncmp((const char *)record.ssid, target.network.name, WIFI_NAME_SIZE) != 0) return;
     phase = WIFI_CONNECTED;
+    connected_channel = record.primary;
+    channel_checked = xTaskGetTickCount();
     retry_delay_ms = 0;
     memcpy(connected_name, target.network.name, sizeof(connected_name));
     publish_status(remember_network() ? "Connected." : "Connected, but the network could not be saved.");
+}
+
+static chat_mode_t desired_chat_mode(void)
+{
+    if (!enabled && !tab5_nearby_chat_requested()) return CHAT_CLOSED;
+    if (scanning || phase == WIFI_CONNECTING || phase == WIFI_UNLINKING) return CHAT_WAITING;
+    if (phase == WIFI_CONNECTED) {
+        TickType_t now = xTaskGetTickCount();
+        if (now - channel_checked >= pdMS_TO_TICKS(3000)) {
+            wifi_ap_record_t record;
+            channel_checked = now;
+            if (esp_wifi_sta_get_ap_info(&record) == ESP_OK) connected_channel = record.primary;
+        }
+        return connected_channel == CHAT_CHANNEL ? CHAT_CONNECTED : CHAT_WRONG_CHANNEL;
+    }
+    return CHAT_OFFLINE;
+}
+
+static void service_chat(void)
+{
+    chat_mode_t desired = desired_chat_mode();
+    if (desired != chat_mode) {
+        tab5_nearby_chat_stop();
+        chat_active = false;
+        chat_mode = desired;
+        switch (desired) {
+        case CHAT_CLOSED:
+            if (!enabled) stop_radio();
+            break;
+        case CHAT_WRONG_CHANNEL:
+            tab5_nearby_chat_channel_mismatch();
+            break;
+        case CHAT_WAITING:
+            tab5_nearby_chat_wait_for_wifi();
+            break;
+        case CHAT_OFFLINE:
+        case CHAT_CONNECTED:
+            chat_active = start_radio() == ESP_OK && tab5_nearby_chat_start(desired == CHAT_CONNECTED);
+            if (!chat_active) {
+                if (!enabled) stop_radio();
+                tab5_nearby_chat_radio_failed();
+            }
+            break;
+        }
+    }
+    if (chat_active && !tab5_nearby_chat_poll()) {
+        tab5_nearby_chat_stop();
+        chat_active = false;
+        if (!enabled) stop_radio();
+        tab5_nearby_chat_radio_failed();
+    }
 }
 
 static void wifi_worker(void *arg)
@@ -356,7 +434,7 @@ static void wifi_worker(void *arg)
     load_profiles();
     for (;;) {
         wifi_message_t message;
-        bool received = xQueueReceive(messages, &message, pdMS_TO_TICKS(200)) == pdTRUE;
+        bool received = xQueueReceive(messages, &message, pdMS_TO_TICKS(chat_active ? 50 : 200)) == pdTRUE;
         bool requested = atomic_load(&enabled_requested);
         if (requested != last_enabled_request) {
             last_enabled_request = requested;
@@ -402,6 +480,7 @@ static void wifi_worker(void *arg)
             publish_status("Reconnecting…");
             connect_target();
         }
+        service_chat();
     }
 }
 
