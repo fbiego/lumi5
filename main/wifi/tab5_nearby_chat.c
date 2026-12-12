@@ -158,7 +158,7 @@ void tab5_nearby_chat_radio_failed(esp_err_t reason)
 
 void tab5_nearby_chat_disabled(void)
 {
-    publish("Turn on ESP-NOW in Settings → Connectivity.", false);
+    publish("Turn on ESP-NOW in Settings -> Connectivity.", false);
 }
 
 static void show_message(const char *text, bool received)
