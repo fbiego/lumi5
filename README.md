@@ -11,6 +11,7 @@ Lumi5 is touch-first firmware for the M5Stack Tab5. Its **Lumia interface is an 
 - **Display and lock screen** with four-way auto-rotate, manual portrait and landscape modes, optional PIN protection, an idle timeout, and double-tap wake.
 - **Wi-Fi and internet radio** with saved networks, automatic reconnection, and playback from direct MP3 or AAC stream links. The status view and lock screen offer playback controls and media volume.
 - **ESPverse Stats** with live project, flash, board, and manufacturer totals and browsable catalogs.
+- **Weather** with city search, current conditions, and a three-day forecast from Open-Meteo.
 - **Live camera preview** using the Tab5’s built-in camera.
 - **Clock and battery information** with manual time setting, online time sync, world clocks, and battery and charging readings.
 - **Built-in games** including Falling Keys, Memory Cards, and Circuit Paths.

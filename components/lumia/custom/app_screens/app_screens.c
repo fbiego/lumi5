@@ -17,6 +17,7 @@ static int32_t preferred_orientation;
 static void (*attach_camera_preview)(lv_obj_t * screen, lv_obj_t * preview);
 static void (*attach_clock)(lv_obj_t * screen);
 static void (*attach_radio)(lv_obj_t * screen);
+static void (*attach_weather)(lv_obj_t * screen);
 
 void lumia_app_screens_set_camera_preview(void (*attach)(lv_obj_t * screen, lv_obj_t * preview))
 {
@@ -148,6 +149,20 @@ static lv_obj_t *create_phone_screen(void)
 }
 #endif
 
+void lumia_app_screens_set_weather(void (*attach)(lv_obj_t * screen))
+{
+    attach_weather = attach;
+}
+
+#if __has_include("../../screens/apps/screen_weather/screen_weather_gen.h")
+static lv_obj_t * create_weather_screen(void)
+{
+    lv_obj_t * screen = screen_weather_create();
+    if (screen && attach_weather) attach_weather(screen);
+    return screen;
+}
+#endif
+
 static const app_screen_t apps[] = {
     {.id = "screen_calendar", .create = screen_calendar_create},
     {.id = "screen_espverse", .create = lumia_espverse_create},
@@ -202,7 +217,7 @@ static const app_screen_t apps[] = {
     {.id = "screen_timers", .create = screen_timers_create},
 #endif
 #if __has_include("../../screens/apps/screen_weather/screen_weather_gen.h")
-    {.id = "screen_weather", .create = screen_weather_create},
+    {.id = "screen_weather", .create = create_weather_screen},
 #endif
 #if __has_include("../../screens/apps/screen_clock/screen_clock_gen.h")
     {.id = "screen_clock", .create = create_clock_screen},

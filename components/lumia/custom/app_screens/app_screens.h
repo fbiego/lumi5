@@ -17,5 +17,6 @@ bool lumia_app_accept_orientation(int32_t value);
 void lumia_app_screens_set_camera_preview(void (*attach)(lv_obj_t * screen, lv_obj_t * preview));
 void lumia_app_screens_set_clock(void (*attach)(lv_obj_t * screen));
 void lumia_app_screens_set_radio(void (*attach)(lv_obj_t * screen));
+void lumia_app_screens_set_weather(void (*attach)(lv_obj_t * screen));
 
 #endif

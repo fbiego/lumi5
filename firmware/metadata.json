@@ -1,7 +1,7 @@
 {
   "file": "lumi5.bin",
-  "size": 11470640,
-  "version": "1.2.7",
-  "build": 10,
-  "notes": "Removed M5 Burner stats, added ESPVerse stats."
+  "size": 11478576,
+  "version": "1.2.8",
+  "build": 11,
+  "notes": "Add weather forecast using OpenWeatherMap API."
 }

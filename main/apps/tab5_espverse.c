@@ -5,12 +5,10 @@
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 #include "bsp/esp-bsp.h"
 #include "cJSON.h"
-#include "esp_crt_bundle.h"
-#include "esp_http_client.h"
+#include "wifi/tab5_http_json.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
@@ -113,35 +111,6 @@ static bool parse_response(const cJSON * json, const espverse_request_t * reques
     return result->item_count > 0;
 }
 
-static int download_response(const char * url, char * body, int capacity)
-{
-    const esp_http_client_config_t config = {
-        .url = url,
-        .timeout_ms = REQUEST_TIMEOUT_MS,
-        .crt_bundle_attach = esp_crt_bundle_attach,
-        .disable_auto_redirect = true,
-    };
-    esp_http_client_handle_t client = esp_http_client_init(&config);
-    if (!client) return -1;
-
-    int bytes = -1;
-    if (esp_http_client_open(client, 0) == ESP_OK) {
-        int64_t length = esp_http_client_fetch_headers(client);
-        if (length >= 0 && length < capacity &&
-            esp_http_client_get_status_code(client) == 200) {
-            int received = esp_http_client_read_response(client, body, capacity);
-            if (received > 0 && received < capacity &&
-                (!length || received == length) &&
-                esp_http_client_is_complete_data_received(client) && !memchr(body, '\0', received)) {
-                body[received] = '\0';
-                bytes = received;
-            }
-        }
-    }
-    esp_http_client_cleanup(client);
-    return bytes;
-}
-
 static bool fetch(const espverse_request_t * request, lumia_espverse_result_t * result)
 {
     char url[128] = ESPVERSE_API;
@@ -150,11 +119,7 @@ static bool fetch(const espverse_request_t * request, lumia_espverse_result_t * 
                  catalog_keys[request->kind], LUMIA_ESPVERSE_PAGE_SIZE, request->offset);
     }
 
-    char * body = malloc(RESPONSE_CAPACITY);
-    if (!body) return false;
-    int bytes = download_response(url, body, RESPONSE_CAPACITY);
-    cJSON * json = bytes > 0 ? cJSON_ParseWithLengthOpts(body, (size_t)bytes + 1, NULL, true) : NULL;
-    free(body);
+    cJSON * json = tab5_http_get_json(url, RESPONSE_CAPACITY, REQUEST_TIMEOUT_MS);
     bool success = json && parse_response(json, request, result);
     cJSON_Delete(json);
     return success;

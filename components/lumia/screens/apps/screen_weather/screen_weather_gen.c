@@ -49,43 +49,20 @@ lv_obj_t * screen_weather_create(void)
         if (app_page_0_body) {
         lv_obj_t * app_panel_0 = app_panel_create(app_page_0_body);
         lv_obj_t * wp_title_0 = wp_title_create(app_panel_0);
-        lv_label_set_text(wp_title_0, "Example forecast");
-
-        lv_obj_t * row_0 = row_create(app_panel_0);
-        lv_obj_set_width(row_0, lv_pct(100));
-        lv_obj_set_style_flex_cross_place(row_0, LV_FLEX_ALIGN_END, 0);
-        lv_obj_set_style_pad_column(row_0, 12, 0);
-        lv_obj_t * wp_title_1 = wp_title_create(row_0);
-        lv_obj_set_width(wp_title_1, LV_SIZE_CONTENT);
-        lv_label_set_text(wp_title_1, "24");
-        lv_obj_set_style_text_font(wp_title_1, font_inter_120, 0);
-
-        lv_obj_t * wp_title_2 = wp_title_create(row_0);
-        lv_obj_set_width(wp_title_2, LV_SIZE_CONTENT);
-        lv_label_set_text(wp_title_2, "C");
+        lv_label_set_text(wp_title_0, "Weather location");
 
         lv_obj_t * wp_text_0 = wp_text_create(app_panel_0);
-        lv_label_set_text(wp_text_0, "Partly cloudy");
+        lv_label_set_text(wp_text_0, "Choose a city to see its weather.");
 
-        lv_obj_t * wp_text_1 = wp_text_create(app_panel_0);
-        lv_label_set_text(wp_text_1, "High 26 C  /  Low 17 C");
-
-        lv_obj_t * wp_textarea_0 = wp_textarea_create(app_panel_0);
-        lv_textarea_set_one_line(wp_textarea_0, true);
-        lv_textarea_set_placeholder_text(wp_textarea_0, "Search for a city");
-
-        lv_obj_t * wp_button_0 = wp_button_create(app_panel_0, "Refresh weather", "none");
+        lv_obj_t * wp_button_0 = wp_button_create(app_panel_0, "Choose city", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
 
+        lv_obj_t * wp_button_1 = wp_button_create(app_panel_0, "Refresh weather", "none");
+        lv_obj_set_width(wp_button_1, lv_pct(100));
+
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);
-        lv_obj_t * wp_title_3 = wp_title_create(app_panel_1);
-        lv_label_set_text(wp_title_3, "Next three days");
-
-        app_preview_row_create(app_panel_1, "Monday", "Cloudy  /  23 C / 17 C");
-
-        app_preview_row_create(app_panel_1, "Tuesday", "Showers  /  21 C / 16 C");
-
-        app_preview_row_create(app_panel_1, "Wednesday", "Sunny  /  25 C / 18 C");
+        lv_obj_t * wp_text_1 = wp_text_create(app_panel_1);
+        lv_label_set_text(wp_text_1, "Weather by Open-Meteo · City data by GeoNames");
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");
         }

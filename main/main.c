@@ -2,6 +2,7 @@
 #include "apps/tab5_city_clocks.h"
 #include "apps/tab5_espverse.h"
 #include "apps/tab5_radio_ui.h"
+#include "apps/tab5_weather.h"
 #include "esp_err.h"
 #include "esp_log.h"
 #include "lumia.h"
@@ -163,6 +164,7 @@ void app_main(void)
     camera_preview_init();
     tab5_radio_ui_init();
     tab5_espverse_init();
+    tab5_weather_init();
     tab5_update_init();
     start_boot_screen();
     bsp_display_unlock();
