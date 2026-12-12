@@ -319,6 +319,18 @@ void lumia_subject_set_media_state(int32_t value);
  */
 void lumia_subject_set_notification_count(int32_t value);
 
+/**
+ * Notifications peek set function.
+ * @param value    New value
+ */
+void lumia_subject_set_notification_sounds(int32_t value);
+
+/**
+ * Notifications peek set function.
+ * @param value    New value
+ */
+void lumia_subject_set_notification_peek(int32_t value);
+
 
 /**********************
  * GET FUNCTIONS
@@ -552,6 +564,18 @@ int32_t lumia_subject_get_media_state(void);
  */
 int32_t lumia_subject_get_notification_count(void);
 
+/**
+ * Notifications peek get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_notification_sounds(void);
+
+/**
+ * Notifications peek get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_notification_peek(void);
+
 
 /**********************
  * CHANGE FUNCTIONS
@@ -784,6 +808,18 @@ void lumia_subject_media_state_change(int32_t value);
  * @param value    Updated value
  */
 void lumia_subject_notification_count_change(int32_t value);
+
+/**
+ * Notifications peek change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_notification_sounds_change(int32_t value);
+
+/**
+ * Notifications peek change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_notification_peek_change(int32_t value);
 
 
 #ifdef __cplusplus

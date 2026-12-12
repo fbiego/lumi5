@@ -310,6 +310,8 @@ lv_subject_t * sb_media_app;
 lv_subject_t * sb_media_state;
 lv_subject_t * sb_split_selection;
 lv_subject_t * sb_notification_count;
+lv_subject_t * sb_notification_sounds;
+lv_subject_t * sb_notification_peek;
 
 /**********************
  *      MACROS
@@ -939,6 +941,14 @@ void lumia_init_gen(const char * asset_path)
     lv_subject_set_int(sb_split_selection, 0);
     sb_notification_count = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_int(sb_notification_count, 0);
+    sb_notification_sounds = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_min_value_int(sb_notification_sounds, 0);
+    lv_subject_set_max_value_int(sb_notification_sounds, 1);
+    lv_subject_set_int(sb_notification_sounds, 0);
+    sb_notification_peek = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_min_value_int(sb_notification_peek, 0);
+    lv_subject_set_max_value_int(sb_notification_peek, 1);
+    lv_subject_set_int(sb_notification_peek, 0);
 
     /*----------------
      * Translations
@@ -1025,6 +1035,8 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "sb_media_state", sb_media_state);
     lv_xml_register_subject(NULL, "sb_split_selection", sb_split_selection);
     lv_xml_register_subject(NULL, "sb_notification_count", sb_notification_count);
+    lv_xml_register_subject(NULL, "sb_notification_sounds", sb_notification_sounds);
+    lv_xml_register_subject(NULL, "sb_notification_peek", sb_notification_peek);
 
     /* Register callbacks */
     lv_xml_register_event_cb(NULL, "theme_color_event_cb", theme_color_event_cb);

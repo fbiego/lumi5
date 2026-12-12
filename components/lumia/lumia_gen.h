@@ -257,6 +257,8 @@ extern lv_subject_t * sb_media_app;
 extern lv_subject_t * sb_media_state;
 extern lv_subject_t * sb_split_selection;
 extern lv_subject_t * sb_notification_count;
+extern lv_subject_t * sb_notification_sounds;
+extern lv_subject_t * sb_notification_peek;
 
 /**********************
  * GLOBAL PROTOTYPES

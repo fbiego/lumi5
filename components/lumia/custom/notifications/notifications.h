@@ -23,6 +23,9 @@ typedef struct {
 uint32_t lumia_notification_post(const lumia_notification_t * notification);
 bool lumia_notification_dismiss(uint32_t id);
 
+/* Optional platform callback. It should enqueue playback without blocking LVGL. */
+void lumia_notifications_set_sound_handler(void (*handler)(void));
+
 #ifdef __cplusplus
 }
 #endif

@@ -54,7 +54,7 @@
 		<settings_list_item
 			icon="img_notification"
 			title="Notification"
-			label="Sounds, Vibration, test"
+			label="Notification, Sounds &amp; tests"
 			settings="notifications"
 		/>
 		<settings_list_item
@@ -78,7 +78,7 @@
 		<settings_list_item
 			icon="icon_settings_updates"
 			title="Updates"
-			label="Firmware installation"
+			label="Firmware updates &amp; installation"
 			settings="updates"
 		/>
 		<settings_list_item

@@ -144,24 +144,6 @@ lv_obj_t * settings_system_create(lv_obj_t * parent)
 
         wp_switch_create(container_0, "Swipe to hide Navigation bar", sb_navbar_hideable);
 
-        lv_obj_t * wp_space_5 = wp_space_create(container_0);
-        lv_obj_set_height(wp_space_5, 24);
-
-        lv_obj_t * wp_title_5 = wp_title_create(container_0);
-        lv_label_set_text(wp_title_5, "Sounds");
-
-        lv_obj_t * column_0 = column_create(container_0);
-        lv_obj_set_width(column_0, lv_pct(100));
-        lv_obj_set_style_pad_row(column_0, 0, 0);
-        lv_obj_t * wp_text_5 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_5, "System Volume");
-
-        wp_slider_create(column_0, 0, 100, sb_system_volume);
-
-        wp_switch_create(container_0, "Screen lock sounds", sb_sounds_lock);
-
-        wp_switch_create(container_0, "Keyboard sounds", sb_sounds_keyboard);
-
         wp_space_create(container_0);
 
         the_root = container_0;

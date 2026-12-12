@@ -1,7 +1,7 @@
 {
   "file": "lumi5.bin",
-  "size": 11478576,
-  "version": "1.2.8",
-  "build": 11,
-  "notes": "Add weather forecast using OpenWeatherMap API."
+  "size": 11480112,
+  "version": "1.2.9",
+  "build": 12,
+  "notes": "Update notification settings."
 }

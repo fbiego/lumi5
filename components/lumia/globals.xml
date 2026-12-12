@@ -338,6 +338,20 @@
 			value="0"
 			help="Number of active notifications [set|get|change]"
 		/>
+		<int
+			name="sb_notification_sounds"
+			value="0"
+			min_value="0"
+			max_value="1"
+			help="Notifications peek [set|get|change]"
+		/>
+		<int
+			name="sb_notification_peek"
+			value="0"
+			min_value="0"
+			max_value="1"
+			help="Notifications peek [set|get|change]"
+		/>
 	</subjects>
 	<images>
 		<!-- Add <file> or <data> tags here -->
@@ -743,7 +757,7 @@
 			as_file="false"
 			bpp="4"
 			range="0x20-0x7f"
-			symbols="…€¥·"
+			symbols="…€¥·°"
 			lv_fallback="lv_font_montserrat_24"
 		/>
 		<bin
@@ -753,7 +767,7 @@
 			as_file="false"
 			bpp="4"
 			range="0x20-0x7f"
-			symbols="…€¥·"
+			symbols="…€¥·°"
 			lv_fallback="lv_font_montserrat_36"
 		/>
 		<bin
@@ -763,7 +777,7 @@
 			as_file="false"
 			bpp="4"
 			range="0x20-0x7f, 0x2022"
-			symbols="…€¥·"
+			symbols="…€¥·°"
 		/>
 		<bin
 			name="font_inter_96"

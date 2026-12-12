@@ -4,10 +4,25 @@
 	</previews>
 
 	<view extends="settings_detail">
-		<wp_title text="Notification Test" />
+		<wp_title text="Notifications" />
+		<wp_switch text="Sounds" bind_value="sb_notification_sounds" />
+		<wp_switch text="Popup banner" bind_value="sb_notification_peek" />
 
-		<wp_textarea placeholder_text="Title" />
-		<wp_textarea placeholder_text="Text" />
+		<wp_space />
+		<wp_title text="Test" />
+		<wp_textarea text="Title" />
+		<wp_textarea text="Sample Text" />
 		<wp_button text="Send" width="200" />
+
+		<wp_space height="24" />
+		<wp_title text="Sounds" />
+
+		<column width="100%" style_pad_row="8">
+			<wp_text text="System Volume" />
+			<wp_slider max_value="100" bind_value="sb_system_volume" />
+		</column>
+
+		<wp_switch bind_value="sb_sounds_lock" text="Screen lock sounds" />
+		<wp_switch bind_value="sb_sounds_keyboard" text="Keyboard sounds" />
 	</view>
 </component>

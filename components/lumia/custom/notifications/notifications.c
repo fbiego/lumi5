@@ -28,6 +28,12 @@ static lv_obj_t * notification_list;
 static lv_obj_t * banner;
 static notification_entry_t * banner_entry;
 static lv_timer_t * banner_timer;
+static void (*sound_handler)(void);
+
+void lumia_notifications_set_sound_handler(void (*handler)(void))
+{
+    sound_handler = handler;
+}
 
 static struct {
     lv_obj_t * target;
@@ -289,8 +295,9 @@ uint32_t lumia_notification_post(const lumia_notification_t * notification)
     enable_gestures(entry->row, entry, true);
     lv_obj_move_to_index(entry->row, 0);
     lv_obj_scroll_to_y(notification_list, 0, LV_ANIM_OFF);
-    show_banner(entry, notification);
+    if (lumia_subject_get_notification_peek()) show_banner(entry, notification);
     lumia_subject_set_notification_count(++notification_count);
+    if (sound_handler && lumia_subject_get_notification_sounds()) sound_handler();
     return id;
 }
 
@@ -311,6 +318,12 @@ static void notification_list_deleted_cb(lv_event_t * e)
     lumia_subject_set_notification_count(0);
 }
 
+static void peek_changed_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    (void)observer;
+    if (!lv_subject_get_int(subject)) lumia_notification_hide_banner();
+}
+
 void lumia_notifications_attach(lv_obj_t * list)
 {
     if (!list || notification_list) return;
@@ -320,6 +333,7 @@ void lumia_notifications_attach(lv_obj_t * list)
     lv_obj_set_scroll_dir(list, LV_DIR_VER);
     lv_obj_set_scroll_chain(list, false);
     lv_obj_add_event_cb(list, notification_list_deleted_cb, LV_EVENT_DELETE, NULL);
+    lv_subject_add_observer_obj(sb_notification_peek, peek_changed_cb, list, NULL);
 }
 
 static void send_test_notification_cb(lv_event_t * e)
@@ -342,7 +356,11 @@ lv_obj_t * lumia_notification_settings_create(lv_obj_t * parent)
 {
     lv_obj_t * content = settings_notifications_create(parent);
     if (!content) return NULL;
-    lv_obj_t * send = lv_obj_get_child(content, -1);
-    lv_obj_add_event_cb(send, send_test_notification_cb, LV_EVENT_CLICKED, content);
+    lv_obj_t * text = lv_obj_get_child_by_type(content, 1, &lv_textarea_class);
+    lv_obj_t * send = text ? lv_obj_get_child(content, lv_obj_get_index(text) + 1) : NULL;
+    if (send) {
+        lv_obj_set_clickable(send, true);
+        lv_obj_add_event_cb(send, send_test_notification_cb, LV_EVENT_CLICKED, content);
+    }
     return content;
 }
