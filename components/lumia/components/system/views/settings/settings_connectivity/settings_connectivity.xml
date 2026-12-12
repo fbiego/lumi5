@@ -38,6 +38,12 @@
 		</column>
 		<wp_space />
 
+		<wp_title text="ESP NOW" />
+		<wp_switch text="Enable" bind_value="sb_system_espnow_enabled" />
+		<wp_text
+			text="Turning on ESP NOW will disable Wi-Fi it it is not connected to channel 1."
+		/>
+
 		<wp_title text="Antenna" />
 		<wp_switch
 			text="External Antenna"

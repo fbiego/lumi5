@@ -57,7 +57,7 @@ typedef struct {
 } wifi_message_t;
 
 typedef enum { WIFI_IDLE, WIFI_UNLINKING, WIFI_CONNECTING, WIFI_CONNECTED, WIFI_RETRY_WAIT } wifi_phase_t;
-typedef enum { CHAT_CLOSED, CHAT_WAITING, CHAT_OFFLINE, CHAT_CONNECTED, CHAT_WRONG_CHANNEL } chat_mode_t;
+typedef enum { CHAT_CLOSED, CHAT_OFFLINE, CHAT_CONNECTED } chat_mode_t;
 
 static const char *TAG = "tab5_wifi";
 
@@ -73,6 +73,7 @@ int __wrap_esp_hosted_init(void)
 
 static QueueHandle_t messages;
 static atomic_bool enabled_requested;
+static atomic_bool espnow_requested;
 static bool enabled;
 static bool last_enabled_request;
 static bool initialized;
@@ -346,6 +347,7 @@ static void set_wifi_enabled(bool requested)
         chat_active = false;
         chat_mode = CHAT_CLOSED;
         stop_radio();
+        if (!atomic_load(&espnow_requested)) tab5_nearby_chat_disabled();
         publish_results(NULL, 0, "Scan for nearby networks.");
         publish_status("Wi-Fi is off.");
         return;
@@ -390,10 +392,22 @@ static void handle_got_ip(void)
     publish_status(remember_network() ? "Connected." : "Connected, but the network could not be saved.");
 }
 
-static chat_mode_t desired_chat_mode(void)
+static bool wifi_on_chat_channel(void)
 {
-    if (!enabled && !tab5_nearby_chat_requested()) return CHAT_CLOSED;
-    if (scanning || phase == WIFI_CONNECTING || phase == WIFI_UNLINKING) return CHAT_WAITING;
+    return enabled && phase == WIFI_CONNECTED && connected_channel == CHAT_CHANNEL;
+}
+
+static void prioritize_espnow(void)
+{
+    if (!atomic_load(&espnow_requested)) return;
+
+    scan_requested = false;
+    if (scanning) {
+        scanning = false;
+        esp_wifi_scan_stop();
+        esp_wifi_clear_ap_list();
+        publish_results(NULL, 0, "Turn off ESP-NOW to scan for networks.");
+    }
     if (phase == WIFI_CONNECTED) {
         TickType_t now = xTaskGetTickCount();
         if (now - channel_checked >= pdMS_TO_TICKS(3000)) {
@@ -401,35 +415,37 @@ static chat_mode_t desired_chat_mode(void)
             channel_checked = now;
             if (esp_wifi_sta_get_ap_info(&record) == ESP_OK) connected_channel = record.primary;
         }
-        return connected_channel == CHAT_CHANNEL ? CHAT_CONNECTED : CHAT_WRONG_CHANNEL;
     }
-    return CHAT_OFFLINE;
+    if (wifi_on_chat_channel() || (!enabled && !atomic_load(&enabled_requested))) return;
+
+    if (!bsp_display_lock(0)) return;
+    bool espnow_enabled = lv_subject_get_int(sb_system_espnow_enabled) != 0;
+    if (espnow_enabled) lv_subject_set_int(sb_system_wifi_enabled, 0);
+    bsp_display_unlock();
+    if (espnow_enabled) {
+        set_wifi_enabled(false);
+        last_enabled_request = false;
+        publish_status("Wi-Fi is off while ESP-NOW uses channel 1.");
+    }
 }
 
 static void service_chat(void)
 {
     static bool was_open;
-    static uint8_t warned_channel;
     bool open = tab5_nearby_chat_requested();
     bool reopened = open && !was_open;
     was_open = open;
-    chat_mode_t desired = desired_chat_mode();
-    bool can_start = desired == CHAT_OFFLINE || desired == CHAT_CONNECTED;
-    bool mismatch_changed = desired == CHAT_WRONG_CHANNEL && connected_channel != warned_channel;
-    if (desired != chat_mode || mismatch_changed || (reopened && can_start && !chat_active)) {
+    bool espnow_enabled = atomic_load(&espnow_requested);
+    chat_mode_t desired = !espnow_enabled ? CHAT_CLOSED :
+                          wifi_on_chat_channel() ? CHAT_CONNECTED : CHAT_OFFLINE;
+    if (desired != chat_mode || (reopened && espnow_enabled && !chat_active)) {
         tab5_nearby_chat_stop();
         chat_active = false;
         chat_mode = desired;
         switch (desired) {
         case CHAT_CLOSED:
             if (!enabled) stop_radio();
-            break;
-        case CHAT_WRONG_CHANNEL:
-            warned_channel = connected_channel;
-            tab5_nearby_chat_channel_mismatch(connected_channel);
-            break;
-        case CHAT_WAITING:
-            tab5_nearby_chat_wait_for_wifi();
+            tab5_nearby_chat_disabled();
             break;
         case CHAT_OFFLINE:
         case CHAT_CONNECTED: {
@@ -463,7 +479,9 @@ static void handle_c6_call(c6_call_t *call)
     }
     call->result = initialize_radio();
     if (call->result == ESP_OK) call->result = call->run(call->arg);
-    if (call->exclusive) set_wifi_enabled(atomic_load(&enabled_requested));
+    if (call->exclusive && !atomic_load(&espnow_requested)) {
+        set_wifi_enabled(atomic_load(&enabled_requested));
+    }
     xSemaphoreGive(call->done);
 }
 
@@ -471,16 +489,21 @@ static void wifi_worker(void *arg)
 {
     (void)arg;
     load_profiles();
+    tab5_nearby_chat_disabled();
     for (;;) {
         wifi_message_t message;
         bool received = xQueueReceive(messages, &message, pdMS_TO_TICKS(chat_active ? 50 : 200)) == pdTRUE;
         bool requested = atomic_load(&enabled_requested);
-        if (requested != last_enabled_request) {
+        bool espnow_enabled = atomic_load(&espnow_requested);
+        if (requested != last_enabled_request && (!espnow_enabled || !requested || wifi_on_chat_channel())) {
             last_enabled_request = requested;
             set_wifi_enabled(requested);
         }
         if (received && message.type == MSG_C6_CALL) {
             handle_c6_call(message.c6_call);
+        } else if (received && espnow_enabled &&
+                   (message.type == MSG_SCAN || message.type == MSG_SELECT || message.type == MSG_PASSWORD)) {
+            publish_status("Turn off ESP-NOW to scan or switch Wi-Fi networks.");
         } else if (received && requested && message.type == MSG_SCAN) {
             set_wifi_enabled(true);
             scan_requested = enabled && !scanning;
@@ -495,6 +518,7 @@ static void wifi_worker(void *arg)
             }
         }
         if (received) memset(&message, 0, sizeof(message));
+        prioritize_espnow();
 
         TickType_t now = xTaskGetTickCount();
         if (phase == WIFI_UNLINKING && now - phase_started >= pdMS_TO_TICKS(UNLINK_TIMEOUT_MS)) {
@@ -529,6 +553,14 @@ static void wifi_preference_changed(lv_observer_t *observer, lv_subject_t *subje
 {
     (void)observer;
     atomic_store(&enabled_requested, lv_subject_get_int(subject) != 0);
+    const wifi_message_t message = { .type = MSG_UPDATE };
+    xQueueSend(messages, &message, 0);
+}
+
+static void espnow_preference_changed(lv_observer_t *observer, lv_subject_t *subject)
+{
+    (void)observer;
+    atomic_store(&espnow_requested, lv_subject_get_int(subject) != 0);
     const wifi_message_t message = { .type = MSG_UPDATE };
     xQueueSend(messages, &message, 0);
 }
@@ -592,8 +624,11 @@ esp_err_t tab5_wifi_start(void)
         result = esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, wifi_event,
                                                      NULL, &ip_handler);
     }
+    atomic_store(&espnow_requested, lv_subject_get_int(sb_system_espnow_enabled) != 0);
+    atomic_store(&enabled_requested, lv_subject_get_int(sb_system_wifi_enabled) != 0);
     if (result == ESP_OK && xTaskCreate(wifi_worker, "tab5_wifi", 6144, NULL, 3, NULL) == pdPASS) {
         lv_subject_add_observer(sb_system_wifi_enabled, wifi_preference_changed, NULL);
+        lv_subject_add_observer(sb_system_espnow_enabled, espnow_preference_changed, NULL);
         return ESP_OK;
     }
 

@@ -71,7 +71,7 @@ static bool valid_image(const uint8_t *image, size_t size, uint32_t build)
 }
 
 esp_err_t tab5_recovery_write_image(const esp_partition_t *partition, const uint8_t *image,
-                                   size_t size, uint32_t build)
+                                   size_t size, uint32_t build, tab5_update_progress_cb_t progress)
 {
     const esp_partition_t *running = esp_ota_get_running_partition();
     if (!partition || !running || partition == running ||
@@ -93,6 +93,7 @@ esp_err_t tab5_recovery_write_image(const esp_partition_t *partition, const uint
         size_t bytes = size - offset < sector ? size - offset : sector;
         memcpy(scratch, image + offset, bytes);
         result = esp_partition_write(partition, offset, scratch, bytes);
+        if (result == ESP_OK && progress) progress(offset + bytes - sector, size);
     }
     if (result == ESP_OK) {
         size_t bytes = size < sector ? size : sector;
@@ -104,5 +105,6 @@ esp_err_t tab5_recovery_write_image(const esp_partition_t *partition, const uint
         esp_partition_erase_range(partition, 0, sector);
         result = ESP_ERR_OTA_VALIDATE_FAILED;
     }
+    if (result == ESP_OK && progress) progress(size, size);
     return result;
 }

@@ -195,6 +195,7 @@ extern const void * icon_send;
 extern const void * img_m5stack_64;
 extern const void * icon_notification;
 extern const void * img_notification;
+extern const void * icon_espnow;
 
 /*----------------
  * Subjects
@@ -231,6 +232,7 @@ extern lv_subject_t * sb_battery_charge_enabled;
 extern lv_subject_t * sb_screen_lock;
 extern lv_subject_t * sb_preview_usb_host_power;
 extern lv_subject_t * sb_system_wifi_enabled;
+extern lv_subject_t * sb_system_espnow_enabled;
 extern lv_subject_t * sb_wifi_connected;
 extern lv_subject_t * sb_wifi_connected_name;
 extern lv_subject_t * sb_preview_external_antenna;

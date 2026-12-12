@@ -117,6 +117,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_camera_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_charge_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_dark_mode_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_espnow_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_lock_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_lvgl_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_microchip_data.c

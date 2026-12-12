@@ -1,7 +1,7 @@
 {
   "file": "lumi5.bin",
-  "size": 11505488,
-  "version": "1.2.5",
-  "build": 8,
-  "notes": "Add ESP32-C6 firmware updater."
+  "size": 11475440,
+  "version": "1.2.6",
+  "build": 9,
+  "notes": "Minor fixes and improvements."
 }

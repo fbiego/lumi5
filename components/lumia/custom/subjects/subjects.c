@@ -51,6 +51,7 @@ void lumia_subjects_init(void)
     lv_subject_add_observer(sb_battery_charge_enabled, int_subject_observer_cb, (void *)lumia_subject_battery_charge_enabled_change);
     lv_subject_add_observer(sb_screen_lock, int_subject_observer_cb, (void *)lumia_subject_screen_lock_change);
     lv_subject_add_observer(sb_system_wifi_enabled, int_subject_observer_cb, (void *)lumia_subject_system_wifi_enabled_change);
+    lv_subject_add_observer(sb_system_espnow_enabled, int_subject_observer_cb, (void *)lumia_subject_system_espnow_enabled_change);
     lv_subject_add_observer(sb_sounds_lock, int_subject_observer_cb, (void *)lumia_subject_sounds_lock_change);
     lv_subject_add_observer(sb_sounds_keyboard, int_subject_observer_cb, (void *)lumia_subject_sounds_keyboard_change);
     lv_subject_add_observer(sb_wake_double_tap, int_subject_observer_cb, (void *)lumia_subject_wake_double_tap_change);
@@ -270,6 +271,13 @@ void lumia_subject_set_system_wifi_enabled(int32_t value)
 {
     lv_lock();
     lv_subject_set_int(sb_system_wifi_enabled, value);
+    lv_unlock();
+}
+
+void lumia_subject_set_system_espnow_enabled(int32_t value)
+{
+    lv_lock();
+    lv_subject_set_int(sb_system_espnow_enabled, value);
     lv_unlock();
 }
 
@@ -521,6 +529,11 @@ int32_t lumia_subject_get_system_wifi_enabled(void)
     return lv_subject_get_int(sb_system_wifi_enabled);
 }
 
+int32_t lumia_subject_get_system_espnow_enabled(void)
+{
+    return lv_subject_get_int(sb_system_espnow_enabled);
+}
+
 int32_t lumia_subject_get_sounds_lock(void)
 {
     return lv_subject_get_int(sb_sounds_lock);
@@ -682,6 +695,10 @@ void __attribute__((weak)) lumia_subject_screen_lock_change(int32_t value)
 }
 
 void __attribute__((weak)) lumia_subject_system_wifi_enabled_change(int32_t value)
+{
+}
+
+void __attribute__((weak)) lumia_subject_system_espnow_enabled_change(int32_t value)
 {
 }
 

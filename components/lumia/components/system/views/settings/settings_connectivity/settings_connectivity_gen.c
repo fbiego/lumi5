@@ -89,12 +89,20 @@ lv_obj_t * settings_connectivity_create(lv_obj_t * parent)
         wp_space_create(settings_detail_0);
 
         lv_obj_t * wp_title_2 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_2, "Antenna");
+        lv_label_set_text(wp_title_2, "ESP NOW");
+
+        wp_switch_create(settings_detail_0, "Enable", sb_system_espnow_enabled);
+
+        lv_obj_t * wp_text_2 = wp_text_create(settings_detail_0);
+        lv_label_set_text(wp_text_2, "Turning on ESP NOW will disable Wi-Fi it it is not connected to channel 1.");
+
+        lv_obj_t * wp_title_3 = wp_title_create(settings_detail_0);
+        lv_label_set_text(wp_title_3, "Antenna");
 
         wp_switch_create(settings_detail_0, "External Antenna", sb_preview_external_antenna);
 
-        lv_obj_t * wp_text_2 = wp_text_create(settings_detail_0);
-        lv_label_set_text(wp_text_2, "The Tab5 supports its internal antenna or an external MMCX antenna.");
+        lv_obj_t * wp_text_3 = wp_text_create(settings_detail_0);
+        lv_label_set_text(wp_text_3, "The Tab5 supports its internal antenna or an external MMCX antenna.");
 
         the_root = settings_detail_0;
     }

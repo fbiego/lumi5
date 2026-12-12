@@ -138,6 +138,16 @@
 				bind_checked="sb_system_bluetooth"
 			/>
 			<action_item
+				icon="icon_espnow"
+				text="ESP NOW"
+				bind_checked="sb_system_espnow_enabled"
+			/>
+			<action_item
+				icon="icon_airplane"
+				text="Airplane"
+				bind_checked="sb_system_airplane"
+			/>
+			<action_item
 				icon="icon_dark_mode"
 				text="Dark Mode"
 				bind_checked="sb_system_theme"
@@ -147,12 +157,6 @@
 				text="Auto Rotate"
 				bind_checked="sb_system_auto_rotate"
 			/>
-			<action_item
-				icon="icon_airplane"
-				text="Airplane"
-				bind_checked="sb_system_airplane"
-			/>
-			<action_item icon="icon_settings" text="Settings" />
 			<action_item
 				icon="icon_brightness"
 				text="Brightness"

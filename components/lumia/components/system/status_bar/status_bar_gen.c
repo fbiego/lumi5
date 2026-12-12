@@ -36,6 +36,7 @@ static void status_bar_themed_image_0_hidden_binding_cb(lv_observer_t * observer
 static void status_bar_themed_image_1_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void status_bar_themed_image_2_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void status_bar_themed_image_3_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void status_bar_themed_image_4_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void status_bar_lv_label_0_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 
 /**********************
@@ -102,12 +103,16 @@ lv_obj_t * status_bar_create(lv_obj_t * parent)
         lv_subject_add_observer_obj(sb_system_bluetooth, status_bar_themed_image_1_hidden_binding_cb, themed_image_1, NULL);
 
         lv_obj_t * themed_image_2 = themed_image_create(container_1);
-        lv_image_set_src(themed_image_2, icon_airplane);
-        lv_subject_add_observer_obj(sb_system_airplane, status_bar_themed_image_2_hidden_binding_cb, themed_image_2, NULL);
+        lv_image_set_src(themed_image_2, icon_espnow);
+        lv_subject_add_observer_obj(sb_system_espnow_enabled, status_bar_themed_image_2_hidden_binding_cb, themed_image_2, NULL);
 
-        lv_obj_t * themed_image_3 = themed_image_create(container_0);
-        lv_image_set_src(themed_image_3, icon_notification);
-        lv_subject_add_observer_obj(sb_notification_count, status_bar_themed_image_3_hidden_binding_cb, themed_image_3, NULL);
+        lv_obj_t * themed_image_3 = themed_image_create(container_1);
+        lv_image_set_src(themed_image_3, icon_airplane);
+        lv_subject_add_observer_obj(sb_system_airplane, status_bar_themed_image_3_hidden_binding_cb, themed_image_3, NULL);
+
+        lv_obj_t * themed_image_4 = themed_image_create(container_0);
+        lv_image_set_src(themed_image_4, icon_notification);
+        lv_subject_add_observer_obj(sb_notification_count, status_bar_themed_image_4_hidden_binding_cb, themed_image_4, NULL);
 
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_bind_text(lv_label_0, sb_battery_percent, "%d%%");
@@ -171,10 +176,17 @@ static void status_bar_themed_image_2_hidden_binding_cb(lv_observer_t * observer
 {
     LV_UNUSED(subject);
     lv_obj_t * obj = lv_observer_get_target_obj(observer);
-    lv_obj_set_hidden(obj, lv_subject_get_int(sb_system_airplane) == 0);
+    lv_obj_set_hidden(obj, lv_subject_get_int(sb_system_espnow_enabled) == 0);
 }
 
 static void status_bar_themed_image_3_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_hidden(obj, lv_subject_get_int(sb_system_airplane) == 0);
+}
+
+static void status_bar_themed_image_4_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
 {
     LV_UNUSED(subject);
     lv_obj_t * obj = lv_observer_get_target_obj(observer);

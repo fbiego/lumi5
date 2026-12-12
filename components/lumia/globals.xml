@@ -41,6 +41,7 @@
     <!-- Preview controls for settings awaiting firmware integration. -->
     <int name="sb_preview_usb_host_power" value="1" min_value="0" max_value="1"/>
     <int name="sb_system_wifi_enabled" value="0" min_value="0" max_value="1" help="System wifi enabled [set|get|change]"/>
+    <int name="sb_system_espnow_enabled" value="0" min_value="0" max_value="1" help="System ESP NOW enabled [set|get|change]"/>
     <int name="sb_wifi_connected" value="0" min_value="0" max_value="1" help="Wifi Connected [set]"/>
     <string name="sb_wifi_connected_name" value="GitHub-2.4G" help="Connected wifi name [set]"/>
     <int name="sb_preview_external_antenna" value="0" min_value="0" max_value="1"/>
@@ -147,6 +148,7 @@
     <data name="img_m5stack_64" src_path="images/actions/img_m5stack_64.png" color_format="a8"/>
     <data name="icon_notification" src_path="images/actions/icon_notification.png" color_format="a1"/>
     <data name="img_notification" src_path="images/apps/notification.png" color_format="a1"/>
+    <data name="icon_espnow" src_path="images/actions/icon_espnow.png" color_format="a1"/>
   </images>
   <fonts>
     <!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->

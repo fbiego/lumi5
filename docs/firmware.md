@@ -36,15 +36,15 @@ The Tab5 uses a separate ESP32-C6 radio over SDIO. Both Lumi5 binaries flash the
 
 ## Nearby Chat
 
-**Messages → Nearby Chat** exchanges short text broadcasts with the factory Chat app on the Cardputer. With the Tab5 connected to Wi-Fi, use a 2.4 GHz access point on channel 1 so both radios share the Cardputer chat channel. If Wi-Fi uses another channel, Lumi5 keeps the connection and shows the mismatch. When the Tab5 is disconnected, Nearby Chat can use channel 1 directly. Nearby Chat history stays in memory.
+**Messages → Nearby Chat** exchanges short text broadcasts with the factory Chat app on the Cardputer. Enable **ESP-NOW** in **Settings → Connectivity** or in the status shade. Lumi5 keeps an existing Wi-Fi connection on channel 1. Otherwise it turns Wi-Fi off and tunes the radio to channel 1. To change Wi-Fi networks, turn ESP-NOW off first. Nearby Chat history stays in memory.
 
-Keep Wi-Fi enabled for background reception. Incoming broadcasts show a Messages banner and an unread Nearby Chat thread when you are outside the conversation. The notification list keeps the latest Nearby Chat alert. With Wi-Fi disabled, the radio listens only while the conversation is open.
+While ESP-NOW is enabled, the Tab5 listens even when Messages is closed. Incoming broadcasts show a Messages banner and mark Nearby Chat unread. The notification list keeps the latest Nearby Chat alert. Lumi5 saves the ESP-NOW setting across restarts.
 
 The Tab5 needs both the Lumi5 P4 firmware and the chat-enabled C6 radio firmware. After a normal Lumi5 build, run `python -B tools/build_chat_radio.py` in the activated ESP-IDF environment. Install the resulting C6 release using the steps below. The build also writes `build/chat-radio/build/merged-binary.bin` for USB flashing at `0x0` through the C6 download connector. The Cardputer can keep its factory firmware. [M5Stack C6 download procedure](https://docs.m5stack.com/en/guide/tab5/c6_wifi_restore)
 
 ## C6 radio updates
 
-In **Settings → Updates**, choose **Check for Wi-Fi firmware** to look for a release over HTTPS, then choose **Update Now** to download and install it. For an offline update, copy `c6.bin` and `c6_metadata.json` to the root of a FAT microSD card and name the metadata file `c6.json` on the card. Choose **Check microSD for C6 update**, then **Update Now**.
+Open **Settings → Updates → Check for updates**. The Wi-Fi radio release is checked after Recovery. When offered a C6 update, choose **Update Now** to download and install it. The progress bar tracks both stages.
 
 Lumi5 checks the image size, SHA-256, chip ID, and build before sending it over SDIO. The C6 writes to its inactive OTA slot and validates the app. The Tab5 restarts after activation. A running C6 with compatible ESP-Hosted OTA commands and a suitable OTA slot is required. Lumi5 accepts ESP-Hosted 1.x and 2.x, including the factory 1.4.1 release. M5Stack directs users with C6 firmware 1.2.0 to update through the C6 download connector. [Espressif host-driven OTA example](https://components.espressif.com/components/espressif/esp_hosted/versions/2.12.4/examples?language=en) · [M5Stack updater listing](https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/zh_CN/guide/input_device/tab5_keyboard.pdf#page=1)
 
@@ -84,11 +84,11 @@ Each `idf.py build` overwrites these two files for publishing:
 
 Publish both generated files from the same build in one commit on `main`. The default metadata URL is [GitHub's raw file URL for Lumi5](https://raw.githubusercontent.com/fbiego/lumi5/main/firmware/metadata.json). To use another host or branch, configure `idf.py -D LUMI5_UPDATE_URL=https://your-host/path/metadata.json build`. The metadata must be publicly accessible over HTTPS and the binary must be in the same directory.
 
-With Wi-Fi connected, open **Settings → Updates → Check for updates**. **Check automatically** also checks when Wi-Fi connects and every six hours while connected. Devices need the combined Lumi5 and Recovery partition layout.
+With Wi-Fi connected, open **Settings → Updates → Check for updates**. The updater offers one release at a time in this order: Recovery, C6 Wi-Fi radio, then Lumi5. **Check automatically** uses the same order when Wi-Fi connects and every six hours while connected. Devices need the combined Lumi5 and Recovery partition layout.
 
-Publish `firmware/recovery.bin` and `firmware/recovery_metadata.json` from the same Recovery build in a single commit. The updater checks for `recovery_metadata.json` in the same HTTPS directory as the Lumi5 metadata. It offers an available Recovery build first. **Update Now** downloads the Recovery image into PSRAM, checks its size, SHA-256 and embedded build number, then writes it to the Recovery partition while Lumi5 is running. Check again after installing Recovery to see if Lumi5 has an update.
+Publish `firmware/recovery.bin` and `firmware/recovery_metadata.json` from the same Recovery build in a single commit. The updater checks for `recovery_metadata.json` in the same HTTPS directory as the Lumi5 metadata. **Update Now** downloads the Recovery image into PSRAM, checks its size, SHA-256 and embedded build number, then writes it to the Recovery partition while Lumi5 is running. The progress bar tracks the download and install. Check again after installing Recovery to see if another update is available.
 
-When Recovery is current or its manifest returns HTTP 404, the updater checks for a newer Lumi5 build and displays its version, build, size, and notes. **Update Now** then reboots into Recovery with the Lumi5 binary's HTTPS URL. Recovery reconnects using saved Wi-Fi credentials, downloads and verifies the app image, and writes it to the Lumi5 slot.
+When there is no Recovery or C6 update to offer, the updater checks for a newer Lumi5 build and displays its version, build, size, and notes. **Update Now** reboots into Recovery with the Lumi5 binary's HTTPS URL. Recovery reconnects using saved Wi-Fi credentials, downloads and verifies the app image, and writes it to the Lumi5 slot.
 
 ## Source layout
 

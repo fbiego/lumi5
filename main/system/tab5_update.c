@@ -1,4 +1,4 @@
-#include <errno.h>
+#include <stdatomic.h>
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,12 +12,10 @@
 #include "esp_http_client.h"
 #include "esp_image_format.h"
 #include "esp_log.h"
-#include "esp_vfs_fat.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "lumia.h"
 #include "mbedtls/sha256.h"
-#include "sd_pwr_ctrl_by_on_chip_ldo.h"
 #include "settings_store.h"
 #include "tab5_c6_update.h"
 #include "tab5_recovery_client.h"
@@ -28,10 +26,9 @@
 #define METADATA_CAPACITY 4096
 #define AUTO_CHECK_INTERVAL_MS (6 * 60 * 60 * 1000)
 #define C6_IMAGE_FILE "c6.bin"
-#define C6_CARD_MANIFEST "c6.json"
+#define DOWNLOAD_PROGRESS_MAX 50
 
-typedef enum { UPDATE_LUMI5, UPDATE_RECOVERY, UPDATE_C6_ONLINE, UPDATE_C6_CARD } update_target_t;
-typedef enum { CHECK_SYSTEM, CHECK_AUTOMATIC, CHECK_C6_ONLINE, CHECK_C6_CARD } update_check_t;
+typedef enum { UPDATE_LUMI5, UPDATE_RECOVERY, UPDATE_C6, UPDATE_TARGET_COUNT } update_target_t;
 
 typedef struct {
     update_target_t target;
@@ -46,24 +43,19 @@ typedef struct {
 static const char *TAG = "tab5_update";
 static release_t available_release;
 static uint32_t update_notification_id;
-static uint32_t last_notified_build[2];
+static uint32_t last_notified_build[UPDATE_TARGET_COUNT];
 static bool available;
 static bool checking;
 static bool installing;
 static const char *status;
 static lv_obj_t *status_label;
 static lv_obj_t *check_button;
-static lv_obj_t *check_c6_online;
-static lv_obj_t *check_c6_card;
+static lv_obj_t *status_bar;
+static atomic_int progress;
 static lv_obj_t *install_button;
 static lv_obj_t *recovery_version_label;
 static lv_obj_t *radio_version_label;
 static bool reading_radio_version;
-
-static bool is_c6(update_target_t target)
-{
-    return target == UPDATE_C6_ONLINE || target == UPDATE_C6_CARD;
-}
 
 static bool release_image_url(const char *metadata_url, const char *file, char *url, size_t capacity)
 {
@@ -125,8 +117,8 @@ static esp_err_t parse_release(const char *body, size_t length, const char *meta
     bool valid = cJSON_IsObject(json) && cJSON_IsString(file) &&
                  json_uint32(build, UINT32_MAX, &release->build) &&
                  json_uint32(size, capacity, &release->size) && release->size > 0;
-    if (valid && is_c6(release->target)) valid = strcmp(file->valuestring, C6_IMAGE_FILE) == 0;
-    if (valid && metadata_url) {
+    if (valid && release->target == UPDATE_C6) valid = strcmp(file->valuestring, C6_IMAGE_FILE) == 0;
+    if (valid) {
         valid = release_image_url(metadata_url, file->valuestring, release->url, sizeof(release->url));
     }
     if (valid && release->target != UPDATE_LUMI5) {
@@ -144,7 +136,8 @@ static esp_err_t parse_release(const char *body, size_t length, const char *meta
     return valid ? ESP_OK : ESP_ERR_INVALID_RESPONSE;
 }
 
-static esp_err_t download(const char *url, void *body, size_t capacity, int *bytes)
+static esp_err_t download(const char *url, char *body, size_t capacity, int *bytes,
+                          tab5_update_progress_cb_t report)
 {
     const esp_http_client_config_t config = {
         .url = url,
@@ -163,15 +156,27 @@ static esp_err_t download(const char *url, void *body, size_t capacity, int *byt
         int status_code = esp_http_client_get_status_code(client);
         if (length >= 0 && status_code == 404) {
             result = ESP_ERR_NOT_FOUND;
-        } else if (length < 0 || length >= (int64_t)capacity || status_code != 200) {
+        } else if (length < 0 || length >= (int64_t)capacity || status_code != 200 ||
+                   (report && length > 0 && length != (int64_t)capacity - 1)) {
             ESP_LOGW(TAG, "Download response HTTP %d, length %" PRId64, status_code, length);
             result = ESP_ERR_INVALID_RESPONSE;
         } else {
-            int received = esp_http_client_read_response(client, body, capacity);
-            if (received <= 0 || (size_t)received == capacity || (length > 0 && received != length) ||
+            size_t received = 0;
+            while (received < capacity) {
+                size_t chunk = capacity - received;
+                if (chunk > 8192) chunk = 8192;
+                int count = esp_http_client_read(client, body + received, chunk);
+                if (count <= 0) {
+                    if (count < 0) result = ESP_ERR_INVALID_RESPONSE;
+                    break;
+                }
+                received += count;
+                if (report && received < capacity) report(received, capacity - 1);
+            }
+            if (!received || received == capacity || (length > 0 && received != (size_t)length) ||
                 !esp_http_client_is_complete_data_received(client)) {
                 result = ESP_ERR_INVALID_RESPONSE;
-            } else {
+            } else if (result == ESP_OK) {
                 *bytes = received;
             }
         }
@@ -180,46 +185,12 @@ static esp_err_t download(const char *url, void *body, size_t capacity, int *byt
     return result;
 }
 
-static esp_err_t read_sd_file(const char *path, void *buffer, size_t capacity, int *bytes)
-{
-    const sd_pwr_ctrl_ldo_config_t power_config = { .ldo_chan_id = 4 };
-    sd_pwr_ctrl_handle_t power;
-    esp_err_t result = sd_pwr_ctrl_new_on_chip_ldo(&power_config, &power);
-    if (result != ESP_OK) return result;
-    sdmmc_host_t host;
-    sdmmc_slot_config_t slot;
-    bsp_sdcard_get_sdmmc_host(SDMMC_HOST_SLOT_0, &host);
-    bsp_sdcard_sdmmc_get_slot(SDMMC_HOST_SLOT_0, &slot);
-    host.pwr_ctrl_handle = power;
-    const esp_vfs_fat_sdmmc_mount_config_t mount = { .max_files = 1, .format_if_mount_failed = false };
-    sdmmc_card_t *card;
-    result = esp_vfs_fat_sdmmc_mount(BSP_SD_MOUNT_POINT, &host, &slot, &mount, &card);
-    if (result != ESP_OK) {
-        sd_pwr_ctrl_del_on_chip_ldo(power);
-        return result;
-    }
-    FILE *file = fopen(path, "rb");
-    if (!file) {
-        result = errno == ENOENT ? ESP_ERR_NOT_FOUND : ESP_FAIL;
-    } else {
-        size_t count = fread(buffer, 1, capacity, file);
-        if (ferror(file)) result = ESP_FAIL;
-        else if (!count || count >= capacity) result = ESP_ERR_INVALID_SIZE;
-        else *bytes = (int)count;
-        fclose(file);
-    }
-    esp_vfs_fat_sdcard_unmount(BSP_SD_MOUNT_POINT, card);
-    sd_pwr_ctrl_del_on_chip_ldo(power);
-    return result;
-}
-
 static esp_err_t fetch_release(const char *metadata_url, uint32_t capacity, release_t *release)
 {
     char *body = malloc(METADATA_CAPACITY);
     if (!body) return ESP_ERR_NO_MEM;
     int bytes;
-    esp_err_t result = metadata_url ? download(metadata_url, body, METADATA_CAPACITY, &bytes) :
-                       read_sd_file(BSP_SD_MOUNT_POINT "/" C6_CARD_MANIFEST, body, METADATA_CAPACITY, &bytes);
+    esp_err_t result = download(metadata_url, body, METADATA_CAPACITY, &bytes, NULL);
     if (result == ESP_OK) {
         if (memchr(body, '\0', bytes)) {
             result = ESP_ERR_INVALID_RESPONSE;
@@ -232,19 +203,15 @@ static esp_err_t fetch_release(const char *metadata_url, uint32_t capacity, rele
     return result;
 }
 
-static esp_err_t find_update(update_check_t request, release_t *release, bool *newer)
+static const char *c6_check_error(esp_err_t result)
 {
-    if (request == CHECK_C6_ONLINE || request == CHECK_C6_CARD) {
-        release->target = request == CHECK_C6_CARD ? UPDATE_C6_CARD : UPDATE_C6_ONLINE;
-        const char *url = request == CHECK_C6_CARD ? NULL : TAB5_C6_UPDATE_URL;
-        esp_err_t result = fetch_release(url, TAB5_C6_IMAGE_CAPACITY, release);
-        if (result != ESP_OK) return result;
-        uint32_t installed;
-        result = tab5_c6_installed_build(&installed);
-        if (result == ESP_OK) *newer = release->build > installed;
-        return result;
-    }
+    if (result == ESP_ERR_INVALID_VERSION) return "C6 firmware 1.2.0 requires the C6 USB-TTL downloader.";
+    if (result == ESP_ERR_NOT_SUPPORTED) return "The installed C6 firmware uses an unsupported OTA protocol.";
+    return "Could not check Wi-Fi radio firmware. See the serial log.";
+}
 
+static esp_err_t find_update(release_t *release, bool *newer, const char **notice)
+{
     const esp_partition_t *recovery = tab5_recovery_partition();
     const esp_partition_t *lumi5 = tab5_recovery_app_partition();
     if (!recovery || !lumi5) return ESP_ERR_INVALID_STATE;
@@ -261,6 +228,21 @@ static esp_err_t find_update(update_check_t request, release_t *release, bool *n
     } else if (result != ESP_ERR_NOT_FOUND) {
         return result;
     }
+
+    release->target = UPDATE_C6;
+    result = fetch_release(TAB5_C6_UPDATE_URL, TAB5_C6_IMAGE_CAPACITY, release);
+    if (result == ESP_OK) {
+        uint32_t installed;
+        result = tab5_c6_installed_build(&installed);
+        if (result == ESP_OK && release->build > installed) {
+            *newer = true;
+            return ESP_OK;
+        }
+        if (result != ESP_OK) *notice = c6_check_error(result);
+    } else if (result != ESP_ERR_NOT_FOUND) {
+        *notice = c6_check_error(result);
+    }
+    if (*notice) ESP_LOGW(TAG, "C6 update check failed (%s)", esp_err_to_name(result));
 
     release->target = UPDATE_LUMI5;
     result = fetch_release(LUMI5_UPDATE_URL, lumi5->size, release);
@@ -282,7 +264,7 @@ static void refresh_update_view(void)
         } else if (available && available_release.target == UPDATE_RECOVERY) {
             lv_label_set_text_fmt(status_label, "Recovery update available.\nBuild %" PRIu32 " - %" PRIu32 " bytes",
                                   available_release.build, available_release.size);
-        } else if (available && is_c6(available_release.target)) {
+        } else if (available && available_release.target == UPDATE_C6) {
             lv_label_set_text_fmt(status_label, "Wi-Fi radio update available.\nC6 build %" PRIu32
                                   " - %" PRIu32 " bytes", available_release.build, available_release.size);
         } else if (available) {
@@ -293,9 +275,11 @@ static void refresh_update_view(void)
         }
     }
     if (check_button) lv_obj_set_state(check_button, LV_STATE_DISABLED, checking || installing);
-    if (check_c6_online) lv_obj_set_state(check_c6_online, LV_STATE_DISABLED, checking || installing);
-    if (check_c6_card) lv_obj_set_state(check_c6_card, LV_STATE_DISABLED, checking || installing);
     if (install_button) lv_obj_set_hidden(install_button, !available || installing);
+    if (status_bar) {
+        lv_obj_set_hidden(status_bar, !installing || available_release.target == UPDATE_LUMI5);
+        lv_bar_set_value(status_bar, atomic_load(&progress), LV_ANIM_OFF);
+    }
 }
 
 static void bind_updates_view(lv_obj_t *content)
@@ -303,23 +287,11 @@ static void bind_updates_view(lv_obj_t *content)
     status_label = lv_obj_find_by_name(content, "status_label");
     check_button = lv_obj_find_by_name(content, "check_button");
     install_button = lv_obj_find_by_name(content, "install_button");
+    status_bar = lv_obj_find_by_name(content, "status_bar");
     if (status_label) lv_obj_null_on_delete(&status_label);
     if (check_button) lv_obj_null_on_delete(&check_button);
     if (install_button) lv_obj_null_on_delete(&install_button);
-    if (status_label) {
-        check_c6_online = wp_button_create(content, "Check for Wi-Fi firmware", "check_c6_online");
-        check_c6_card = wp_button_create(content, "Check microSD for C6 update", "check_c6_card");
-        if (check_c6_online) {
-            lv_obj_set_width(check_c6_online, LV_SIZE_CONTENT);
-            lv_obj_move_to_index(check_c6_online, lv_obj_get_index(status_label));
-            lv_obj_null_on_delete(&check_c6_online);
-        }
-        if (check_c6_card) {
-            lv_obj_set_width(check_c6_card, LV_SIZE_CONTENT);
-            lv_obj_move_to_index(check_c6_card, lv_obj_get_index(status_label));
-            lv_obj_null_on_delete(&check_c6_card);
-        }
-    }
+    if (status_bar) lv_obj_null_on_delete(&status_bar);
     refresh_update_view();
 }
 
@@ -390,6 +362,8 @@ static void notify_available_update(const release_t *release)
     char message[96];
     if (release->target == UPDATE_RECOVERY) {
         snprintf(message, sizeof(message), "Recovery build %" PRIu32 " is ready to install.", release->build);
+    } else if (release->target == UPDATE_C6) {
+        snprintf(message, sizeof(message), "Wi-Fi radio build %" PRIu32 " is ready to install.", release->build);
     } else {
         snprintf(message, sizeof(message), "Lumi5 v%s is ready to install.", release->version);
     }
@@ -410,34 +384,23 @@ static void notify_available_update(const release_t *release)
 
 static void check_task(void *arg)
 {
-    update_check_t request = (uintptr_t)arg;
-    bool c6 = request == CHECK_C6_ONLINE || request == CHECK_C6_CARD;
+    bool automatic = (uintptr_t)arg != 0;
     release_t release;
     bool newer = false;
-    esp_err_t result = find_update(request, &release, &newer);
+    const char *notice = NULL;
+    esp_err_t result = find_update(&release, &newer, &notice);
     if (result != ESP_OK) ESP_LOGW(TAG, "Update check failed (%s)", esp_err_to_name(result));
 
     if (bsp_display_lock(0)) {
         checking = false;
         available = result == ESP_OK && newer;
         if (available) available_release = release;
-        if (result == ESP_OK) {
-            status = available ? NULL : c6 ? "Wi-Fi radio firmware is up to date." : "Lumi5 is up to date.";
-        } else if (c6 && result == ESP_ERR_NOT_FOUND) {
-            status = request == CHECK_C6_CARD ? "Copy c6.json and c6.bin to the microSD card." :
-                     "No Wi-Fi radio release is published.";
-        } else if (c6 && result == ESP_ERR_INVALID_VERSION) {
-            status = "C6 firmware 1.2.0 requires the C6 USB-TTL downloader.";
-        } else if (c6 && result == ESP_ERR_NOT_SUPPORTED) {
-            status = "The installed C6 firmware uses an unsupported OTA protocol.";
-        } else {
-            status = c6 ? "Could not check the C6 update. See the serial log." :
-                     "Could not check for updates. Try again.";
-        }
+        status = result != ESP_OK ? "Could not check for updates. Try again." :
+                 available ? NULL : notice ? notice : "No updates available.";
         refresh_update_view();
-        if (available && request == CHECK_AUTOMATIC && lv_subject_get_int(sb_preview_automatic_update_checks)) {
+        if (available && automatic && lv_subject_get_int(sb_preview_automatic_update_checks)) {
             notify_available_update(&available_release);
-        } else if (!c6 && result == ESP_OK && !available) {
+        } else if (result == ESP_OK && !available && !notice) {
             clear_update_notification();
         }
         bsp_display_unlock();
@@ -445,17 +408,16 @@ static void check_task(void *arg)
     vTaskDelete(NULL);
 }
 
-static void start_update_check(update_check_t request)
+static void start_update_check(bool automatic)
 {
     if (checking || installing) return;
-    if (request == CHECK_AUTOMATIC && available && is_c6(available_release.target)) return;
-    if (request != CHECK_C6_CARD && !wifi_connected()) {
+    if (!wifi_connected()) {
         status = "Connect to Wi-Fi to check for updates.";
     } else {
         available = false;
         checking = true;
-        status = request == CHECK_C6_CARD ? "Checking the microSD card for C6 firmware…" : "Checking for updates…";
-        if (xTaskCreate(check_task, "update_check", 8192, (void *)(uintptr_t)request, 3, NULL) != pdPASS) {
+        status = "Checking for updates…";
+        if (xTaskCreate(check_task, "update_check", 8192, (void *)(uintptr_t)automatic, 3, NULL) != pdPASS) {
             checking = false;
             status = "Could not start the update check. Try again.";
         }
@@ -465,12 +427,26 @@ static void start_update_check(update_check_t request)
 
 void tab5_update_check(void)
 {
-    start_update_check(CHECK_SYSTEM);
+    start_update_check(false);
 }
 
-void tab5_update_check_c6(bool from_card)
+static void set_progress(int value)
 {
-    start_update_check(from_card ? CHECK_C6_CARD : CHECK_C6_ONLINE);
+    if (atomic_exchange(&progress, value) == value) return;
+    if (bsp_display_lock(0)) {
+        if (status_bar) lv_bar_set_value(status_bar, value, LV_ANIM_OFF);
+        bsp_display_unlock();
+    }
+}
+
+static void report_download(size_t completed, size_t total)
+{
+    set_progress(completed * DOWNLOAD_PROGRESS_MAX / total);
+}
+
+static void report_install(size_t completed, size_t total)
+{
+    set_progress(DOWNLOAD_PROGRESS_MAX + completed * (100 - DOWNLOAD_PROGRESS_MAX) / total);
 }
 
 static esp_err_t install_partition_update(const release_t *release)
@@ -480,22 +456,24 @@ static esp_err_t install_partition_update(const release_t *release)
 
     int bytes;
     uint8_t digest[ESP_IMAGE_HASH_LEN];
-    esp_err_t result = release->target == UPDATE_C6_CARD ?
-                       read_sd_file(BSP_SD_MOUNT_POINT "/" C6_IMAGE_FILE, image, release->size + 1, &bytes) :
-                       download(release->url, image, release->size + 1, &bytes);
+    esp_err_t result = download(release->url, (char *)image, release->size + 1, &bytes, report_download);
     if (result == ESP_OK) {
         if ((uint32_t)bytes != release->size || mbedtls_sha256(image, bytes, digest, 0) != 0 ||
             memcmp(digest, release->sha256, sizeof(digest)) != 0) {
             result = ESP_ERR_INVALID_CRC;
-        } else if (release->target == UPDATE_RECOVERY) {
-            result = tab5_recovery_write_image(tab5_recovery_partition(), image, bytes, release->build);
         } else {
             if (bsp_display_lock(0)) {
-                status = "Installing Wi-Fi radio firmware. The Tab5 will restart.";
+                status = release->target == UPDATE_RECOVERY ? "Installing Recovery…" :
+                         "Installing Wi-Fi radio firmware. The Tab5 will restart.";
                 refresh_update_view();
                 bsp_display_unlock();
             }
-            result = tab5_c6_install(image, bytes, release->build);
+            if (release->target == UPDATE_RECOVERY) {
+                result = tab5_recovery_write_image(tab5_recovery_partition(), image, bytes,
+                                                  release->build, report_install);
+            } else {
+                result = tab5_c6_install(image, bytes, release->build, report_install);
+            }
         }
     }
     free(image);
@@ -514,11 +492,11 @@ static void install_task(void *arg)
         if (result == ESP_OK) {
             available = false;
             clear_update_notification();
-            status = "Recovery updated. Check again for Lumi5 updates.";
+            status = "Recovery updated. Check again for more updates.";
             refresh_recovery_version();
         } else {
             status = target == UPDATE_RECOVERY ? "Could not update Recovery. Try again." :
-                     is_c6(target) ? "Wi-Fi radio update failed. See the serial log." :
+                     target == UPDATE_C6 ? "Wi-Fi radio update failed. See the serial log." :
                      "Could not start Recovery. Try again.";
         }
         refresh_update_view();
@@ -530,15 +508,15 @@ static void install_task(void *arg)
 void tab5_update_install(void)
 {
     if (!available || checking || installing || tab5_system_action_pending()) return;
-    if (available_release.target != UPDATE_C6_CARD && !wifi_connected()) {
+    if (!wifi_connected()) {
         status = "Connect to Wi-Fi to install the update.";
     } else if (available_release.target != UPDATE_RECOVERY && settings_store_flush() != ESP_OK) {
         status = "Could not save settings. Try again.";
     } else {
         installing = true;
-        status = available_release.target == UPDATE_C6_CARD ? "Reading C6 firmware from microSD…" :
-                 available_release.target == UPDATE_C6_ONLINE ? "Downloading C6 firmware…" :
-                 available_release.target == UPDATE_RECOVERY ? "Downloading and installing Recovery…" :
+        atomic_store(&progress, 0);
+        status = available_release.target == UPDATE_C6 ? "Downloading Wi-Fi radio firmware…" :
+                 available_release.target == UPDATE_RECOVERY ? "Downloading Recovery…" :
                  "Restarting into Recovery to install the update…";
         if (xTaskCreate(install_task, "update_install", 8192, NULL, 3, NULL) != pdPASS) {
             installing = false;
@@ -555,7 +533,7 @@ bool tab5_update_installing(void)
 
 static void check_automatically(void)
 {
-    if (lv_subject_get_int(sb_preview_automatic_update_checks) && wifi_connected()) start_update_check(CHECK_AUTOMATIC);
+    if (lv_subject_get_int(sb_preview_automatic_update_checks) && wifi_connected()) start_update_check(true);
 }
 
 static void update_preference_changed(lv_observer_t *observer, lv_subject_t *subject)

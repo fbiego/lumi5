@@ -212,6 +212,12 @@ void lumia_subject_set_screen_lock(int32_t value);
 void lumia_subject_set_system_wifi_enabled(int32_t value);
 
 /**
+ * System ESP NOW enabled set function.
+ * @param value    New value
+ */
+void lumia_subject_set_system_espnow_enabled(int32_t value);
+
+/**
  * Wifi Connected set function.
  * @param value    New value
  */
@@ -469,6 +475,12 @@ int32_t lumia_subject_get_screen_lock(void);
 int32_t lumia_subject_get_system_wifi_enabled(void);
 
 /**
+ * System ESP NOW enabled get function.
+ * @return         Current value
+ */
+int32_t lumia_subject_get_system_espnow_enabled(void);
+
+/**
  * Screen lock sounds get function.
  * @return         Current value
  */
@@ -694,6 +706,12 @@ void lumia_subject_screen_lock_change(int32_t value);
  * @param value    Updated value
  */
 void lumia_subject_system_wifi_enabled_change(int32_t value);
+
+/**
+ * System ESP NOW enabled change callback.
+ * @param value    Updated value
+ */
+void lumia_subject_system_espnow_enabled_change(int32_t value);
 
 /**
  * Screen lock sounds change callback.

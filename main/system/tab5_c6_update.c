@@ -74,6 +74,7 @@ typedef struct {
     uint8_t *data;
     size_t size;
     uint32_t build;
+    tab5_update_progress_cb_t progress;
 } c6_image_t;
 
 static esp_err_t transfer_image(void *arg)
@@ -101,6 +102,7 @@ static esp_err_t transfer_image(void *arg)
             return result;
         }
         offset += chunk;
+        if (image->progress && offset < image->size) image->progress(offset, image->size);
     }
     result = esp_hosted_slave_ota_end();
     if (result != ESP_OK) return result;
@@ -108,12 +110,13 @@ static esp_err_t transfer_image(void *arg)
         result = esp_hosted_slave_ota_activate();
         if (result != ESP_OK) return result;
     }
+    if (image->progress) image->progress(image->size, image->size);
     /* Resynchronize the P4 SDIO driver after the updated C6 restarts. */
     vTaskDelay(pdMS_TO_TICKS(2500));
     esp_restart();
 }
 
-esp_err_t tab5_c6_install(uint8_t *image, size_t size, uint32_t build)
+esp_err_t tab5_c6_install(uint8_t *image, size_t size, uint32_t build, tab5_update_progress_cb_t progress)
 {
     const size_t desc_offset = sizeof(esp_image_header_t) + sizeof(esp_image_segment_header_t);
     if (size > TAB5_C6_IMAGE_CAPACITY ||
@@ -130,6 +133,6 @@ esp_err_t tab5_c6_install(uint8_t *image, size_t size, uint32_t build)
         return ESP_ERR_INVALID_RESPONSE;
     }
 
-    c6_image_t update = { .data = image, .size = size, .build = build };
+    c6_image_t update = { .data = image, .size = size, .build = build, .progress = progress };
     return tab5_wifi_c6_call(transfer_image, &update, true);
 }

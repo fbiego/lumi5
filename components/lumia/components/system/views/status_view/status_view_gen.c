@@ -193,16 +193,17 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
         lv_obj_t * action_item_1 = action_item_create(container_4, icon_bluetooth, "Bluetooth");
         lv_obj_bind_checked(action_item_1, sb_system_bluetooth);
 
-        lv_obj_t * action_item_2 = action_item_create(container_4, icon_dark_mode, "Dark Mode");
-        lv_obj_bind_checked(action_item_2, sb_system_theme);
+        lv_obj_t * action_item_2 = action_item_create(container_4, icon_espnow, "ESP NOW");
+        lv_obj_bind_checked(action_item_2, sb_system_espnow_enabled);
 
-        lv_obj_t * action_item_3 = action_item_create(container_4, icon_rotation, "Auto Rotate");
-        lv_obj_bind_checked(action_item_3, sb_system_auto_rotate);
+        lv_obj_t * action_item_3 = action_item_create(container_4, icon_airplane, "Airplane");
+        lv_obj_bind_checked(action_item_3, sb_system_airplane);
 
-        lv_obj_t * action_item_4 = action_item_create(container_4, icon_airplane, "Airplane");
-        lv_obj_bind_checked(action_item_4, sb_system_airplane);
+        lv_obj_t * action_item_4 = action_item_create(container_4, icon_dark_mode, "Dark Mode");
+        lv_obj_bind_checked(action_item_4, sb_system_theme);
 
-        action_item_create(container_4, icon_settings, "Settings");
+        lv_obj_t * action_item_5 = action_item_create(container_4, icon_rotation, "Auto Rotate");
+        lv_obj_bind_checked(action_item_5, sb_system_auto_rotate);
 
         lv_obj_t * action_item_6 = action_item_create(container_4, icon_brightness, "Brightness");
         lv_obj_set_checkable(action_item_6, false);

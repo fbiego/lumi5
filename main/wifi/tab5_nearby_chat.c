@@ -99,6 +99,8 @@ void tab5_nearby_chat_init(void)
     } else {
         if (events) vQueueDelete(events);
         if (outgoing) vQueueDelete(outgoing);
+        events = NULL;
+        outgoing = NULL;
     }
 }
 
@@ -109,6 +111,10 @@ bool tab5_nearby_chat_requested(void)
 
 bool tab5_nearby_chat_start(bool connected)
 {
+    if (!events || !outgoing) {
+        publish("Nearby Chat could not allocate radio queues.", false);
+        return false;
+    }
     publish("Starting Nearby Chat…", false);
     xQueueReset(events);
     xQueueReset(outgoing);
@@ -150,23 +156,9 @@ void tab5_nearby_chat_radio_failed(esp_err_t reason)
     publish("The Tab5 Wi-Fi radio could not start.", false);
 }
 
-void tab5_nearby_chat_wait_for_wifi(void)
+void tab5_nearby_chat_disabled(void)
 {
-    publish("Waiting for Wi-Fi to finish connecting or scanning…", false);
-}
-
-void tab5_nearby_chat_channel_mismatch(unsigned channel)
-{
-    char status[128];
-    if (channel) {
-        lv_snprintf(status, sizeof(status),
-                    "Wi-Fi is connected on channel %u. Nearby Chat requires channel %u.",
-                    channel, (unsigned)CHAT_CHANNEL);
-    } else {
-        lv_snprintf(status, sizeof(status),
-                    "Wi-Fi channel is unknown. Nearby Chat requires channel %u.", (unsigned)CHAT_CHANNEL);
-    }
-    publish(status, false);
+    publish("Turn on ESP-NOW in Settings → Connectivity.", false);
 }
 
 static void show_message(const char *text, bool received)

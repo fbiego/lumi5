@@ -228,6 +228,8 @@ const void * icon_notification = NULL;
 extern const void * icon_notification_data;
 const void * img_notification = NULL;
 extern const void * img_notification_data;
+const void * icon_espnow = NULL;
+extern const void * icon_espnow_data;
 
 /*----------------
  * Global styles
@@ -283,6 +285,7 @@ lv_subject_t * sb_battery_charge_enabled;
 lv_subject_t * sb_screen_lock;
 lv_subject_t * sb_preview_usb_host_power;
 lv_subject_t * sb_system_wifi_enabled;
+lv_subject_t * sb_system_espnow_enabled;
 lv_subject_t * sb_wifi_connected;
 lv_subject_t * sb_wifi_connected_name;
 lv_subject_t * sb_preview_external_antenna;
@@ -675,6 +678,10 @@ void lumia_init_gen(const char * asset_path)
         if (!img_notification) {
             img_notification = &img_notification_data;
         }
+        /* icon_espnow */
+        if (!icon_espnow) {
+            icon_espnow = &icon_espnow_data;
+        }
     }
     #endif
 
@@ -834,6 +841,10 @@ void lumia_init_gen(const char * asset_path)
     lv_subject_set_min_value_int(sb_system_wifi_enabled, 0);
     lv_subject_set_max_value_int(sb_system_wifi_enabled, 1);
     lv_subject_set_int(sb_system_wifi_enabled, 0);
+    sb_system_espnow_enabled = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_min_value_int(sb_system_espnow_enabled, 0);
+    lv_subject_set_max_value_int(sb_system_espnow_enabled, 1);
+    lv_subject_set_int(sb_system_espnow_enabled, 0);
     sb_wifi_connected = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_min_value_int(sb_wifi_connected, 0);
     lv_subject_set_max_value_int(sb_wifi_connected, 1);
@@ -989,6 +1000,7 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "sb_screen_lock", sb_screen_lock);
     lv_xml_register_subject(NULL, "sb_preview_usb_host_power", sb_preview_usb_host_power);
     lv_xml_register_subject(NULL, "sb_system_wifi_enabled", sb_system_wifi_enabled);
+    lv_xml_register_subject(NULL, "sb_system_espnow_enabled", sb_system_espnow_enabled);
     lv_xml_register_subject(NULL, "sb_wifi_connected", sb_wifi_connected);
     lv_xml_register_subject(NULL, "sb_wifi_connected_name", sb_wifi_connected_name);
     lv_xml_register_subject(NULL, "sb_preview_external_antenna", sb_preview_external_antenna);
@@ -1103,6 +1115,7 @@ void lumia_init_gen(const char * asset_path)
     lv_xml_register_image(NULL, "img_m5stack_64", img_m5stack_64);
     lv_xml_register_image(NULL, "icon_notification", icon_notification);
     lv_xml_register_image(NULL, "img_notification", img_notification);
+    lv_xml_register_image(NULL, "icon_espnow", icon_espnow);
 #endif
 
 #if !defined(LV_USE_XML) || LV_USE_XML == 0

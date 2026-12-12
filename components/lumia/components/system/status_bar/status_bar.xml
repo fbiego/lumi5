@@ -43,6 +43,10 @@
 				hidden="{sb_system_bluetooth == 0}"
 			/>
 			<themed_image
+				src="icon_espnow"
+				hidden="{sb_system_espnow_enabled == 0}"
+			/>
+			<themed_image
 				src="icon_airplane"
 				hidden="{sb_system_airplane == 0}"
 			/>
