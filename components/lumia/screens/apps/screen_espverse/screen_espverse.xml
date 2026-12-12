@@ -1,0 +1,136 @@
+<screen>
+	<styles>
+		<style name="style_stat" pad_all="8" pad_row="0" border_width="2" />
+	</styles>
+
+	<view scrollable="false" style_pad_all="0">
+		<app_split_view name="stats_split">
+			<app_split_view-app_main>
+				<app_title icon="icon_app_store" text="ESPverse Stats" />
+				<column
+					width="100%"
+					flex_grow="1"
+					style_pad_all="24"
+					scroll_dir="ver"
+				>
+					<row width="100%">
+						<column
+							width="0"
+							flex_grow="1"
+							style_border_color="{sb_system_theme_color}"
+						>
+							<style name="style_stat" />
+							<wp_title name="total_projects" text="-" />
+							<wp_text text="Projects" />
+						</column>
+						<column
+							width="0"
+							flex_grow="1"
+							style_border_color="{sb_system_theme_color}"
+						>
+							<style name="style_stat" />
+							<wp_title name="total_flashes" text="-" />
+							<wp_text text="Flashes" />
+						</column>
+					</row>
+					<row width="100%">
+						<column
+							width="0"
+							flex_grow="1"
+							style_border_color="{sb_system_theme_color}"
+						>
+							<style name="style_stat" />
+							<wp_title name="total_boards" text="-" />
+							<wp_text text="Boards" />
+						</column>
+						<column
+							width="0"
+							flex_grow="1"
+							style_border_color="{sb_system_theme_color}"
+						>
+							<style name="style_stat" />
+							<wp_title name="total_manufacturers" text="-" />
+							<wp_text text="Manufacturers" />
+						</column>
+					</row>
+
+					<wp_text name="overview_status" hidden="true" />
+
+					<wp_button_theme_large
+						name="browse_projects"
+						text="Browse Projects"
+						width="100%"
+						clickable="true"
+					/>
+					<wp_button_theme_large
+						name="browse_boards"
+						text="Browse Boards"
+						width="100%"
+						clickable="true"
+					/>
+					<wp_button_theme_large
+						name="browse_manufacturers"
+						text="Browse Manufacturers"
+						width="100%"
+						clickable="true"
+					/>
+				</column>
+			</app_split_view-app_main>
+
+			<app_split_view-app_detail>
+				<style
+					name="style_top_pad"
+					enabled="{sb_system_orientation == 1}"
+				/>
+				<app_title
+					icon="icon_app_store"
+					text="ESPverse Stats"
+					hidden="{sb_system_orientation == 1}"
+				>
+					<a1_image
+						name="stats_back"
+						src="icon_back"
+						clickable="true"
+					>
+						<style name="style_icon_pressed" selector="pressed" />
+					</a1_image>
+				</app_title>
+				<column
+					width="100%"
+					flex_grow="1"
+					style_pad_all="24"
+					scrollable="false"
+				>
+					<wp_title name="category_title" text="Projects" />
+					<column
+						name="stats_list"
+						width="100%"
+						flex_grow="1"
+						scroll_dir="ver"
+					/>
+					<row width="100%" style_flex_cross_place="center">
+						<wp_button
+							name="previous_page"
+							text="Previous"
+							width="150"
+							clickable="true"
+						/>
+						<wp_text
+							name="page_number"
+							width="0"
+							flex_grow="1"
+							style_text_align="center"
+							text="1"
+						/>
+						<wp_button
+							name="next_page"
+							text="Next"
+							width="150"
+							clickable="true"
+						/>
+					</row>
+				</column>
+			</app_split_view-app_detail>
+		</app_split_view>
+	</view>
+</screen>

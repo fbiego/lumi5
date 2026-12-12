@@ -62,9 +62,9 @@
 			app="screen_photos"
 		/>
 		<home_tile
-			icon="img_m5stack_64"
-			text="M5Burner Stats"
-			app="screen_m5burner"
+			icon="icon_app_store"
+			text="ESPverse Stats"
+			app="screen_espverse"
 		/>
 		<home_tile
 			icon="icon_app_settings"

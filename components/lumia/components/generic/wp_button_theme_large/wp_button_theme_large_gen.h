@@ -1,9 +1,9 @@
 /**
- * @file m5_project_item_gen.h
+ * @file wp_button_theme_large_gen.h
  */
 
-#ifndef LVGL_PRO_M5_PROJECT_ITEM_GEN_H
-#define LVGL_PRO_M5_PROJECT_ITEM_GEN_H
+#ifndef LVGL_PRO_WP_BUTTON_THEME_LARGE_GEN_H
+#define LVGL_PRO_WP_BUTTON_THEME_LARGE_GEN_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -35,7 +35,7 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * m5_project_item_create(lv_obj_t * parent, int32_t comments, int32_t likes, int32_t downloads, const char * project, const char * description, const char * category, const char * developer, const char * version);
+lv_obj_t * wp_button_theme_large_create(lv_obj_t * parent, const char * text);
 
 /**********************
  *      MACROS
@@ -45,4 +45,4 @@ lv_obj_t * m5_project_item_create(lv_obj_t * parent, int32_t comments, int32_t l
 } /*extern "C"*/
 #endif
 
-#endif /*LVGL_PRO_M5_PROJECT_ITEM_GEN_H*/
+#endif /*LVGL_PRO_WP_BUTTON_THEME_LARGE_GEN_H*/

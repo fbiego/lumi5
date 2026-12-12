@@ -1,9 +1,9 @@
 /**
- * @file m5_dev_item_gen.h
+ * @file screen_espverse_gen.h
  */
 
-#ifndef LVGL_PRO_M5_DEV_ITEM_GEN_H
-#define LVGL_PRO_M5_DEV_ITEM_GEN_H
+#ifndef LVGL_PRO_SCREEN_ESPVERSE_GEN_H
+#define LVGL_PRO_SCREEN_ESPVERSE_GEN_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -35,7 +35,9 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * m5_dev_item_create(lv_obj_t * parent, int32_t ranking, int32_t firmware, int32_t likes, int32_t downloads, const char * nickname, const char * website);
+
+
+lv_obj_t * screen_espverse_create(void);
 
 /**********************
  *      MACROS
@@ -45,4 +47,4 @@ lv_obj_t * m5_dev_item_create(lv_obj_t * parent, int32_t ranking, int32_t firmwa
 } /*extern "C"*/
 #endif
 
-#endif /*LVGL_PRO_M5_DEV_ITEM_GEN_H*/
+#endif /*LVGL_PRO_SCREEN_ESPVERSE_GEN_H*/

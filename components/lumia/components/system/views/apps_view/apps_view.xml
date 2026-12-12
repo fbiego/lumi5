@@ -51,6 +51,11 @@
 			text="Contacts"
 			app="screen_contacts"
 		/>
+		<app_list_item
+			icon="icon_app_store"
+			text="ESPverse Stats"
+			app="screen_espverse"
+		/>
 		<app_list_item icon="icon_app_files" text="Files" app="screen_files" />
 		<app_list_item
 			icon="icon_app_radio"
@@ -62,11 +67,6 @@
 			icon="icon_app_message"
 			text="Messages"
 			app="screen_messages"
-		/>
-		<app_list_item
-			icon="img_m5stack_64"
-			text="M5Burner Stats"
-			app="screen_m5burner"
 		/>
 		<app_list_item icon="icon_app_music" text="Music" app="screen_music" />
 		<app_list_item icon="icon_app_phone" text="Phone" app="screen_phone" />

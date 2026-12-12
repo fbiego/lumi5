@@ -27,6 +27,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/themed_image/themed_image_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_accent/wp_accent_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_bar/wp_bar_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_button_theme_large/wp_button_theme_large_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_button/wp_button_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_checkbox/wp_checkbox_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/generic/wp_dropdown/wp_dropdown_gen.c
@@ -50,9 +51,6 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/home_tile_wide/home_tile_wide_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/home_tile/home_tile_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/image_button/image_button_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/m5_dev_item/m5_dev_item_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/m5_project_item/m5_project_item_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/system/items/m5_trending_item/m5_trending_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/media_card/media_card_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/message_list_item/message_list_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/system/items/message_text_item/message_text_item_gen.c
@@ -170,9 +168,9 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_camera/screen_camera_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_clock/screen_clock_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_contacts/screen_contacts_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_espverse/screen_espverse_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_files/screen_files_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_level/screen_level_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_m5burner/screen_m5burner_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_messages/screen_messages_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_music/screen_music_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/apps/screen_phone/screen_phone_gen.c

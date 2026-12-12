@@ -74,6 +74,8 @@ lv_obj_t * apps_view_create(lv_obj_t * parent)
 
         app_list_item_create(container_0, icon_app_contacts, "Contacts", "screen_contacts");
 
+        app_list_item_create(container_0, icon_app_store, "ESPverse Stats", "screen_espverse");
+
         app_list_item_create(container_0, icon_app_files, "Files", "screen_files");
 
         app_list_item_create(container_0, icon_app_radio, "Internet Radio", "screen_radio");
@@ -81,8 +83,6 @@ lv_obj_t * apps_view_create(lv_obj_t * parent)
         app_list_item_create(container_0, icon_app_level, "Level", "screen_level");
 
         app_list_item_create(container_0, icon_app_message, "Messages", "screen_messages");
-
-        app_list_item_create(container_0, img_m5stack_64, "M5Burner Stats", "screen_m5burner");
 
         app_list_item_create(container_0, icon_app_music, "Music", "screen_music");
 

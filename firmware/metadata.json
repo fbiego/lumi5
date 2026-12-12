@@ -1,7 +1,7 @@
 {
   "file": "lumi5.bin",
-  "size": 11475440,
-  "version": "1.2.6",
-  "build": 9,
-  "notes": "Minor fixes and improvements."
+  "size": 11470640,
+  "version": "1.2.7",
+  "build": 10,
+  "notes": "Removed M5 Burner stats, added ESPVerse stats"
 }

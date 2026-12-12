@@ -1,6 +1,6 @@
 #include "bsp/esp-bsp.h"
 #include "apps/tab5_city_clocks.h"
-#include "apps/tab5_m5burner.h"
+#include "apps/tab5_espverse.h"
 #include "apps/tab5_radio_ui.h"
 #include "esp_err.h"
 #include "esp_log.h"
@@ -162,7 +162,7 @@ void app_main(void)
     lv_subject_set_int(sb_battery_charge_enabled, charge_result == ESP_OK);
     camera_preview_init();
     tab5_radio_ui_init();
-    tab5_m5burner_init();
+    tab5_espverse_init();
     tab5_update_init();
     start_boot_screen();
     bsp_display_unlock();

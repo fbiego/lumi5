@@ -2,7 +2,7 @@ idf_component_register(
     SRCS
         "main.c"
         "apps/tab5_city_clocks.c"
-        "apps/tab5_m5burner.c"
+        "apps/tab5_espverse.c"
         "apps/tab5_radio_ui.c"
         "media/camera_preview.c"
         "media/tab5_radio.c"
