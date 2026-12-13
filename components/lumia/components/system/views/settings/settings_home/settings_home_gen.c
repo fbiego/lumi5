@@ -62,26 +62,26 @@ lv_obj_t * settings_home_create(lv_obj_t * parent)
         lv_obj_set_name_static(container_0, "settings_home_#");
 
         lv_obj_add_style(container_0, &style_base, 0);
-        lv_obj_t * settings_list_item_0 = settings_list_item_create(container_0, icon_settings_system, "System", "Display, Battery, Sounds", "system");
+        lv_obj_t * settings_list_item_0 = settings_list_item_create(container_0, icon_settings_system, "system", "system_summary", "system");
         lv_obj_set_checked(settings_list_item_0, true);
 
-        settings_list_item_create(container_0, icon_settings_devices, "Devices", "USB, microSD, expansion", "devices");
+        settings_list_item_create(container_0, icon_settings_devices, "devices", "devices_summary", "devices");
 
-        settings_list_item_create(container_0, icon_settings_connectivity, "Connectivity", "Wi-Fi, antenna", "connectivity");
+        settings_list_item_create(container_0, icon_settings_connectivity, "connectivity", "connectivity_summary", "connectivity");
 
-        settings_list_item_create(container_0, icon_settings_personalization, "Personalization", "Themes, Wallpapers, Lock Screen", "personalization");
+        settings_list_item_create(container_0, icon_settings_personalization, "personalization", "personalization_summary", "personalization");
 
-        settings_list_item_create(container_0, img_notification, "Notification", "Sounds, Vibration, test", "notifications");
+        settings_list_item_create(container_0, img_notification, "notification", "notifications_summary", "notifications");
 
-        settings_list_item_create(container_0, icon_settings_apps, "Apps", "Built-in apps, app management", "apps");
+        settings_list_item_create(container_0, icon_settings_apps, "apps", "apps_summary", "apps");
 
-        settings_list_item_create(container_0, icon_settings_time, "Time & Language", "Date, time, device language", "time");
+        settings_list_item_create(container_0, icon_settings_time, "time_language", "time_language_summary", "time");
 
-        settings_list_item_create(container_0, icon_settings_accounts, "Accounts", "Device profile, sign-in", "accounts");
+        settings_list_item_create(container_0, icon_settings_accounts, "accounts", "accounts_summary", "accounts");
 
-        settings_list_item_create(container_0, icon_settings_updates, "Updates", "Firmware installation", "updates");
+        settings_list_item_create(container_0, icon_settings_updates, "updates", "updates_summary", "updates");
 
-        settings_list_item_create(container_0, icon_settings_about, "About", "System information", "about");
+        settings_list_item_create(container_0, icon_settings_about, "about", "system_information", "about");
 
         the_root = container_0;
     }

@@ -48,10 +48,10 @@
 			/>
 		</row>
 		<row width="100%">
-			<wp_button name="cancel_button" text="Cancel" flex_grow="1" />
+			<wp_button name="cancel_button" text="cancel" flex_grow="1" />
 			<wp_button
 				name="save_button"
-				text="Save"
+				text="save"
 				flex_grow="1"
 				checked="true"
 			/>

@@ -4,15 +4,15 @@
 	</previews>
 
 	<view extends="settings_detail">
-		<wp_title text="Over-the-air updates" />
+		<wp_title translation_tag="ota_updates" />
 		<wp_switch
-			text="Check automatically"
+			text="check_automatically"
 			bind_value="sb_preview_automatic_update_checks"
 		/>
 		<wp_button
 			name="check_button"
 			width="300"
-			text="Check for updates"
+			text="check_updates"
 			user_data="check_system_update"
 		/>
 		<wp_text
@@ -26,19 +26,19 @@
 			name="install_button"
 			hidden="true"
 			width="300"
-			text="Update Now"
+			text="update_now"
 			user_data="system_run_update"
 		/>
 
 		<wp_space />
-		<wp_title text="System Recovery" />
+		<wp_title translation_tag="system_recovery" />
 		<wp_text
-			text="Install a firmware update from MicroSD card using the System recovery. Reboot to recovery then select the update."
+			translation_tag="system_recovery_info"
 		/>
 
 		<wp_button
 			width="300"
-			text="Reboot to recovery"
+			text="reboot_recovery"
 			user_data="system_recovery"
 		/>
 	</view>

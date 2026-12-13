@@ -69,6 +69,7 @@ lv_obj_t * wp_accent_create(lv_obj_t * parent, lv_color_t color, const char * te
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_obj_set_width(lv_label_0, lv_pct(100));
         lv_label_set_text(lv_label_0, text);
+        lv_label_set_translation_tag(lv_label_0, text);
         lv_label_set_long_mode(lv_label_0, LV_LABEL_LONG_MODE_CLIP);
         lv_obj_set_align(lv_label_0, LV_ALIGN_BOTTOM_LEFT);
 

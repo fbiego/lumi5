@@ -63,8 +63,8 @@
 				name="style_text_dark"
 				enabled="{sb_system_theme == 1}"
 			/>
-			<lv_label text="$title" />
-			<lv_label text="$label" style_text_font="font_inter_24" />
+			<lv_label text="$title" translation_tag="$title" />
+			<lv_label text="$label" translation_tag="$label" style_text_font="font_inter_24" />
 		</container>
 		<event_cb
 			callback="settings_view_event_cb"

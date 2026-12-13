@@ -27,21 +27,21 @@
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 
-		<wp_title text="Brightness" />
+		<wp_title translation_tag="brightness" />
 		<wp_slider max_value="100" bind_value="sb_system_brightness" />
 
 		<wp_space />
 
-		<wp_title text="Orientation" />
-		<wp_switch bind_value="sb_system_auto_rotate" text="Auto Rotate" />
+		<wp_title translation_tag="orientation" />
+		<wp_switch bind_value="sb_system_auto_rotate" text="auto_rotate" />
 		<wp_switch
 			bind_value="sb_system_orientation"
-			text="Landscape"
+			text="landscape"
 			hidden="{sb_system_auto_rotate == 1}"
 		/>
 
 		<wp_space />
-		<wp_title text="Battery" />
+		<wp_title translation_tag="battery" />
 		<wp_bar bind_value="sb_battery_percent" />
 		<row
 			width="100%"
@@ -85,28 +85,28 @@
 
 		<wp_space height="24" />
 
-		<wp_title text="Screen Timeout" />
+		<wp_title translation_tag="screen_timeout" />
 		<wp_dropdown
 			width="300"
 			bind_value="sb_screen_timeout"
-			options="30 Seconds&#10;1 Minute&#10;5 Minutes&#10;10 Minutes"
+			options_translation_tag="timeout_choices"
 		/>
 		<wp_space height="8" />
 
 		<wp_switch
 			bind_value="sb_wake_double_tap"
-			text="Double tap to wakeup"
+			text="double_tap_wake"
 		/>
 		<wp_switch
 			bind_value="sb_screen_charger_on"
-			text="Keep screen on if charger is connected"
+			text="keep_screen_charging"
 		/>
 
 		<wp_space height="24" />
-		<wp_title text="Navigation Bar" />
+		<wp_title translation_tag="navigation_bar" />
 		<wp_switch
 			bind_value="sb_navbar_hideable"
-			text="Swipe to hide Navigation bar"
+			text="hide_navigation_swipe"
 		/>
 
 		<wp_space />

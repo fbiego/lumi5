@@ -91,7 +91,7 @@ lv_obj_t * screen_camera_create(void)
         lv_obj_set_align(a1_image_0, LV_ALIGN_CENTER);
 
         lv_obj_t * lv_label_0 = lv_label_create(camera_view);
-        lv_label_set_text(lv_label_0, "Preview unavailable");
+        lv_label_set_translation_tag(lv_label_0, "preview_unavailable");
         lv_obj_set_align(lv_label_0, LV_ALIGN_BOTTOM_LEFT);
 
         the_root = lv_obj_0;

@@ -71,7 +71,7 @@ lv_obj_t * screen_espverse_create(void)
         lv_obj_set_name(stats_split, "stats_split");
         lv_obj_t * stats_split_app_main = app_split_view_get_app_main(stats_split);
         if (stats_split_app_main) {
-        app_title_create(stats_split_app_main, icon_app_store, "ESPverse Stats");
+        app_title_create(stats_split_app_main, icon_app_store, "espverse_stats");
 
         lv_obj_t * column_0 = column_create(stats_split_app_main);
         lv_obj_set_width(column_0, lv_pct(100));
@@ -90,7 +90,7 @@ lv_obj_t * screen_espverse_create(void)
         lv_label_set_text(total_projects, "-");
 
         lv_obj_t * wp_text_0 = wp_text_create(column_1);
-        lv_label_set_text(wp_text_0, "Projects");
+        lv_label_set_translation_tag(wp_text_0, "projects");
 
         lv_obj_t * column_2 = column_create(row_0);
         lv_obj_set_width(column_2, 0);
@@ -102,7 +102,7 @@ lv_obj_t * screen_espverse_create(void)
         lv_label_set_text(total_flashes, "-");
 
         lv_obj_t * wp_text_1 = wp_text_create(column_2);
-        lv_label_set_text(wp_text_1, "Flashes");
+        lv_label_set_translation_tag(wp_text_1, "flashes");
 
         lv_obj_t * row_1 = row_create(column_0);
         lv_obj_set_width(row_1, lv_pct(100));
@@ -116,7 +116,7 @@ lv_obj_t * screen_espverse_create(void)
         lv_label_set_text(total_boards, "-");
 
         lv_obj_t * wp_text_2 = wp_text_create(column_3);
-        lv_label_set_text(wp_text_2, "Boards");
+        lv_label_set_translation_tag(wp_text_2, "boards");
 
         lv_obj_t * column_4 = column_create(row_1);
         lv_obj_set_width(column_4, 0);
@@ -128,23 +128,23 @@ lv_obj_t * screen_espverse_create(void)
         lv_label_set_text(total_manufacturers, "-");
 
         lv_obj_t * wp_text_3 = wp_text_create(column_4);
-        lv_label_set_text(wp_text_3, "Manufacturers");
+        lv_label_set_translation_tag(wp_text_3, "manufacturers");
 
         lv_obj_t * overview_status = wp_text_create(column_0);
         lv_obj_set_name(overview_status, "overview_status");
         lv_obj_set_hidden(overview_status, true);
 
-        lv_obj_t * browse_projects = wp_button_theme_large_create(column_0, "Browse Projects");
+        lv_obj_t * browse_projects = wp_button_theme_large_create(column_0, "browse_projects");
         lv_obj_set_name(browse_projects, "browse_projects");
         lv_obj_set_width(browse_projects, lv_pct(100));
         lv_obj_set_clickable(browse_projects, true);
 
-        lv_obj_t * browse_boards = wp_button_theme_large_create(column_0, "Browse Boards");
+        lv_obj_t * browse_boards = wp_button_theme_large_create(column_0, "browse_boards");
         lv_obj_set_name(browse_boards, "browse_boards");
         lv_obj_set_width(browse_boards, lv_pct(100));
         lv_obj_set_clickable(browse_boards, true);
 
-        lv_obj_t * browse_manufacturers = wp_button_theme_large_create(column_0, "Browse Manufacturers");
+        lv_obj_t * browse_manufacturers = wp_button_theme_large_create(column_0, "browse_manufacturers");
         lv_obj_set_name(browse_manufacturers, "browse_manufacturers");
         lv_obj_set_width(browse_manufacturers, lv_pct(100));
         lv_obj_set_clickable(browse_manufacturers, true);
@@ -157,7 +157,7 @@ lv_obj_t * screen_espverse_create(void)
         lv_obj_add_style(stats_split_app_detail, &style_top_pad, 0);
         screen_espverse_style_top_pad_ref = &style_top_pad;
         lv_subject_add_observer_obj(sb_system_orientation, screen_espverse_stats_split_app_detail_style_enabled_cb, stats_split_app_detail, NULL);
-        lv_obj_t * app_title_1 = app_title_create(stats_split_app_detail, icon_app_store, "ESPverse Stats");
+        lv_obj_t * app_title_1 = app_title_create(stats_split_app_detail, icon_app_store, "espverse_stats");
         lv_subject_add_observer_obj(sb_system_orientation, screen_espverse_app_title_1_hidden_binding_cb, app_title_1, NULL);
         lv_obj_t * stats_back = a1_image_create(app_title_1);
         lv_obj_set_name(stats_back, "stats_back");
@@ -172,7 +172,7 @@ lv_obj_t * screen_espverse_create(void)
         lv_obj_set_scrollable(column_5, false);
         lv_obj_t * category_title = wp_title_create(column_5);
         lv_obj_set_name(category_title, "category_title");
-        lv_label_set_text(category_title, "Projects");
+        lv_label_set_translation_tag(category_title, "projects");
 
         lv_obj_t * stats_list = column_create(column_5);
         lv_obj_set_name(stats_list, "stats_list");
@@ -183,7 +183,7 @@ lv_obj_t * screen_espverse_create(void)
         lv_obj_t * row_2 = row_create(column_5);
         lv_obj_set_width(row_2, lv_pct(100));
         lv_obj_set_style_flex_cross_place(row_2, LV_FLEX_ALIGN_CENTER, 0);
-        lv_obj_t * previous_page = wp_button_create(row_2, "Previous", "none");
+        lv_obj_t * previous_page = wp_button_create(row_2, "previous", "none");
         lv_obj_set_name(previous_page, "previous_page");
         lv_obj_set_width(previous_page, 150);
         lv_obj_set_clickable(previous_page, true);
@@ -195,7 +195,7 @@ lv_obj_t * screen_espverse_create(void)
         lv_obj_set_style_text_align(page_number, LV_TEXT_ALIGN_CENTER, 0);
         lv_label_set_text(page_number, "1");
 
-        lv_obj_t * next_page = wp_button_create(row_2, "Next", "none");
+        lv_obj_t * next_page = wp_button_create(row_2, "next", "none");
         lv_obj_set_name(next_page, "next_page");
         lv_obj_set_width(next_page, 150);
         lv_obj_set_clickable(next_page, true);

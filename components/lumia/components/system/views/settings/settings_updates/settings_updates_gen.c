@@ -43,11 +43,11 @@ lv_obj_t * settings_updates_create(lv_obj_t * parent)
         lv_obj_set_name_static(settings_detail_0, "settings_updates_#");
 
         lv_obj_t * wp_title_0 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_0, "Over-the-air updates");
+        lv_label_set_translation_tag(wp_title_0, "ota_updates");
 
-        wp_switch_create(settings_detail_0, "Check automatically", sb_preview_automatic_update_checks);
+        wp_switch_create(settings_detail_0, "check_automatically", sb_preview_automatic_update_checks);
 
-        lv_obj_t * check_button = wp_button_create(settings_detail_0, "Check for updates", "check_system_update");
+        lv_obj_t * check_button = wp_button_create(settings_detail_0, "check_updates", "check_system_update");
         lv_obj_set_name(check_button, "check_button");
         lv_obj_set_width(check_button, 300);
 
@@ -60,7 +60,7 @@ lv_obj_t * settings_updates_create(lv_obj_t * parent)
         lv_obj_set_name(status_bar, "status_bar");
         lv_obj_set_hidden(status_bar, true);
 
-        lv_obj_t * install_button = wp_button_create(settings_detail_0, "Update Now", "system_run_update");
+        lv_obj_t * install_button = wp_button_create(settings_detail_0, "update_now", "system_run_update");
         lv_obj_set_name(install_button, "install_button");
         lv_obj_set_hidden(install_button, true);
         lv_obj_set_width(install_button, 300);
@@ -68,12 +68,12 @@ lv_obj_t * settings_updates_create(lv_obj_t * parent)
         wp_space_create(settings_detail_0);
 
         lv_obj_t * wp_title_1 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_1, "System Recovery");
+        lv_label_set_translation_tag(wp_title_1, "system_recovery");
 
         lv_obj_t * wp_text_0 = wp_text_create(settings_detail_0);
-        lv_label_set_text(wp_text_0, "Install a firmware update from MicroSD card using the System recovery. Reboot to recovery then select the update.");
+        lv_label_set_translation_tag(wp_text_0, "system_recovery_info");
 
-        lv_obj_t * wp_button_0 = wp_button_create(settings_detail_0, "Reboot to recovery", "system_recovery");
+        lv_obj_t * wp_button_0 = wp_button_create(settings_detail_0, "reboot_recovery", "system_recovery");
         lv_obj_set_width(wp_button_0, 300);
 
         the_root = settings_detail_0;

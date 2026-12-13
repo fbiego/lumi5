@@ -33,7 +33,7 @@
 		<style name="style_checked" selector="checked" />
 		<style name="style_pressed" selector="pressed" />
 
-		<lv_label text="$text" align="center" />
+		<lv_label text="$text" translation_tag="$text" align="center" />
 
 		<event_cb
 			callback="wp_button_events_cb"

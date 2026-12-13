@@ -85,6 +85,9 @@ typedef struct {
 
 static const char *TAG = "settings_store";
 static const char *SETTINGS_KEY = "prefs";
+static const char *LANGUAGE_KEY = "ui_language";
+static const char *const language_codes[] = {"en", "de", "pt", "hu", "fr", "es"};
+static uint8_t language_index;
 static nvs_handle_t nvs;
 static QueueHandle_t save_queue;
 static SemaphoreHandle_t flush_done;
@@ -206,6 +209,32 @@ static void save_settings_task(void *arg)
     }
 }
 
+static void language_changed(lv_event_t *event)
+{
+    lv_obj_t *dropdown = lv_event_get_current_target_obj(event);
+    uint32_t selected = lv_dropdown_get_selected(dropdown);
+    if (selected >= sizeof(language_codes) / sizeof(language_codes[0]) || selected == language_index) return;
+
+    nvs_handle_t language_storage;
+    esp_err_t result = nvs_open("lumia", NVS_READWRITE, &language_storage);
+    if (result == ESP_OK) {
+        result = nvs_set_u8(language_storage, LANGUAGE_KEY, (uint8_t)selected);
+        if (result == ESP_OK) result = nvs_commit(language_storage);
+        nvs_close(language_storage);
+    }
+    if (result != ESP_OK) ESP_LOGW(TAG, "Could not save UI language (%s)", esp_err_to_name(result));
+
+    language_index = (uint8_t)selected;
+    lv_translation_set_language(language_codes[language_index]);
+}
+
+void settings_store_bind_language(lv_obj_t *dropdown)
+{
+    if (!dropdown || lv_dropdown_get_option_count(dropdown) != sizeof(language_codes) / sizeof(language_codes[0])) return;
+    lv_dropdown_set_selected(dropdown, language_index);
+    lv_obj_add_event_cb(dropdown, language_changed, LV_EVENT_VALUE_CHANGED, NULL);
+}
+
 esp_err_t settings_store_start(void)
 {
     esp_err_t result = nvs_flash_init();
@@ -214,6 +243,12 @@ esp_err_t settings_store_start(void)
     if (result != ESP_OK) return result;
 
     restore_settings();
+    uint8_t stored_language;
+    if (nvs_get_u8(nvs, LANGUAGE_KEY, &stored_language) == ESP_OK &&
+        stored_language < sizeof(language_codes) / sizeof(language_codes[0])) {
+        language_index = stored_language;
+        lv_translation_set_language(language_codes[language_index]);
+    }
     manual_orientation = lumia_app_preferred_orientation();
     saved = capture_settings();
     save_queue = xQueueCreate(1, sizeof(save_request_t));

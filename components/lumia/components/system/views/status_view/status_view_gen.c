@@ -196,16 +196,16 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
         lv_obj_t * action_item_2 = action_item_create(container_4, icon_espnow, "ESP NOW");
         lv_obj_bind_checked(action_item_2, sb_system_espnow_enabled);
 
-        lv_obj_t * action_item_3 = action_item_create(container_4, icon_airplane, "Airplane");
+        lv_obj_t * action_item_3 = action_item_create(container_4, icon_airplane, "airplane_mode");
         lv_obj_bind_checked(action_item_3, sb_system_airplane);
 
-        lv_obj_t * action_item_4 = action_item_create(container_4, icon_dark_mode, "Dark Mode");
+        lv_obj_t * action_item_4 = action_item_create(container_4, icon_dark_mode, "dark_mode");
         lv_obj_bind_checked(action_item_4, sb_system_theme);
 
-        lv_obj_t * action_item_5 = action_item_create(container_4, icon_rotation, "Auto Rotate");
+        lv_obj_t * action_item_5 = action_item_create(container_4, icon_rotation, "auto_rotate");
         lv_obj_bind_checked(action_item_5, sb_system_auto_rotate);
 
-        lv_obj_t * action_item_6 = action_item_create(container_4, icon_brightness, "Brightness");
+        lv_obj_t * action_item_6 = action_item_create(container_4, icon_brightness, "brightness");
         lv_obj_set_checkable(action_item_6, false);
         lv_obj_set_checked(action_item_6, true);
         lv_subject_increment_dsc_t * subject_increment_event_0 = lv_obj_add_subject_increment_event(action_item_6, sb_system_brightness, LV_EVENT_CLICKED, 30);
@@ -216,7 +216,7 @@ lv_obj_t * status_view_create(lv_obj_t * parent)
         lv_obj_set_align(lv_label_2, LV_ALIGN_TOP_RIGHT);
         lv_label_bind_text(lv_label_2, sb_system_brightness, "%d%%");
 
-        lv_obj_t * action_item_7 = action_item_create(container_4, icon_settings, "Settings");
+        lv_obj_t * action_item_7 = action_item_create(container_4, icon_settings, "settings");
         lv_obj_set_checkable(action_item_7, false);
         lv_obj_add_event_cb(action_item_7, action_settings_event_cb, LV_EVENT_CLICKED, "screen_settings");
 

@@ -4,27 +4,27 @@
 	</previews>
 
 	<view extends="settings_detail">
-		<wp_title text="Current date and time" />
+		<wp_title translation_tag="current_date_time" />
 		<wp_text bind_text="sb_system_time" />
 		<wp_text bind_text="sb_system_date" />
 
 		<wp_space />
-		<wp_title text="Device clock" />
+		<wp_title translation_tag="device_clock" />
 		<wp_switch
-			text="Set time automatically"
+			text="automatic_time"
 			bind_value="sb_preview_automatic_time"
 		/>
 
 		<row>
-			<wp_button text="Sync Now" user_data="time_sync" />
-			<wp_button name="set_time_manual" text="Set Manually" />
+			<wp_button text="sync_now" user_data="time_sync" />
+			<wp_button name="set_time_manual" text="set_manually" />
 		</row>
-		<wp_text text="Not yet synced" />
+		<wp_text name="time_sync_status" translation_tag="not_synced" />
 		<wp_switch
-			text="Use 24-hour time"
+			text="use_24_hours"
 			bind_value="sb_preview_use_24_hour_time"
 		/>
-		<wp_text text="Time zone" />
+		<wp_text translation_tag="time_zone" />
 		<wp_dropdown
 			width="320"
 			bind_value="sb_system_time_offset"
@@ -32,9 +32,9 @@
 		/>
 
 		<wp_space />
-		<wp_title text="Language" />
-		<wp_dropdown
-			options="English&#10;German&#10;Portuguese&#10;Hungarian&#10;French&#10;Spanish"
+		<wp_title translation_tag="language" />
+		<wp_dropdown name="ui_language"
+			options_translation_tag="language_choices"
 		/>
 	</view>
 </component>

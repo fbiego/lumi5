@@ -1,7 +1,7 @@
 {
   "file": "lumi5.bin",
-  "size": 11480112,
-  "version": "1.2.9",
-  "build": 12,
-  "notes": "Update notification settings."
+  "size": 11708112,
+  "version": "1.3.0",
+  "build": 13,
+  "notes": "Add translation support."
 }

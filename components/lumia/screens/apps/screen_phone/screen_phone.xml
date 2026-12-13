@@ -73,7 +73,7 @@
 			<wp_button
 				width="100%"
 				height="110"
-				text="Call"
+				text="call"
 				style_text_font="font_inter_42"
 			/>
 		</column>

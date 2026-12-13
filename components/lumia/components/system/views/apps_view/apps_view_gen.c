@@ -62,47 +62,47 @@ lv_obj_t * apps_view_create(lv_obj_t * parent)
         lv_obj_set_name_static(container_0, "apps_view_#");
 
         lv_obj_add_style(container_0, &style_list, 0);
-        app_list_item_create(container_0, icon_app_alarms, "Alarms", "screen_alarms");
+        app_list_item_create(container_0, icon_app_alarms, "alarms", "screen_alarms");
 
-        app_list_item_create(container_0, icon_app_calculator, "Calculator", "screen_calculator");
+        app_list_item_create(container_0, icon_app_calculator, "calculator", "screen_calculator");
 
-        app_list_item_create(container_0, icon_app_calendar, "Calendar", "screen_calendar");
+        app_list_item_create(container_0, icon_app_calendar, "calendar", "screen_calendar");
 
-        app_list_item_create(container_0, icon_camera, "Camera", "screen_camera");
+        app_list_item_create(container_0, icon_camera, "camera", "screen_camera");
 
-        app_list_item_create(container_0, icon_settings_time, "Clock", "screen_clock");
+        app_list_item_create(container_0, icon_settings_time, "clock", "screen_clock");
 
-        app_list_item_create(container_0, icon_app_contacts, "Contacts", "screen_contacts");
+        app_list_item_create(container_0, icon_app_contacts, "contacts", "screen_contacts");
 
-        app_list_item_create(container_0, icon_app_store, "ESPverse Stats", "screen_espverse");
+        app_list_item_create(container_0, icon_app_store, "espverse_stats", "screen_espverse");
 
-        app_list_item_create(container_0, icon_app_files, "Files", "screen_files");
+        app_list_item_create(container_0, icon_app_files, "files", "screen_files");
 
-        app_list_item_create(container_0, icon_app_radio, "Internet Radio", "screen_radio");
+        app_list_item_create(container_0, icon_app_radio, "internet_radio", "screen_radio");
 
-        app_list_item_create(container_0, icon_app_level, "Level", "screen_level");
+        app_list_item_create(container_0, icon_app_level, "level", "screen_level");
 
-        app_list_item_create(container_0, icon_app_message, "Messages", "screen_messages");
+        app_list_item_create(container_0, icon_app_message, "messages", "screen_messages");
 
-        app_list_item_create(container_0, icon_app_music, "Music", "screen_music");
+        app_list_item_create(container_0, icon_app_music, "music", "screen_music");
 
-        app_list_item_create(container_0, icon_app_phone, "Phone", "screen_phone");
+        app_list_item_create(container_0, icon_app_phone, "phone", "screen_phone");
 
-        app_list_item_create(container_0, icon_app_photos, "Photos", "screen_photos");
+        app_list_item_create(container_0, icon_app_photos, "photos", "screen_photos");
 
-        app_list_item_create(container_0, icon_app_recorder, "Recorder", "screen_recorder");
+        app_list_item_create(container_0, icon_app_recorder, "recorder", "screen_recorder");
 
-        app_list_item_create(container_0, icon_app_settings, "Settings", "screen_settings");
+        app_list_item_create(container_0, icon_app_settings, "settings", "screen_settings");
 
-        app_list_item_create(container_0, icon_app_stopwatch, "Stopwatch", "screen_stopwatch");
+        app_list_item_create(container_0, icon_app_stopwatch, "stopwatch", "screen_stopwatch");
 
-        app_list_item_create(container_0, icon_app_store, "Store", "screen_store");
+        app_list_item_create(container_0, icon_app_store, "store", "screen_store");
 
-        app_list_item_create(container_0, icon_app_sound, "Sound Meter", "screen_sound_meter");
+        app_list_item_create(container_0, icon_app_sound, "sound_meter", "screen_sound_meter");
 
-        app_list_item_create(container_0, icon_app_timer, "Timers", "screen_timers");
+        app_list_item_create(container_0, icon_app_timer, "timers", "screen_timers");
 
-        app_list_item_create(container_0, icon_app_weather, "Weather", "screen_weather");
+        app_list_item_create(container_0, icon_app_weather, "weather", "screen_weather");
 
         the_root = container_0;
     }

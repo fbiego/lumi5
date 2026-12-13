@@ -18,6 +18,6 @@
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 		<style name="style_obj_pressed" selector="pressed" />
-		<wp_title text="$text" />
+		<wp_title text="$text" translation_tag="$text" />
 	</view>
 </component>

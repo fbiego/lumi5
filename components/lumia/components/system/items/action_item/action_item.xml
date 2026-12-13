@@ -45,7 +45,7 @@
 		<a1_image src="$icon" />
 
 		<lv_label
-			text="$text"
+			text="$text" translation_tag="$text"
 			width="100%"
 			long_mode="clip"
 			align="bottom_left"

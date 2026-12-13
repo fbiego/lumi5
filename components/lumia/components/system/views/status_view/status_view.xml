@@ -144,22 +144,22 @@
 			/>
 			<action_item
 				icon="icon_airplane"
-				text="Airplane"
+				text="airplane_mode"
 				bind_checked="sb_system_airplane"
 			/>
 			<action_item
 				icon="icon_dark_mode"
-				text="Dark Mode"
+				text="dark_mode"
 				bind_checked="sb_system_theme"
 			/>
 			<action_item
 				icon="icon_rotation"
-				text="Auto Rotate"
+				text="auto_rotate"
 				bind_checked="sb_system_auto_rotate"
 			/>
 			<action_item
 				icon="icon_brightness"
-				text="Brightness"
+				text="brightness"
 				checkable="false"
 				checked="true"
 			>
@@ -177,7 +177,7 @@
 					bind_text-fmt="%d%%"
 				/>
 			</action_item>
-			<action_item icon="icon_settings" text="Settings" checkable="false">
+			<action_item icon="icon_settings" text="settings" checkable="false">
 				<event_cb
 					callback="action_settings_event_cb"
 					trigger="clicked"

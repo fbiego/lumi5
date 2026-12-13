@@ -1,24 +1,24 @@
 <screen>
 	<view scrollable="false" style_pad_all="0">
-		<app_page icon="icon_app_store" text="Store">
+		<app_page icon="icon_app_store" text="store">
 			<app_page-body>
 				<app_panel>
-					<wp_title text="Featured" />
+					<wp_title translation_tag="featured" />
 					<container width="100%" height="160" scrollable="false" style_bg_opa="255"
 					    style_pad_all="20" style_text_color="0xffffff" style_text_font="font_inter_42"
 					    style_bg_color="{sb_system_theme_color}">
-					    <lv_label text="Workbench tools" align="bottom_left" />
+					    <lv_label translation_tag="workbench_tools" align="bottom_left" />
 					    <a1_image src="icon_app_store" align="top_right" />
 					</container>
-					<wp_text text="Browse lightweight utilities for your tablet." />
+					<wp_text translation_tag="browse_utilities" />
 					<wp_textarea one_line="true" placeholder_text="Search the catalog" />
 				</app_panel>
 
 				<app_panel>
-					<wp_title text="Sample catalog" />
-					<app_preview_row title="Unit converter" detail="Length, mass, and temperature" />
-					<app_preview_row title="Serial monitor" detail="Inspect RS-485 traffic" />
-					<wp_button text="Browse packages on microSD" width="100%" />
+					<wp_title translation_tag="sample_catalog" />
+					<app_preview_row title="unit_converter" detail="length_mass_temperature" />
+					<app_preview_row title="serial_monitor" detail="inspect_rs485" />
+					<wp_button text="browse_packages" width="100%" />
 				</app_panel>
 			</app_page-body>
 		</app_page>

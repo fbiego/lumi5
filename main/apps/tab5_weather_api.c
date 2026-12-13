@@ -153,23 +153,23 @@ bool tab5_weather_forecast(const weather_place_t *place, weather_forecast_t *for
     return success;
 }
 
-const char *tab5_weather_conditions(int code)
+const char *tab5_weather_condition_tag(int code)
 {
     switch (code) {
-        case 0: return "Clear";
-        case 1: return "Mostly clear";
-        case 2: return "Partly cloudy";
-        case 3: return "Overcast";
-        case 45: case 48: return "Fog";
-        case 51: case 53: case 55: return "Drizzle";
-        case 56: case 57: return "Freezing drizzle";
-        case 61: case 63: case 65: return "Rain";
-        case 66: case 67: return "Freezing rain";
-        case 71: case 73: case 75: case 77: return "Snow";
-        case 80: case 81: case 82: return "Rain showers";
-        case 85: case 86: return "Snow showers";
-        case 95: case 97: return "Thunderstorms";
-        case 96: case 99: return "Thunderstorms with hail";
-        default: return "Conditions unavailable";
+        case 0: return "weather_clear";
+        case 1: return "weather_mostly_clear";
+        case 2: return "weather_partly_cloudy";
+        case 3: return "weather_overcast";
+        case 45: case 48: return "weather_fog";
+        case 51: case 53: case 55: return "weather_drizzle";
+        case 56: case 57: return "weather_freezing_drizzle";
+        case 61: case 63: case 65: return "weather_rain";
+        case 66: case 67: return "weather_freezing_rain";
+        case 71: case 73: case 75: case 77: return "weather_snow";
+        case 80: case 81: case 82: return "weather_rain_showers";
+        case 85: case 86: return "weather_snow_showers";
+        case 95: case 97: return "weather_thunderstorms";
+        case 96: case 99: return "weather_hail";
+        default: return "weather_unavailable";
     }
 }

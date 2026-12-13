@@ -30,6 +30,6 @@ typedef struct {
 
 bool tab5_weather_search(const char *query, weather_place_t places[WEATHER_MAX_PLACES], size_t *count);
 bool tab5_weather_forecast(const weather_place_t *place, weather_forecast_t *forecast);
-const char *tab5_weather_conditions(int code);
+const char *tab5_weather_condition_tag(int code);
 
 #endif

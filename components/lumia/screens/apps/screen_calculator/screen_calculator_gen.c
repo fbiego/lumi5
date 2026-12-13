@@ -49,7 +49,7 @@ lv_obj_t * screen_calculator_create(void)
         if (app_page_plain_0_body) {
         lv_obj_t * app_panel_0 = app_panel_create(app_page_plain_0_body);
         lv_obj_t * wp_text_0 = wp_text_create(app_panel_0);
-        lv_label_set_text(wp_text_0, "Standard");
+        lv_label_set_translation_tag(wp_text_0, "standard");
 
         lv_obj_t * wp_title_0 = wp_title_create(app_panel_0);
         lv_label_set_text(wp_title_0, "0");
@@ -63,12 +63,12 @@ lv_obj_t * screen_calculator_create(void)
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_plain_0_body);
         lv_obj_t * wp_title_1 = wp_title_create(app_panel_1);
-        lv_label_set_text(wp_title_1, "History");
+        lv_label_set_translation_tag(wp_title_1, "history");
 
         lv_obj_t * wp_text_1 = wp_text_create(app_panel_1);
-        lv_label_set_text(wp_text_1, "No calculations yet.\n");
+        lv_label_set_translation_tag(wp_text_1, "no_calculations");
 
-        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "Clear history", "none");
+        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "clear_history", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
         } else {
         LV_LOG_WARN("`body` slot of `app_page_plain_0` doesn't exist");

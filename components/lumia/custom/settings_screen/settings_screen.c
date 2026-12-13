@@ -40,18 +40,18 @@ void lumia_settings_set_time_view_handler(void (*handler)(lv_obj_t *content))
 }
 
 static const settings_section_t sections[] = {
-    {"system", "System", &icon_settings_system, settings_system_create},
-    {"personalization", "Personalization", &icon_settings_personalization, settings_personalization_create},
+    {"system", "system", &icon_settings_system, settings_system_create},
+    {"personalization", "personalization", &icon_settings_personalization, settings_personalization_create},
     /* The detail factories are available after the LVGL Pro XML export. */
 #if __has_include("../../components/system/views/settings/settings_devices/settings_devices_gen.h")
-    {"devices", "Devices", &icon_settings_devices, settings_devices_create},
-    {"connectivity", "Connectivity", &icon_settings_connectivity, settings_connectivity_create},
-    {"apps", "Apps", &icon_settings_apps, settings_apps_create},
-    {"notifications", "Notifications", &img_notification, lumia_notification_settings_create},
-    {"time", "Time & Language", &icon_settings_time, settings_time_create},
-    {"accounts", "Accounts", &icon_settings_accounts, settings_accounts_create},
-    {"updates", "Updates", &icon_settings_updates, settings_updates_create},
-    {"about", "About", &icon_settings_about, settings_about_create},
+    {"devices", "devices", &icon_settings_devices, settings_devices_create},
+    {"connectivity", "connectivity", &icon_settings_connectivity, settings_connectivity_create},
+    {"apps", "apps", &icon_settings_apps, settings_apps_create},
+    {"notifications", "notifications", &img_notification, lumia_notification_settings_create},
+    {"time", "time_language", &icon_settings_time, settings_time_create},
+    {"accounts", "accounts", &icon_settings_accounts, settings_accounts_create},
+    {"updates", "updates", &icon_settings_updates, settings_updates_create},
+    {"about", "about", &icon_settings_about, settings_about_create},
 #endif
 };
 

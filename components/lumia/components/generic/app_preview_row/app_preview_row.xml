@@ -39,7 +39,7 @@
 		<style name="style_row_light" enabled="{sb_system_theme == 0}" />
 		<style name="style_row_dark" enabled="{sb_system_theme == 1}" />
 		<style name="style_pressed" selector="pressed" />
-		<wp_title text="$title" />
-		<wp_text text="$detail" width="100%" long_mode="scroll_circular" />
+		<wp_title text="$title" translation_tag="$title" />
+		<wp_text text="$detail" translation_tag="$detail" width="100%" long_mode="scroll_circular" />
 	</view>
 </component>

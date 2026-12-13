@@ -87,9 +87,11 @@ lv_obj_t * app_preview_row_create(lv_obj_t * parent, const char * title, const c
         lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
         lv_obj_t * wp_title_0 = wp_title_create(container_0);
         lv_label_set_text(wp_title_0, title);
+        lv_label_set_translation_tag(wp_title_0, title);
 
         lv_obj_t * wp_text_0 = wp_text_create(container_0);
         lv_label_set_text(wp_text_0, detail);
+        lv_label_set_translation_tag(wp_text_0, detail);
         lv_obj_set_width(wp_text_0, lv_pct(100));
         lv_label_set_long_mode(wp_text_0, LV_LABEL_LONG_MODE_SCROLL_CIRCULAR);
 

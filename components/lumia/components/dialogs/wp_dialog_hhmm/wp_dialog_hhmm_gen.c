@@ -99,11 +99,11 @@ lv_obj_t * wp_dialog_hhmm_create(lv_obj_t * parent, const char * title, const ch
 
         lv_obj_t * row_1 = row_create(column_0);
         lv_obj_set_width(row_1, lv_pct(100));
-        lv_obj_t * cancel_button = wp_button_create(row_1, "Cancel", "none");
+        lv_obj_t * cancel_button = wp_button_create(row_1, "cancel", "none");
         lv_obj_set_name(cancel_button, "cancel_button");
         lv_obj_set_flex_grow(cancel_button, 1);
 
-        lv_obj_t * save_button = wp_button_create(row_1, "Save", "none");
+        lv_obj_t * save_button = wp_button_create(row_1, "save", "none");
         lv_obj_set_name(save_button, "save_button");
         lv_obj_set_flex_grow(save_button, 1);
         lv_obj_set_checked(save_button, true);

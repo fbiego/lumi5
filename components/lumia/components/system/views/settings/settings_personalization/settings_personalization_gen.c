@@ -78,7 +78,7 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
 
         lv_obj_add_style(container_0, &style_base, 0);
         lv_obj_t * wp_title_0 = wp_title_create(container_0);
-        lv_label_set_text(wp_title_0, "Home Screen");
+        lv_label_set_translation_tag(wp_title_0, "home_screen");
 
         lv_obj_t * homescreen_bg_selector = container_create(container_0);
         lv_obj_set_name(homescreen_bg_selector, "homescreen_bg_selector");
@@ -95,7 +95,7 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
         settings_personalization_style_base_dark_ref = &style_base_dark;
         lv_subject_add_observer_obj(sb_system_theme, settings_personalization_preview_item_0_style_enabled_cb_2, preview_item_0, NULL);
         lv_obj_t * lv_label_0 = lv_label_create(preview_item_0);
-        lv_label_set_text(lv_label_0, "None");
+        lv_label_set_translation_tag(lv_label_0, "none");
         lv_obj_set_align(lv_label_0, LV_ALIGN_CENTER);
         lv_obj_set_style_text_font(lv_label_0, font_inter_36, 0);
 
@@ -118,7 +118,7 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
         wp_space_create(container_0);
 
         lv_obj_t * wp_title_1 = wp_title_create(container_0);
-        lv_label_set_text(wp_title_1, "Lock Screen");
+        lv_label_set_translation_tag(wp_title_1, "lock_screen");
 
         lv_obj_t * lockscreen_bg_selector = container_create(container_0);
         lv_obj_set_name(lockscreen_bg_selector, "lockscreen_bg_selector");
@@ -135,7 +135,7 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
         settings_personalization_style_base_dark_ref = &style_base_dark;
         lv_subject_add_observer_obj(sb_system_theme, settings_personalization_preview_item_6_style_enabled_cb_2, preview_item_6, NULL);
         lv_obj_t * lv_label_1 = lv_label_create(preview_item_6);
-        lv_label_set_text(lv_label_1, "None");
+        lv_label_set_translation_tag(lv_label_1, "none");
         lv_obj_set_align(lv_label_1, LV_ALIGN_CENTER);
         lv_obj_set_style_text_font(lv_label_1, font_inter_36, 0);
 
@@ -158,80 +158,80 @@ lv_obj_t * settings_personalization_create(lv_obj_t * parent)
         wp_space_create(container_0);
 
         lv_obj_t * wp_title_2 = wp_title_create(container_0);
-        lv_label_set_text(wp_title_2, "Theme");
+        lv_label_set_translation_tag(wp_title_2, "theme");
 
-        wp_switch_create(container_0, "Dark Mode", sb_system_theme);
+        wp_switch_create(container_0, "dark_mode", sb_system_theme);
 
         lv_obj_t * wp_space_2 = wp_space_create(container_0);
         lv_obj_set_height(wp_space_2, 8);
 
         lv_obj_t * wp_text_0 = wp_text_create(container_0);
-        lv_label_set_text(wp_text_0, "Accent Color");
+        lv_label_set_translation_tag(wp_text_0, "accent_color");
 
         lv_obj_t * container_1 = container_create(container_0);
         lv_obj_add_style(container_1, &style_accent_cont, 0);
-        wp_accent_create(container_1, lv_color_hex(0xA4C400), "Lime");
+        wp_accent_create(container_1, lv_color_hex(0xA4C400), "lime");
 
-        wp_accent_create(container_1, lv_color_hex(0x60A917), "Green");
+        wp_accent_create(container_1, lv_color_hex(0x60A917), "green");
 
-        wp_accent_create(container_1, lv_color_hex(0x00BA00), "Emerald");
+        wp_accent_create(container_1, lv_color_hex(0x00BA00), "emerald");
 
-        wp_accent_create(container_1, lv_color_hex(0x00ABA9), "Teal");
+        wp_accent_create(container_1, lv_color_hex(0x00ABA9), "teal");
 
-        wp_accent_create(container_1, lv_color_hex(0x1BA1E2), "Cyan");
+        wp_accent_create(container_1, lv_color_hex(0x1BA1E2), "cyan");
 
-        wp_accent_create(container_1, lv_color_hex(0x0050EF), "Cobalt");
+        wp_accent_create(container_1, lv_color_hex(0x0050EF), "cobalt");
 
-        wp_accent_create(container_1, lv_color_hex(0x6A00FF), "Indigo");
+        wp_accent_create(container_1, lv_color_hex(0x6A00FF), "indigo");
 
-        wp_accent_create(container_1, lv_color_hex(0xAA00FF), "Violet");
+        wp_accent_create(container_1, lv_color_hex(0xAA00FF), "violet");
 
-        wp_accent_create(container_1, lv_color_hex(0xF472D0), "Pink");
+        wp_accent_create(container_1, lv_color_hex(0xF472D0), "pink");
 
-        wp_accent_create(container_1, lv_color_hex(0xD80073), "Magenta");
+        wp_accent_create(container_1, lv_color_hex(0xD80073), "magenta");
 
-        wp_accent_create(container_1, lv_color_hex(0xA20025), "Crimson");
+        wp_accent_create(container_1, lv_color_hex(0xA20025), "crimson");
 
-        wp_accent_create(container_1, lv_color_hex(0xE51400), "Red");
+        wp_accent_create(container_1, lv_color_hex(0xE51400), "red");
 
-        wp_accent_create(container_1, lv_color_hex(0xFA6800), "Orange");
+        wp_accent_create(container_1, lv_color_hex(0xFA6800), "orange");
 
-        wp_accent_create(container_1, lv_color_hex(0xF0A30A), "Amber");
+        wp_accent_create(container_1, lv_color_hex(0xF0A30A), "amber");
 
-        wp_accent_create(container_1, lv_color_hex(0xE3C800), "Yellow");
+        wp_accent_create(container_1, lv_color_hex(0xE3C800), "yellow");
 
-        wp_accent_create(container_1, lv_color_hex(0x825A2C), "Brown");
+        wp_accent_create(container_1, lv_color_hex(0x825A2C), "brown");
 
-        wp_accent_create(container_1, lv_color_hex(0x6D8764), "Olive");
+        wp_accent_create(container_1, lv_color_hex(0x6D8764), "olive");
 
-        wp_accent_create(container_1, lv_color_hex(0x647687), "Steel");
+        wp_accent_create(container_1, lv_color_hex(0x647687), "steel");
 
-        wp_accent_create(container_1, lv_color_hex(0x76608A), "Mauve");
+        wp_accent_create(container_1, lv_color_hex(0x76608A), "mauve");
 
-        wp_accent_create(container_1, lv_color_hex(0x87794E), "Taupe");
+        wp_accent_create(container_1, lv_color_hex(0x87794E), "taupe");
 
         lv_obj_t * wp_space_3 = wp_space_create(container_0);
         lv_obj_set_height(wp_space_3, 8);
 
         lv_obj_t * wp_text_1 = wp_text_create(container_0);
-        lv_label_set_text(wp_text_1, "Home tiles opacity");
+        lv_label_set_translation_tag(wp_text_1, "home_tiles_opacity");
 
         wp_slider_create(container_0, 0, 255, sb_home_tile_opa);
 
         wp_space_create(container_0);
 
         lv_obj_t * wp_title_3 = wp_title_create(container_0);
-        lv_label_set_text(wp_title_3, "Navigation Bar");
+        lv_label_set_translation_tag(wp_title_3, "navigation_bar");
 
         lv_obj_t * wp_text_2 = wp_text_create(container_0);
-        lv_label_set_text(wp_text_2, "Opacity");
+        lv_label_set_translation_tag(wp_text_2, "opacity");
 
         wp_slider_create(container_0, 20, 255, sb_navbar_opa);
 
         lv_obj_t * wp_space_5 = wp_space_create(container_0);
         lv_obj_set_height(wp_space_5, 8);
 
-        wp_switch_create(container_0, "Apply theme color to Navbar", sb_navbar_follow_theme);
+        wp_switch_create(container_0, "nav_theme_color", sb_navbar_follow_theme);
 
         wp_space_create(container_0);
 

@@ -73,19 +73,19 @@ lv_obj_t * screen_split_view_example_create(void)
         lv_subject_add_observer_obj(inst->split_selection, screen_split_view_example_app_split_view_0_detail_open_binding_cb, app_split_view_0, inst);
         lv_obj_t * app_split_view_0_app_main = app_split_view_get_app_main(app_split_view_0);
         if (app_split_view_0_app_main) {
-        app_title_create(app_split_view_0_app_main, icon_app_settings, "Items");
+        app_title_create(app_split_view_0_app_main, icon_app_settings, "items");
 
         lv_obj_t * column_0 = column_create(app_split_view_0_app_main);
         lv_obj_set_width(column_0, lv_pct(100));
         lv_obj_set_flex_grow(column_0, 1);
         lv_obj_set_style_pad_all(column_0, 24, 0);
-        lv_obj_t * first_item = wp_button_create(column_0, "First item", "none");
+        lv_obj_t * first_item = wp_button_create(column_0, "first_item", "none");
         lv_obj_set_name(first_item, "first_item");
         lv_obj_set_width(first_item, lv_pct(100));
         lv_subject_add_observer_obj(inst->split_selection, screen_split_view_example_first_item_checked_binding_cb, first_item, inst);
         lv_obj_add_event_cb(first_item, screen_split_view_example_set_subject_cb, LV_EVENT_CLICKED, inst);
 
-        lv_obj_t * second_item = wp_button_create(column_0, "Second item", "none");
+        lv_obj_t * second_item = wp_button_create(column_0, "second_item", "none");
         lv_obj_set_name(second_item, "second_item");
         lv_obj_set_width(second_item, lv_pct(100));
         lv_subject_add_observer_obj(inst->split_selection, screen_split_view_example_second_item_checked_binding_cb, second_item, inst);
@@ -96,7 +96,7 @@ lv_obj_t * screen_split_view_example_create(void)
 
         lv_obj_t * app_split_view_0_app_detail = app_split_view_get_app_detail(app_split_view_0);
         if (app_split_view_0_app_detail) {
-        lv_obj_t * app_title_1 = app_title_create(app_split_view_0_app_detail, icon_app_settings, "Items");
+        lv_obj_t * app_title_1 = app_title_create(app_split_view_0_app_detail, icon_app_settings, "items");
         lv_subject_add_observer_obj(sb_system_orientation, screen_split_view_example_app_title_1_hidden_binding_cb, app_title_1, NULL);
         lv_obj_t * a1_image_0 = a1_image_create(app_title_1);
         lv_image_set_src(a1_image_0, icon_back);
@@ -110,15 +110,15 @@ lv_obj_t * screen_split_view_example_create(void)
         lv_obj_set_style_pad_all(column_1, 24, 0);
         lv_obj_set_style_pad_top(column_1, 100, 0);
         lv_obj_t * wp_title_0 = wp_title_create(column_1);
-        lv_label_set_text(wp_title_0, "Select an item");
+        lv_label_set_translation_tag(wp_title_0, "select_item");
         lv_subject_add_observer_obj(inst->split_selection, screen_split_view_example_wp_title_0_hidden_binding_cb, wp_title_0, inst);
 
         lv_obj_t * wp_title_1 = wp_title_create(column_1);
-        lv_label_set_text(wp_title_1, "First item");
+        lv_label_set_translation_tag(wp_title_1, "first_item");
         lv_subject_add_observer_obj(inst->split_selection, screen_split_view_example_wp_title_1_hidden_binding_cb, wp_title_1, inst);
 
         lv_obj_t * wp_title_2 = wp_title_create(column_1);
-        lv_label_set_text(wp_title_2, "Second item");
+        lv_label_set_translation_tag(wp_title_2, "second_item");
         lv_subject_add_observer_obj(inst->split_selection, screen_split_view_example_wp_title_2_hidden_binding_cb, wp_title_2, inst);
         } else {
         LV_LOG_WARN("`app_detail` slot of `app_split_view_0` doesn't exist");

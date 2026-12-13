@@ -46,12 +46,12 @@ lv_obj_t * screen_level_create(void)
         lv_obj_set_scrollable(lv_obj_0, false);
         lv_obj_set_style_pad_all(lv_obj_0, 0, 0);
 
-        lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_level, "Level");
+        lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_level, "level");
         lv_obj_t * app_page_0_body = app_page_get_body(app_page_0);
         if (app_page_0_body) {
         lv_obj_t * app_panel_0 = app_panel_create(app_page_0_body);
         lv_obj_t * wp_title_0 = wp_title_create(app_panel_0);
-        lv_label_set_text(wp_title_0, "Bubble level");
+        lv_label_set_translation_tag(wp_title_0, "bubble_level");
 
         lv_obj_t * container_0 = container_create(app_panel_0);
         lv_obj_set_width(container_0, 228);
@@ -86,22 +86,22 @@ lv_obj_t * screen_level_create(void)
         lv_subject_add_observer_obj(sb_system_theme_color, screen_level_container_3_style_bg_color_binding_cb, container_3, NULL);
 
         lv_obj_t * wp_text_0 = wp_text_create(app_panel_0);
-        lv_label_set_text(wp_text_0, "The centered bubble is an example.");
+        lv_label_set_translation_tag(wp_text_0, "level_example");
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);
         lv_obj_t * wp_title_1 = wp_title_create(app_panel_1);
-        lv_label_set_text(wp_title_1, "Tilt");
+        lv_label_set_translation_tag(wp_title_1, "tilt");
 
-        app_preview_row_create(app_panel_1, "Pitch", "Waiting for a sensor reading");
+        app_preview_row_create(app_panel_1, "pitch", "waiting_sensor");
 
-        app_preview_row_create(app_panel_1, "Roll", "Waiting for a sensor reading");
+        app_preview_row_create(app_panel_1, "roll", "waiting_sensor");
 
         lv_obj_t * row_0 = row_create(app_panel_1);
         lv_obj_set_width(row_0, lv_pct(100));
-        lv_obj_t * wp_button_0 = wp_button_create(row_0, "Set zero", "none");
+        lv_obj_t * wp_button_0 = wp_button_create(row_0, "set_zero", "none");
         lv_obj_set_style_flex_grow(wp_button_0, 1, 0);
 
-        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Reset", "none");
+        lv_obj_t * wp_button_1 = wp_button_create(row_0, "reset", "none");
         lv_obj_set_style_flex_grow(wp_button_1, 1, 0);
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");

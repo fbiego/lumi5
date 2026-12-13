@@ -1,28 +1,28 @@
 <screen>
 	<view scrollable="false" style_pad_all="0">
-		<app_page icon="icon_app_stopwatch" text="Stopwatch">
+		<app_page icon="icon_app_stopwatch" text="stopwatch">
 			<app_page-body>
 				<app_panel>
-					<wp_title text="Elapsed time" />
+					<wp_title translation_tag="elapsed_time" />
 					<row width="100%" style_flex_cross_place="end" style_pad_column="4">
 						<wp_title width="content" text="00:00" style_text_font="font_inter_120" />
 						<wp_title width="content" text=".00" />
 					</row>
 					<row width="100%">
-					    <wp_button text="Start" style_flex_grow="2" />
-					    <wp_button text="Lap" style_flex_grow="1" />
-					    <wp_button text="Reset" style_flex_grow="1" />
+					    <wp_button text="start" style_flex_grow="2" />
+					    <wp_button text="lap" style_flex_grow="1" />
+					    <wp_button text="reset" style_flex_grow="1" />
 					</row>
 				</app_panel>
 
 				<app_panel>
-					<wp_title text="Laps" />
+					<wp_title translation_tag="laps" />
 					<row width="100%">
-					    <wp_text text="Lap" style_flex_grow="1" />
-					    <wp_text text="Split" style_flex_grow="1" />
-					    <wp_text text="Total" style_flex_grow="1" />
+					    <wp_text translation_tag="lap" style_flex_grow="1" />
+					    <wp_text translation_tag="split" style_flex_grow="1" />
+					    <wp_text translation_tag="total" style_flex_grow="1" />
 					</row>
-					<wp_text text="No laps recorded." />
+					<wp_text translation_tag="no_laps" />
 				</app_panel>
 			</app_page-body>
 		</app_page>

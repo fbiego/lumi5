@@ -756,7 +756,7 @@
 			size="24"
 			as_file="false"
 			bpp="4"
-			range="0x20-0x7f"
+			range="0x20-0x17f, 0x2019"
 			symbols="…€¥·°"
 			lv_fallback="lv_font_montserrat_24"
 		/>
@@ -766,7 +766,7 @@
 			size="36"
 			as_file="false"
 			bpp="4"
-			range="0x20-0x7f"
+			range="0x20-0x17f, 0x2019"
 			symbols="…€¥·°"
 			lv_fallback="lv_font_montserrat_36"
 		/>
@@ -776,7 +776,7 @@
 			size="42"
 			as_file="false"
 			bpp="4"
-			range="0x20-0x7f, 0x2022"
+			range="0x20-0x17f, 0x2019, 0x2022"
 			symbols="…€¥·°"
 		/>
 		<bin

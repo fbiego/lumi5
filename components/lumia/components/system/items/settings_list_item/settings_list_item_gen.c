@@ -106,9 +106,11 @@ lv_obj_t * settings_list_item_create(lv_obj_t * parent, const void * icon, const
         lv_subject_add_observer_obj(sb_system_theme, settings_list_item_container_1_style_enabled_cb_2, container_1, NULL);
         lv_obj_t * lv_label_0 = lv_label_create(container_1);
         lv_label_set_text(lv_label_0, title);
+        lv_label_set_translation_tag(lv_label_0, title);
 
         lv_obj_t * lv_label_1 = lv_label_create(container_1);
         lv_label_set_text(lv_label_1, label);
+        lv_label_set_translation_tag(lv_label_1, label);
         lv_obj_set_style_text_font(lv_label_1, font_inter_24, 0);
 
         lv_obj_add_event_cb(container_0, settings_view_event_cb, LV_EVENT_CLICKED, (void *)settings);

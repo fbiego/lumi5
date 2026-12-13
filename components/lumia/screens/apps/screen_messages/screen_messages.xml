@@ -40,7 +40,7 @@
 				name="style_home_cont_land"
 				enabled="{sb_system_orientation == 1}"
 			/>
-			<app_title icon="icon_app_message" text="Messages" />
+			<app_title icon="icon_app_message" text="messages" />
 			<app_main_list>
 				<message_list_item />
 				<message_list_item />

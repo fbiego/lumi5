@@ -91,22 +91,22 @@ static void restore_city(void)
 static lv_obj_t *make_label(lv_obj_t *parent, const char *text, bool title)
 {
     lv_obj_t *label = title ? wp_title_create(parent) : wp_text_create(parent);
-    if (label) lv_label_set_text(label, text);
+    if (label) lv_label_set_text(label, lv_tr(text));
     return label;
 }
 
 static void set_forecast_status(weather_view_t *view)
 {
     if (!selected_city.name[0]) {
-        lv_label_set_text(view->status, "Choose a city to see its weather.");
+        lv_label_set_translation_tag(view->status, "weather_choose_help");
     } else if (!wifi_connected()) {
-        lv_label_set_text(view->status, updated_at_us ? "Offline. Showing the last forecast."
-                                                      : "Connect to Wi-Fi to load weather.");
+        lv_label_set_translation_tag(view->status, updated_at_us ? "weather_offline"
+                                                      : "weather_connect");
     } else if (updated_at_us) {
         const char *time = cached_forecast.local_time;
-        lv_label_set_text_fmt(view->status, "Conditions at %.5s local time · %.10s", time + 11, time);
+        lv_label_set_text_fmt(view->status, lv_tr("weather_local_time"), time + 11, time);
     } else {
-        lv_label_set_text(view->status, "Forecast pending.");
+        lv_label_set_translation_tag(view->status, "weather_pending");
     }
 }
 
@@ -122,16 +122,16 @@ static void render_forecast(weather_view_t *view)
         lv_obj_set_style_text_font(temperature, font_inter_120, LV_PART_MAIN);
         lv_label_set_text_fmt(temperature, "%d°C", forecast->temperature);
     }
-    make_label(view->forecast, tab5_weather_conditions(forecast->code), false);
+    make_label(view->forecast, tab5_weather_condition_tag(forecast->code), false);
     lv_obj_t *today = make_label(view->forecast, "", false);
-    if (today) lv_label_set_text_fmt(today, "High %d°C  /  Low %d°C", forecast->days[0].high, forecast->days[0].low);
+    if (today) lv_label_set_text_fmt(today, lv_tr("weather_today_range"), forecast->days[0].high, forecast->days[0].low);
 
-    make_label(view->forecast, "Next three days", true);
+    make_label(view->forecast, "next_three_days", true);
     for (int i = 1; i < WEATHER_DAYS; i++) {
         const weather_day_t *day = &forecast->days[i];
         char detail[96];
-        lv_snprintf(detail, sizeof(detail), "%s  /  %d°C high  /  %d°C low",
-                    tab5_weather_conditions(day->code), day->high, day->low);
+        lv_snprintf(detail, sizeof(detail), lv_tr("weather_day_range"),
+                    lv_tr(tab5_weather_condition_tag(day->code)), day->high, day->low);
         lv_obj_t *row = app_preview_row_create(view->forecast, day->date, detail);
         lv_obj_t *label = row ? lv_obj_get_child_by_type(row, 1, &lv_label_class) : NULL;
         if (label) lv_label_set_long_mode(label, LV_LABEL_LONG_MODE_WRAP);
@@ -148,12 +148,12 @@ static void show_search_status(weather_view_t *view, const char *text)
 static void show_matches(weather_view_t *view, const weather_job_t *job)
 {
     if (!job->result.matches.count) {
-        show_search_status(view, "No matching cities. Try a different name.");
+        show_search_status(view, "weather_no_cities");
         return;
     }
     lv_obj_clean(view->results);
     lv_obj_set_hidden(view->results, false);
-    make_label(view->results, "Select a matching city", true);
+    make_label(view->results, "weather_select_match", true);
     for (size_t i = 0; i < job->result.matches.count; i++) {
         weather_place_t *place = &view->matches[i];
         *place = job->result.matches.places[i];
@@ -182,7 +182,7 @@ static void weather_task(void *arg)
         if (job->kind == SEARCH_CITY) {
             if (active && active->id == job->view_id) {
                 if (success) show_matches(active, job);
-                else show_search_status(active, "City search failed. Try again.");
+                else show_search_status(active, "weather_search_failed");
             } else if (active) {
                 maybe_refresh(active, false);
             }
@@ -194,8 +194,8 @@ static void weather_task(void *arg)
                 set_forecast_status(active);
             }
         } else if (active) {
-            lv_label_set_text(active->status, updated_at_us ? "Refresh failed. Showing the last forecast."
-                                                           : "Could not load weather. Try Refresh.");
+            lv_label_set_translation_tag(active->status, updated_at_us ? "weather_refresh_failed"
+                                                           : "weather_load_failed");
         }
         bsp_display_unlock();
     }
@@ -230,8 +230,8 @@ static void maybe_refresh(weather_view_t *view, bool manual)
     if (!manual && ((updated_at_us && now - updated_at_us < REFRESH_INTERVAL_US) ||
                     (last_attempt_us && now - last_attempt_us < RETRY_INTERVAL_US))) return;
     last_attempt_us = now;
-    if (start_job(view, GET_FORECAST, NULL)) lv_label_set_text(view->status, "Updating weather…");
-    else lv_label_set_text(view->status, "Could not start weather refresh. Try again.");
+    if (start_job(view, GET_FORECAST, NULL)) lv_label_set_translation_tag(view->status, "weather_updating");
+    else lv_label_set_translation_tag(view->status, "weather_refresh_start_failed");
 }
 
 static void select_city(lv_event_t *event)
@@ -240,11 +240,11 @@ static void select_city(lv_event_t *event)
     if (!view) return;
     const weather_place_t *place = lv_event_get_user_data(event);
     if (busy) {
-        lv_label_set_text(view->status, "Please wait for the current request to finish.");
+        lv_label_set_translation_tag(view->status, "weather_wait_request");
         return;
     }
     if (!save_city(place)) {
-        lv_label_set_text(view->status, "Could not save this city. Try again.");
+        lv_label_set_translation_tag(view->status, "weather_save_failed");
         return;
     }
     selected_city = *place;
@@ -281,11 +281,11 @@ static void submit_search(lv_event_t *event)
     size_t length = strlen(query);
     while (length && isspace((unsigned char)query[length - 1])) length--;
     if (length < 2 || length >= WEATHER_QUERY_SIZE) {
-        lv_label_set_text(help, length < 2 ? "Enter at least two characters." : "Try a shorter city name.");
+        lv_label_set_translation_tag(help, length < 2 ? "weather_short_query" : "weather_long_query");
         return;
     }
     if (!wifi_connected()) {
-        lv_label_set_text(help, "Connect to Wi-Fi to search for a city.");
+        lv_label_set_translation_tag(help, "weather_search_wifi");
         return;
     }
 
@@ -293,11 +293,11 @@ static void submit_search(lv_event_t *event)
     memcpy(trimmed, query, length);
     trimmed[length] = '\0';
     if (!start_job(view, SEARCH_CITY, trimmed)) {
-        lv_label_set_text(help, "Could not start the search. Try again in a moment.");
+        lv_label_set_translation_tag(help, "weather_search_start_failed");
         return;
     }
     close_dialog(view);
-    show_search_status(view, "Searching for cities…");
+    show_search_status(view, "weather_searching");
 }
 
 static void search_clicked(lv_event_t *event)
@@ -305,7 +305,7 @@ static void search_clicked(lv_event_t *event)
     weather_view_t *view = lv_event_get_user_data(event);
     if (view->overlay) return;
     if (!wifi_connected()) {
-        show_search_status(view, "Connect to Wi-Fi to search for a city.");
+        show_search_status(view, "weather_search_wifi");
         return;
     }
 
@@ -321,8 +321,8 @@ static void search_clicked(lv_event_t *event)
     lv_obj_set_clickable(view->overlay, true);
     lv_obj_set_scrollable(view->overlay, false);
 
-    lv_obj_t *dialog = wp_dialog_text_input_create(view->overlay, "Choose a city",
-                                                   "Enter your city name.", false);
+    lv_obj_t *dialog = wp_dialog_text_input_create(view->overlay, lv_tr("choose_city"),
+                                                   lv_tr("weather_enter_city"), false);
     lv_obj_t *field = dialog ? lv_obj_get_child_by_type(dialog, 0, &lv_textarea_class) : NULL;
     lv_obj_t *help = dialog ? lv_obj_get_child_by_type(dialog, 1, &lv_label_class) : NULL;
     lv_obj_t *save = dialog ? lv_obj_find_by_name(dialog, "save_button") : NULL;
@@ -334,9 +334,9 @@ static void search_clicked(lv_event_t *event)
     lumia_keyboard_align_dialog(dialog);
     lv_textarea_set_one_line(field, true);
     lv_textarea_set_max_length(field, WEATHER_QUERY_SIZE - 1);
-    lv_textarea_set_placeholder_text(field, "City name");
+    lv_textarea_set_placeholder_text(field, lv_tr("weather_city_name"));
     lv_obj_t *button_text = lv_obj_get_child_by_type(save, 0, &lv_label_class);
-    if (button_text) lv_label_set_text(button_text, "Search");
+    if (button_text) lv_label_set_translation_tag(button_text, "search");
     lv_obj_add_event_cb(save, submit_search, LV_EVENT_CLICKED, view);
     lv_obj_add_event_cb(field, submit_search, LV_EVENT_READY, view);
     lv_obj_add_event_cb(cancel, cancel_search, LV_EVENT_CLICKED, view);
@@ -384,14 +384,14 @@ static void attach_weather(lv_obj_t *screen)
     lv_obj_t *credits = app_panel_create(body);
     if (!controls || !view->results || !view->forecast || !credits) goto failed;
 
-    view->city = make_label(controls, "Weather location", true);
+    view->city = make_label(controls, "weather_location", true);
     view->status = make_label(controls, "", false);
-    lv_obj_t *search = wp_button_create(controls, "Choose city", "none");
-    lv_obj_t *refresh = wp_button_create(controls, "Refresh weather", "none");
+    lv_obj_t *search = wp_button_create(controls, "choose_city", "none");
+    lv_obj_t *refresh = wp_button_create(controls, "refresh_weather", "none");
     if (!view->city || !view->status || !search || !refresh ||
         !lv_obj_add_event_cb(screen, screen_deleted, LV_EVENT_DELETE, view)) goto failed;
 
-    make_label(credits, "Weather by Open-Meteo · City data by GeoNames", false);
+    make_label(credits, "weather_credits", false);
     view->id = ++view_id;
     active = view;
     if (selected_city.name[0]) {
@@ -412,7 +412,7 @@ static void attach_weather(lv_obj_t *screen)
 
 failed:
     lv_obj_clean(body);
-    make_label(body, "Could not open Weather.", false);
+    make_label(body, "weather_open_failed", false);
     lv_free(view);
 }
 

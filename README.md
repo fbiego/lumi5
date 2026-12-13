@@ -16,6 +16,7 @@ Lumi5 is touch-first firmware for the M5Stack Tab5. Its **Lumia interface is an 
 - **Clock and battery information** with manual time setting, online time sync, world clocks, and battery and charging readings.
 - **Built-in games** including Falling Keys, Memory Cards, and Circuit Paths.
 - **System sounds** with a startup chime and optional lock, unlock, and keyboard sounds.
+- **Interface languages** include English, German, Portuguese, Hungarian, French, and Spanish.
 - **Saved preferences** that are restored when the Tab5 restarts.
 
 ## Edit the Lumia UI in LVGL Pro

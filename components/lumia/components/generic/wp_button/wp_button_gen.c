@@ -77,6 +77,7 @@ lv_obj_t * wp_button_create(lv_obj_t * parent, const char * text, const char * u
         lv_obj_add_style(container_0, &style_pressed, LV_STATE_PRESSED);
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, text);
+        lv_label_set_translation_tag(lv_label_0, text);
         lv_obj_set_align(lv_label_0, LV_ALIGN_CENTER);
 
         lv_obj_add_event_cb(container_0, wp_button_events_cb, LV_EVENT_CLICKED, (void *)user_data);

@@ -88,6 +88,7 @@ lv_obj_t * settings_title_create(lv_obj_t * parent, const void * icon, const cha
 
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, text);
+        lv_label_set_translation_tag(lv_label_0, text);
 
         the_root = container_0;
     }

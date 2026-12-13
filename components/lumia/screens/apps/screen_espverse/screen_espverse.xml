@@ -6,7 +6,7 @@
 	<view scrollable="false" style_pad_all="0">
 		<app_split_view name="stats_split">
 			<app_split_view-app_main>
-				<app_title icon="icon_app_store" text="ESPverse Stats" />
+				<app_title icon="icon_app_store" text="espverse_stats" />
 				<column
 					width="100%"
 					flex_grow="1"
@@ -21,7 +21,7 @@
 						>
 							<style name="style_stat" />
 							<wp_title name="total_projects" text="-" />
-							<wp_text text="Projects" />
+							<wp_text translation_tag="projects" />
 						</column>
 						<column
 							width="0"
@@ -30,7 +30,7 @@
 						>
 							<style name="style_stat" />
 							<wp_title name="total_flashes" text="-" />
-							<wp_text text="Flashes" />
+							<wp_text translation_tag="flashes" />
 						</column>
 					</row>
 					<row width="100%">
@@ -41,7 +41,7 @@
 						>
 							<style name="style_stat" />
 							<wp_title name="total_boards" text="-" />
-							<wp_text text="Boards" />
+							<wp_text translation_tag="boards" />
 						</column>
 						<column
 							width="0"
@@ -50,7 +50,7 @@
 						>
 							<style name="style_stat" />
 							<wp_title name="total_manufacturers" text="-" />
-							<wp_text text="Manufacturers" />
+							<wp_text translation_tag="manufacturers" />
 						</column>
 					</row>
 
@@ -58,19 +58,19 @@
 
 					<wp_button_theme_large
 						name="browse_projects"
-						text="Browse Projects"
+						text="browse_projects"
 						width="100%"
 						clickable="true"
 					/>
 					<wp_button_theme_large
 						name="browse_boards"
-						text="Browse Boards"
+						text="browse_boards"
 						width="100%"
 						clickable="true"
 					/>
 					<wp_button_theme_large
 						name="browse_manufacturers"
-						text="Browse Manufacturers"
+						text="browse_manufacturers"
 						width="100%"
 						clickable="true"
 					/>
@@ -84,7 +84,7 @@
 				/>
 				<app_title
 					icon="icon_app_store"
-					text="ESPverse Stats"
+					text="espverse_stats"
 					hidden="{sb_system_orientation == 1}"
 				>
 					<a1_image
@@ -101,7 +101,7 @@
 					style_pad_all="24"
 					scrollable="false"
 				>
-					<wp_title name="category_title" text="Projects" />
+					<wp_title name="category_title" translation_tag="projects" />
 					<column
 						name="stats_list"
 						width="100%"
@@ -111,7 +111,7 @@
 					<row width="100%" style_flex_cross_place="center">
 						<wp_button
 							name="previous_page"
-							text="Previous"
+							text="previous"
 							width="150"
 							clickable="true"
 						/>
@@ -124,7 +124,7 @@
 						/>
 						<wp_button
 							name="next_page"
-							text="Next"
+							text="next"
 							width="150"
 							clickable="true"
 						/>

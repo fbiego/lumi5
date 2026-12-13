@@ -31,7 +31,7 @@
 
 		<lv_label
 			width="100%"
-			text="$text"
+			text="$text" translation_tag="$text"
 			long_mode="clip"
 			align="bottom_left"
 		/>

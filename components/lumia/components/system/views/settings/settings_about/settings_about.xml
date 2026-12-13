@@ -4,49 +4,49 @@
 	</previews>
 
 	<view extends="settings_detail">
-		<wp_title text="Software" />
+		<wp_title translation_tag="software" />
 		<column width="100%" style_pad_row="8">
 			<wp_text text="Lumi5" />
-			<wp_text name="firmware_version" text="Firmware version: v1.1" />
-			<wp_text name="build_version" text="Build version: 2" />
-			<wp_text name="radio_version" text="C6 Radio version: 1" />
-			<wp_text name="recovery_version" text="Recovery version: 1" />
-			<wp_text text="Lumia UI version: v0.3" />
-			<wp_text text="LVGL version: v9.6.0" />
+			<wp_text name="firmware_version" translation_tag="preview_firmware_version" />
+			<wp_text name="build_version" translation_tag="preview_build_version" />
+			<wp_text name="radio_version" translation_tag="preview_radio_version" />
+			<wp_text name="recovery_version" translation_tag="preview_recovery_version" />
+			<wp_text translation_tag="preview_lumia_version" />
+			<wp_text translation_tag="preview_lvgl_version" />
 		</column>
 
 		<lv_image src="img_lvgl_logo_white" />
 
 		<wp_space />
-		<wp_title text="Device" />
+		<wp_title translation_tag="device" />
 		<column width="100%" style_pad_row="8">
 			<wp_text text="M5Stack Tab5" />
-			<wp_text text="ESP32-P4 dual-core MCU" />
-			<wp_text text="16MB Flash &amp; 32MB Octal PSRAM" />
-			<wp_text text="ESP32-C6 wireless module 2.4 GHz Wi-Fi 6" />
+			<wp_text translation_tag="esp32_p4_specs" />
+			<wp_text translation_tag="flash_psram_specs" />
+			<wp_text translation_tag="esp32_c6_specs" />
 			<wp_text
-				text="Built-in 3D antenna &amp; MMCX external antenna port"
+				translation_tag="antenna_specs"
 			/>
 			<wp_text
-				text="5-inch IPS TFT display, resolution 1280x720 (720P)"
+				translation_tag="display_specs"
 			/>
-			<wp_text text="SC2356 2MP camera" />
-			<wp_text text="RS485 interface" />
-			<wp_text text="ES8388 audio codec" />
-			<wp_text text="ES7210 AEC dual microphones" />
-			<wp_text text="1W speaker + 3.5mm headphone jack" />
-			<wp_text text="BMI270 6-axis sensor" />
-			<wp_text text="RX8130CE real-time clock" />
+			<wp_text translation_tag="camera_specs" />
+			<wp_text translation_tag="rs485_specs" />
+			<wp_text translation_tag="audio_codec_specs" />
+			<wp_text translation_tag="microphone_specs" />
+			<wp_text translation_tag="speaker_specs" />
+			<wp_text translation_tag="imu_specs" />
+			<wp_text translation_tag="rtc_specs" />
 
 			<lv_image src="img_m5stack_128" />
 		</column>
 		<wp_space />
 
 		<row>
-			<wp_button width="200" text="Restart" user_data="system_restart" />
+			<wp_button width="200" text="restart" user_data="system_restart" />
 			<wp_button
 				width="200"
-				text="Shutdown"
+				text="shutdown"
 				user_data="system_shutdown"
 			/>
 		</row>

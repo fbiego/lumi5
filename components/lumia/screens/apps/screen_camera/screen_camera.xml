@@ -28,7 +28,7 @@
 				enabled="{sb_system_orientation == 1}"
 			/>
 			<a1_image src="icon_camera" align="center" />
-			<lv_label text="Preview unavailable" align="bottom_left" />
+			<lv_label translation_tag="preview_unavailable" align="bottom_left" />
 		</container>
 	</view>
 </screen>

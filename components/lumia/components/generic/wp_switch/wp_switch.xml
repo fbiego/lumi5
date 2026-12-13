@@ -73,6 +73,6 @@
 				selector="knob"
 			/>
 		</lv_switch>
-		<lv_label text="$text" flex_grow="1" />
+		<lv_label text="$text" translation_tag="$text" flex_grow="1" />
 	</view>
 </component>

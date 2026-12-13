@@ -35,7 +35,7 @@
 		<!-- Add widgets/components here -->
 		<style name="style_base" />
 
-		<wp_title text="Home Screen" />
+		<wp_title translation_tag="home_screen" />
 
 		<container name="homescreen_bg_selector">
 			<style name="style_accent_cont" />
@@ -55,7 +55,7 @@
 					enabled="{sb_system_theme == 1}"
 				/>
 				<lv_label
-					text="None"
+					translation_tag="none"
 					align="center"
 					style_text_font="font_inter_36"
 				/>
@@ -69,7 +69,7 @@
 
 		<wp_space />
 
-		<wp_title text="Lock Screen" />
+		<wp_title translation_tag="lock_screen" />
 
 		<container name="lockscreen_bg_selector">
 			<style name="style_accent_cont" />
@@ -89,7 +89,7 @@
 					enabled="{sb_system_theme == 1}"
 				/>
 				<lv_label
-					text="None"
+					translation_tag="none"
 					align="center"
 					style_text_font="font_inter_36"
 				/>
@@ -103,50 +103,50 @@
 
 		<wp_space />
 
-		<wp_title text="Theme" />
+		<wp_title translation_tag="theme" />
 
-		<wp_switch bind_value="sb_system_theme" text="Dark Mode" />
+		<wp_switch bind_value="sb_system_theme" text="dark_mode" />
 		<wp_space height="8" />
-		<wp_text text="Accent Color" />
+		<wp_text translation_tag="accent_color" />
 
 		<container>
 			<style name="style_accent_cont" />
-			<wp_accent color="0xA4C400" text="Lime" />
-			<wp_accent color="0x60A917" text="Green" />
-			<wp_accent color="0x00BA00" text="Emerald" />
-			<wp_accent color="0x00ABA9" text="Teal" />
-			<wp_accent color="0x1BA1E2" text="Cyan" />
-			<wp_accent color="0x0050EF" text="Cobalt" />
-			<wp_accent color="0x6A00FF" text="Indigo" />
-			<wp_accent color="0xAA00FF" text="Violet" />
-			<wp_accent color="0xF472D0" text="Pink" />
-			<wp_accent color="0xD80073" text="Magenta" />
-			<wp_accent color="0xA20025" text="Crimson" />
-			<wp_accent color="0xE51400" text="Red" />
-			<wp_accent color="0xFA6800" text="Orange" />
-			<wp_accent color="0xF0A30A" text="Amber" />
-			<wp_accent color="0xE3C800" text="Yellow" />
-			<wp_accent color="0x825A2C" text="Brown" />
-			<wp_accent color="0x6D8764" text="Olive" />
-			<wp_accent color="0x647687" text="Steel" />
-			<wp_accent color="0x76608A" text="Mauve" />
-			<wp_accent color="0x87794E" text="Taupe" />
+			<wp_accent color="0xA4C400" text="lime" />
+			<wp_accent color="0x60A917" text="green" />
+			<wp_accent color="0x00BA00" text="emerald" />
+			<wp_accent color="0x00ABA9" text="teal" />
+			<wp_accent color="0x1BA1E2" text="cyan" />
+			<wp_accent color="0x0050EF" text="cobalt" />
+			<wp_accent color="0x6A00FF" text="indigo" />
+			<wp_accent color="0xAA00FF" text="violet" />
+			<wp_accent color="0xF472D0" text="pink" />
+			<wp_accent color="0xD80073" text="magenta" />
+			<wp_accent color="0xA20025" text="crimson" />
+			<wp_accent color="0xE51400" text="red" />
+			<wp_accent color="0xFA6800" text="orange" />
+			<wp_accent color="0xF0A30A" text="amber" />
+			<wp_accent color="0xE3C800" text="yellow" />
+			<wp_accent color="0x825A2C" text="brown" />
+			<wp_accent color="0x6D8764" text="olive" />
+			<wp_accent color="0x647687" text="steel" />
+			<wp_accent color="0x76608A" text="mauve" />
+			<wp_accent color="0x87794E" text="taupe" />
 		</container>
 
 		<wp_space height="8" />
-		<wp_text text="Home tiles opacity" />
+		<wp_text translation_tag="home_tiles_opacity" />
 		<wp_slider bind_value="sb_home_tile_opa" />
 
 		<wp_space />
-		<wp_title text="Navigation Bar" />
+		<wp_title translation_tag="navigation_bar" />
 
-		<wp_text text="Opacity" />
+		<wp_text translation_tag="opacity" />
 		<wp_slider min_value="20" bind_value="sb_navbar_opa" />
 		<wp_space height="8" />
 
 		<wp_switch
 			bind_value="sb_navbar_follow_theme"
-			text="Apply theme color to Navbar"
+			text="nav_theme_color"
 		/>
 
 		<wp_space />

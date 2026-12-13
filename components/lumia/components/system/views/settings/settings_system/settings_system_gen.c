@@ -66,24 +66,24 @@ lv_obj_t * settings_system_create(lv_obj_t * parent)
 
         lv_obj_add_style(container_0, &style_base, 0);
         lv_obj_t * wp_title_0 = wp_title_create(container_0);
-        lv_label_set_text(wp_title_0, "Brightness");
+        lv_label_set_translation_tag(wp_title_0, "brightness");
 
         wp_slider_create(container_0, 0, 100, sb_system_brightness);
 
         wp_space_create(container_0);
 
         lv_obj_t * wp_title_1 = wp_title_create(container_0);
-        lv_label_set_text(wp_title_1, "Orientation");
+        lv_label_set_translation_tag(wp_title_1, "orientation");
 
-        wp_switch_create(container_0, "Auto Rotate", sb_system_auto_rotate);
+        wp_switch_create(container_0, "auto_rotate", sb_system_auto_rotate);
 
-        lv_obj_t * wp_switch_1 = wp_switch_create(container_0, "Landscape", sb_system_orientation);
+        lv_obj_t * wp_switch_1 = wp_switch_create(container_0, "landscape", sb_system_orientation);
         lv_subject_add_observer_obj(sb_system_auto_rotate, settings_system_wp_switch_1_hidden_binding_cb, wp_switch_1, NULL);
 
         wp_space_create(container_0);
 
         lv_obj_t * wp_title_2 = wp_title_create(container_0);
-        lv_label_set_text(wp_title_2, "Battery");
+        lv_label_set_translation_tag(wp_title_2, "battery");
 
         lv_obj_t * wp_bar_0 = wp_bar_create(container_0);
         lv_bar_bind_value(wp_bar_0, sb_battery_percent);
@@ -122,27 +122,27 @@ lv_obj_t * settings_system_create(lv_obj_t * parent)
         lv_obj_set_height(wp_space_2, 24);
 
         lv_obj_t * wp_title_3 = wp_title_create(container_0);
-        lv_label_set_text(wp_title_3, "Screen Timeout");
+        lv_label_set_translation_tag(wp_title_3, "screen_timeout");
 
         lv_obj_t * wp_dropdown_0 = wp_dropdown_create(container_0);
         lv_obj_set_width(wp_dropdown_0, 300);
         lv_dropdown_bind_value(wp_dropdown_0, sb_screen_timeout);
-        lv_dropdown_set_options(wp_dropdown_0, "30 Seconds\n1 Minute\n5 Minutes\n10 Minutes");
+        lv_dropdown_set_options_translation_tag(wp_dropdown_0, "timeout_choices");
 
         lv_obj_t * wp_space_3 = wp_space_create(container_0);
         lv_obj_set_height(wp_space_3, 8);
 
-        wp_switch_create(container_0, "Double tap to wakeup", sb_wake_double_tap);
+        wp_switch_create(container_0, "double_tap_wake", sb_wake_double_tap);
 
-        wp_switch_create(container_0, "Keep screen on if charger is connected", sb_screen_charger_on);
+        wp_switch_create(container_0, "keep_screen_charging", sb_screen_charger_on);
 
         lv_obj_t * wp_space_4 = wp_space_create(container_0);
         lv_obj_set_height(wp_space_4, 24);
 
         lv_obj_t * wp_title_4 = wp_title_create(container_0);
-        lv_label_set_text(wp_title_4, "Navigation Bar");
+        lv_label_set_translation_tag(wp_title_4, "navigation_bar");
 
-        wp_switch_create(container_0, "Swipe to hide Navigation bar", sb_navbar_hideable);
+        wp_switch_create(container_0, "hide_navigation_swipe", sb_navbar_hideable);
 
         wp_space_create(container_0);
 

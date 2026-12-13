@@ -43,7 +43,7 @@ lv_obj_t * settings_time_create(lv_obj_t * parent)
         lv_obj_set_name_static(settings_detail_0, "settings_time_#");
 
         lv_obj_t * wp_title_0 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_0, "Current date and time");
+        lv_label_set_translation_tag(wp_title_0, "current_date_time");
 
         lv_obj_t * wp_text_0 = wp_text_create(settings_detail_0);
         lv_label_bind_text(wp_text_0, sb_system_time, NULL);
@@ -54,23 +54,24 @@ lv_obj_t * settings_time_create(lv_obj_t * parent)
         wp_space_create(settings_detail_0);
 
         lv_obj_t * wp_title_1 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_1, "Device clock");
+        lv_label_set_translation_tag(wp_title_1, "device_clock");
 
-        wp_switch_create(settings_detail_0, "Set time automatically", sb_preview_automatic_time);
+        wp_switch_create(settings_detail_0, "automatic_time", sb_preview_automatic_time);
 
         lv_obj_t * row_0 = row_create(settings_detail_0);
-        wp_button_create(row_0, "Sync Now", "time_sync");
+        wp_button_create(row_0, "sync_now", "time_sync");
 
-        lv_obj_t * set_time_manual = wp_button_create(row_0, "Set Manually", "none");
+        lv_obj_t * set_time_manual = wp_button_create(row_0, "set_manually", "none");
         lv_obj_set_name(set_time_manual, "set_time_manual");
 
+        lv_obj_t * time_sync_status = wp_text_create(settings_detail_0);
+        lv_obj_set_name(time_sync_status, "time_sync_status");
+        lv_label_set_translation_tag(time_sync_status, "not_synced");
+
+        wp_switch_create(settings_detail_0, "use_24_hours", sb_preview_use_24_hour_time);
+
         lv_obj_t * wp_text_2 = wp_text_create(settings_detail_0);
-        lv_label_set_text(wp_text_2, "Not yet synced");
-
-        wp_switch_create(settings_detail_0, "Use 24-hour time", sb_preview_use_24_hour_time);
-
-        lv_obj_t * wp_text_3 = wp_text_create(settings_detail_0);
-        lv_label_set_text(wp_text_3, "Time zone");
+        lv_label_set_translation_tag(wp_text_2, "time_zone");
 
         lv_obj_t * wp_dropdown_0 = wp_dropdown_create(settings_detail_0);
         lv_obj_set_width(wp_dropdown_0, 320);
@@ -80,10 +81,11 @@ lv_obj_t * settings_time_create(lv_obj_t * parent)
         wp_space_create(settings_detail_0);
 
         lv_obj_t * wp_title_2 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_2, "Language");
+        lv_label_set_translation_tag(wp_title_2, "language");
 
-        lv_obj_t * wp_dropdown_1 = wp_dropdown_create(settings_detail_0);
-        lv_dropdown_set_options(wp_dropdown_1, "English\nGerman\nPortuguese\nHungarian\nFrench\nSpanish");
+        lv_obj_t * ui_language = wp_dropdown_create(settings_detail_0);
+        lv_obj_set_name(ui_language, "ui_language");
+        lv_dropdown_set_options_translation_tag(ui_language, "language_choices");
 
         the_root = settings_detail_0;
     }

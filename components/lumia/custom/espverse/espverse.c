@@ -21,7 +21,7 @@ typedef struct {
     bool page_loaded;
 } espverse_view_t;
 
-static const char * const category_names[] = {"Projects", "Boards", "Manufacturers"};
+static const char * const category_tags[] = {"projects", "boards", "manufacturers"};
 static espverse_view_t * active;
 static uint32_t next_ticket;
 static bool (*provider)(lumia_espverse_request_t request, uint32_t offset, uint32_t ticket);
@@ -41,15 +41,15 @@ static void overview_status(espverse_view_t * view, const char * text, bool retr
 {
     lv_obj_set_hidden(view->overview_status, !text);
     lv_obj_set_clickable(view->overview_status, retry);
-    if (text) lv_label_set_text(view->overview_status, text);
+    if (text) lv_label_set_translation_tag(view->overview_status, text);
 }
 
 static void load_overview(espverse_view_t * view)
 {
     if (view->overview_ticket) return;
     view->overview_ticket = submit_request(LUMIA_ESPVERSE_OVERVIEW, 0);
-    if (view->overview_ticket) overview_status(view, "Loading totals…", false);
-    else overview_status(view, "Could not load totals. Tap to retry.", true);
+    if (view->overview_ticket) overview_status(view, "loading_totals", false);
+    else overview_status(view, "totals_load_failed", true);
 }
 
 static void load_page(espverse_view_t * view);
@@ -63,7 +63,7 @@ static void list_status(espverse_view_t * view, const char * text, bool retry)
 {
     lv_obj_t * label = wp_text_create(view->list);
     if (!label) return;
-    lv_label_set_text(label, text);
+    lv_label_set_translation_tag(label, text);
     if (retry) {
         lv_obj_set_clickable(label, true);
         lv_obj_add_event_cb(label, retry_page, LV_EVENT_CLICKED, view);
@@ -75,14 +75,14 @@ static void load_page(espverse_view_t * view)
     view->page_loaded = false;
     lv_obj_clean(view->list);
     lv_obj_scroll_to_y(view->list, 0, LV_ANIM_OFF);
-    lv_label_set_text(view->title, category_names[view->category - LUMIA_ESPVERSE_PROJECTS]);
+    lv_label_set_translation_tag(view->title, category_tags[view->category - LUMIA_ESPVERSE_PROJECTS]);
     lv_label_set_text_fmt(view->page_number, "%" PRIu32, view->offset / LUMIA_ESPVERSE_PAGE_SIZE + 1);
 
     view->list_ticket = submit_request(view->category, view->offset);
     lv_obj_set_disabled(view->previous, view->list_ticket != 0 || view->offset == 0);
     lv_obj_set_disabled(view->next, true);
-    if (view->list_ticket) list_status(view, "Loading…", false);
-    else list_status(view, "Could not load results. Tap to retry.", true);
+    if (view->list_ticket) list_status(view, "loading", false);
+    else list_status(view, "results_load_failed", true);
 }
 
 static void add_item(espverse_view_t * view, const lumia_espverse_item_t * item)
@@ -103,10 +103,8 @@ static void add_item(espverse_view_t * view, const lumia_espverse_item_t * item)
     if (view->category == LUMIA_ESPVERSE_BOARDS) return;
     lv_obj_t * count = wp_text_create(card);
     if (count) {
-        const char * unit = view->category == LUMIA_ESPVERSE_PROJECTS
-            ? (item->count == 1 ? "flash" : "flashes")
-            : (item->count == 1 ? "board" : "boards");
-        lv_label_set_text_fmt(count, "%" PRIu32 " %s", item->count, unit);
+        const char * tag = view->category == LUMIA_ESPVERSE_PROJECTS ? "espverse_flash_count" : "espverse_board_count";
+        lv_label_set_text_fmt(count, lv_tr(tag), (unsigned)item->count);
     }
 }
 
@@ -117,7 +115,7 @@ void lumia_espverse_complete(uint32_t ticket, const lumia_espverse_result_t * re
     if (ticket == view->overview_ticket) {
         view->overview_ticket = 0;
         if (!result) {
-            overview_status(view, "Could not load totals. Tap to retry.", true);
+            overview_status(view, "totals_load_failed", true);
             return;
         }
         const uint32_t totals[] = {result->projects, result->flashes, result->boards, result->manufacturers};
@@ -134,11 +132,11 @@ void lumia_espverse_complete(uint32_t ticket, const lumia_espverse_result_t * re
     lv_obj_set_disabled(view->previous, view->offset == 0);
     lv_obj_set_disabled(view->next, !result || !result->has_more);
     if (!result) {
-        list_status(view, "Could not load results. Tap to retry.", true);
+        list_status(view, "results_load_failed", true);
         return;
     }
     view->page_loaded = true;
-    if (!result->item_count) list_status(view, "No results found.", false);
+    if (!result->item_count) list_status(view, "no_results", false);
     for (uint32_t i = 0; i < result->item_count; i++) {
         add_item(view, &result->items[i]);
     }

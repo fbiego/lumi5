@@ -77,7 +77,7 @@ lv_obj_t * screen_calendar_create(void)
         lv_obj_set_scrollable(lv_obj_0, false);
         lv_obj_set_style_pad_all(lv_obj_0, 0, 0);
 
-        lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_calendar, "Calendar");
+        lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_calendar, "calendar");
         lv_obj_t * app_page_0_body = app_page_get_body(app_page_0);
         if (app_page_0_body) {
         lv_obj_t * app_panel_0 = app_panel_create(app_page_0_body);
@@ -107,11 +107,11 @@ lv_obj_t * screen_calendar_create(void)
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);
         lv_obj_t * wp_title_0 = wp_title_create(app_panel_1);
-        lv_label_set_text(wp_title_0, "Schedule");
+        lv_label_set_translation_tag(wp_title_0, "schedule");
 
         calendar_item_create(app_panel_1, "Lumia UI Meeting", "12:00-12:30");
 
-        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "New event", "none");
+        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "new_event", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");

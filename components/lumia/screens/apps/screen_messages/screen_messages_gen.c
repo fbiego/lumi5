@@ -100,7 +100,7 @@ lv_obj_t * screen_messages_create(void)
         lv_obj_add_style(main_view, &style_home_cont_land, 0);
         screen_messages_style_home_cont_land_ref = &style_home_cont_land;
         lv_subject_add_observer_obj(sb_system_orientation, screen_messages_main_view_style_enabled_cb, main_view, NULL);
-        app_title_create(main_view, icon_app_message, "Messages");
+        app_title_create(main_view, icon_app_message, "messages");
 
         lv_obj_t * app_main_list_0 = app_main_list_create(main_view);
         message_list_item_create(app_main_list_0, icon_settings_accounts, "John Doe", "Lorem ipsum", false);

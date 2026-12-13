@@ -115,6 +115,7 @@ lv_obj_t * wp_switch_create(lv_obj_t * parent, const char * text, lv_subject_t *
 
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, text);
+        lv_label_set_translation_tag(lv_label_0, text);
         lv_obj_set_flex_grow(lv_label_0, 1);
 
         the_root = container_0;

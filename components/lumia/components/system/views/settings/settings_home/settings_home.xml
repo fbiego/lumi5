@@ -28,63 +28,63 @@
 
 		<settings_list_item
 			icon="icon_settings_system"
-			title="System"
-			label="Display, Battery, Sounds"
+			title="system"
+			label="system_summary"
 			checked="true"
 			settings="system"
 		/>
 		<settings_list_item
 			icon="icon_settings_devices"
-			title="Devices"
-			label="USB, microSD, expansion"
+			title="devices"
+			label="devices_summary"
 			settings="devices"
 		/>
 		<settings_list_item
 			icon="icon_settings_connectivity"
-			title="Connectivity"
-			label="Wi-Fi, antenna"
+			title="connectivity"
+			label="connectivity_summary"
 			settings="connectivity"
 		/>
 		<settings_list_item
 			icon="icon_settings_personalization"
-			title="Personalization"
-			label="Themes, Wallpapers, Lock Screen"
+			title="personalization"
+			label="personalization_summary"
 			settings="personalization"
 		/>
 		<settings_list_item
 			icon="img_notification"
-			title="Notification"
-			label="Notification, Sounds &amp; tests"
+			title="notification"
+			label="notifications_summary"
 			settings="notifications"
 		/>
 		<settings_list_item
 			icon="icon_settings_apps"
-			title="Apps"
-			label="Built-in apps, app management"
+			title="apps"
+			label="apps_summary"
 			settings="apps"
 		/>
 		<settings_list_item
 			icon="icon_settings_time"
-			title="Time &amp; Language"
-			label="Date, time, device language"
+			title="time_language"
+			label="time_language_summary"
 			settings="time"
 		/>
 		<settings_list_item
 			icon="icon_settings_accounts"
-			title="Accounts"
-			label="Device profile, sign-in"
+			title="accounts"
+			label="accounts_summary"
 			settings="accounts"
 		/>
 		<settings_list_item
 			icon="icon_settings_updates"
-			title="Updates"
-			label="Firmware updates &amp; installation"
+			title="updates"
+			label="updates_summary"
 			settings="updates"
 		/>
 		<settings_list_item
 			icon="icon_settings_about"
-			title="About"
-			label="System information"
+			title="about"
+			label="system_information"
 			settings="about"
 		/>
 	</view>

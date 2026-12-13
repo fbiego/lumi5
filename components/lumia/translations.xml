@@ -1,6 +1,2973 @@
-<!-- Translations for each language. Reference a tag with translation_tag="..." on a widget. -->
-<translations languages="en de">
-	<translation tag="dog" char_count="40" en="This is a dog" de="Das ist ein Hund" />
-	<translation tag="cat" char_count="40" en="A curious little cat" de="Eine neugierige kleine Katze" />
-	<translation tag="house" char_count="40" en="The house is cozy and warm" de="Das Haus ist gemütlich und warm" />
+<!-- Translation tags used by Lumia screens, components, and firmware. -->
+<translations languages="en de pt hu fr es">
+	<translation
+		tag="about"
+		en="About"
+		de="Info"
+		pt="Acerca de"
+		hu="Névjegy"
+		fr="À propos"
+		es="Acerca de"
+	/>
+	<translation
+		tag="accent_color"
+		en="Accent Color"
+		de="Akzentfarbe"
+		pt="Cor de destaque"
+		hu="Kiemelőszín"
+		fr="Couleur d’accentuation"
+		es="Color de énfasis"
+	/>
+	<translation
+		tag="accounts"
+		en="Accounts"
+		de="Konten"
+		pt="Contas"
+		hu="Fiókok"
+		fr="Comptes"
+		es="Cuentas"
+	/>
+	<translation
+		tag="accounts_summary"
+		en="Device profile, sign-in"
+		de="Geräteprofil, Anmeldung"
+		pt="Perfil do dispositivo, início de sessão"
+		hu="Eszközprofil, bejelentkezés"
+		fr="Profil de l’appareil, connexion"
+		es="Perfil del dispositivo, inicio de sesión"
+	/>
+	<translation
+		tag="add_stream_link"
+		en="Add stream link"
+		de="Stream-Link hinzufügen"
+		pt="Adicionar ligação de rádio"
+		hu="Adás hivatkozásának hozzáadása"
+		fr="Ajouter un lien de diffusion"
+		es="Añadir enlace de emisión"
+	/>
+	<translation
+		tag="airplane_mode"
+		en="Airplane"
+		de="Flugmodus"
+		pt="Modo de avião"
+		hu="Repülőgép mód"
+		fr="Mode avion"
+		es="Modo avión"
+	/>
+	<translation
+		tag="alarm_choices"
+		en="Once&#10;Weekdays&#10;Weekends&#10;Daily"
+		de="Einmal&#10;Werktags&#10;Am Wochenende&#10;Täglich"
+		pt="Uma vez&#10;Dias úteis&#10;Fim de semana&#10;Diariamente"
+		hu="Egyszer&#10;Hétköznap&#10;Hétvégén&#10;Naponta"
+		fr="Une fois&#10;Jours ouvrés&#10;Week-end&#10;Tous les jours"
+		es="Una vez&#10;Días laborables&#10;Fines de semana&#10;A diario"
+	/>
+	<translation
+		tag="alarm_weekdays"
+		en="Morning  /  Weekdays"
+		de="Morgens  /  Werktage"
+		pt="Manhã  /  Dias úteis"
+		hu="Reggel  /  Hétköznapok"
+		fr="Matin  /  Jours ouvrés"
+		es="Mañana  /  Días laborables"
+	/>
+	<translation
+		tag="alarm_weekend"
+		en="Weekend  /  Saturday and Sunday"
+		de="Wochenende  /  Samstag und Sonntag"
+		pt="Fim de semana  /  Sábado e domingo"
+		hu="Hétvége  /  Szombat és vasárnap"
+		fr="Week-end  /  Samedi et dimanche"
+		es="Fin de semana  /  Sábado y domingo"
+	/>
+	<translation
+		tag="alarms"
+		en="Alarms"
+		de="Wecker"
+		pt="Alarmes"
+		hu="Ébresztők"
+		fr="Alarmes"
+		es="Alarmas"
+	/>
+	<translation
+		tag="albums"
+		en="Albums"
+		de="Alben"
+		pt="Álbuns"
+		hu="Albumok"
+		fr="Albums"
+		es="Álbumes"
+	/>
+	<translation
+		tag="amber"
+		en="Amber"
+		de="Bernstein"
+		pt="Âmbar"
+		hu="Borostyán"
+		fr="Ambre"
+		es="Ámbar"
+	/>
+	<translation
+		tag="antenna"
+		en="Antenna"
+		de="Antenne"
+		pt="Antena"
+		hu="Antenna"
+		fr="Antenne"
+		es="Antena"
+	/>
+	<translation
+		tag="antenna_info"
+		en="The Tab5 supports its internal antenna or an external MMCX antenna."
+		de="Das Tab5 unterstützt die interne oder eine externe MMCX-Antenne."
+		pt="O Tab5 suporta a antena interna ou uma antena MMCX externa."
+		hu="A Tab5 belső vagy külső MMCX-antennát használhat."
+		fr="Le Tab5 accepte son antenne interne ou une antenne MMCX externe."
+		es="La Tab5 admite su antena interna o una antena MMCX externa."
+	/>
+	<translation
+		tag="antenna_specs"
+		en="Built-in 3D antenna &amp; MMCX external antenna port"
+		de="Integrierte 3D-Antenne und externer MMCX-Anschluss"
+		pt="Antena 3D integrada e porta MMCX para antena externa"
+		hu="Beépített 3D antenna és külső MMCX antennacsatlakozó"
+		fr="Antenne 3D intégrée et connecteur MMCX externe"
+		es="Antena 3D integrada y puerto MMCX para antena externa"
+	/>
+	<translation
+		tag="app_choices"
+		en="Settings&#10;Camera&#10;Files&#10;Recorder"
+		de="Einstellungen&#10;Kamera&#10;Dateien&#10;Diktiergerät"
+		pt="Definições&#10;Câmara&#10;Ficheiros&#10;Gravador"
+		hu="Beállítások&#10;Kamera&#10;Fájlok&#10;Hangrögzítő"
+		fr="Paramètres&#10;Appareil photo&#10;Fichiers&#10;Enregistreur"
+		es="Configuración&#10;Cámara&#10;Archivos&#10;Grabadora"
+	/>
+	<translation
+		tag="app_details"
+		en="App details"
+		de="App-Details"
+		pt="Detalhes da aplicação"
+		hu="Alkalmazás adatai"
+		fr="Détails de l’application"
+		es="Detalles de la aplicación"
+	/>
+	<translation
+		tag="app_management"
+		en="App management"
+		de="App-Verwaltung"
+		pt="Gestão de aplicações"
+		hu="Alkalmazáskezelés"
+		fr="Gestion des applications"
+		es="Gestión de aplicaciones"
+	/>
+	<translation
+		tag="apps"
+		en="Apps"
+		de="Apps"
+		pt="Aplicações"
+		hu="Alkalmazások"
+		fr="Applications"
+		es="Aplicaciones"
+	/>
+	<translation
+		tag="apps_summary"
+		en="Built-in apps, app management"
+		de="Vorinstallierte Apps und Verwaltung"
+		pt="Aplicações integradas e gestão"
+		hu="Beépített alkalmazások és kezelés"
+		fr="Applications intégrées et gestion"
+		es="Aplicaciones integradas y gestión"
+	/>
+	<translation
+		tag="audio_codec_specs"
+		en="ES8388 audio codec"
+		de="ES8388-Audiocodec"
+		pt="Codec de áudio ES8388"
+		hu="ES8388 audiokodek"
+		fr="Codec audio ES8388"
+		es="Códec de audio ES8388"
+	/>
+	<translation
+		tag="auto_rotate"
+		en="Auto Rotate"
+		de="Automatisch drehen"
+		pt="Rotação automática"
+		hu="Automatikus forgatás"
+		fr="Rotation automatique"
+		es="Rotación automática"
+	/>
+	<translation
+		tag="automatic_time"
+		en="Set time automatically"
+		de="Uhrzeit automatisch einstellen"
+		pt="Definir a hora automaticamente"
+		hu="Idő automatikus beállítása"
+		fr="Régler l’heure automatiquement"
+		es="Ajustar la hora automáticamente"
+	/>
+	<translation
+		tag="available_networks"
+		en="Available networks"
+		de="Verfügbare Netzwerke"
+		pt="Redes disponíveis"
+		hu="Elérhető hálózatok"
+		fr="Réseaux disponibles"
+		es="Redes disponibles"
+	/>
+	<translation
+		tag="average"
+		en="Average"
+		de="Durchschnitt"
+		pt="Média"
+		hu="Átlag"
+		fr="Moyenne"
+		es="Promedio"
+	/>
+	<translation
+		tag="battery"
+		en="Battery"
+		de="Akku"
+		pt="Bateria"
+		hu="Akkumulátor"
+		fr="Batterie"
+		es="Batería"
+	/>
+	<translation
+		tag="boards"
+		en="Boards"
+		de="Boards"
+		pt="Placas"
+		hu="Fejlesztőpanelek"
+		fr="Cartes"
+		es="Placas"
+	/>
+	<translation
+		tag="brightness"
+		en="Brightness"
+		de="Helligkeit"
+		pt="Brilho"
+		hu="Fényerő"
+		fr="Luminosité"
+		es="Brillo"
+	/>
+	<translation
+		tag="brown"
+		en="Brown"
+		de="Braun"
+		pt="Castanho"
+		hu="Barna"
+		fr="Marron"
+		es="Marrón"
+	/>
+	<translation
+		tag="browse_boards"
+		en="Browse Boards"
+		de="Boards ansehen"
+		pt="Ver placas"
+		hu="Panelek böngészése"
+		fr="Voir les cartes"
+		es="Ver placas"
+	/>
+	<translation
+		tag="browse_manufacturers"
+		en="Browse Manufacturers"
+		de="Hersteller ansehen"
+		pt="Ver fabricantes"
+		hu="Gyártók böngészése"
+		fr="Voir les fabricants"
+		es="Ver fabricantes"
+	/>
+	<translation
+		tag="browse_packages"
+		en="Browse packages on microSD"
+		de="Pakete auf microSD ansehen"
+		pt="Ver pacotes no microSD"
+		hu="Csomagok böngészése a microSD-n"
+		fr="Consulter les paquets sur microSD"
+		es="Ver paquetes en microSD"
+	/>
+	<translation
+		tag="browse_projects"
+		en="Browse Projects"
+		de="Projekte ansehen"
+		pt="Ver projetos"
+		hu="Projektek böngészése"
+		fr="Voir les projets"
+		es="Ver proyectos"
+	/>
+	<translation
+		tag="browse_utilities"
+		en="Browse lightweight utilities for your tablet."
+		de="Kompakte Tools für dein Tablet entdecken."
+		pt="Descobre utilitários leves para o tablet."
+		hu="Könnyű segédprogramok a táblagéphez."
+		fr="Découvrez des utilitaires légers pour votre tablette."
+		es="Explora utilidades ligeras para tu tableta."
+	/>
+	<translation
+		tag="bubble_level"
+		en="Bubble level"
+		de="Libelle"
+		pt="Nível de bolha"
+		hu="Buborékos vízmérték"
+		fr="Niveau à bulle"
+		es="Nivel de burbuja"
+	/>
+	<translation
+		tag="build_version"
+		en="Build version: %u"
+		de="Build-Version: %u"
+		pt="Compilação: %u"
+		hu="Buildszám: %u"
+		fr="Numéro de build : %u"
+		es="Compilación: %u"
+	/>
+	<translation
+		tag="built_in_apps"
+		en="Built-in apps"
+		de="Vorinstallierte Apps"
+		pt="Aplicações integradas"
+		hu="Beépített alkalmazások"
+		fr="Applications intégrées"
+		es="Aplicaciones integradas"
+	/>
+	<translation
+		tag="calculator"
+		en="Calculator"
+		de="Rechner"
+		pt="Calculadora"
+		hu="Számológép"
+		fr="Calculatrice"
+		es="Calculadora"
+	/>
+	<translation
+		tag="calendar"
+		en="Calendar"
+		de="Kalender"
+		pt="Calendário"
+		hu="Naptár"
+		fr="Calendrier"
+		es="Calendario"
+	/>
+	<translation
+		tag="calibrate"
+		en="Calibrate"
+		de="Kalibrieren"
+		pt="Calibrar"
+		hu="Kalibrálás"
+		fr="Étalonner"
+		es="Calibrar"
+	/>
+	<translation
+		tag="call"
+		en="Call"
+		de="Anrufen"
+		pt="Ligar"
+		hu="Hívás"
+		fr="Appeler"
+		es="Llamar"
+	/>
+	<translation
+		tag="camera"
+		en="Camera"
+		de="Kamera"
+		pt="Câmara"
+		hu="Kamera"
+		fr="Appareil photo"
+		es="Cámara"
+	/>
+	<translation
+		tag="camera_roll"
+		en="Camera roll"
+		de="Aufnahmen"
+		pt="Rolo da câmara"
+		hu="Kameraképek"
+		fr="Pellicule"
+		es="Carrete"
+	/>
+	<translation
+		tag="camera_specs"
+		en="SC2356 2MP camera"
+		de="SC2356-Kamera mit 2 MP"
+		pt="Câmara SC2356 de 2 MP"
+		hu="SC2356 kamera, 2 MP"
+		fr="Caméra SC2356 de 2 Mpx"
+		es="Cámara SC2356 de 2 MP"
+	/>
+	<translation
+		tag="cancel"
+		en="Cancel"
+		de="Abbrechen"
+		pt="Cancelar"
+		hu="Mégse"
+		fr="Annuler"
+		es="Cancelar"
+	/>
+	<translation
+		tag="check_automatically"
+		en="Check automatically"
+		de="Automatisch prüfen"
+		pt="Procurar automaticamente"
+		hu="Automatikus keresés"
+		fr="Vérifier automatiquement"
+		es="Buscar automáticamente"
+	/>
+	<translation
+		tag="check_updates"
+		en="Check for updates"
+		de="Nach Updates suchen"
+		pt="Procurar atualizações"
+		hu="Frissítések keresése"
+		fr="Rechercher des mises à jour"
+		es="Buscar actualizaciones"
+	/>
+	<translation
+		tag="choose_city"
+		en="Choose city"
+		de="Stadt wählen"
+		pt="Escolher cidade"
+		hu="Város kiválasztása"
+		fr="Choisir une ville"
+		es="Elegir ciudad"
+	/>
+	<translation
+		tag="clear_history"
+		en="Clear history"
+		de="Verlauf löschen"
+		pt="Limpar histórico"
+		hu="Előzmények törlése"
+		fr="Effacer l’historique"
+		es="Borrar historial"
+	/>
+	<translation
+		tag="clock"
+		en="Clock"
+		de="Uhr"
+		pt="Relógio"
+		hu="Óra"
+		fr="Horloge"
+		es="Reloj"
+	/>
+	<translation
+		tag="cobalt"
+		en="Cobalt"
+		de="Kobalt"
+		pt="Cobalto"
+		hu="Kobalt"
+		fr="Cobalt"
+		es="Cobalto"
+	/>
+	<translation
+		tag="connectivity"
+		en="Connectivity"
+		de="Verbindungen"
+		pt="Conectividade"
+		hu="Kapcsolatok"
+		fr="Connectivité"
+		es="Conectividad"
+	/>
+	<translation
+		tag="connectivity_summary"
+		en="Wi-Fi, antenna"
+		de="Wi-Fi, Antenne"
+		pt="Wi-Fi, antena"
+		hu="Wi-Fi, antenna"
+		fr="Wi-Fi, antenne"
+		es="Wi-Fi, antena"
+	/>
+	<translation
+		tag="contacts"
+		en="Contacts"
+		de="Kontakte"
+		pt="Contactos"
+		hu="Névjegyek"
+		fr="Contacts"
+		es="Contactos"
+	/>
+	<translation
+		tag="countdown"
+		en="Countdown"
+		de="Countdown"
+		pt="Contagem decrescente"
+		hu="Visszaszámlálás"
+		fr="Compte à rebours"
+		es="Cuenta atrás"
+	/>
+	<translation
+		tag="crimson"
+		en="Crimson"
+		de="Karminrot"
+		pt="Carmesim"
+		hu="Karmazsin"
+		fr="Cramoisi"
+		es="Carmesí"
+	/>
+	<translation
+		tag="current_date_time"
+		en="Current date and time"
+		de="Aktuelles Datum und Uhrzeit"
+		pt="Data e hora atuais"
+		hu="Jelenlegi dátum és idő"
+		fr="Date et heure actuelles"
+		es="Fecha y hora actuales"
+	/>
+	<translation
+		tag="cyan"
+		en="Cyan"
+		de="Cyan"
+		pt="Ciano"
+		hu="Cián"
+		fr="Cyan"
+		es="Cian"
+	/>
+	<translation
+		tag="dark_mode"
+		en="Dark Mode"
+		de="Dunkelmodus"
+		pt="Modo escuro"
+		hu="Sötét mód"
+		fr="Mode sombre"
+		es="Modo oscuro"
+	/>
+	<translation
+		tag="device"
+		en="Device"
+		de="Gerät"
+		pt="Dispositivo"
+		hu="Eszköz"
+		fr="Appareil"
+		es="Dispositivo"
+	/>
+	<translation
+		tag="device_clock"
+		en="Device clock"
+		de="Geräteuhr"
+		pt="Relógio do dispositivo"
+		hu="Eszköz órája"
+		fr="Horloge de l’appareil"
+		es="Reloj del dispositivo"
+	/>
+	<translation
+		tag="device_lock"
+		en="Device Lock"
+		de="Gerätesperre"
+		pt="Bloqueio do dispositivo"
+		hu="Eszközzár"
+		fr="Verrouillage de l’appareil"
+		es="Bloqueo del dispositivo"
+	/>
+	<translation
+		tag="device_profile"
+		en="Device profile"
+		de="Geräteprofil"
+		pt="Perfil do dispositivo"
+		hu="Eszközprofil"
+		fr="Profil de l’appareil"
+		es="Perfil del dispositivo"
+	/>
+	<translation
+		tag="devices"
+		en="Devices"
+		de="Geräte"
+		pt="Dispositivos"
+		hu="Eszközök"
+		fr="Appareils"
+		es="Dispositivos"
+	/>
+	<translation
+		tag="devices_summary"
+		en="USB, microSD, expansion"
+		de="USB, microSD, Erweiterung"
+		pt="USB, microSD, expansão"
+		hu="USB, microSD, bővítés"
+		fr="USB, microSD, extension"
+		es="USB, microSD, expansión"
+	/>
+	<translation
+		tag="display_specs"
+		en="5-inch IPS TFT display, resolution 1280x720 (720P)"
+		de="5-Zoll-IPS-TFT-Display, 1280 × 720 (720p)"
+		pt="Ecrã IPS TFT de 5 polegadas, 1280 × 720 (720p)"
+		hu="5 hüvelykes IPS TFT kijelző, 1280 × 720 (720p)"
+		fr="Écran IPS TFT 5 pouces, 1280 × 720 (720p)"
+		es="Pantalla IPS TFT de 5 pulgadas, 1280 × 720 (720p)"
+	/>
+	<translation
+		tag="double_tap_wake"
+		en="Double tap to wakeup"
+		de="Zum Aufwecken doppelt tippen"
+		pt="Tocar duas vezes para ativar"
+		hu="Ébresztés dupla koppintással"
+		fr="Toucher deux fois pour réveiller"
+		es="Tocar dos veces para activar"
+	/>
+	<translation
+		tag="eject"
+		en="Eject"
+		de="Auswerfen"
+		pt="Ejetar"
+		hu="Kiadás"
+		fr="Éjecter"
+		es="Expulsar"
+	/>
+	<translation
+		tag="eject_card"
+		en="Eject card"
+		de="Karte auswerfen"
+		pt="Ejetar cartão"
+		hu="Kártya kiadása"
+		fr="Éjecter la carte"
+		es="Expulsar tarjeta"
+	/>
+	<translation
+		tag="elapsed_time"
+		en="Elapsed time"
+		de="Verstrichene Zeit"
+		pt="Tempo decorrido"
+		hu="Eltelt idő"
+		fr="Temps écoulé"
+		es="Tiempo transcurrido"
+	/>
+	<translation
+		tag="emerald"
+		en="Emerald"
+		de="Smaragd"
+		pt="Esmeralda"
+		hu="Smaragd"
+		fr="Émeraude"
+		es="Esmeralda"
+	/>
+	<translation
+		tag="enable"
+		en="Enable"
+		de="Aktivieren"
+		pt="Ativar"
+		hu="Engedélyezés"
+		fr="Activer"
+		es="Activar"
+	/>
+	<translation
+		tag="enable_screen_lock"
+		en="Enable screen lock"
+		de="Bildschirmsperre aktivieren"
+		pt="Ativar bloqueio de ecrã"
+		hu="Képernyőzár bekapcsolása"
+		fr="Activer le verrouillage de l’écran"
+		es="Activar bloqueo de pantalla"
+	/>
+	<translation
+		tag="esp32_c6_specs"
+		en="ESP32-C6 wireless module 2.4 GHz Wi-Fi 6"
+		de="ESP32-C6-Funkmodul mit 2,4-GHz-Wi-Fi 6"
+		pt="Módulo sem fios ESP32-C6 com Wi-Fi 6 a 2,4 GHz"
+		hu="ESP32-C6 vezeték nélküli modul, 2,4 GHz-es Wi-Fi 6"
+		fr="Module sans fil ESP32-C6, Wi-Fi 6 à 2,4 GHz"
+		es="Módulo inalámbrico ESP32-C6 con Wi-Fi 6 de 2,4 GHz"
+	/>
+	<translation
+		tag="esp32_p4_specs"
+		en="ESP32-P4 dual-core MCU"
+		de="ESP32-P4-Dual-Core-Mikrocontroller"
+		pt="Microcontrolador ESP32-P4 de dois núcleos"
+		hu="Kétmagos ESP32-P4 mikrovezérlő"
+		fr="Microcontrôleur ESP32-P4 double cœur"
+		es="Microcontrolador ESP32-P4 de doble núcleo"
+	/>
+	<translation
+		tag="espnow_wifi_info"
+		en="Turning on ESP-NOW disables Wi-Fi unless it is connected on channel 1."
+		de="Beim Aktivieren von ESP-NOW wird Wi-Fi deaktiviert, wenn es nicht auf Kanal 1 verbunden ist."
+		pt="Ativar o ESP-NOW desliga o Wi-Fi se a ligação não estiver no canal 1."
+		hu="Az ESP-NOW bekapcsolásakor a Wi-Fi kikapcsol, ha nem az 1. csatornán kapcsolódik."
+		fr="L’activation d’ESP-NOW coupe le Wi-Fi si la connexion n’utilise pas le canal 1."
+		es="Al activar ESP-NOW se desactiva el Wi-Fi si la conexión no usa el canal 1."
+	/>
+	<translation
+		tag="espverse_board_count"
+		en="Boards: %u"
+		de="Boards: %u"
+		pt="Placas: %u"
+		hu="Fejlesztőpanelek: %u"
+		fr="Cartes : %u"
+		es="Placas: %u"
+	/>
+	<translation
+		tag="espverse_flash_count"
+		en="Flashes: %u"
+		de="Flash-Vorgänge: %u"
+		pt="Gravações: %u"
+		hu="Firmware-írások: %u"
+		fr="Installations : %u"
+		es="Flasheos: %u"
+	/>
+	<translation
+		tag="espverse_stats"
+		en="ESPverse Stats"
+		de="ESPverse-Statistik"
+		pt="Estatísticas do ESPverse"
+		hu="ESPverse-statisztikák"
+		fr="Statistiques ESPverse"
+		es="Estadísticas de ESPverse"
+	/>
+	<translation
+		tag="example_alarms"
+		en="Example alarms"
+		de="Beispielwecker"
+		pt="Exemplos de alarmes"
+		hu="Példaébresztők"
+		fr="Exemples d’alarmes"
+		es="Ejemplos de alarmas"
+	/>
+	<translation
+		tag="expansion"
+		en="Expansion"
+		de="Erweiterung"
+		pt="Expansão"
+		hu="Bővítés"
+		fr="Extension"
+		es="Expansión"
+	/>
+	<translation
+		tag="expansion_info"
+		en="RS-485, Port A, and M5-Bus for supported peripherals."
+		de="RS-485, Port A und M5-Bus für kompatible Peripherie."
+		pt="RS-485, Porta A e M5-Bus para periféricos compatíveis."
+		hu="RS-485, A port és M5-Bus a támogatott perifériákhoz."
+		fr="RS-485, port A et M5-Bus pour les périphériques compatibles."
+		es="RS-485, puerto A y M5-Bus para periféricos compatibles."
+	/>
+	<translation
+		tag="external_antenna"
+		en="External Antenna"
+		de="Externe Antenne"
+		pt="Antena externa"
+		hu="Külső antenna"
+		fr="Antenne externe"
+		es="Antena externa"
+	/>
+	<translation
+		tag="external_storage"
+		en="External storage"
+		de="Externer Speicher"
+		pt="Armazenamento externo"
+		hu="Külső tároló"
+		fr="Stockage externe"
+		es="Almacenamiento externo"
+	/>
+	<translation
+		tag="featured"
+		en="Featured"
+		de="Empfohlen"
+		pt="Em destaque"
+		hu="Kiemelt"
+		fr="À la une"
+		es="Destacados"
+	/>
+	<translation
+		tag="files"
+		en="Files"
+		de="Dateien"
+		pt="Ficheiros"
+		hu="Fájlok"
+		fr="Fichiers"
+		es="Archivos"
+	/>
+	<translation
+		tag="firmware_version"
+		en="Firmware version: %s"
+		de="Firmware-Version: %s"
+		pt="Versão do firmware: %s"
+		hu="Firmware-verzió: %s"
+		fr="Version du micrologiciel : %s"
+		es="Versión del firmware: %s"
+	/>
+	<translation
+		tag="first_item"
+		en="First item"
+		de="Erstes Element"
+		pt="Primeiro item"
+		hu="Első elem"
+		fr="Premier élément"
+		es="Primer elemento"
+	/>
+	<translation
+		tag="flash_psram_specs"
+		en="16MB Flash &amp; 32MB Octal PSRAM"
+		de="16 MB Flash und 32 MB Octal-PSRAM"
+		pt="16 MB de flash e 32 MB de PSRAM octal"
+		hu="16 MB flash és 32 MB oktális PSRAM"
+		fr="16 Mo de flash et 32 Mo de PSRAM octale"
+		es="16 MB de flash y 32 MB de PSRAM octal"
+	/>
+	<translation
+		tag="flashes"
+		en="Flashes"
+		de="Flash-Vorgänge"
+		pt="Gravações"
+		hu="Firmware-írások"
+		fr="Installations"
+		es="Flasheos"
+	/>
+	<translation
+		tag="focus"
+		en="Focus"
+		de="Fokus"
+		pt="Concentração"
+		hu="Fókusz"
+		fr="Concentration"
+		es="Concentración"
+	/>
+	<translation
+		tag="folder"
+		en="Folder"
+		de="Ordner"
+		pt="Pasta"
+		hu="Mappa"
+		fr="Dossier"
+		es="Carpeta"
+	/>
+	<translation
+		tag="green"
+		en="Green"
+		de="Grün"
+		pt="Verde"
+		hu="Zöld"
+		fr="Vert"
+		es="Verde"
+	/>
+	<translation
+		tag="hide_navigation_swipe"
+		en="Swipe to hide Navigation bar"
+		de="Wischen, um die Navigationsleiste auszublenden"
+		pt="Deslizar para ocultar a barra de navegação"
+		hu="Navigációs sáv elrejtése csúsztatással"
+		fr="Balayer pour masquer la barre de navigation"
+		es="Deslizar para ocultar la barra de navegación"
+	/>
+	<translation
+		tag="history"
+		en="History"
+		de="Verlauf"
+		pt="Histórico"
+		hu="Előzmények"
+		fr="Historique"
+		es="Historial"
+	/>
+	<translation
+		tag="home_screen"
+		en="Home Screen"
+		de="Startbildschirm"
+		pt="Ecrã inicial"
+		hu="Kezdőképernyő"
+		fr="Écran d’accueil"
+		es="Pantalla de inicio"
+	/>
+	<translation
+		tag="home_tiles_opacity"
+		en="Home tiles opacity"
+		de="Deckkraft der Startkacheln"
+		pt="Opacidade dos mosaicos do ecrã inicial"
+		hu="Kezdőképernyő-csempék átlátszatlansága"
+		fr="Opacité des vignettes d’accueil"
+		es="Opacidad de los mosaicos de inicio"
+	/>
+	<translation
+		tag="import_microsd"
+		en="Import from microSD"
+		de="Von microSD importieren"
+		pt="Importar do microSD"
+		hu="Importálás microSD-ről"
+		fr="Importer depuis la carte microSD"
+		es="Importar desde microSD"
+	/>
+	<translation
+		tag="imported"
+		en="Imported"
+		de="Importiert"
+		pt="Importadas"
+		hu="Importált"
+		fr="Importées"
+		es="Importadas"
+	/>
+	<translation
+		tag="imu_specs"
+		en="BMI270 6-axis sensor"
+		de="BMI270-Sensor mit 6 Achsen"
+		pt="Sensor BMI270 de 6 eixos"
+		hu="BMI270 6 tengelyes érzékelő"
+		fr="Capteur BMI270 à 6 axes"
+		es="Sensor BMI270 de 6 ejes"
+	/>
+	<translation
+		tag="indigo"
+		en="Indigo"
+		de="Indigo"
+		pt="Índigo"
+		hu="Indigó"
+		fr="Indigo"
+		es="Índigo"
+	/>
+	<translation
+		tag="inspect_rs485"
+		en="Inspect RS-485 traffic"
+		de="RS-485-Daten prüfen"
+		pt="Analisar tráfego RS-485"
+		hu="RS-485-forgalom vizsgálata"
+		fr="Examiner le trafic RS-485"
+		es="Inspeccionar el tráfico RS-485"
+	/>
+	<translation
+		tag="internet_radio"
+		en="Internet Radio"
+		de="Internetradio"
+		pt="Rádio online"
+		hu="Internetrádió"
+		fr="Radio Internet"
+		es="Radio por Internet"
+	/>
+	<translation
+		tag="items"
+		en="Items"
+		de="Elemente"
+		pt="Itens"
+		hu="Elemek"
+		fr="Éléments"
+		es="Elementos"
+	/>
+	<translation
+		tag="keep_screen_charging"
+		en="Keep screen on if charger is connected"
+		de="Bildschirm beim Laden eingeschaltet lassen"
+		pt="Manter o ecrã ligado durante o carregamento"
+		hu="Kijelző bekapcsolva tartása töltés közben"
+		fr="Laisser l’écran allumé pendant la charge"
+		es="Mantener la pantalla encendida durante la carga"
+	/>
+	<translation
+		tag="keyboard_sounds"
+		en="Keyboard sounds"
+		de="Tastaturtöne"
+		pt="Sons do teclado"
+		hu="Billentyűzethangok"
+		fr="Sons du clavier"
+		es="Sonidos del teclado"
+	/>
+	<translation
+		tag="landscape"
+		en="Landscape"
+		de="Querformat"
+		pt="Horizontal"
+		hu="Fekvő"
+		fr="Paysage"
+		es="Horizontal"
+	/>
+	<translation
+		tag="language"
+		en="Language"
+		de="Sprache"
+		pt="Idioma"
+		hu="Nyelv"
+		fr="Langue"
+		es="Idioma"
+	/>
+	<translation
+		tag="language_choices"
+		en="English&#10;Deutsch&#10;Português&#10;Magyar&#10;Français&#10;Español"
+		de="English&#10;Deutsch&#10;Português&#10;Magyar&#10;Français&#10;Español"
+		pt="English&#10;Deutsch&#10;Português&#10;Magyar&#10;Français&#10;Español"
+		hu="English&#10;Deutsch&#10;Português&#10;Magyar&#10;Français&#10;Español"
+		fr="English&#10;Deutsch&#10;Português&#10;Magyar&#10;Français&#10;Español"
+		es="English&#10;Deutsch&#10;Português&#10;Magyar&#10;Français&#10;Español"
+	/>
+	<translation
+		tag="lap"
+		en="Lap"
+		de="Runde"
+		pt="Volta"
+		hu="Kör"
+		fr="Tour"
+		es="Vuelta"
+	/>
+	<translation
+		tag="laps"
+		en="Laps"
+		de="Runden"
+		pt="Voltas"
+		hu="Körök"
+		fr="Tours"
+		es="Vueltas"
+	/>
+	<translation
+		tag="length_mass_temperature"
+		en="Length, mass, and temperature"
+		de="Länge, Masse und Temperatur"
+		pt="Comprimento, massa e temperatura"
+		hu="Hosszúság, tömeg és hőmérséklet"
+		fr="Longueur, masse et température"
+		es="Longitud, masa y temperatura"
+	/>
+	<translation
+		tag="level"
+		en="Level"
+		de="Wasserwaage"
+		pt="Nível"
+		hu="Vízmérték"
+		fr="Niveau"
+		es="Nivel"
+	/>
+	<translation
+		tag="level_example"
+		en="The centered bubble is an example."
+		de="Die mittige Blase dient als Beispiel."
+		pt="A bolha centrada é um exemplo."
+		hu="A középen lévő buborék csak példa."
+		fr="La bulle centrée est un exemple."
+		es="La burbuja centrada es un ejemplo."
+	/>
+	<translation
+		tag="library"
+		en="Library"
+		de="Mediathek"
+		pt="Biblioteca"
+		hu="Könyvtár"
+		fr="Bibliothèque"
+		es="Biblioteca"
+	/>
+	<translation
+		tag="lime"
+		en="Lime"
+		de="Limette"
+		pt="Lima"
+		hu="Limezöld"
+		fr="Vert lime"
+		es="Verde lima"
+	/>
+	<translation
+		tag="loading"
+		en="Loading…"
+		de="Wird geladen…"
+		pt="A carregar…"
+		hu="Betöltés…"
+		fr="Chargement…"
+		es="Cargando…"
+	/>
+	<translation
+		tag="loading_totals"
+		en="Loading totals…"
+		de="Gesamtzahlen werden geladen…"
+		pt="A carregar os totais…"
+		hu="Összesítések betöltése…"
+		fr="Chargement des totaux…"
+		es="Cargando totales…"
+	/>
+	<translation
+		tag="locations"
+		en="Locations"
+		de="Speicherorte"
+		pt="Localizações"
+		hu="Helyek"
+		fr="Emplacements"
+		es="Ubicaciones"
+	/>
+	<translation
+		tag="lock_screen"
+		en="Lock Screen"
+		de="Sperrbildschirm"
+		pt="Ecrã de bloqueio"
+		hu="Zárolási képernyő"
+		fr="Écran verrouillé"
+		es="Pantalla de bloqueo"
+	/>
+	<translation
+		tag="magenta"
+		en="Magenta"
+		de="Magenta"
+		pt="Magenta"
+		hu="Bíbor"
+		fr="Magenta"
+		es="Magenta"
+	/>
+	<translation
+		tag="manufacturers"
+		en="Manufacturers"
+		de="Hersteller"
+		pt="Fabricantes"
+		hu="Gyártók"
+		fr="Fabricants"
+		es="Fabricantes"
+	/>
+	<translation
+		tag="mauve"
+		en="Mauve"
+		de="Malve"
+		pt="Malva"
+		hu="Mályva"
+		fr="Mauve"
+		es="Malva"
+	/>
+	<translation
+		tag="measurement"
+		en="Measurement"
+		de="Messung"
+		pt="Medição"
+		hu="Mérés"
+		fr="Mesure"
+		es="Medición"
+	/>
+	<translation
+		tag="messages"
+		en="Messages"
+		de="Nachrichten"
+		pt="Mensagens"
+		hu="Üzenetek"
+		fr="Messages"
+		es="Mensajes"
+	/>
+	<translation
+		tag="meter_response"
+		en="Fast response&#10;Slow response"
+		de="Schnelle Reaktion&#10;Langsame Reaktion"
+		pt="Resposta rápida&#10;Resposta lenta"
+		hu="Gyors válasz&#10;Lassú válasz"
+		fr="Réponse rapide&#10;Réponse lente"
+		es="Respuesta rápida&#10;Respuesta lenta"
+	/>
+	<translation
+		tag="microphone_input"
+		en="Microphone input"
+		de="Mikrofoneingang"
+		pt="Entrada do microfone"
+		hu="Mikrofonbemenet"
+		fr="Entrée microphone"
+		es="Entrada de micrófono"
+	/>
+	<translation
+		tag="microphone_specs"
+		en="ES7210 AEC dual microphones"
+		de="Zwei ES7210-AEC-Mikrofone"
+		pt="Dois microfones ES7210 com AEC"
+		hu="Két ES7210 mikrofon visszhangszűréssel"
+		fr="Deux micros ES7210 avec AEC"
+		es="Dos micrófonos ES7210 con AEC"
+	/>
+	<translation
+		tag="mount_card"
+		en="Mount card"
+		de="Karte einbinden"
+		pt="Montar cartão"
+		hu="Kártya csatolása"
+		fr="Monter la carte"
+		es="Montar tarjeta"
+	/>
+	<translation
+		tag="music"
+		en="Music"
+		de="Musik"
+		pt="Música"
+		hu="Zene"
+		fr="Musique"
+		es="Música"
+	/>
+	<translation
+		tag="music_categories"
+		en="Songs&#10;Albums&#10;Artists"
+		de="Titel&#10;Alben&#10;Interpreten"
+		pt="Faixas&#10;Álbuns&#10;Artistas"
+		hu="Dalok&#10;Albumok&#10;Előadók"
+		fr="Titres&#10;Albums&#10;Artistes"
+		es="Canciones&#10;Álbumes&#10;Artistas"
+	/>
+	<translation
+		tag="nav_theme_color"
+		en="Apply theme color to Navbar"
+		de="Designfarbe auf Navigationsleiste anwenden"
+		pt="Aplicar a cor do tema à barra de navegação"
+		hu="Témaszín alkalmazása a navigációs sávra"
+		fr="Appliquer la couleur du thème à la barre de navigation"
+		es="Aplicar el color del tema a la barra de navegación"
+	/>
+	<translation
+		tag="navigation_bar"
+		en="Navigation Bar"
+		de="Navigationsleiste"
+		pt="Barra de navegação"
+		hu="Navigációs sáv"
+		fr="Barre de navigation"
+		es="Barra de navegación"
+	/>
+	<translation
+		tag="new_alarm"
+		en="New alarm"
+		de="Neuer Wecker"
+		pt="Novo alarme"
+		hu="Új ébresztő"
+		fr="Nouvelle alarme"
+		es="Nueva alarma"
+	/>
+	<translation
+		tag="new_contact"
+		en="New contact"
+		de="Neuer Kontakt"
+		pt="Novo contacto"
+		hu="Új névjegy"
+		fr="Nouveau contact"
+		es="Nuevo contacto"
+	/>
+	<translation
+		tag="new_event"
+		en="New event"
+		de="Neuer Termin"
+		pt="Novo evento"
+		hu="Új esemény"
+		fr="Nouvel événement"
+		es="Nuevo evento"
+	/>
+	<translation
+		tag="new_folder"
+		en="New folder"
+		de="Neuer Ordner"
+		pt="Nova pasta"
+		hu="Új mappa"
+		fr="Nouveau dossier"
+		es="Nueva carpeta"
+	/>
+	<translation
+		tag="new_timer"
+		en="New timer"
+		de="Neuer Timer"
+		pt="Novo temporizador"
+		hu="Új időzítő"
+		fr="Nouveau minuteur"
+		es="Nuevo temporizador"
+	/>
+	<translation
+		tag="next"
+		en="Next"
+		de="Weiter"
+		pt="Seguinte"
+		hu="Következő"
+		fr="Suivant"
+		es="Siguiente"
+	/>
+	<translation
+		tag="next_three_days"
+		en="Next three days"
+		de="Nächste drei Tage"
+		pt="Próximos três dias"
+		hu="A következő három nap"
+		fr="Trois prochains jours"
+		es="Próximos tres días"
+	/>
+	<translation
+		tag="no_calculations"
+		en="No calculations yet."
+		de="Noch keine Berechnungen."
+		pt="Ainda sem cálculos."
+		hu="Még nincsenek számítások."
+		fr="Aucun calcul pour l’instant."
+		es="Aún no hay cálculos."
+	/>
+	<translation
+		tag="no_laps"
+		en="No laps recorded."
+		de="Keine Runden erfasst."
+		pt="Sem voltas registadas."
+		hu="Nincsenek rögzített körök."
+		fr="Aucun tour enregistré."
+		es="No se han registrado vueltas."
+	/>
+	<translation
+		tag="no_photos"
+		en="No photos in the library."
+		de="Keine Fotos in der Mediathek."
+		pt="Sem fotografias na biblioteca."
+		hu="Nincsenek fotók a könyvtárban."
+		fr="Aucune photo dans la bibliothèque."
+		es="No hay fotos en la biblioteca."
+	/>
+	<translation
+		tag="no_recordings"
+		en="No recordings yet."
+		de="Noch keine Aufnahmen."
+		pt="Ainda sem gravações."
+		hu="Még nincsenek felvételek."
+		fr="Aucun enregistrement pour l’instant."
+		es="Aún no hay grabaciones."
+	/>
+	<translation
+		tag="no_results"
+		en="No results found."
+		de="Keine Ergebnisse gefunden."
+		pt="Nenhum resultado encontrado."
+		hu="Nincs találat."
+		fr="Aucun résultat."
+		es="No se encontraron resultados."
+	/>
+	<translation
+		tag="no_track"
+		en="No track selected"
+		de="Kein Titel ausgewählt"
+		pt="Nenhuma faixa selecionada"
+		hu="Nincs kiválasztott zeneszám"
+		fr="Aucun titre sélectionné"
+		es="Ninguna pista seleccionada"
+	/>
+	<translation
+		tag="none"
+		en="None"
+		de="Keine"
+		pt="Nenhum"
+		hu="Nincs"
+		fr="Aucun"
+		es="Ninguno"
+	/>
+	<translation
+		tag="not_synced"
+		en="Not yet synced"
+		de="Noch nicht synchronisiert"
+		pt="Ainda não sincronizado"
+		hu="Még nincs szinkronizálva"
+		fr="Pas encore synchronisé"
+		es="Aún no se ha sincronizado"
+	/>
+	<translation
+		tag="notification"
+		en="Notification"
+		de="Benachrichtigung"
+		pt="Notificação"
+		hu="Értesítés"
+		fr="Notification"
+		es="Notificación"
+	/>
+	<translation
+		tag="notifications"
+		en="Notifications"
+		de="Benachrichtigungen"
+		pt="Notificações"
+		hu="Értesítések"
+		fr="Notifications"
+		es="Notificaciones"
+	/>
+	<translation
+		tag="notifications_summary"
+		en="Notification, Sounds &amp; tests"
+		de="Benachrichtigungen, Töne und Tests"
+		pt="Notificações, sons e testes"
+		hu="Értesítések, hangok és tesztek"
+		fr="Notifications, sons et tests"
+		es="Notificaciones, sonidos y pruebas"
+	/>
+	<translation
+		tag="olive"
+		en="Olive"
+		de="Olivgrün"
+		pt="Verde-azeitona"
+		hu="Olívazöld"
+		fr="Olive"
+		es="Verde oliva"
+	/>
+	<translation
+		tag="opacity"
+		en="Opacity"
+		de="Deckkraft"
+		pt="Opacidade"
+		hu="Átlátszatlanság"
+		fr="Opacité"
+		es="Opacidad"
+	/>
+	<translation
+		tag="orange"
+		en="Orange"
+		de="Orange"
+		pt="Laranja"
+		hu="Narancs"
+		fr="Orange"
+		es="Naranja"
+	/>
+	<translation
+		tag="orientation"
+		en="Orientation"
+		de="Ausrichtung"
+		pt="Orientação"
+		hu="Tájolás"
+		fr="Orientation"
+		es="Orientación"
+	/>
+	<translation
+		tag="ota_updates"
+		en="Over-the-air updates"
+		de="Drahtlose Updates"
+		pt="Atualizações sem fios"
+		hu="Vezeték nélküli frissítések"
+		fr="Mises à jour sans fil"
+		es="Actualizaciones inalámbricas"
+	/>
+	<translation
+		tag="pause"
+		en="Pause"
+		de="Pause"
+		pt="Pausa"
+		hu="Szünet"
+		fr="Pause"
+		es="Pausa"
+	/>
+	<translation
+		tag="peak"
+		en="Peak"
+		de="Spitzenwert"
+		pt="Pico"
+		hu="Csúcsérték"
+		fr="Pic"
+		es="Pico"
+	/>
+	<translation
+		tag="permissions"
+		en="Permissions"
+		de="Berechtigungen"
+		pt="Permissões"
+		hu="Engedélyek"
+		fr="Autorisations"
+		es="Permisos"
+	/>
+	<translation
+		tag="personalization"
+		en="Personalization"
+		de="Personalisierung"
+		pt="Personalização"
+		hu="Személyre szabás"
+		fr="Personnalisation"
+		es="Personalización"
+	/>
+	<translation
+		tag="personalization_summary"
+		en="Themes, Wallpapers, Lock Screen"
+		de="Designs, Hintergründe, Sperrbildschirm"
+		pt="Temas, fundos, ecrã de bloqueio"
+		hu="Témák, hátterek, zárolási képernyő"
+		fr="Thèmes, fonds d’écran, écran verrouillé"
+		es="Temas, fondos, pantalla de bloqueo"
+	/>
+	<translation
+		tag="phone"
+		en="Phone"
+		de="Telefon"
+		pt="Telefone"
+		hu="Telefon"
+		fr="Téléphone"
+		es="Teléfono"
+	/>
+	<translation
+		tag="photos"
+		en="Photos"
+		de="Fotos"
+		pt="Fotografias"
+		hu="Fotók"
+		fr="Photos"
+		es="Fotos"
+	/>
+	<translation
+		tag="pictures"
+		en="Pictures"
+		de="Bilder"
+		pt="Imagens"
+		hu="Képek"
+		fr="Images"
+		es="Imágenes"
+	/>
+	<translation
+		tag="pink"
+		en="Pink"
+		de="Rosa"
+		pt="Rosa"
+		hu="Rózsaszín"
+		fr="Rose"
+		es="Rosa"
+	/>
+	<translation
+		tag="pitch"
+		en="Pitch"
+		de="Nickwinkel"
+		pt="Inclinação longitudinal"
+		hu="Bólintás"
+		fr="Tangage"
+		es="Cabeceo"
+	/>
+	<translation
+		tag="play"
+		en="Play"
+		de="Abspielen"
+		pt="Reproduzir"
+		hu="Lejátszás"
+		fr="Lire"
+		es="Reproducir"
+	/>
+	<translation
+		tag="popup_banner"
+		en="Popup banner"
+		de="Pop-up-Banner"
+		pt="Faixa emergente"
+		hu="Felugró sáv"
+		fr="Bannière contextuelle"
+		es="Aviso emergente"
+	/>
+	<translation
+		tag="preview_build_version"
+		en="Build version: 2"
+		de="Build-Version: 2"
+		pt="Compilação: 2"
+		hu="Buildszám: 2"
+		fr="Numéro de build : 2"
+		es="Compilación: 2"
+	/>
+	<translation
+		tag="preview_firmware_version"
+		en="Firmware version: v1.1"
+		de="Firmware-Version: v1.1"
+		pt="Versão do firmware: v1.1"
+		hu="Firmware-verzió: v1.1"
+		fr="Version du micrologiciel : v1.1"
+		es="Versión del firmware: v1.1"
+	/>
+	<translation
+		tag="preview_lumia_version"
+		en="Lumia UI version: v0.4"
+		de="Lumia-Version: v0.4"
+		pt="Versão da interface Lumia: v0.4"
+		hu="Lumia felület verziója: v0.4"
+		fr="Version de l’interface Lumia : v0.4"
+		es="Versión de la interfaz Lumia: v0.4"
+	/>
+	<translation
+		tag="preview_lvgl_version"
+		en="LVGL version: v9.6.0"
+		de="LVGL-Version: v9.6.0"
+		pt="Versão do LVGL: v9.6.0"
+		hu="LVGL-verzió: v9.6.0"
+		fr="Version de LVGL : v9.6.0"
+		es="Versión de LVGL: v9.6.0"
+	/>
+	<translation
+		tag="preview_radio_version"
+		en="C6 Radio version: 1"
+		de="C6-Funkversion: 1"
+		pt="Versão do rádio C6: 1"
+		hu="C6 rádióverzió: 1"
+		fr="Version radio C6 : 1"
+		es="Versión de radio C6: 1"
+	/>
+	<translation
+		tag="preview_recovery_version"
+		en="Recovery version: 1"
+		de="Wiederherstellungsversion: 1"
+		pt="Versão de recuperação: 1"
+		hu="Helyreállítási verzió: 1"
+		fr="Version de récupération : 1"
+		es="Versión de recuperación: 1"
+	/>
+	<translation
+		tag="preview_unavailable"
+		en="Preview unavailable"
+		de="Vorschau nicht verfügbar"
+		pt="Pré-visualização indisponível"
+		hu="Az előnézet nem érhető el"
+		fr="Aperçu indisponible"
+		es="Vista previa no disponible"
+	/>
+	<translation
+		tag="previous"
+		en="Previous"
+		de="Zurück"
+		pt="Anterior"
+		hu="Előző"
+		fr="Précédent"
+		es="Anterior"
+	/>
+	<translation
+		tag="projects"
+		en="Projects"
+		de="Projekte"
+		pt="Projetos"
+		hu="Projektek"
+		fr="Projets"
+		es="Proyectos"
+	/>
+	<translation
+		tag="quick_timers"
+		en="Quick timers"
+		de="Schnelltimer"
+		pt="Temporizadores rápidos"
+		hu="Gyors időzítők"
+		fr="Minuteurs rapides"
+		es="Temporizadores rápidos"
+	/>
+	<translation
+		tag="radio_build_checking"
+		en="C6 radio build: Checking…"
+		de="C6-Funk-Build: wird geprüft…"
+		pt="Compilação do rádio C6: a verificar…"
+		hu="C6 rádió buildszáma: ellenőrzés…"
+		fr="Build radio C6 : vérification…"
+		es="Compilación de radio C6: comprobando…"
+	/>
+	<translation
+		tag="radio_build_number"
+		en="C6 radio build: %u"
+		de="C6-Funk-Build: %u"
+		pt="Compilação do rádio C6: %u"
+		hu="C6 rádió buildszáma: %u"
+		fr="Build radio C6 : %u"
+		es="Compilación de radio C6: %u"
+	/>
+	<translation
+		tag="radio_build_unavailable"
+		en="C6 radio build: Unavailable"
+		de="C6-Funk-Build: nicht verfügbar"
+		pt="Compilação do rádio C6: indisponível"
+		hu="C6 rádió buildszáma: nem érhető el"
+		fr="Build radio C6 : indisponible"
+		es="Compilación de radio C6: no disponible"
+	/>
+	<translation
+		tag="radio_build_unversioned"
+		en="C6 radio build: Unversioned"
+		de="C6-Funk-Build: ohne Version"
+		pt="Compilação do rádio C6: sem versão"
+		hu="C6 rádió buildszáma: nincs verziószám"
+		fr="Build radio C6 : sans version"
+		es="Compilación de radio C6: sin versión"
+	/>
+	<translation
+		tag="reboot_recovery"
+		en="Reboot to recovery"
+		de="Im Wiederherstellungsmodus neu starten"
+		pt="Reiniciar no modo de recuperação"
+		hu="Újraindítás helyreállítási módban"
+		fr="Redémarrer en mode récupération"
+		es="Reiniciar en modo de recuperación"
+	/>
+	<translation
+		tag="record"
+		en="Record"
+		de="Aufnehmen"
+		pt="Gravar"
+		hu="Felvétel"
+		fr="Enregistrer"
+		es="Grabar"
+	/>
+	<translation
+		tag="record_audio"
+		en="Record audio"
+		de="Audio aufnehmen"
+		pt="Gravar áudio"
+		hu="Hangfelvétel"
+		fr="Enregistrer du son"
+		es="Grabar audio"
+	/>
+	<translation
+		tag="record_formats"
+		en="WAV&#10;Compressed audio"
+		de="WAV&#10;Komprimiertes Audio"
+		pt="WAV&#10;Áudio comprimido"
+		hu="WAV&#10;Tömörített hang"
+		fr="WAV&#10;Audio compressé"
+		es="WAV&#10;Audio comprimido"
+	/>
+	<translation
+		tag="record_locations"
+		en="Save to microSD&#10;Save to internal storage"
+		de="Auf microSD speichern&#10;Im internen Speicher speichern"
+		pt="Guardar no microSD&#10;Guardar no armazenamento interno"
+		hu="Mentés microSD-re&#10;Mentés a belső tárolóra"
+		fr="Enregistrer sur microSD&#10;Enregistrer en mémoire interne"
+		es="Guardar en microSD&#10;Guardar en el almacenamiento interno"
+	/>
+	<translation
+		tag="recorder"
+		en="Recorder"
+		de="Diktiergerät"
+		pt="Gravador"
+		hu="Hangrögzítő"
+		fr="Enregistreur"
+		es="Grabadora"
+	/>
+	<translation
+		tag="recordings"
+		en="Recordings"
+		de="Aufnahmen"
+		pt="Gravações"
+		hu="Felvételek"
+		fr="Enregistrements"
+		es="Grabaciones"
+	/>
+	<translation
+		tag="recovery_build_number"
+		en="Recovery build: %u"
+		de="Wiederherstellungs-Build: %u"
+		pt="Compilação de recuperação: %u"
+		hu="Helyreállítási build: %u"
+		fr="Build de récupération : %u"
+		es="Compilación de recuperación: %u"
+	/>
+	<translation
+		tag="recovery_build_unknown"
+		en="Recovery build: Unknown"
+		de="Wiederherstellungs-Build: unbekannt"
+		pt="Compilação de recuperação: desconhecida"
+		hu="Helyreállítási build: ismeretlen"
+		fr="Build de récupération : inconnu"
+		es="Compilación de recuperación: desconocida"
+	/>
+	<translation
+		tag="red"
+		en="Red"
+		de="Rot"
+		pt="Vermelho"
+		hu="Piros"
+		fr="Rouge"
+		es="Rojo"
+	/>
+	<translation
+		tag="refresh"
+		en="Refresh"
+		de="Aktualisieren"
+		pt="Atualizar"
+		hu="Frissítés"
+		fr="Actualiser"
+		es="Actualizar"
+	/>
+	<translation
+		tag="refresh_weather"
+		en="Refresh weather"
+		de="Wetter aktualisieren"
+		pt="Atualizar meteorologia"
+		hu="Időjárás frissítése"
+		fr="Actualiser la météo"
+		es="Actualizar el tiempo"
+	/>
+	<translation
+		tag="removable_storage"
+		en="Removable storage"
+		de="Wechselspeicher"
+		pt="Armazenamento amovível"
+		hu="Cserélhető tároló"
+		fr="Stockage amovible"
+		es="Almacenamiento extraíble"
+	/>
+	<translation
+		tag="reset"
+		en="Reset"
+		de="Zurücksetzen"
+		pt="Repor"
+		hu="Visszaállítás"
+		fr="Réinitialiser"
+		es="Restablecer"
+	/>
+	<translation
+		tag="reset_peak"
+		en="Reset peak"
+		de="Spitzenwert zurücksetzen"
+		pt="Repor pico"
+		hu="Csúcsérték törlése"
+		fr="Réinitialiser le pic"
+		es="Restablecer el pico"
+	/>
+	<translation
+		tag="restart"
+		en="Restart"
+		de="Neustart"
+		pt="Reiniciar"
+		hu="Újraindítás"
+		fr="Redémarrer"
+		es="Reiniciar"
+	/>
+	<translation
+		tag="results_load_failed"
+		en="Could not load results. Tap to retry."
+		de="Ergebnisse konnten nicht geladen werden. Tippe für einen neuen Versuch."
+		pt="Não foi possível carregar os resultados. Toca para tentar novamente."
+		hu="Az eredmények betöltése sikertelen. Koppintson az újrapróbálkozáshoz."
+		fr="Impossible de charger les résultats. Touchez pour réessayer."
+		es="No se pudieron cargar los resultados. Toca para reintentar."
+	/>
+	<translation
+		tag="roll"
+		en="Roll"
+		de="Rollwinkel"
+		pt="Inclinação lateral"
+		hu="Billenés"
+		fr="Roulis"
+		es="Alabeo"
+	/>
+	<translation
+		tag="rs485_baud"
+		en="RS-485 baud rate"
+		de="RS-485-Baudrate"
+		pt="Taxa de transmissão RS-485"
+		hu="RS-485 átviteli sebesség"
+		fr="Débit RS-485"
+		es="Velocidad en baudios de RS-485"
+	/>
+	<translation
+		tag="rs485_specs"
+		en="RS485 interface"
+		de="RS-485-Schnittstelle"
+		pt="Interface RS-485"
+		hu="RS-485 interfész"
+		fr="Interface RS-485"
+		es="Interfaz RS-485"
+	/>
+	<translation
+		tag="rtc_specs"
+		en="RX8130CE real-time clock"
+		de="RX8130CE-Echtzeituhr"
+		pt="Relógio de tempo real RX8130CE"
+		hu="RX8130CE valós idejű óra"
+		fr="Horloge temps réel RX8130CE"
+		es="Reloj en tiempo real RX8130CE"
+	/>
+	<translation
+		tag="sample_catalog"
+		en="Sample catalog"
+		de="Beispielkatalog"
+		pt="Catálogo de exemplo"
+		hu="Példakatalógus"
+		fr="Catalogue d’exemple"
+		es="Catálogo de ejemplo"
+	/>
+	<translation
+		tag="sample_folder"
+		en="Example folder"
+		de="Beispielordner"
+		pt="Pasta de exemplo"
+		hu="Példamappa"
+		fr="Dossier d’exemple"
+		es="Carpeta de ejemplo"
+	/>
+	<translation
+		tag="sample_mobile"
+		en="Mobile  /  Example contact"
+		de="Mobil  /  Beispielkontakt"
+		pt="Telemóvel  /  Contacto de exemplo"
+		hu="Mobil  /  Példanévjegy"
+		fr="Mobile  /  Exemple de contact"
+		es="Móvil  /  Contacto de ejemplo"
+	/>
+	<translation
+		tag="sample_work"
+		en="Work  /  Example contact"
+		de="Geschäftlich  /  Beispielkontakt"
+		pt="Trabalho  /  Contacto de exemplo"
+		hu="Munkahely  /  Példanévjegy"
+		fr="Travail  /  Exemple de contact"
+		es="Trabajo  /  Contacto de ejemplo"
+	/>
+	<translation
+		tag="save"
+		en="Save"
+		de="Speichern"
+		pt="Guardar"
+		hu="Mentés"
+		fr="Enregistrer"
+		es="Guardar"
+	/>
+	<translation
+		tag="save_alarm"
+		en="Save alarm"
+		de="Wecker speichern"
+		pt="Guardar alarme"
+		hu="Ébresztő mentése"
+		fr="Enregistrer l’alarme"
+		es="Guardar alarma"
+	/>
+	<translation
+		tag="save_contact"
+		en="Save contact"
+		de="Kontakt speichern"
+		pt="Guardar contacto"
+		hu="Névjegy mentése"
+		fr="Enregistrer le contact"
+		es="Guardar contacto"
+	/>
+	<translation
+		tag="save_name"
+		en="Save name"
+		de="Namen speichern"
+		pt="Guardar nome"
+		hu="Név mentése"
+		fr="Enregistrer le nom"
+		es="Guardar nombre"
+	/>
+	<translation
+		tag="saved_alarms"
+		en="Saved alarms"
+		de="Gespeicherte Wecker"
+		pt="Alarmes guardados"
+		hu="Mentett ébresztők"
+		fr="Alarmes enregistrées"
+		es="Alarmas guardadas"
+	/>
+	<translation
+		tag="saved_stations"
+		en="Saved Stations"
+		de="Gespeicherte Sender"
+		pt="Estações guardadas"
+		hu="Mentett állomások"
+		fr="Stations enregistrées"
+		es="Emisoras guardadas"
+	/>
+	<translation
+		tag="scan_microsd"
+		en="Scan microSD"
+		de="microSD durchsuchen"
+		pt="Pesquisar no microSD"
+		hu="microSD keresése"
+		fr="Parcourir la carte microSD"
+		es="Explorar microSD"
+	/>
+	<translation
+		tag="scan_networks"
+		en="Scan for networks"
+		de="Nach Netzwerken suchen"
+		pt="Procurar redes"
+		hu="Hálózatok keresése"
+		fr="Rechercher des réseaux"
+		es="Buscar redes"
+	/>
+	<translation
+		tag="schedule"
+		en="Schedule"
+		de="Termine"
+		pt="Agenda"
+		hu="Program"
+		fr="Agenda"
+		es="Agenda"
+	/>
+	<translation
+		tag="screen_lock_sounds"
+		en="Screen lock sounds"
+		de="Töne der Bildschirmsperre"
+		pt="Sons do bloqueio de ecrã"
+		hu="Képernyőzár hangjai"
+		fr="Sons de verrouillage de l’écran"
+		es="Sonidos de bloqueo de pantalla"
+	/>
+	<translation
+		tag="screen_timeout"
+		en="Screen Timeout"
+		de="Bildschirm-Timeout"
+		pt="Tempo limite do ecrã"
+		hu="Képernyő-időkorlát"
+		fr="Délai de veille de l’écran"
+		es="Tiempo de espera de pantalla"
+	/>
+	<translation
+		tag="search"
+		en="Search"
+		de="Suchen"
+		pt="Pesquisar"
+		hu="Keresés"
+		fr="Rechercher"
+		es="Buscar"
+	/>
+	<translation
+		tag="second_item"
+		en="Second item"
+		de="Zweites Element"
+		pt="Segundo item"
+		hu="Második elem"
+		fr="Deuxième élément"
+		es="Segundo elemento"
+	/>
+	<translation
+		tag="select_item"
+		en="Select an item"
+		de="Element auswählen"
+		pt="Selecionar um item"
+		hu="Válasszon egy elemet"
+		fr="Sélectionner un élément"
+		es="Selecciona un elemento"
+	/>
+	<translation
+		tag="send"
+		en="Send"
+		de="Senden"
+		pt="Enviar"
+		hu="Küldés"
+		fr="Envoyer"
+		es="Enviar"
+	/>
+	<translation
+		tag="serial_monitor"
+		en="Serial monitor"
+		de="Serieller Monitor"
+		pt="Monitor série"
+		hu="Soros monitor"
+		fr="Moniteur série"
+		es="Monitor serie"
+	/>
+	<translation
+		tag="set_manually"
+		en="Set Manually"
+		de="Manuell einstellen"
+		pt="Definir manualmente"
+		hu="Kézi beállítás"
+		fr="Régler manuellement"
+		es="Ajustar manualmente"
+	/>
+	<translation
+		tag="set_zero"
+		en="Set zero"
+		de="Nullpunkt setzen"
+		pt="Definir zero"
+		hu="Nullázás"
+		fr="Régler le zéro"
+		es="Fijar el cero"
+	/>
+	<translation
+		tag="settings"
+		en="Settings"
+		de="Einstellungen"
+		pt="Definições"
+		hu="Beállítások"
+		fr="Paramètres"
+		es="Configuración"
+	/>
+	<translation
+		tag="show_system_apps"
+		en="Show system apps"
+		de="System-Apps anzeigen"
+		pt="Mostrar aplicações do sistema"
+		hu="Rendszeralkalmazások megjelenítése"
+		fr="Afficher les applications système"
+		es="Mostrar aplicaciones del sistema"
+	/>
+	<translation
+		tag="shutdown"
+		en="Shutdown"
+		de="Ausschalten"
+		pt="Desligar"
+		hu="Kikapcsolás"
+		fr="Éteindre"
+		es="Apagar"
+	/>
+	<translation
+		tag="sign_in"
+		en="Sign-in"
+		de="Anmeldung"
+		pt="Início de sessão"
+		hu="Bejelentkezés"
+		fr="Connexion"
+		es="Inicio de sesión"
+	/>
+	<translation
+		tag="software"
+		en="Software"
+		de="Software"
+		pt="Software"
+		hu="Szoftver"
+		fr="Logiciel"
+		es="Software"
+	/>
+	<translation
+		tag="sound_level"
+		en="Sound level"
+		de="Schallpegel"
+		pt="Nível sonoro"
+		hu="Hangszint"
+		fr="Niveau sonore"
+		es="Nivel sonoro"
+	/>
+	<translation
+		tag="sound_meter"
+		en="Sound Meter"
+		de="Schallpegelmesser"
+		pt="Sonómetro"
+		hu="Hangszintmérő"
+		fr="Sonomètre"
+		es="Sonómetro"
+	/>
+	<translation
+		tag="sounds"
+		en="Sounds"
+		de="Töne"
+		pt="Sons"
+		hu="Hangok"
+		fr="Sons"
+		es="Sonidos"
+	/>
+	<translation
+		tag="speaker_specs"
+		en="1W speaker + 3.5mm headphone jack"
+		de="1-W-Lautsprecher und 3,5-mm-Kopfhörerbuchse"
+		pt="Altifalante de 1 W e saída de auscultadores de 3,5 mm"
+		hu="1 W-os hangszóró és 3,5 mm-es fejhallgató-csatlakozó"
+		fr="Haut-parleur de 1 W et prise casque de 3,5 mm"
+		es="Altavoz de 1 W y conector de auriculares de 3,5 mm"
+	/>
+	<translation
+		tag="split"
+		en="Split"
+		de="Zwischenzeit"
+		pt="Tempo parcial"
+		hu="Részidő"
+		fr="Temps intermédiaire"
+		es="Tiempo parcial"
+	/>
+	<translation
+		tag="standard"
+		en="Standard"
+		de="Standard"
+		pt="Padrão"
+		hu="Normál"
+		fr="Standard"
+		es="Estándar"
+	/>
+	<translation
+		tag="start"
+		en="Start"
+		de="Starten"
+		pt="Iniciar"
+		hu="Indítás"
+		fr="Démarrer"
+		es="Iniciar"
+	/>
+	<translation
+		tag="steel"
+		en="Steel"
+		de="Stahlgrau"
+		pt="Cinza-aço"
+		hu="Acélszürke"
+		fr="Gris acier"
+		es="Gris acero"
+	/>
+	<translation
+		tag="stop"
+		en="Stop"
+		de="Stopp"
+		pt="Parar"
+		hu="Leállítás"
+		fr="Arrêter"
+		es="Detener"
+	/>
+	<translation
+		tag="stopwatch"
+		en="Stopwatch"
+		de="Stoppuhr"
+		pt="Cronómetro"
+		hu="Stopper"
+		fr="Chronomètre"
+		es="Cronómetro"
+	/>
+	<translation
+		tag="store"
+		en="Store"
+		de="Store"
+		pt="Loja"
+		hu="Áruház"
+		fr="Boutique"
+		es="Tienda"
+	/>
+	<translation
+		tag="sync_now"
+		en="Sync Now"
+		de="Jetzt synchronisieren"
+		pt="Sincronizar agora"
+		hu="Szinkronizálás most"
+		fr="Synchroniser maintenant"
+		es="Sincronizar ahora"
+	/>
+	<translation
+		tag="system"
+		en="System"
+		de="System"
+		pt="Sistema"
+		hu="Rendszer"
+		fr="Système"
+		es="Sistema"
+	/>
+	<translation
+		tag="system_information"
+		en="System information"
+		de="Systeminformationen"
+		pt="Informações do sistema"
+		hu="Rendszerinformációk"
+		fr="Informations système"
+		es="Información del sistema"
+	/>
+	<translation
+		tag="system_recovery"
+		en="System Recovery"
+		de="Systemwiederherstellung"
+		pt="Recuperação do sistema"
+		hu="Rendszer-helyreállítás"
+		fr="Récupération du système"
+		es="Recuperación del sistema"
+	/>
+	<translation
+		tag="system_recovery_info"
+		en="Install a firmware update from MicroSD card using the System recovery. Reboot to recovery then select the update."
+		de="Firmware-Update von einer microSD-Karte installieren. Starte dazu die Systemwiederherstellung und wähle das Update aus."
+		pt="Instala uma atualização de firmware a partir de um cartão microSD. Reinicia no modo de recuperação e seleciona a atualização."
+		hu="Firmware-frissítés telepítése microSD-kártyáról. Indítsa újra helyreállítási módban, majd válassza ki a frissítést."
+		fr="Installez une mise à jour depuis une carte microSD. Redémarrez en mode récupération, puis sélectionnez la mise à jour."
+		es="Instala una actualización de firmware desde una tarjeta microSD. Reinicia en modo de recuperación y selecciona la actualización."
+	/>
+	<translation
+		tag="system_summary"
+		en="Display, Battery, Sounds"
+		de="Anzeige, Akku, Töne"
+		pt="Ecrã, bateria, sons"
+		hu="Kijelző, akkumulátor, hangok"
+		fr="Écran, batterie, sons"
+		es="Pantalla, batería, sonidos"
+	/>
+	<translation
+		tag="system_volume"
+		en="System Volume"
+		de="Systemlautstärke"
+		pt="Volume do sistema"
+		hu="Rendszerhangerő"
+		fr="Volume du système"
+		es="Volumen del sistema"
+	/>
+	<translation
+		tag="taupe"
+		en="Taupe"
+		de="Graubraun"
+		pt="Cinzento-acastanhado"
+		hu="Szürkésbarna"
+		fr="Taupe"
+		es="Gris topo"
+	/>
+	<translation
+		tag="tea"
+		en="Tea"
+		de="Tee"
+		pt="Chá"
+		hu="Tea"
+		fr="Thé"
+		es="Té"
+	/>
+	<translation
+		tag="teal"
+		en="Teal"
+		de="Petrol"
+		pt="Verde-azulado"
+		hu="Kékeszöld"
+		fr="Sarcelle"
+		es="Verde azulado"
+	/>
+	<translation
+		tag="test"
+		en="Test"
+		de="Test"
+		pt="Teste"
+		hu="Teszt"
+		fr="Test"
+		es="Prueba"
+	/>
+	<translation
+		tag="theme"
+		en="Theme"
+		de="Design"
+		pt="Tema"
+		hu="Téma"
+		fr="Thème"
+		es="Tema"
+	/>
+	<translation
+		tag="three_minutes"
+		en="3 minutes"
+		de="3 Minuten"
+		pt="3 minutos"
+		hu="3 perc"
+		fr="3 minutes"
+		es="3 minutos"
+	/>
+	<translation
+		tag="tilt"
+		en="Tilt"
+		de="Neigung"
+		pt="Inclinação"
+		hu="Dőlés"
+		fr="Inclinaison"
+		es="Inclinación"
+	/>
+	<translation
+		tag="time_language"
+		en="Time &amp; Language"
+		de="Zeit und Sprache"
+		pt="Hora e idioma"
+		hu="Idő és nyelv"
+		fr="Heure et langue"
+		es="Hora e idioma"
+	/>
+	<translation
+		tag="time_language_summary"
+		en="Date, time, device language"
+		de="Datum, Uhrzeit, Gerätesprache"
+		pt="Data, hora, idioma do dispositivo"
+		hu="Dátum, idő, eszköz nyelve"
+		fr="Date, heure, langue de l’appareil"
+		es="Fecha, hora, idioma del dispositivo"
+	/>
+	<translation
+		tag="time_offset"
+		en="Time Offset"
+		de="Zeitversatz"
+		pt="Desvio horário"
+		hu="Időeltolódás"
+		fr="Décalage horaire"
+		es="Desfase horario"
+	/>
+	<translation
+		tag="time_save_failed"
+		en="Could not save the time. Try again."
+		de="Uhrzeit konnte nicht gespeichert werden. Erneut versuchen."
+		pt="Não foi possível guardar a hora. Tenta novamente."
+		hu="Az idő mentése sikertelen. Próbálja újra."
+		fr="Impossible d’enregistrer l’heure. Réessayez."
+		es="No se pudo guardar la hora. Inténtalo de nuevo."
+	/>
+	<translation
+		tag="time_set_manually"
+		en="Time set manually."
+		de="Uhrzeit manuell eingestellt."
+		pt="Hora definida manualmente."
+		hu="Az idő kézzel lett beállítva."
+		fr="Heure réglée manuellement."
+		es="Hora ajustada manualmente."
+	/>
+	<translation
+		tag="time_sync_failed"
+		en="Could not reach the time server. Try again."
+		de="Uhrzeit konnte nicht synchronisiert werden. Erneut versuchen."
+		pt="Não foi possível sincronizar a hora. Tenta novamente."
+		hu="Az idő szinkronizálása sikertelen. Próbálja újra."
+		fr="Impossible de synchroniser l’heure. Réessayez."
+		es="No se pudo sincronizar la hora. Inténtalo de nuevo."
+	/>
+	<translation
+		tag="time_sync_off"
+		en="Automatic sync is off."
+		de="Automatische Synchronisierung ist deaktiviert."
+		pt="A sincronização automática está desativada."
+		hu="Az automatikus szinkronizálás ki van kapcsolva."
+		fr="La synchronisation automatique est désactivée."
+		es="La sincronización automática está desactivada."
+	/>
+	<translation
+		tag="time_sync_start_failed"
+		en="Could not start time sync. Try again."
+		de="Zeitsynchronisierung konnte nicht gestartet werden. Erneut versuchen."
+		pt="Não foi possível iniciar a sincronização. Tenta novamente."
+		hu="Az időszinkronizálás nem indítható. Próbálja újra."
+		fr="Impossible de lancer la synchronisation. Réessayez."
+		es="No se pudo iniciar la sincronización. Inténtalo de nuevo."
+	/>
+	<translation
+		tag="time_sync_wifi"
+		en="Connect to Wi-Fi to sync."
+		de="Zum Synchronisieren mit Wi-Fi verbinden."
+		pt="Liga-te ao Wi-Fi para sincronizar."
+		hu="A szinkronizáláshoz csatlakozzon Wi-Fi-hálózathoz."
+		fr="Connectez-vous au Wi-Fi pour synchroniser."
+		es="Conéctate a una red Wi-Fi para sincronizar."
+	/>
+	<translation
+		tag="time_synced"
+		en="Synced from the time server."
+		de="Mit dem Zeitserver synchronisiert."
+		pt="Sincronizado com o servidor de hora."
+		hu="Szinkronizálva az időkiszolgálóval."
+		fr="Synchronisé avec le serveur de temps."
+		es="Sincronizado con el servidor de hora."
+	/>
+	<translation
+		tag="time_syncing"
+		en="Syncing…"
+		de="Wird synchronisiert…"
+		pt="A sincronizar…"
+		hu="Szinkronizálás…"
+		fr="Synchronisation…"
+		es="Sincronizando…"
+	/>
+	<translation
+		tag="time_zone"
+		en="Time zone"
+		de="Zeitzone"
+		pt="Fuso horário"
+		hu="Időzóna"
+		fr="Fuseau horaire"
+		es="Zona horaria"
+	/>
+	<translation
+		tag="timeout_choices"
+		en="30 Seconds&#10;1 Minute&#10;5 Minutes&#10;10 Minutes"
+		de="30 Sekunden&#10;1 Minute&#10;5 Minuten&#10;10 Minuten"
+		pt="30 segundos&#10;1 minuto&#10;5 minutos&#10;10 minutos"
+		hu="30 másodperc&#10;1 perc&#10;5 perc&#10;10 perc"
+		fr="30 secondes&#10;1 minute&#10;5 minutes&#10;10 minutes"
+		es="30 segundos&#10;1 minuto&#10;5 minutos&#10;10 minutos"
+	/>
+	<translation
+		tag="timer_choices"
+		en="5 minutes&#10;10 minutes&#10;15 minutes&#10;25 minutes"
+		de="5 Minuten&#10;10 Minuten&#10;15 Minuten&#10;25 Minuten"
+		pt="5 minutos&#10;10 minutos&#10;15 minutos&#10;25 minutos"
+		hu="5 perc&#10;10 perc&#10;15 perc&#10;25 perc"
+		fr="5 minutes&#10;10 minutes&#10;15 minutes&#10;25 minutes"
+		es="5 minutos&#10;10 minutos&#10;15 minutos&#10;25 minutos"
+	/>
+	<translation
+		tag="timers"
+		en="Timers"
+		de="Timer"
+		pt="Temporizadores"
+		hu="Időzítők"
+		fr="Minuteurs"
+		es="Temporizadores"
+	/>
+	<translation
+		tag="total"
+		en="Total"
+		de="Gesamt"
+		pt="Total"
+		hu="Összesen"
+		fr="Total"
+		es="Total"
+	/>
+	<translation
+		tag="totals_load_failed"
+		en="Could not load totals. Tap to retry."
+		de="Gesamtzahlen konnten nicht geladen werden. Tippe für einen neuen Versuch."
+		pt="Não foi possível carregar os totais. Toca para tentar novamente."
+		hu="Az összesítések betöltése sikertelen. Koppintson az újrapróbálkozáshoz."
+		fr="Impossible de charger les totaux. Touchez pour réessayer."
+		es="No se pudieron cargar los totales. Toca para reintentar."
+	/>
+	<translation
+		tag="twenty_five_minutes"
+		en="25 minutes"
+		de="25 Minuten"
+		pt="25 minutos"
+		hu="25 perc"
+		fr="25 minutes"
+		es="25 minutos"
+	/>
+	<translation
+		tag="unit_converter"
+		en="Unit converter"
+		de="Einheitenumrechner"
+		pt="Conversor de unidades"
+		hu="Mértékegység-átváltó"
+		fr="Convertisseur d’unités"
+		es="Conversor de unidades"
+	/>
+	<translation
+		tag="update_now"
+		en="Update Now"
+		de="Jetzt aktualisieren"
+		pt="Atualizar agora"
+		hu="Frissítés most"
+		fr="Mettre à jour"
+		es="Actualizar ahora"
+	/>
+	<translation
+		tag="updates"
+		en="Updates"
+		de="Updates"
+		pt="Atualizações"
+		hu="Frissítések"
+		fr="Mises à jour"
+		es="Actualizaciones"
+	/>
+	<translation
+		tag="updates_summary"
+		en="Firmware updates &amp; installation"
+		de="Firmware-Updates und Installation"
+		pt="Atualizações e instalação de firmware"
+		hu="Firmware-frissítések és telepítés"
+		fr="Mises à jour et installation du micrologiciel"
+		es="Actualizaciones e instalación de firmware"
+	/>
+	<translation
+		tag="usb_drive"
+		en="USB drive"
+		de="USB-Laufwerk"
+		pt="Unidade USB"
+		hu="USB-meghajtó"
+		fr="Clé USB"
+		es="Unidad USB"
+	/>
+	<translation
+		tag="usb_host_power"
+		en="USB host power"
+		de="USB-Host-Stromversorgung"
+		pt="Alimentação USB do anfitrião"
+		hu="USB-gazda tápellátása"
+		fr="Alimentation de l’hôte USB"
+		es="Alimentación del host USB"
+	/>
+	<translation
+		tag="usb_info"
+		en="USB-A host for peripherals. USB-C for charging and firmware flashing."
+		de="USB-A-Host für Peripherie. USB-C zum Laden und Flashen der Firmware."
+		pt="USB-A para periféricos. USB-C para carregar e gravar firmware."
+		hu="USB-A a perifériákhoz. USB-C töltéshez és a firmware írásához."
+		fr="USB-A pour les périphériques. USB-C pour la charge et l’installation du micrologiciel."
+		es="USB-A para periféricos. USB-C para cargar e instalar firmware."
+	/>
+	<translation
+		tag="use_24_hours"
+		en="Use 24-hour time"
+		de="24-Stunden-Format verwenden"
+		pt="Usar formato de 24 horas"
+		hu="24 órás formátum használata"
+		fr="Utiliser le format 24 heures"
+		es="Usar formato de 24 horas"
+	/>
+	<translation
+		tag="violet"
+		en="Violet"
+		de="Violett"
+		pt="Violeta"
+		hu="Ibolya"
+		fr="Violet"
+		es="Violeta"
+	/>
+	<translation
+		tag="volume"
+		en="Volume"
+		de="Lautstärke"
+		pt="Volume"
+		hu="Hangerő"
+		fr="Volume"
+		es="Volumen"
+	/>
+	<translation
+		tag="waiting_microphone"
+		en="Waiting for microphone input."
+		de="Warte auf das Mikrofonsignal."
+		pt="À espera do sinal do microfone."
+		hu="Várakozás a mikrofon jelére."
+		fr="En attente du signal du microphone."
+		es="Esperando la señal del micrófono."
+	/>
+	<translation
+		tag="waiting_sensor"
+		en="Waiting for a sensor reading"
+		de="Warte auf Sensordaten"
+		pt="À espera de dados do sensor"
+		hu="Várakozás az érzékelő adataira"
+		fr="En attente des données du capteur"
+		es="Esperando datos del sensor"
+	/>
+	<translation
+		tag="weather"
+		en="Weather"
+		de="Wetter"
+		pt="Meteorologia"
+		hu="Időjárás"
+		fr="Météo"
+		es="Tiempo"
+	/>
+	<translation
+		tag="weather_choose_help"
+		en="Choose a city to see its weather."
+		de="Wähle eine Stadt für die Wettervorhersage."
+		pt="Escolhe uma cidade para ver o tempo."
+		hu="Az időjáráshoz válasszon várost."
+		fr="Choisissez une ville pour voir la météo."
+		es="Elige una ciudad para ver el tiempo."
+	/>
+	<translation
+		tag="weather_city_name"
+		en="City name"
+		de="Stadtname"
+		pt="Nome da cidade"
+		hu="Város neve"
+		fr="Nom de la ville"
+		es="Nombre de la ciudad"
+	/>
+	<translation
+		tag="weather_clear"
+		en="Clear"
+		de="Klar"
+		pt="Céu limpo"
+		hu="Derült"
+		fr="Dégagé"
+		es="Despejado"
+	/>
+	<translation
+		tag="weather_connect"
+		en="Connect to Wi-Fi to load weather."
+		de="Für Wetterdaten mit Wi-Fi verbinden."
+		pt="Liga-te ao Wi-Fi para carregar a meteorologia."
+		hu="Az időjárás betöltéséhez csatlakozzon Wi-Fi-hálózathoz."
+		fr="Connectez-vous au Wi-Fi pour charger la météo."
+		es="Conéctate a una red Wi-Fi para cargar el tiempo."
+	/>
+	<translation
+		tag="weather_credits"
+		en="Weather by Open-Meteo · City data by GeoNames"
+		de="Wetter: Open-Meteo · Ortsdaten: GeoNames"
+		pt="Meteorologia: Open-Meteo · Cidades: GeoNames"
+		hu="Időjárás: Open-Meteo · Városadatok: GeoNames"
+		fr="Météo : Open-Meteo · Villes : GeoNames"
+		es="Tiempo: Open-Meteo · Ciudades: GeoNames"
+	/>
+	<translation
+		tag="weather_day_range"
+		en="%s  /  %d°C high  /  %d°C low"
+		de="%s  /  Max. %d °C  /  Min. %d °C"
+		pt="%s  /  Máx. %d °C  /  Mín. %d °C"
+		hu="%s  /  Max. %d °C  /  Min. %d °C"
+		fr="%s  /  Max. %d °C  /  Min. %d °C"
+		es="%s  /  Máx. %d °C  /  Mín. %d °C"
+	/>
+	<translation
+		tag="weather_drizzle"
+		en="Drizzle"
+		de="Nieselregen"
+		pt="Chuvisco"
+		hu="Szitálás"
+		fr="Bruine"
+		es="Llovizna"
+	/>
+	<translation
+		tag="weather_enter_city"
+		en="Enter your city name."
+		de="Gib deinen Stadtnamen ein."
+		pt="Introduz o nome da tua cidade."
+		hu="Adja meg a város nevét."
+		fr="Saisissez le nom de votre ville."
+		es="Introduce el nombre de tu ciudad."
+	/>
+	<translation
+		tag="weather_fog"
+		en="Fog"
+		de="Nebel"
+		pt="Nevoeiro"
+		hu="Köd"
+		fr="Brouillard"
+		es="Niebla"
+	/>
+	<translation
+		tag="weather_freezing_drizzle"
+		en="Freezing drizzle"
+		de="Gefrierender Nieselregen"
+		pt="Chuvisco gelado"
+		hu="Ónos szitálás"
+		fr="Bruine verglaçante"
+		es="Llovizna helada"
+	/>
+	<translation
+		tag="weather_freezing_rain"
+		en="Freezing rain"
+		de="Gefrierender Regen"
+		pt="Chuva gelada"
+		hu="Ónos eső"
+		fr="Pluie verglaçante"
+		es="Lluvia helada"
+	/>
+	<translation
+		tag="weather_hail"
+		en="Thunderstorms with hail"
+		de="Gewitter mit Hagel"
+		pt="Trovoadas com granizo"
+		hu="Zivatarok jégesővel"
+		fr="Orages avec grêle"
+		es="Tormentas con granizo"
+	/>
+	<translation
+		tag="weather_load_failed"
+		en="Could not load weather. Try Refresh."
+		de="Wetterdaten konnten nicht geladen werden. Versuche es erneut."
+		pt="Não foi possível carregar a meteorologia. Tenta atualizar."
+		hu="Az időjárás betöltése sikertelen. Próbálja frissíteni."
+		fr="Impossible de charger la météo. Essayez d’actualiser."
+		es="No se pudo cargar el tiempo. Prueba a actualizar."
+	/>
+	<translation
+		tag="weather_local_time"
+		en="Conditions at %.5s local time · %.10s"
+		de="Wetter um %.5s Ortszeit · %.10s"
+		pt="Condições às %.5s, hora local · %.10s"
+		hu="Időjárás %.5s helyi időkor · %.10s"
+		fr="Conditions à %.5s, heure locale · %.10s"
+		es="Condiciones a las %.5s, hora local · %.10s"
+	/>
+	<translation
+		tag="weather_location"
+		en="Weather location"
+		de="Wetterstandort"
+		pt="Localidade"
+		hu="Időjárás helyszíne"
+		fr="Lieu des prévisions"
+		es="Ubicación del pronóstico"
+	/>
+	<translation
+		tag="weather_long_query"
+		en="Try a shorter city name."
+		de="Versuche einen kürzeren Stadtnamen."
+		pt="Tenta um nome de cidade mais curto."
+		hu="Próbáljon rövidebb városnevet."
+		fr="Essayez un nom de ville plus court."
+		es="Prueba con un nombre de ciudad más corto."
+	/>
+	<translation
+		tag="weather_mostly_clear"
+		en="Mostly clear"
+		de="Überwiegend klar"
+		pt="Predominantemente limpo"
+		hu="Többnyire derült"
+		fr="Plutôt dégagé"
+		es="Mayormente despejado"
+	/>
+	<translation
+		tag="weather_no_cities"
+		en="No matching cities. Try a different name."
+		de="Keine passende Stadt gefunden. Versuche einen anderen Namen."
+		pt="Nenhuma cidade encontrada. Tenta outro nome."
+		hu="Nincs találat. Próbáljon másik nevet."
+		fr="Aucune ville correspondante. Essayez un autre nom."
+		es="No hay ciudades que coincidan. Prueba con otro nombre."
+	/>
+	<translation
+		tag="weather_offline"
+		en="Offline. Showing the last forecast."
+		de="Offline. Letzte Vorhersage wird angezeigt."
+		pt="Sem ligação. A mostrar a última previsão."
+		hu="Nincs kapcsolat. Az utolsó előrejelzés látható."
+		fr="Hors ligne. Dernières prévisions affichées."
+		es="Sin conexión. Se muestra el último pronóstico."
+	/>
+	<translation
+		tag="weather_open_failed"
+		en="Could not open Weather."
+		de="Wetter-App konnte nicht geöffnet werden."
+		pt="Não foi possível abrir a meteorologia."
+		hu="Az Időjárás nem nyitható meg."
+		fr="Impossible d’ouvrir Météo."
+		es="No se pudo abrir Tiempo."
+	/>
+	<translation
+		tag="weather_overcast"
+		en="Overcast"
+		de="Bedeckt"
+		pt="Encoberto"
+		hu="Borult"
+		fr="Couvert"
+		es="Cubierto"
+	/>
+	<translation
+		tag="weather_partly_cloudy"
+		en="Partly cloudy"
+		de="Teilweise bewölkt"
+		pt="Parcialmente nublado"
+		hu="Részben felhős"
+		fr="Partiellement nuageux"
+		es="Parcialmente nublado"
+	/>
+	<translation
+		tag="weather_pending"
+		en="Forecast pending."
+		de="Wettervorhersage steht noch aus."
+		pt="Previsão pendente."
+		hu="Az előrejelzés még nem érkezett meg."
+		fr="Prévisions en attente."
+		es="Pronóstico pendiente."
+	/>
+	<translation
+		tag="weather_rain"
+		en="Rain"
+		de="Regen"
+		pt="Chuva"
+		hu="Eső"
+		fr="Pluie"
+		es="Lluvia"
+	/>
+	<translation
+		tag="weather_rain_showers"
+		en="Rain showers"
+		de="Regenschauer"
+		pt="Aguaceiros"
+		hu="Záporok"
+		fr="Averses"
+		es="Chubascos"
+	/>
+	<translation
+		tag="weather_refresh_failed"
+		en="Refresh failed. Showing the last forecast."
+		de="Aktualisierung fehlgeschlagen. Letzte Vorhersage wird angezeigt."
+		pt="A atualização falhou. A mostrar a última previsão."
+		hu="A frissítés sikertelen. Az utolsó előrejelzés látható."
+		fr="Actualisation échouée. Dernières prévisions affichées."
+		es="No se pudo actualizar. Se muestra el último pronóstico."
+	/>
+	<translation
+		tag="weather_refresh_start_failed"
+		en="Could not start weather refresh. Try again."
+		de="Wetteraktualisierung konnte nicht gestartet werden. Erneut versuchen."
+		pt="Não foi possível iniciar a atualização. Tenta novamente."
+		hu="A frissítés nem indítható. Próbálja újra."
+		fr="Impossible de lancer l’actualisation. Réessayez."
+		es="No se pudo iniciar la actualización. Inténtalo de nuevo."
+	/>
+	<translation
+		tag="weather_save_failed"
+		en="Could not save this city. Try again."
+		de="Die Stadt konnte nicht gespeichert werden. Erneut versuchen."
+		pt="Não foi possível guardar a cidade. Tenta novamente."
+		hu="A város mentése sikertelen. Próbálja újra."
+		fr="Impossible d’enregistrer la ville. Réessayez."
+		es="No se pudo guardar la ciudad. Inténtalo de nuevo."
+	/>
+	<translation
+		tag="weather_search_failed"
+		en="City search failed. Try again."
+		de="Stadtsuche fehlgeschlagen. Erneut versuchen."
+		pt="A pesquisa falhou. Tenta novamente."
+		hu="A városkeresés sikertelen. Próbálja újra."
+		fr="La recherche a échoué. Réessayez."
+		es="La búsqueda de ciudades falló. Inténtalo de nuevo."
+	/>
+	<translation
+		tag="weather_search_start_failed"
+		en="Could not start the search. Try again in a moment."
+		de="Die Suche konnte nicht gestartet werden. Versuche es gleich noch einmal."
+		pt="Não foi possível iniciar a pesquisa. Tenta novamente dentro de instantes."
+		hu="A keresés nem indítható. Próbálja újra egy pillanat múlva."
+		fr="Impossible de lancer la recherche. Réessayez dans un instant."
+		es="No se pudo iniciar la búsqueda. Inténtalo de nuevo en un momento."
+	/>
+	<translation
+		tag="weather_search_wifi"
+		en="Connect to Wi-Fi to search for a city."
+		de="Für die Stadtsuche mit Wi-Fi verbinden."
+		pt="Liga-te ao Wi-Fi para procurar uma cidade."
+		hu="A városkereséshez csatlakozzon Wi-Fi-hálózathoz."
+		fr="Connectez-vous au Wi-Fi pour rechercher une ville."
+		es="Conéctate a una red Wi-Fi para buscar una ciudad."
+	/>
+	<translation
+		tag="weather_searching"
+		en="Searching for cities…"
+		de="Städte werden gesucht…"
+		pt="A procurar cidades…"
+		hu="Városok keresése…"
+		fr="Recherche de villes…"
+		es="Buscando ciudades…"
+	/>
+	<translation
+		tag="weather_select_match"
+		en="Select a matching city"
+		de="Passende Stadt auswählen"
+		pt="Selecionar uma cidade correspondente"
+		hu="Válasszon egy várost a találatok közül"
+		fr="Sélectionner la ville correspondante"
+		es="Seleccionar una ciudad de la lista"
+	/>
+	<translation
+		tag="weather_short_query"
+		en="Enter at least two characters."
+		de="Gib mindestens zwei Zeichen ein."
+		pt="Introduz pelo menos dois caracteres."
+		hu="Adjon meg legalább két karaktert."
+		fr="Saisissez au moins deux caractères."
+		es="Introduce al menos dos caracteres."
+	/>
+	<translation
+		tag="weather_snow"
+		en="Snow"
+		de="Schnee"
+		pt="Neve"
+		hu="Hó"
+		fr="Neige"
+		es="Nieve"
+	/>
+	<translation
+		tag="weather_snow_showers"
+		en="Snow showers"
+		de="Schneeschauer"
+		pt="Aguaceiros de neve"
+		hu="Hózáporok"
+		fr="Averses de neige"
+		es="Chubascos de nieve"
+	/>
+	<translation
+		tag="weather_thunderstorms"
+		en="Thunderstorms"
+		de="Gewitter"
+		pt="Trovoadas"
+		hu="Zivatarok"
+		fr="Orages"
+		es="Tormentas"
+	/>
+	<translation
+		tag="weather_today_range"
+		en="High %d°C  /  Low %d°C"
+		de="Höchstwert %d °C  /  Tiefstwert %d °C"
+		pt="Máx. %d °C  /  Mín. %d °C"
+		hu="Max. %d °C  /  Min. %d °C"
+		fr="Max. %d °C  /  Min. %d °C"
+		es="Máx. %d °C  /  Mín. %d °C"
+	/>
+	<translation
+		tag="weather_unavailable"
+		en="Conditions unavailable"
+		de="Wetterdaten nicht verfügbar"
+		pt="Condições indisponíveis"
+		hu="Időjárási adatok nem érhetők el"
+		fr="Conditions indisponibles"
+		es="Condiciones no disponibles"
+	/>
+	<translation
+		tag="weather_updating"
+		en="Updating weather…"
+		de="Wetter wird aktualisiert…"
+		pt="A atualizar a meteorologia…"
+		hu="Időjárás frissítése…"
+		fr="Météo en cours d’actualisation…"
+		es="Actualizando el tiempo…"
+	/>
+	<translation
+		tag="weather_wait_request"
+		en="Please wait for the current request to finish."
+		de="Warte, bis die aktuelle Anfrage abgeschlossen ist."
+		pt="Aguarda a conclusão do pedido atual."
+		hu="Várja meg az aktuális kérés befejezését."
+		fr="Attendez la fin de la requête en cours."
+		es="Espera a que termine la solicitud actual."
+	/>
+	<translation
+		tag="wifi_info"
+		en="2.4 GHz Wi-Fi 6 through the ESP32-C6 wireless module."
+		de="2,4-GHz-Wi-Fi 6 über das ESP32-C6-Funkmodul."
+		pt="Wi-Fi 6 a 2,4 GHz através do módulo sem fios ESP32-C6."
+		hu="2,4 GHz-es Wi-Fi 6 az ESP32-C6 vezeték nélküli modullal."
+		fr="Wi-Fi 6 à 2,4 GHz via le module sans fil ESP32-C6."
+		es="Wi-Fi 6 de 2,4 GHz mediante el módulo inalámbrico ESP32-C6."
+	/>
+	<translation
+		tag="workbench_tools"
+		en="Workbench tools"
+		de="Werkstattwerkzeuge"
+		pt="Ferramentas de bancada"
+		hu="Műhelyeszközök"
+		fr="Outils d’atelier"
+		es="Herramientas de taller"
+	/>
+	<translation
+		tag="yellow"
+		en="Yellow"
+		de="Gelb"
+		pt="Amarelo"
+		hu="Sárga"
+		fr="Jaune"
+		es="Amarillo"
+	/>
 </translations>

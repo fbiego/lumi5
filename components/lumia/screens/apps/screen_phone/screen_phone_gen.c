@@ -141,7 +141,7 @@ lv_obj_t * screen_phone_create(void)
 
         key_button_create(container_0, "#");
 
-        lv_obj_t * wp_button_0 = wp_button_create(column_0, "Call", "none");
+        lv_obj_t * wp_button_0 = wp_button_create(column_0, "call", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
         lv_obj_set_height(wp_button_0, 110);
         lv_obj_set_style_text_font(wp_button_0, font_inter_42, 0);

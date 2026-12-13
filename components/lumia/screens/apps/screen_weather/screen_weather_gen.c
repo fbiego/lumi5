@@ -44,25 +44,25 @@ lv_obj_t * screen_weather_create(void)
         lv_obj_set_scrollable(lv_obj_0, false);
         lv_obj_set_style_pad_all(lv_obj_0, 0, 0);
 
-        lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_weather, "Weather");
+        lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_weather, "weather");
         lv_obj_t * app_page_0_body = app_page_get_body(app_page_0);
         if (app_page_0_body) {
         lv_obj_t * app_panel_0 = app_panel_create(app_page_0_body);
         lv_obj_t * wp_title_0 = wp_title_create(app_panel_0);
-        lv_label_set_text(wp_title_0, "Weather location");
+        lv_label_set_translation_tag(wp_title_0, "weather_location");
 
         lv_obj_t * wp_text_0 = wp_text_create(app_panel_0);
-        lv_label_set_text(wp_text_0, "Choose a city to see its weather.");
+        lv_label_set_translation_tag(wp_text_0, "weather_choose_help");
 
-        lv_obj_t * wp_button_0 = wp_button_create(app_panel_0, "Choose city", "none");
+        lv_obj_t * wp_button_0 = wp_button_create(app_panel_0, "choose_city", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
 
-        lv_obj_t * wp_button_1 = wp_button_create(app_panel_0, "Refresh weather", "none");
+        lv_obj_t * wp_button_1 = wp_button_create(app_panel_0, "refresh_weather", "none");
         lv_obj_set_width(wp_button_1, lv_pct(100));
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);
         lv_obj_t * wp_text_1 = wp_text_create(app_panel_1);
-        lv_label_set_text(wp_text_1, "Weather by Open-Meteo · City data by GeoNames");
+        lv_label_set_translation_tag(wp_text_1, "weather_credits");
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");
         }

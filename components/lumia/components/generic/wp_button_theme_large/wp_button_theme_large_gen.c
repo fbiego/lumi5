@@ -64,6 +64,7 @@ lv_obj_t * wp_button_theme_large_create(lv_obj_t * parent, const char * text)
         lv_obj_add_style(row_0, &style_obj_pressed, LV_STATE_PRESSED);
         lv_obj_t * wp_title_0 = wp_title_create(row_0);
         lv_label_set_text(wp_title_0, text);
+        lv_label_set_translation_tag(wp_title_0, text);
 
         the_root = row_0;
     }

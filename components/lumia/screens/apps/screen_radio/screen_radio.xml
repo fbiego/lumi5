@@ -1,20 +1,20 @@
 <screen>
 	<view scrollable="false" style_pad_all="0">
-		<app_page icon="icon_app_radio" text="Internet Radio">
+		<app_page icon="icon_app_radio" text="internet_radio">
 			<app_page-body>
 				<app_panel>
 					<wp_title text="Kiss FM" />
 
-					<wp_text text="Volume" />
+					<wp_text translation_tag="volume" />
 					<wp_slider max_value="100" bind_value="sb_media_volume" />
 					<row width="100%">
-						<wp_button text="Play" style_flex_grow="1" />
-						<wp_button text="Sop" style_flex_grow="1" />
+						<wp_button text="play" style_flex_grow="1" />
+						<wp_button text="stop" style_flex_grow="1" />
 					</row>
 				</app_panel>
 
 				<app_panel>
-					<wp_title text="Saved Stations" />
+					<wp_title translation_tag="saved_stations" />
 					<app_preview_row
 						title="Classic 105"
 						detail="https://classic105-atunwadigital.streamguys1.com/classic105"
@@ -27,7 +27,7 @@
 						title="NRG Radio"
 						detail="https://uksouth.streaming.broadcast.radio/nrg"
 					/>
-					<wp_button text="Add stream link" width="100%" />
+					<wp_button text="add_stream_link" width="100%" />
 				</app_panel>
 			</app_page-body>
 		</app_page>

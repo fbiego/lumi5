@@ -3,7 +3,7 @@
 		<app_page_plain>
 			<app_page_plain-body>
 				<app_panel>
-					<wp_text text="Standard" />
+					<wp_text translation_tag="standard" />
 					<wp_title
 						text="0"
 						style_text_align="right"
@@ -16,9 +16,9 @@
 				</app_panel>
 
 				<app_panel>
-					<wp_title text="History" />
-					<wp_text text="No calculations yet.&#10;" />
-					<wp_button text="Clear history" width="100%" />
+					<wp_title translation_tag="history" />
+					<wp_text translation_tag="no_calculations" />
+					<wp_button text="clear_history" width="100%" />
 				</app_panel>
 			</app_page_plain-body>
 		</app_page_plain>

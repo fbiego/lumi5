@@ -37,7 +37,7 @@
 
 		<style name="style_dark" enabled="{sb_system_theme == 1}" />
 
-		<lv_label text="$text" />
+		<lv_label text="$text" translation_tag="$text" />
 
 		<a1_image src="$icon" />
 	</view>

@@ -46,7 +46,7 @@
 			<a1_image src="$icon" align="center" />
 		</container>
 
-		<lv_label text="$text" />
+		<lv_label text="$text" translation_tag="$text" />
 
 		<event_cb
 			callback="app_launch_event_cb"

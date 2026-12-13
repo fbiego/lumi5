@@ -45,7 +45,7 @@
 
 		<lv_label
 			width="100%"
-			text="$text"
+			text="$text" translation_tag="$text"
 			align="bottom_left"
 			long_mode="scroll_circular"
 		/>

@@ -36,7 +36,7 @@
 		<wp_title width="100%" style_text_align="center" text="$title" />
 		<wp_text text="$text" />
 		<wp_textarea placeholder_text="City Name" />
-		<wp_text text="Time Offset" />
+		<wp_text translation_tag="time_offset" />
 		<wp_dropdown
 			width="100%"
 			options="UTC-12:00&#10;UTC-11:00&#10;UTC-10:00&#10;UTC-09:30&#10;UTC-09:00&#10;UTC-08:00&#10;UTC-07:00&#10;UTC-06:00&#10;UTC-05:00&#10;UTC-04:00&#10;UTC-03:30&#10;UTC-03:00&#10;UTC-02:00&#10;UTC-01:00&#10;UTC+00:00&#10;UTC+01:00&#10;UTC+02:00&#10;UTC+03:00&#10;UTC+03:30&#10;UTC+04:00&#10;UTC+04:30&#10;UTC+05:00&#10;UTC+05:30&#10;UTC+05:45&#10;UTC+06:00&#10;UTC+06:30&#10;UTC+07:00&#10;UTC+08:00&#10;UTC+08:45&#10;UTC+09:00&#10;UTC+09:30&#10;UTC+10:00&#10;UTC+10:30&#10;UTC+11:00&#10;UTC+12:00&#10;UTC+12:45&#10;UTC+13:00&#10;UTC+14:00"

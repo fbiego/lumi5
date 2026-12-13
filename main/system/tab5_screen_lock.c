@@ -177,18 +177,15 @@ static void screen_lock_changed(lv_event_t *event)
 
 static void attach_accounts_view(lv_obj_t *content)
 {
-    for (uint32_t i = 0; i < lv_obj_get_child_count(content); i++) {
-        lv_obj_t *row = lv_obj_get_child(content, i);
-        lv_obj_t *toggle = lv_obj_get_child_by_type(row, 0, &lv_switch_class);
-        lv_obj_t *label = lv_obj_get_child_by_type(row, 0, &lv_label_class);
-        if (!toggle || !label || !lv_streq(lv_label_get_text(label), "Enable screen lock")) continue;
-        account_switch = toggle;
-        lv_obj_null_on_delete(&account_switch);
-        lv_obj_set_state(toggle, LV_STATE_CHECKED, lock_enabled);
-        lv_obj_set_state(toggle, LV_STATE_DISABLED, !storage_ready);
-        lv_obj_add_event_cb(toggle, screen_lock_changed, LV_EVENT_VALUE_CHANGED, NULL);
-        return;
-    }
+    lv_obj_t *row = lv_obj_get_child_by_name(content, "screen_lock_toggle");
+    if (!row) row = lv_obj_get_child(content, -1);
+    lv_obj_t *toggle = row ? lv_obj_get_child_by_type(row, 0, &lv_switch_class) : NULL;
+    if (!toggle) return;
+    account_switch = toggle;
+    lv_obj_null_on_delete(&account_switch);
+    lv_obj_set_state(toggle, LV_STATE_CHECKED, lock_enabled);
+    lv_obj_set_state(toggle, LV_STATE_DISABLED, !storage_ready);
+    lv_obj_add_event_cb(toggle, screen_lock_changed, LV_EVENT_VALUE_CHANGED, NULL);
 }
 
 static void lockscreen_visibility_changed(lv_observer_t *observer, lv_subject_t *subject)

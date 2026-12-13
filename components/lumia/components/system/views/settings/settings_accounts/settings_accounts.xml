@@ -4,17 +4,17 @@
 	</previews>
 
 	<view extends="settings_detail">
-		<wp_title text="Device profile" />
+		<wp_title translation_tag="device_profile" />
 		<wp_textarea
 			placeholder_text="Device name"
 			text="Tab5"
 			one_line="true"
 		/>
-		<wp_button width="160" text="Save name" />
+		<wp_button width="160" text="save_name" />
 
 		<wp_space />
-		<wp_title text="Sign-in" />
-		<wp_text text="Device Lock" />
-		<wp_switch text="Enable screen lock" />
+		<wp_title translation_tag="sign_in" />
+		<wp_text translation_tag="device_lock" />
+		<wp_switch name="screen_lock_toggle" text="enable_screen_lock" />
 	</view>
 </component>

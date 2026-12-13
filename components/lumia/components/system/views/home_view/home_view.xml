@@ -32,73 +32,73 @@
 	<view extends="container">
 		<style name="style_flex" />
 
-		<home_tile_wide icon="icon_app_phone" text="Phone" app="screen_phone" />
+		<home_tile_wide icon="icon_app_phone" text="phone" app="screen_phone" />
 		<home_tile
 			icon="icon_app_message"
-			text="Messages"
+			text="messages"
 			app="screen_messages"
 		/>
 		<home_tile_wide
 			icon="icon_app_contacts"
-			text="Contacts"
+			text="contacts"
 			app="screen_contacts"
 		/>
-		<home_tile icon="icon_settings_time" text="Clock" app="screen_clock" />
+		<home_tile icon="icon_settings_time" text="clock" app="screen_clock" />
 		<home_tile
 			icon="icon_app_calculator"
-			text="Calculator"
+			text="calculator"
 			app="screen_calculator"
 		/>
-		<home_tile_wide icon="icon_app_store" text="Store" app="screen_store" />
-		<home_tile icon="icon_app_files" text="Files" app="screen_files" />
+		<home_tile_wide icon="icon_app_store" text="store" app="screen_store" />
+		<home_tile icon="icon_app_files" text="files" app="screen_files" />
 		<home_tile_wide
 			icon="icon_app_calendar"
-			text="Calendar"
+			text="calendar"
 			app="screen_calendar"
 		/>
 		<home_tile_wide
 			icon="icon_app_photos"
-			text="Photos"
+			text="photos"
 			app="screen_photos"
 		/>
 		<home_tile
 			icon="icon_app_store"
-			text="ESPverse Stats"
+			text="espverse_stats"
 			app="screen_espverse"
 		/>
 		<home_tile
 			icon="icon_app_settings"
-			text="Settings"
+			text="settings"
 			app="screen_settings"
 		/>
-		<home_tile_wide icon="icon_camera" text="Camera" app="screen_camera" />
+		<home_tile_wide icon="icon_camera" text="camera" app="screen_camera" />
 		<home_tile_wide
 			icon="icon_app_radio"
-			text="Internet Radio"
+			text="internet_radio"
 			app="screen_radio"
 		/>
-		<home_tile icon="icon_app_timer" text="Timers" app="screen_timers" />
-		<home_tile_wide icon="icon_app_music" text="Music" app="screen_music" />
-		<home_tile icon="icon_app_level" text="Level" app="screen_level" />
-		<home_tile icon="icon_app_alarms" text="Alarms" app="screen_alarms" />
+		<home_tile icon="icon_app_timer" text="timers" app="screen_timers" />
+		<home_tile_wide icon="icon_app_music" text="music" app="screen_music" />
+		<home_tile icon="icon_app_level" text="level" app="screen_level" />
+		<home_tile icon="icon_app_alarms" text="alarms" app="screen_alarms" />
 		<home_tile_wide
 			icon="icon_app_weather"
-			text="Weather"
+			text="weather"
 			app="screen_weather"
 		/>
 		<home_tile
 			icon="icon_app_sound"
-			text="Sound Meter"
+			text="sound_meter"
 			app="screen_sound_meter"
 		/>
 		<home_tile
 			icon="icon_app_recorder"
-			text="Recorder"
+			text="recorder"
 			app="screen_recorder"
 		/>
 		<home_tile
 			icon="icon_app_stopwatch"
-			text="Stopwatch"
+			text="stopwatch"
 			app="screen_stopwatch"
 		/>
 	</view>

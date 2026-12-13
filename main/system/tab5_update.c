@@ -300,9 +300,9 @@ static void refresh_recovery_version(void)
     if (!recovery_version_label) return;
     uint32_t build;
     if (tab5_recovery_get_build_number(&build) == ESP_OK) {
-        lv_label_set_text_fmt(recovery_version_label, "Recovery build: %" PRIu32, build);
+        lv_label_set_text_fmt(recovery_version_label, lv_tr("recovery_build_number"), (unsigned)build);
     } else {
-        lv_label_set_text(recovery_version_label, "Recovery build: Unknown");
+        lv_label_set_translation_tag(recovery_version_label, "recovery_build_unknown");
     }
 }
 
@@ -315,10 +315,10 @@ static void read_about_radio_version(void *arg)
         reading_radio_version = false;
         if (radio_version_label) {
             if (result == ESP_OK && build) {
-                lv_label_set_text_fmt(radio_version_label, "C6 radio build: %" PRIu32, build);
+                lv_label_set_text_fmt(radio_version_label, lv_tr("radio_build_number"), (unsigned)build);
             } else {
-                lv_label_set_text(radio_version_label, result == ESP_OK ?
-                                  "C6 radio build: Unversioned" : "C6 radio build: Unavailable");
+                lv_label_set_translation_tag(radio_version_label, result == ESP_OK ?
+                                  "radio_build_unversioned" : "radio_build_unavailable");
             }
         }
         bsp_display_unlock();
@@ -330,19 +330,19 @@ static void bind_about_view(lv_obj_t *content)
 {
     lv_obj_t *version = lv_obj_find_by_name(content, "firmware_version");
     lv_obj_t *build = lv_obj_find_by_name(content, "build_version");
-    if (version) lv_label_set_text(version, "Firmware version: v" LUMI5_VERSION);
-    if (build) lv_label_set_text_fmt(build, "Build version: %u", (unsigned)LUMI5_BUILD);
+    if (version) lv_label_set_text_fmt(version, lv_tr("firmware_version"), "v" LUMI5_VERSION);
+    if (build) lv_label_set_text_fmt(build, lv_tr("build_version"), (unsigned)LUMI5_BUILD);
     recovery_version_label = lv_obj_find_by_name(content, "recovery_version");
     if (recovery_version_label) lv_obj_null_on_delete(&recovery_version_label);
     refresh_recovery_version();
     radio_version_label = lv_obj_find_by_name(content, "radio_version");
     if (radio_version_label) {
         lv_obj_null_on_delete(&radio_version_label);
-        lv_label_set_text(radio_version_label, "C6 radio build: Checking…");
+        lv_label_set_translation_tag(radio_version_label, "radio_build_checking");
         if (!reading_radio_version) {
             reading_radio_version = xTaskCreate(read_about_radio_version, "c6_about", 3072,
                                                 NULL, 3, NULL) == pdPASS;
-            if (!reading_radio_version) lv_label_set_text(radio_version_label, "C6 radio build: Unavailable");
+            if (!reading_radio_version) lv_label_set_translation_tag(radio_version_label, "radio_build_unavailable");
         }
     }
 }

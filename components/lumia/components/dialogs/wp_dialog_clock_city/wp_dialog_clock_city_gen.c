@@ -85,7 +85,7 @@ lv_obj_t * wp_dialog_clock_city_create(lv_obj_t * parent, const char * title, co
         lv_textarea_set_placeholder_text(wp_textarea_0, "City Name");
 
         lv_obj_t * wp_text_1 = wp_text_create(column_0);
-        lv_label_set_text(wp_text_1, "Time Offset");
+        lv_label_set_translation_tag(wp_text_1, "time_offset");
 
         lv_obj_t * wp_dropdown_0 = wp_dropdown_create(column_0);
         lv_obj_set_width(wp_dropdown_0, lv_pct(100));

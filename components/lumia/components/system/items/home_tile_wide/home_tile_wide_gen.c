@@ -88,6 +88,7 @@ lv_obj_t * home_tile_wide_create(lv_obj_t * parent, const void * icon, const cha
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_obj_set_width(lv_label_0, lv_pct(100));
         lv_label_set_text(lv_label_0, text);
+        lv_label_set_translation_tag(lv_label_0, text);
         lv_obj_set_align(lv_label_0, LV_ALIGN_BOTTOM_LEFT);
         lv_label_set_long_mode(lv_label_0, LV_LABEL_LONG_MODE_SCROLL_CIRCULAR);
 

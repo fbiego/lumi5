@@ -15,6 +15,7 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "settings_store.h"
 
 enum {
     RTC_ADDRESS = 0x32,
@@ -49,7 +50,7 @@ static i2c_master_dev_handle_t rtc;
 static bool clock_valid;
 static lv_obj_t *time_overlay;
 static lv_obj_t *sync_status_label;
-static const char *sync_status = "Not yet synced";
+static const char *sync_status = "not_synced";
 static int64_t next_auto_sync;
 static bool sync_pending;
 static bool sync_requested;
@@ -257,7 +258,7 @@ static esp_err_t save_utc_time(time_t epoch)
 static void set_sync_status(const char *status)
 {
     sync_status = status;
-    if (sync_status_label) lv_label_set_text(sync_status_label, status);
+    if (sync_status_label) lv_label_set_translation_tag(sync_status_label, status);
 }
 
 static esp_err_t read_network_time(time_t *epoch)
@@ -318,15 +319,15 @@ static void sync_clock_task(void *arg)
             if (fetched) result = save_utc_time(epoch);
             if (result == ESP_OK) {
                 next_auto_sync = esp_timer_get_time() + SYNC_INTERVAL_US;
-                set_sync_status("Synced from the time server.");
+                set_sync_status("time_synced");
             } else {
                 next_auto_sync = esp_timer_get_time() + SYNC_RETRY_US;
-                set_sync_status(fetched ? "Could not save the time. Try again."
-                                        : "Could not reach the time server. Try again.");
+                set_sync_status(fetched ? "time_save_failed"
+                                        : "time_sync_failed");
                 ESP_LOGW(TAG, "Time sync failed (%s)", esp_err_to_name(result));
             }
         } else if (!sync_discard) {
-            set_sync_status("Automatic sync is off.");
+            set_sync_status("time_sync_off");
         }
         bsp_display_unlock();
     }
@@ -339,12 +340,12 @@ static void request_sync(bool manual)
         if (manual) {
             sync_requested = true;
             sync_discard = false;
-            set_sync_status("Syncing…");
+            set_sync_status("time_syncing");
         }
         return;
     }
     if (!lv_subject_get_int(sb_wifi_connected)) {
-        if (manual) set_sync_status("Connect to Wi-Fi to sync.");
+        if (manual) set_sync_status("time_sync_wifi");
         return;
     }
 
@@ -352,10 +353,10 @@ static void request_sync(bool manual)
     sync_requested = manual;
     sync_discard = false;
     next_auto_sync = esp_timer_get_time() + SYNC_RETRY_US;
-    set_sync_status("Syncing…");
+    set_sync_status("time_syncing");
     if (xTaskCreate(sync_clock_task, "clock_sync", 8192, NULL, 3, NULL) != pdPASS) {
         sync_pending = false;
-        set_sync_status("Could not start time sync. Try again.");
+        set_sync_status("time_sync_start_failed");
     }
 }
 
@@ -390,14 +391,14 @@ static void save_manual_time(lv_event_t *event)
     if (result == ESP_OK) {
         sync_discard = true;
         next_auto_sync = esp_timer_get_time() + SYNC_INTERVAL_US;
-        set_sync_status("Time set manually.");
+        set_sync_status("time_set_manually");
         lv_obj_delete(time_overlay);
         return;
     }
 
     ESP_LOGW(TAG, "Could not set the RTC (%s)", esp_err_to_name(result));
     lv_obj_t * description = lv_obj_get_child_by_type(dialog, 1, &lv_label_class);
-    if (description) lv_label_set_text(description, "Could not save the time. Try again.");
+    if (description) lv_label_set_text(description, "time_save_failed");
 }
 
 static void cancel_manual_time(lv_event_t *event)
@@ -447,19 +448,24 @@ static void attach_time_view(lv_obj_t *content)
         lv_dropdown_set_selected(offset, offset_index());
     }
 
+    lv_obj_t *language = lv_obj_get_child_by_name(content, "ui_language");
+    if (!language) language = lv_obj_get_child_by_type(content, 1, &lv_dropdown_class);
+    settings_store_bind_language(language);
+
     lv_obj_t *button = lv_obj_find_by_name(content, "set_time_manual");
     if (!button) return;
     lv_obj_add_event_cb(button, open_manual_time, LV_EVENT_CLICKED, NULL);
 
-    // The existing Time & Language view places the sync label immediately after the buttons.
-    lv_obj_t *row = lv_obj_get_parent(button);
-    lv_obj_t *label = lv_obj_get_child(content, lv_obj_get_index(row) + 1);
-    if (label && lv_obj_check_type(label, &lv_label_class) &&
-        lv_streq(lv_label_get_text(label), "Not yet synced")) {
+    lv_obj_t *label = lv_obj_get_child_by_name(content, "time_sync_status");
+    if (!label) {
+        lv_obj_t *row = lv_obj_get_parent(button);
+        label = lv_obj_get_child(content, lv_obj_get_index(row) + 1);
+    }
+    if (label && lv_obj_check_type(label, &lv_label_class)) {
         sync_status_label = label;
         lv_obj_null_on_delete(&sync_status_label);
         lv_obj_set_width(label, lv_pct(100));
-        lv_label_set_text(label, sync_status);
+        lv_label_set_translation_tag(label, sync_status);
     }
 }
 

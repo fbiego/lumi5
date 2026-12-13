@@ -43,6 +43,6 @@
 
 		<a1_image src="$icon" />
 
-		<lv_label text="$text" />
+		<lv_label text="$text" translation_tag="$text" />
 	</view>
 </component>

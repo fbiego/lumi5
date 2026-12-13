@@ -13,7 +13,7 @@
 	</styles>
 
 	<view scrollable="false" style_pad_all="0">
-		<app_page icon="icon_app_calendar" text="Calendar">
+		<app_page icon="icon_app_calendar" text="calendar">
 			<app_page-body>
 				<app_panel>
 					<lv_calendar
@@ -50,9 +50,9 @@
 				</app_panel>
 
 				<app_panel>
-					<wp_title text="Schedule" />
+					<wp_title translation_tag="schedule" />
 					<calendar_item />
-					<wp_button text="New event" width="100%" />
+					<wp_button text="new_event" width="100%" />
 				</app_panel>
 			</app_page-body>
 		</app_page>

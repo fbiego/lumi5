@@ -78,6 +78,7 @@ lv_obj_t * app_title_create(lv_obj_t * parent, const void * icon, const char * t
         lv_subject_add_observer_obj(sb_system_theme, app_title_container_0_style_enabled_cb, container_0, NULL);
         lv_obj_t * lv_label_0 = lv_label_create(container_0);
         lv_label_set_text(lv_label_0, text);
+        lv_label_set_translation_tag(lv_label_0, text);
 
         lv_obj_t * a1_image_0 = a1_image_create(container_0);
         lv_image_set_src(a1_image_0, icon);

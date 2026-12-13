@@ -5,20 +5,20 @@
 
 	<view extends="settings_detail">
 		<wp_title text="USB" />
-		<wp_switch text="USB host power" bind_value="sb_preview_usb_host_power" />
-		<wp_text text="USB-A host for peripherals. USB-C for charging and firmware flashing." />
+		<wp_switch text="usb_host_power" bind_value="sb_preview_usb_host_power" />
+		<wp_text translation_tag="usb_info" />
 
 		<wp_space />
 		<wp_title text="microSD" />
 		<row>
-			<wp_button width="180" text="Mount card" />
-			<wp_button width="180" text="Eject card" />
+			<wp_button width="180" text="mount_card" />
+			<wp_button width="180" text="eject_card" />
 		</row>
 
 		<wp_space />
-		<wp_title text="Expansion" />
-		<wp_text text="RS-485, Port A, and M5-Bus for supported peripherals." />
-		<wp_text text="RS-485 baud rate" />
+		<wp_title translation_tag="expansion" />
+		<wp_text translation_tag="expansion_info" />
+		<wp_text translation_tag="rs485_baud" />
 		<wp_dropdown width="320" options="9600 baud&#10;19200 baud&#10;38400 baud&#10;115200 baud" />
 	</view>
 </component>

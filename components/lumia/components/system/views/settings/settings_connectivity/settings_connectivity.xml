@@ -5,8 +5,8 @@
 
 	<view extends="settings_detail">
 		<wp_title text="Wi-Fi" />
-		<wp_switch text="Enable" bind_value="sb_system_wifi_enabled" />
-		<wp_text text="2.4 GHz Wi-Fi 6 through the ESP32-C6 wireless module." />
+		<wp_switch text="enable" bind_value="sb_system_wifi_enabled" />
+		<wp_text translation_tag="wifi_info" />
 		<column width="100%" hidden="{sb_system_wifi_enabled == 0}">
 			<wp_text
 				bind_text="sb_wifi_connected_name"
@@ -14,14 +14,14 @@
 			/>
 			<wp_button
 				width="240"
-				text="Scan for networks"
+				text="scan_networks"
 				user_data="wifi_scan"
 			/>
 			<wp_space />
 		</column>
 
 		<wp_title
-			text="Available networks"
+			translation_tag="available_networks"
 			hidden="{sb_system_wifi_enabled == 0}"
 		/>
 		<column
@@ -39,18 +39,18 @@
 		<wp_space />
 
 		<wp_title text="ESP NOW" />
-		<wp_switch text="Enable" bind_value="sb_system_espnow_enabled" />
+		<wp_switch text="enable" bind_value="sb_system_espnow_enabled" />
 		<wp_text
-			text="Turning on ESP NOW will disable Wi-Fi it it is not connected to channel 1."
+			translation_tag="espnow_wifi_info"
 		/>
 
-		<wp_title text="Antenna" />
+		<wp_title translation_tag="antenna" />
 		<wp_switch
-			text="External Antenna"
+			text="external_antenna"
 			bind_value="sb_preview_external_antenna"
 		/>
 		<wp_text
-			text="The Tab5 supports its internal antenna or an external MMCX antenna."
+			translation_tag="antenna_info"
 		/>
 	</view>
 </component>

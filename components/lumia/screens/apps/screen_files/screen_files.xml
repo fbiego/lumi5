@@ -1,23 +1,23 @@
 <screen>
 	<view scrollable="false" style_pad_all="0">
-		<app_page icon="icon_app_files" text="Files">
+		<app_page icon="icon_app_files" text="files">
 			<app_page-body>
 				<app_panel>
-					<wp_title text="Locations" />
-					<app_preview_row title="microSD" detail="Removable storage" />
-					<app_preview_row title="USB drive" detail="External storage" />
+					<wp_title translation_tag="locations" />
+					<app_preview_row title="microSD" detail="removable_storage" />
+					<app_preview_row title="usb_drive" detail="external_storage" />
 					<row width="100%">
-					    <wp_button text="Refresh" style_flex_grow="1" />
-					    <wp_button text="Eject" style_flex_grow="1" />
+					    <wp_button text="refresh" style_flex_grow="1" />
+					    <wp_button text="eject" style_flex_grow="1" />
 					</row>
 				</app_panel>
 
 				<app_panel>
-					<wp_title text="Example folder" />
+					<wp_title translation_tag="sample_folder" />
 					<wp_textarea one_line="true" placeholder_text="Search files" />
-					<app_preview_row title="Recordings" detail="Folder" />
-					<app_preview_row title="Pictures" detail="Folder" />
-					<wp_button text="New folder" width="100%" />
+					<app_preview_row title="recordings" detail="folder" />
+					<app_preview_row title="pictures" detail="folder" />
+					<wp_button text="new_folder" width="100%" />
 				</app_panel>
 			</app_page-body>
 		</app_page>

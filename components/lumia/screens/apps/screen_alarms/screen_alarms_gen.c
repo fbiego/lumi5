@@ -44,23 +44,23 @@ lv_obj_t * screen_alarms_create(void)
         lv_obj_set_scrollable(lv_obj_0, false);
         lv_obj_set_style_pad_all(lv_obj_0, 0, 0);
 
-        lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_alarms, "Alarms");
+        lv_obj_t * app_page_0 = app_page_create(lv_obj_0, icon_app_alarms, "alarms");
         lv_obj_t * app_page_0_body = app_page_get_body(app_page_0);
         if (app_page_0_body) {
         lv_obj_t * app_panel_0 = app_panel_create(app_page_0_body);
         lv_obj_t * wp_title_0 = wp_title_create(app_panel_0);
-        lv_label_set_text(wp_title_0, "Saved alarms");
+        lv_label_set_translation_tag(wp_title_0, "saved_alarms");
 
-        app_preview_row_create(app_panel_0, "07:00", "Morning  /  Weekdays");
+        app_preview_row_create(app_panel_0, "07:00", "alarm_weekdays");
 
-        app_preview_row_create(app_panel_0, "08:30", "Weekend  /  Saturday and Sunday");
+        app_preview_row_create(app_panel_0, "08:30", "alarm_weekend");
 
         lv_obj_t * wp_text_0 = wp_text_create(app_panel_0);
-        lv_label_set_text(wp_text_0, "Example alarms");
+        lv_label_set_translation_tag(wp_text_0, "example_alarms");
 
         lv_obj_t * app_panel_1 = app_panel_create(app_page_0_body);
         lv_obj_t * wp_title_1 = wp_title_create(app_panel_1);
-        lv_label_set_text(wp_title_1, "New alarm");
+        lv_label_set_translation_tag(wp_title_1, "new_alarm");
 
         lv_obj_t * wp_textarea_0 = wp_textarea_create(app_panel_1);
         lv_textarea_set_one_line(wp_textarea_0, true);
@@ -71,9 +71,9 @@ lv_obj_t * screen_alarms_create(void)
         lv_textarea_set_placeholder_text(wp_textarea_1, "Alarm name");
 
         lv_obj_t * wp_dropdown_0 = wp_dropdown_create(app_panel_1);
-        lv_dropdown_set_options(wp_dropdown_0, "Once\nWeekdays\nWeekends\nDaily");
+        lv_dropdown_set_options_translation_tag(wp_dropdown_0, "alarm_choices");
 
-        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "Save alarm", "none");
+        lv_obj_t * wp_button_0 = wp_button_create(app_panel_1, "save_alarm", "none");
         lv_obj_set_width(wp_button_0, lv_pct(100));
         } else {
         LV_LOG_WARN("`body` slot of `app_page_0` doesn't exist");

@@ -6,11 +6,11 @@
 	<view scrollable="false" style_pad_all="0">
 		<app_split_view detail_open="{split_selection != 0}">
 			<app_split_view-app_main>
-				<app_title text="Items" />
+				<app_title text="items" />
 				<column width="100%" flex_grow="1" style_pad_all="24">
 					<wp_button
 						name="first_item"
-						text="First item"
+						text="first_item"
 						width="100%"
 						checked="{split_selection == 1}"
 					>
@@ -21,7 +21,7 @@
 					</wp_button>
 					<wp_button
 						name="second_item"
-						text="Second item"
+						text="second_item"
 						width="100%"
 						checked="{split_selection == 2}"
 					>
@@ -34,7 +34,7 @@
 			</app_split_view-app_main>
 
 			<app_split_view-app_detail>
-				<app_title text="Items" hidden="{sb_system_orientation == 1}">
+				<app_title text="items" hidden="{sb_system_orientation == 1}">
 					<a1_image src="icon_back" clickable="true">
 						<style name="style_icon_pressed" selector="pressed" />
 						<set_subject_event
@@ -50,15 +50,15 @@
 					style_pad_top="100"
 				>
 					<wp_title
-						text="Select an item"
+						translation_tag="select_item"
 						hidden="{split_selection != 0}"
 					/>
 					<wp_title
-						text="First item"
+						translation_tag="first_item"
 						hidden="{split_selection != 1}"
 					/>
 					<wp_title
-						text="Second item"
+						translation_tag="second_item"
 						hidden="{split_selection != 2}"
 					/>
 				</column>

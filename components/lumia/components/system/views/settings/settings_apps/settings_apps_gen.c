@@ -45,32 +45,32 @@ lv_obj_t * settings_apps_create(lv_obj_t * parent)
         lv_obj_set_name_static(settings_detail_0, "settings_apps_#");
 
         lv_obj_t * wp_title_0 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_0, "Built-in apps");
+        lv_label_set_translation_tag(wp_title_0, "built_in_apps");
 
         lv_obj_t * wp_textarea_0 = wp_textarea_create(settings_detail_0);
         lv_textarea_set_placeholder_text(wp_textarea_0, "Search apps");
         lv_textarea_set_one_line(wp_textarea_0, true);
 
-        wp_switch_create(settings_detail_0, "Show system apps", sb_preview_show_system_apps);
+        wp_switch_create(settings_detail_0, "show_system_apps", sb_preview_show_system_apps);
 
         lv_obj_t * wp_text_0 = wp_text_create(settings_detail_0);
-        lv_label_set_text(wp_text_0, "Settings");
+        lv_label_set_translation_tag(wp_text_0, "settings");
         lv_subject_add_observer_obj(sb_preview_show_system_apps, settings_apps_wp_text_0_hidden_binding_cb, wp_text_0, NULL);
 
         wp_space_create(settings_detail_0);
 
         lv_obj_t * wp_title_1 = wp_title_create(settings_detail_0);
-        lv_label_set_text(wp_title_1, "App management");
+        lv_label_set_translation_tag(wp_title_1, "app_management");
 
         lv_obj_t * wp_dropdown_0 = wp_dropdown_create(settings_detail_0);
         lv_obj_set_width(wp_dropdown_0, 320);
-        lv_dropdown_set_options(wp_dropdown_0, "Settings\nCamera\nFiles\nRecorder");
+        lv_dropdown_set_options_translation_tag(wp_dropdown_0, "app_choices");
 
         lv_obj_t * row_0 = row_create(settings_detail_0);
-        lv_obj_t * wp_button_0 = wp_button_create(row_0, "App details", "none");
+        lv_obj_t * wp_button_0 = wp_button_create(row_0, "app_details", "none");
         lv_obj_set_width(wp_button_0, 180);
 
-        lv_obj_t * wp_button_1 = wp_button_create(row_0, "Permissions", "none");
+        lv_obj_t * wp_button_1 = wp_button_create(row_0, "permissions", "none");
         lv_obj_set_width(wp_button_1, 200);
 
         the_root = settings_detail_0;

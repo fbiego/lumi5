@@ -1,16 +1,16 @@
 <screen>
 	<view scrollable="false" style_pad_all="0">
-		<app_page icon="icon_app_weather" text="Weather">
+		<app_page icon="icon_app_weather" text="weather">
 			<app_page-body>
 				<!-- The firmware fills the body with city selection and live weather. -->
 				<app_panel>
-					<wp_title text="Weather location" />
-					<wp_text text="Choose a city to see its weather." />
-					<wp_button text="Choose city" width="100%" />
-					<wp_button text="Refresh weather" width="100%" />
+					<wp_title translation_tag="weather_location" />
+					<wp_text translation_tag="weather_choose_help" />
+					<wp_button text="choose_city" width="100%" />
+					<wp_button text="refresh_weather" width="100%" />
 				</app_panel>
 				<app_panel>
-					<wp_text text="Weather by Open-Meteo · City data by GeoNames" />
+					<wp_text translation_tag="weather_credits" />
 				</app_panel>
 			</app_page-body>
 		</app_page>
